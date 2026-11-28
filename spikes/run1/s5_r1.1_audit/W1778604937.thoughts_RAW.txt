@@ -1,0 +1,15 @@
+**My Assessment of Claims 8 and 13**
+
+Okay, here's my breakdown of these claims. The task is to evaluate them against the text and a rubric, taking into account the "specialises" to "generalises" rewrite.
+
+Let's start with claim 8. The claim is:  `{"n": 8, "subject": "Corollary 0.3", "relation": "specialises", "object": "Corollary 0.2", "modality": "stated", "locator": "Corollary 0.3"}`.  The paper states "Proof. This follows immediately from Corollary 0.2 applied to 𝒞 = 𝒮 ch ′, ℰ 1 = P, ℰ 2 = J. ∎".  Initially, I thought "specialises" might be problematic given the rubric's rewrite to "generalises". The rubric states, and I remember this very clearly, `specialises(A,B)` becomes `generalises(B,A)`. The admissibility condition for generalises is: "Is the object obtained from the subject by fixing parameters or adding hypotheses, and does the passage say so?" The text *explicitly* says "applied to" specific parameters, meaning Corollary 0.3 is obtained from Corollary 0.2 by fixing parameters. This supports the generalisation (or the specialisation which is rewritten). The direction is correct, general to special. Therefore, it's faithful, and the locator (Corollary 0.3) is fine, as the proof is part of the corollary's section.
+
+I need to confirm the direction. If we have `specialises(Corollary 0.3, Corollary 0.2)` then it rewrites to `generalises(Corollary 0.2, Corollary 0.3)`. This means subject is Corollary 0.2 and object is Corollary 0.3. This is consistent with what the text says: `Corollary 0.3` is a special case of `Corollary 0.2`, so the direction is correct: `generalises` direction: general to special. Thus it is `faithful`.  The rubric permits it and states `The validator rewrites specialises(A,B) as generalises(B,A).`
+
+Now, let's turn to claim 13: `{"n": 13, "subject": "categorical equivalence of g''", "relation": "generalises", "object": "Deligne's result [6] Proposition 3.3.2", "modality": "stated", "locator": "Introduction (Proof strategy for Corollary 0.2)"}`. The text says "The fact that g ′′ is a categorical equivalence is an ∞-categorical generalization of Deligne’s result [ 6 ] *Proposition 3.3.2."  Here, "categorical equivalence of g''" generalises "Deligne's result". This is directly supported by the text. The relation is "generalises," and the direction is general (g'' equivalence) to specific (Deligne's result). The text clearly supports this; it's a generalization. The `modality` is "stated" because the *relation* is stated within the text, even though Deligne's result is cited. So it's faithful, without doubt.
+
+Let me double-check claim 8 again to be absolutely sure. The text clearly shows the specialisation: "follows immediately from Corollary 0.2 applied to..." Yes, it's a fixed parameter case, so it's a valid "specialisation". The rewrite to generalises is fine as the rubric permits it, and I've verified the direction.
+
+So, both are `faithful`.
+
+

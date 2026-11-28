@@ -1,0 +1,3 @@
+{"n": 3, "grade": "faithful", "reason": "The text states: \"By construction, a map in 𝒞 is a monomorphism if and only if its diagonal is an equivalence.\""}
+{"n": 12, "grade": "faithful", "reason": "The text states: \"The inclusion Cat(ℬ) ↪ ℬ_Δ exhibits Cat(ℬ) as an accessible localisation of ℬ_Δ. In particular, the ∞-category Cat(ℬ) is presentable.\""}
+GRADES-END

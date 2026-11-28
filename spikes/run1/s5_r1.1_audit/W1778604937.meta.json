@@ -1,0 +1,30 @@
+{
+  "label": "W1778604937",
+  "paper": "W1778604937",
+  "claim_numbers": [
+    8,
+    13
+  ],
+  "blind": true,
+  "model": "gemini-3.1-pro-preview",
+  "thinking_budget": 10000,
+  "prompt_sha": "9d4d784ea13945f0207bb37c8974d9914097ae17445f2508ae8efec8fd955eff",
+  "rubric_sha": "f950c385c016e8c0b23b6e8e8941d0448fcb049a31eb7fa404f3ed7f1b4eed23",
+  "input_sha": "7ed4b2631a30eec8deaa25833b1b4df0ec745a255d91fb142b972b8e17a13db9",
+  "request_sha": "8a8386e32112caf0f2aeef1c3ee0a0a32f19f6b837c7368f02d4c645ec09dfd4",
+  "rubric_id_line": "RUBRIC-ID: relation-types-v1 source_sha256=ea3f245e3794afbf11c2759459a44aab3a52ab90b49716f80f3ddd9420e0f2d4 registry_sha256=edc8fd5fcd35d254c716c1f094503727ca4306b50d974884d3bc67eb578e8d13",
+  "finish_reason": "FinishReason.STOP",
+  "thought_tokens": 1518,
+  "usage": {
+    "prompt_token_count": 20051,
+    "cached_content_token_count": null,
+    "thoughts_token_count": 1518,
+    "candidates_token_count": 126
+  },
+  "usage_sums": {
+    "four_field": 21695,
+    "three_field": 21695
+  },
+  "defenced": false,
+  "rater": "gemini-labeller-v1"
+}

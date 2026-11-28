@@ -1,0 +1,4 @@
+```json
+{"n": 6, "grade": "wrong-relation", "reason": "The text \"Theorem 1.1 (Corollary 5.2 )\" indicates that these are two labels for the same result, but equivalent-to requires the subject and object to be mathematical objects or statements, not results."}
+```
+GRADES-END

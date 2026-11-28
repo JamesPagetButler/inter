@@ -1,0 +1,11 @@
+**Evaluating Claims: Condensed Brown-Comenetz-Pontryagin Duality and Proposition 3.16**
+
+Okay, let's break this down systematically. I need to assess two claims about this text. First, I have Claim 11: that "Condensed Brown–Comenetz–Pontryagin duality" *proves* that "I_T is coconnective with pi_0 I_T isomorphic to T." The modality is "stated," and the locator is "Theorem (Condensed Brown–Comenetz–Pontryagin duality), part (i) in Section 1; Proposition 3.16."
+
+I need to confirm if the text actually supports this. I see the theorem in Section 1: "Theorem (Condensed Brown–Comenetz–Pontryagin duality) ... (i) The spectrum I_T is coconnective, and there is a canonical isomorphism \pi_0 I_T \cong \mathbb{T}." And, importantly, Proposition 3.16 also directly states this, confirming that it also supports this. Since the theorem is a result that establishes the claim, the "proves" relation is appropriate. I'm satisfied. **Verdict: Faithful.**
+
+Now for Claim 17: That "Proposition 3.16" *proves* that "I_T lies in Cond(Sp)_{<=0}." The modality is "stated," with the locator "Proposition 3.16 (1)."
+
+Looking at the text, Proposition 3.16 explicitly states: "The following hold for the condensed spectrum I_T : 1. I_T \in Cond(Sp)_{\leq 0}." It is a direct statement, and that *is* the claim. This is a clear verification, therefore it is "faithful". **Verdict: Faithful.**
+
+

@@ -1,0 +1,27 @@
+**Analyzing Claim Extraction: A Deep Dive**
+
+Okay, let's break down these claims. First, Claim 3. I'm looking at:
+
+*   Subject: "monomorphism"
+*   Relation: "equivalent-to"
+*   Object: "map whose diagonal is an equivalence"
+
+The text from Example 2.5.9 says: "a map in $\mathcal{C}$ is a monomorphism if and only if its diagonal is an equivalence." Now, the question is, does this constitute a proper "equivalent-to" relation, as defined by the rubric?
+
+The rubric says "equivalent-to" requires that either both subject and object are objects, or both are statements, *of the same kind*. I see "monomorphism" as an object, a class of maps. And I see "map whose diagonal is an equivalence" as a predicate describing a class of maps, too, or an object if considered the collection of such maps. So it *could* be "equivalent-to." Then, the rubric states "Can the object field be read as 'is/has ___' about the subject". Subject: "monomorphism" has-property "map whose diagonal is an equivalence"? Well, actually, "monomorphism" is defined in these terms. So, it's a *definition* which would mean "equivalent-to".
+
+I need to consider the rubric. It specifies that sense should be present if it is apparent from the text. The text has "if and only if." The extracted claim, however, omits `sense`. Is it a `wrong-relation` because sense is omitted? But, the rubric also indicates that the claim extractor *should not* include `sense`, which I think means it can be omitted. I'll need to check this with the rubric again. Maybe it's just considered faithful if it's not explicit. The direction of the relation is right, the subject is the *definition* of the object. Is it an *object* relation, or a *statement* relation, or a mixed statement/object? The subject and object are both predicates/classes of maps. So, the "iff" relation applies.
+
+Let's look again at the text: "a map in $\mathcal{C}$ is a monomorphism if and only if its diagonal is an equivalence." This is stating that being a monomorphism is equivalent to having an equivalence as its diagonal. So, maybe it *is* a statement, but still with a correct direction. This is a very common way to extract this. I'm going to label it as `faithful` and quote the relevant sentence.
+
+Now, for Claim 12:
+
+*   Subject: "Proposition 3.2.9"
+*   Relation: "proves"
+*   Object: "Cat(B) is an accessible localisation of B\_Δ, hence presentable"
+
+Looking at the text: "The inclusion $\Cat(\mathcal{B})\hookrightarrow\mathcal{B}_{\Delta}$ exhibits $\Cat(\mathcal{B})$ as an accessible localisation of $\mathcal{B}_{\Delta}$. In particular, the $\infty$-category $\Cat(\mathcal{B})$ is presentable." Here, the subject is a mathematical result, a proposition. The object is a statement or conclusion. This is *exactly* the kind of situation where "proves" is appropriate and the direction is right (result to statement.) So, this is also a `faithful` extraction. I will quote the sentence: "The inclusion $\Cat(\mathcal{B})\hookrightarrow\mathcal{B}_{\Delta}$ exhibits $\Cat(\mathcal{B})$ as an accessible localisation of $\mathcal{B}_{\Delta}$. In particular, the $\infty$-category $\Cat(\mathcal{B})$ is presentable."
+
+I have to go back to Claim 3, to be 100% sure. Maybe, "monomorphism" and "map whose diagonal..." are predicates. Yes! Now, it seems like a faithful extraction.
+
+

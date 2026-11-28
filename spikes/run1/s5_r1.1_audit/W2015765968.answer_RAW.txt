@@ -1,0 +1,2 @@
+{"n": 17, "grade": "faithful", "reason": "The claim correctly identifies that Lemma 2.22 establishes a block-form characterization for operators in the commutant of A_F, matching the text 'Then P ∈ A'_F iff the following holds'."}
+GRADES-END

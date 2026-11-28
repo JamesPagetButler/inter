@@ -1,0 +1,4 @@
+```json
+{"n": 16, "grade": "wrong-relation", "reason": "The text provides a formula for an already-introduced quantity, \"Eq. (64): G_{ABCD} = -e^{-3f/2}\\epsilon_{ABCDE}\\partial^{E}w\", which under the rubric is an equivalence rather than a definition."}
+```
+GRADES-END

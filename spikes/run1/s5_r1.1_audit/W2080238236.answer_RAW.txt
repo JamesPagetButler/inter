@@ -1,0 +1,6 @@
+```json
+{"n": 1, "grade": "faithful", "reason": "The text asserts the equality of these two quantities at Eq. (3.79)."}
+{"n": 19, "grade": "faithful", "reason": "The paper explicitly obtains the hyperbolic space eigenspinors by analytically continuing those from the sphere using the substitutions in Eq. (3.69)."}
+{"n": 20, "grade": "wrong-relation", "reason": "The subject 'partner function psi_nl(theta)' is a mathematical object, not a result, so it cannot be the subject of a 'proves' relation."}
+```
+GRADES-END

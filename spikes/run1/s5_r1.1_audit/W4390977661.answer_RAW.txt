@@ -1,0 +1,7 @@
+```json
+{"n": 1, "grade": "faithful", "reason": "The text states \"A map f ... in AnRing is steady if ...\", introducing the term \"steady\" for a map of analytic rings."}
+{"n": 9, "grade": "faithful", "reason": "The text states \"Mann proves faithfully flat descent for discrete rings by a slightly different approach in his thesis [Man22].\""}
+{"n": 11, "grade": "faithful", "reason": "The text states \"In Section 2, we prove fppf descent for discrete rings in the context of condensed mathematics.\""}
+{"n": 12, "grade": "faithful", "reason": "The text in Construction 1.20 states \"We define an uncompleted pre-analytic ring A_\\blacksquare as follows\" and then \"becomes an analytic ring\", which introduces the notation."}
+```
+GRADES-END

@@ -1,0 +1,3 @@
+{"n": 8, "grade": "faithful", "reason": "The text states that the corollary is obtained by fixing parameters, writing \"This follows immediately from Corollary 0.2 applied to C = S ch', E_1 = P, E_2 = J.\""}
+{"n": 13, "grade": "faithful", "reason": "The text explicitly asserts this generalisation: \"The fact that g'' is a categorical equivalence is an ∞-categorical generalization of Deligne’s result [6] Proposition 3.3.2.\""}
+GRADES-END

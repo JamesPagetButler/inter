@@ -1,0 +1,1 @@
+grade line is not JSON: '{"n": 7, "grade": "faithful", "reason": "The text introduces the symbol \\delta_{' -- see W4313326288.answer_RAW.txt

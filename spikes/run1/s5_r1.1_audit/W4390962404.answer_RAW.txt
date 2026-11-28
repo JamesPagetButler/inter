@@ -1,0 +1,5 @@
+```json
+{"n": 12, "grade": "wrong-relation", "reason": "The subject is a mathematical object, not a result, so it cannot prove a statement; this should be 'has-property' with a predicate object."}
+{"n": 15, "grade": "faithful", "reason": "Then g:X/(G^{la}/\\mathbb{H}^{\\dagger})\\to Y is cohomologically smooth and its underlying G^{la}-equivariant invertible sheaf is equivalent to \\Omega^{d}_{X/Y}[d]\\otimes\\bigwedge^{g}\\Lie G[g]\\otimes\\bigwedge^{e}\\ell_{\\mathbb{H}^{\\dagger}/X}[-e]."}
+```
+GRADES-END

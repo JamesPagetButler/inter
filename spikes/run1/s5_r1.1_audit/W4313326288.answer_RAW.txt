@@ -1,0 +1,2 @@
+{"n": 7, "grade": "faithful", "reason": "The text introduces the symbol \delta_{\alpha\mu\nu\rho} in Proposition 5.1 and defines it as being 1 when \{\alpha,\mu,\nu,\rho\} = \Delta_4 and 0 otherwise, which it notes is the Levi-Civita symbol in absolute value."}
+GRADES-END

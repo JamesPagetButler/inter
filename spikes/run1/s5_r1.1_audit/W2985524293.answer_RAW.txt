@@ -1,0 +1,2 @@
+{"n": 19, "grade": "faithful", "reason": "Lemma 5.3 states that \"( D A can 1 3 ) 2 preserves the decomposition... and ( D A can 1 3 ) 2 ​ η = ( − ρ L ​ ( Cas 𝔤 ) ​ η + ρ V ​ ( Cas 𝔥 ) ​ η + 4 ​ η )\"."}
+GRADES-END
