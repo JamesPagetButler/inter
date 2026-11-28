@@ -28,5 +28,5 @@ with tempfile.TemporaryDirectory() as td:
         assert "without four-field usage" in str(e), e
 # the real committed probe: 5 runs, 408,257 four-field
 real = L.cumulative(L.RUN1)
-assert real["probe"] == 79534 + 80171 + 83005 + 82838 + 82709 == 408257, real
+assert real["probe"] == 79534 + 80171 + 83005 + 82838 + 82709 + 97873 == 506130, real  # gate-0b probe + amendment-5 re-probe
 print("opus_ledger tests: all passed; real probe", real)

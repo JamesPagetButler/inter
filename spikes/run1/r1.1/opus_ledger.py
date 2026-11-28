@@ -11,8 +11,8 @@ import sys
 from pathlib import Path
 
 RUN1 = Path(__file__).resolve().parent.parent
-OPUS_LINE = 2_250_000
-PER_RUN_STOP = 95_000
+OPUS_LINE = 3_750_000  # amendment 5 (beekeeper override, 2026-11-28); was 2,250,000
+PER_RUN_STOP = 110_000  # amendment 5; was 95,000
 CHECKPOINT_RUN_SPEND = 900_000  # run spend (excluding the probe) at paper 10
 FIELDS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 
@@ -30,7 +30,7 @@ def cumulative(root=RUN1):
             t = sum(s[f] for f in FIELDS)
             total += t
             n += 1
-            if "s5_r1.1_probe" in m.parts:
+            if any(part.startswith("s5_r1.1_probe") for part in m.parts):
                 probe += t
     return {"opus_four_field": total, "probe": probe, "run": total - probe, "metas": n}
 
