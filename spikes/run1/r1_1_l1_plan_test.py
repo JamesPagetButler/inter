@@ -6,7 +6,8 @@ seq-403 per-paper, not per-claim, L1 shape):
   2. the plan covers exactly the doubted papers, no more and no fewer;
   3. no cross-paper leakage (each call carries only its own paper's input);
   4. execute_plan()/build_call_cmd() are reused unmodified;
-  5. a dropped-paper mutant and a wrong-paper-input mutant are both KILLED.
+  5. a dropped-paper mutant, a wrong-paper-input mutant and a
+     dropped-single-doubt mutant are all KILLED.
 Pure logic -- no subprocess, no network.
 """
 import hashlib
@@ -156,6 +157,30 @@ def check_wrong_paper_input_mutant_killed() -> None:
     print("PASS (wrong-paper-input mutant demonstrated killed): a swapped input/input_sha fails the leakage check.")
 
 
+def check_dropped_single_doubt_mutant_killed() -> None:
+    """Mutation check (cartan seq 404, point 5): a mutant that drops one
+    doubt (claim number) from a paper's list can flip that paper from
+    "has doubts" to "zero doubts" when it only had one to begin with --
+    load_doubted_papers() must be sensitive at single-doubt resolution,
+    not just at the whole-paper level."""
+    single_doubt_fixture = {"PA": [1, 2], "PB": [5], "PC": [3, 7]}  # PB: exactly one doubt
+    with tempfile.TemporaryDirectory() as tmp:
+        doubts_path = _write_doubts(Path(tmp), single_doubt_fixture)
+        real_papers = set(l1plan.load_doubted_papers(doubts_path))
+        if "PB" not in real_papers:
+            raise AssertionError("PB has one doubt and must be included")
+
+        mutant_doubts = dict(single_doubt_fixture)
+        mutant_doubts["PB"] = []  # BUG: dropped PB's one and only doubt
+        mutant_path = _write_doubts(Path(tmp), mutant_doubts)
+        mutant_papers = set(l1plan.load_doubted_papers(mutant_path))
+        if mutant_papers == real_papers:
+            raise AssertionError("dropped-single-doubt mutant was not actually different -- rewrite this probe")
+        if "PB" in mutant_papers:
+            raise AssertionError("mutant should have dropped PB after its one doubt was removed")
+    print("PASS (dropped-single-doubt mutant demonstrated killed): removing a paper's only doubt flips its inclusion, caught by comparing against the real doubts file.")
+
+
 def check_missing_manifest_paper_refused() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         doubts_path = _write_doubts(Path(tmp), {"PA": [1], "NOT-IN-MANIFEST": [2]})
@@ -246,6 +271,7 @@ def main() -> int:
     check_no_cross_paper_leakage()
     check_dropped_paper_mutant_killed()
     check_wrong_paper_input_mutant_killed()
+    check_dropped_single_doubt_mutant_killed()
     check_missing_manifest_paper_refused()
     check_prompt_rubric_pins_match_canonical()
     check_real_doubts_file_builds_expected_plan()
