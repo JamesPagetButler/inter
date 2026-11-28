@@ -1,0 +1,137 @@
+{
+ "agreed_count": 85,
+ "both_graded": 108,
+ "budget_incomplete": [
+  "W4235693166"
+ ],
+ "checker_l0_reject": [
+  {
+   "paper": "W3134337821",
+   "reason": "grade line is not JSON: '```json'"
+  }
+ ],
+ "items": [
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 8,
+   "paper": "W1778604937"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 13,
+   "paper": "W1778604937"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 17,
+   "paper": "W2015765968"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 1,
+   "paper": "W2080238236"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 19,
+   "paper": "W2080238236"
+  },
+  {
+   "agreed_grade": "wrong-relation",
+   "c1_v1_flag": false,
+   "n": 20,
+   "paper": "W2080238236"
+  },
+  {
+   "agreed_grade": "not-in-paper",
+   "c1_v1_flag": false,
+   "n": 16,
+   "paper": "W2085099209"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 19,
+   "paper": "W2985524293"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 3,
+   "paper": "W3146298757"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 12,
+   "paper": "W3146298757"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 7,
+   "paper": "W4313326288"
+  },
+  {
+   "agreed_grade": "wrong-relation",
+   "c1_v1_flag": false,
+   "n": 12,
+   "paper": "W4390962404"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 15,
+   "paper": "W4390962404"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 1,
+   "paper": "W4390977661"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 9,
+   "paper": "W4390977661"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 11,
+   "paper": "W4390977661"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 12,
+   "paper": "W4390977661"
+  },
+  {
+   "agreed_grade": "wrong-relation",
+   "c1_v1_flag": false,
+   "n": 6,
+   "paper": "W7168273025"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 11,
+   "paper": "W7213497312"
+  },
+  {
+   "agreed_grade": "faithful",
+   "c1_v1_flag": false,
+   "n": 17,
+   "paper": "W7213497312"
+  }
+ ],
+ "k": 20,
+ "seed": 251117
+}
