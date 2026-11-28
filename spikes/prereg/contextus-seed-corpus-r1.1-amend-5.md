@@ -1,5 +1,7 @@
 # contextus-seed-corpus round 1.1: amendment 5 (read cap, read-plan dispatch, beekeeper budget override)
 
+*Revision 2. It supersedes the unsigned text at inter `c091fb2` (sha `36818e01…0828`) and adds deming's and cartan's seq 374–378 conditions. Nothing was signed against revision 1.*
+
 **Amends:** the pre-reg `68cf5822…e2e6` together with amendments 1–4 (`ff4bb2db…5455`, `8df3e597…0d42d`, `5937d1e3…f2bf`, `0031dbb1…f870`). None of them is edited.
 
 **Disclosure for the record (read this first).** This amendment is made **after run data** (verifier batch 1). It **moves the Opus kill line from 2.25M to 3.75M** and the per-run stop from 95k to 110k. **It is the beekeeper's explicit override** (2026-11-28, in the director's session: "Raise 1.1's budget", then "New line 3.75M Opus").
@@ -34,6 +36,10 @@ The read plan changes the rater configuration, so gate 0b's κ 0.932 does not ca
 - **Per-run stop: 110k** (was 95k). As in E1, it classifies after the run: a run over 110k is recorded as aborted and is not used.
 - **Projection:** 1,164,839 spent (probe 506,130, including the call-count check; batch 1 658,709) + κ re-probe about 0.45M + 19 runs × about 98k ≈ **3.5M**.
 - **Checkpoint:** after the 10th v2 run paper, post the ledger and a re-cost.
+- **Sizing:** deming's proposed sizing (spike-seed-corpus-s4 seq 374: +1.10M, a 3.35M line) is **superseded by the beekeeper's own figure, 3.75M**, given directly in the director's session. The conditions from seq 374–378 are adopted as written below.
+- **The ledger reads its limits from this file.** `opus_ledger.py` carries OPUS_LINE = 3,750,000 and PER_RUN_STOP = 110,000. Its test parses this amendment's E5 lines and fails if the constants differ. There are boundary tests at the line: OK exactly at it, REFUSE at +1.
+- **Pre-dispatch stop.** A verifier sub-agent exposes no `max_tokens` control, so the stop is a pre-dispatch **size gate** taken from the measured data: a paper is dispatched only if its grader input is ≤ 50,000 bytes (the largest of the 20 is 48,727 bytes, and its call-count check measured 97,873 four-field), **and** the read plan gives exactly 2 ranges or fewer for the input. A paper that fails the gate is not dispatched and is reported as budget-incomplete.
+- **Order and incompleteness.** The κ re-probe runs first, before any paper. **Any refused or aborted paper run is reported by name as a "budget-incomplete" sample, never silently dropped** (cartan seq 377, deming seq 378).
 
 ## E6. Pins
 - `r1.1/dispatch_plan.py` and `test_dispatch_plan.py`, plus the updated `opus_ledger.py` (OPUS_LINE 3,750,000; PER_RUN_STOP 110,000) and `test_opus_ledger.py`, at the commit that adds this file. Their sha256 values are in the freeze record's amendment-5 addendum.

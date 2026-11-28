@@ -30,3 +30,10 @@ with tempfile.TemporaryDirectory() as td:
 real = L.cumulative(L.RUN1)
 assert real["probe"] == 79534 + 80171 + 83005 + 82838 + 82709 + 97873 == 506130, real  # gate-0b probe + amendment-5 re-probe
 print("opus_ledger tests: all passed; real probe", real)
+# amendment 5: constants must match the frozen amendment text (deming seq 376)
+import re
+am = (L.RUN1.parent / "prereg" / "contextus-seed-corpus-r1.1-amend-5.md").read_text()
+assert "**Opus kill line: 3.75M**" in am and L.OPUS_LINE == 3_750_000, "OPUS_LINE differs from amendment 5"
+assert "**Per-run stop: 110k**" in am and L.PER_RUN_STOP == 110_000, "PER_RUN_STOP differs from amendment 5"
+assert L.decide({"opus_four_field": 3_750_000 - 110_000}) and not L.decide({"opus_four_field": 3_750_000 - 110_000 + 1})
+print("opus_ledger amendment-5 binding: passed")
