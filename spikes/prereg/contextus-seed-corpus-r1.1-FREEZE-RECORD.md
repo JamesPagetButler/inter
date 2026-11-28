@@ -43,3 +43,12 @@ The Gemini unit correction (D3) was **found after the probe**. It is what makes 
 - **Signatures:** deming gate 7 (E5 and box safety) at `4171a64`, seq 388. cartan gate 8 at `3a0004b` (seq 386) and re-signed at `4171a64` (seq 389). contextus-impl registry owner at `c091fb2` (seq 380) and `3a0004b` (seq 384), re-verified (seq 387). The beekeeper's override is recorded in the amendment.
 - **Pins:** `r1.1/opus_ledger.py` `1ef1e4f46adeb374cdf927191d9ca508fbb1496dfc61649a01c3d30346981ef5`, `test_opus_ledger.py` `760ff5efb43ddd7131df2d6c2624e4f06166e15b6e645671e149ae36cfaa84d1`, `dispatch_plan.py` `967dc2961f05b4d76613cf41c2c4de5f2995b735566f1a5dfb94b70452826ee5`.
 - **Next:** κ re-probe (E3), 5 v2 runs on W7168273025, `opus_ledger.py --k 5` first.
+
+## Addendum: κ re-probe 1 void, amendment 5a withdrawn (2026-11-28)
+- **κ re-probe 1** (inter `2b2e420`): κ = 1.0, 20/20 unanimous, but **run 4 made 3 API calls (140,979)**, so the re-probe is **VOID under E3 as frozen**. The cause is a return-protocol split (answer as text in call 2, hand-back in call 3), not the read cap. **κ = 1.0 is recorded as supporting evidence only, not as the gate.**
+- **Amendment 5a** (inter `d7af41f`, sha `15d864b9…6a3a`), a post-data clarification of E3, was drafted on a first beekeeper ruling. Both signers advised against it (deming seq 391, cartan seq 392/393), and it was never signed. **The beekeeper then ruled "Re-run the re-check as written". Amendment 5a is withdrawn and has no force.**
+- **Odds, stated before the re-run dispatch** (deming seq 391, cartan seq 392/393):
+  - P(all 5 re-run runs clean) ≈ 0.72, so there is about a 28% chance the re-run voids again;
+  - Opus remaining 2,121,200; after the re-run about 1.69–1.72M is left for 19 paper runs (about 89–90k each), against measured runs of 80–98k;
+  - an expected 1–3 of the 19 papers end **budget-incomplete**, through the return-protocol split (about 1 in 16 runs at about 141k, over the 110k stop) and the `--k × 110k` pre-dispatch refusal near the line. At least 1 is near-certain. Each will be named in the result.
+- **κ re-probe 2:** 5 fresh v2 runs on W7168273025, identical dispatch (sha `1e42209a…ab34` as sent); outputs to `s5_r1.1_probe4_kappa/`; `opus_ledger.py --k 5` checked first. Gates 7 and 8 stand at `4171a64` unchanged.
