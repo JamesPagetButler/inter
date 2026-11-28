@@ -1,0 +1,133 @@
+{
+  "note": "deming gate-7 ruling, seq 428: cumulative_gemini_spend() only scans *.meta.json, and audit_labeller_v1.py's cmd_label does not write meta.json on a PARSE_FAILED call, so these 6 calls' real token spend is invisible to the shared guard. Recorded here by hand from each call's own response_RAW.json, interim until the proper fix (meta.json written before parsing, amendment-gated) lands. Before any further Gemini dispatch in round 1.1, check by hand: cumulative_gemini_spend() + this file's total_three_field + k * per-call max <= 1,650,000.",
+  "entries": [
+    {
+      "paper": "W2080238236",
+      "claim_numbers": [
+        1,
+        19,
+        20
+      ],
+      "component": "s5_r1.1_audit",
+      "parse_failed_reason": "grade line is not JSON: '```json' -- see W2080238236.answer_RAW.txt",
+      "usage": {
+        "prompt_token_count": 25063,
+        "cached_content_token_count": 0,
+        "thoughts_token_count": 1399,
+        "candidates_token_count": 148
+      },
+      "usage_sums": {
+        "three_field": 26610,
+        "four_field": 26610
+      },
+      "timestamp_utc": "2026-11-28T14:52:50Z",
+      "timestamp_source": "response_RAW.json file mtime (no call-time field in the response itself)"
+    },
+    {
+      "paper": "W2085099209",
+      "claim_numbers": [
+        16
+      ],
+      "component": "s5_r1.1_audit",
+      "parse_failed_reason": "grade line is not JSON: '```json' -- see W2085099209.answer_RAW.txt",
+      "usage": {
+        "prompt_token_count": 16091,
+        "cached_content_token_count": 0,
+        "thoughts_token_count": 1978,
+        "candidates_token_count": 85
+      },
+      "usage_sums": {
+        "three_field": 18154,
+        "four_field": 18154
+      },
+      "timestamp_utc": "2026-11-28T14:53:11Z",
+      "timestamp_source": "response_RAW.json file mtime (no call-time field in the response itself)"
+    },
+    {
+      "paper": "W4313326288",
+      "claim_numbers": [
+        7
+      ],
+      "component": "s5_r1.1_audit",
+      "parse_failed_reason": "grade line is not JSON: '{\"n\": 7, \"grade\": \"faithful\", \"reason\": \"The text introduces the symbol \\\\delta_{' -- see W4313326288.answer_RAW.txt",
+      "usage": {
+        "prompt_token_count": 22103,
+        "cached_content_token_count": 0,
+        "thoughts_token_count": 868,
+        "candidates_token_count": 84
+      },
+      "usage_sums": {
+        "three_field": 23055,
+        "four_field": 23055
+      },
+      "timestamp_utc": "2026-11-28T14:53:53Z",
+      "timestamp_source": "response_RAW.json file mtime (no call-time field in the response itself)"
+    },
+    {
+      "paper": "W4390962404",
+      "claim_numbers": [
+        12,
+        15
+      ],
+      "component": "s5_r1.1_audit",
+      "parse_failed_reason": "grade line is not JSON: '```json' -- see W4390962404.answer_RAW.txt",
+      "usage": {
+        "prompt_token_count": 18894,
+        "cached_content_token_count": 0,
+        "thoughts_token_count": 1235,
+        "candidates_token_count": 162
+      },
+      "usage_sums": {
+        "three_field": 20291,
+        "four_field": 20291
+      },
+      "timestamp_utc": "2026-11-28T14:54:07Z",
+      "timestamp_source": "response_RAW.json file mtime (no call-time field in the response itself)"
+    },
+    {
+      "paper": "W4390977661",
+      "claim_numbers": [
+        1,
+        9,
+        11,
+        12
+      ],
+      "component": "s5_r1.1_audit",
+      "parse_failed_reason": "grade line is not JSON: '```json' -- see W4390977661.answer_RAW.txt",
+      "usage": {
+        "prompt_token_count": 20107,
+        "cached_content_token_count": 0,
+        "thoughts_token_count": 1956,
+        "candidates_token_count": 206
+      },
+      "usage_sums": {
+        "three_field": 22269,
+        "four_field": 22269
+      },
+      "timestamp_utc": "2026-11-28T14:54:26Z",
+      "timestamp_source": "response_RAW.json file mtime (no call-time field in the response itself)"
+    },
+    {
+      "paper": "W7168273025",
+      "claim_numbers": [
+        6
+      ],
+      "component": "s5_r1.1_audit",
+      "parse_failed_reason": "grade line is not JSON: '```json' -- see W7168273025.answer_RAW.txt",
+      "usage": {
+        "prompt_token_count": 16256,
+        "cached_content_token_count": 0,
+        "thoughts_token_count": 1767,
+        "candidates_token_count": 75
+      },
+      "usage_sums": {
+        "three_field": 18098,
+        "four_field": 18098
+      },
+      "timestamp_utc": "2026-11-28T14:54:44Z",
+      "timestamp_source": "response_RAW.json file mtime (no call-time field in the response itself)"
+    }
+  ],
+  "total_three_field": 128477,
+  "total_four_field": 128477
+}
