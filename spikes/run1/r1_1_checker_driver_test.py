@@ -181,6 +181,102 @@ def check_build_call_cmd_guards_missing_interpreter() -> None:
         driver.GEMINI_VENV_PYTHON = original
 
 
+def check_build_call_cmd_script_default_unchanged() -> None:
+    """Amendment 6 (contextus-spike seq 471): adding an optional
+    call["script"] override must not change behaviour for every existing
+    (L1, checker) plan entry, which never sets it."""
+    call = {
+        "prompt": "p.txt", "prompt_sha": "ps", "rubric": "r.txt", "rubric_sha": "rs",
+        "input": "i.txt", "input_sha": "is", "label": "PX", "run_index": None,
+    }
+    cmd = driver.build_call_cmd(call, "out")
+    if cmd[2] != str(driver.CHECKER):
+        raise AssertionError(f"build_call_cmd changed the default script path when 'script' is absent: {cmd}")
+    print("PASS (script override default unchanged): a call dict without 'script' still dispatches checker_v1.py.")
+
+
+def check_build_call_cmd_script_override() -> None:
+    """A call dict carrying 'script' dispatches that script instead --
+    the mechanism the L2 checker driver uses to point execute_plan at
+    l2_checker_v1.py without redefining execute_plan or build_call_cmd's
+    default path."""
+    call = {
+        "prompt": "p.txt", "prompt_sha": "ps", "rubric": "r.txt", "rubric_sha": "rs",
+        "input": "i.txt", "input_sha": "is", "label": "session_1.checker", "run_index": None,
+        "script": "/some/path/l2_checker_v1.py",
+    }
+    cmd = driver.build_call_cmd(call, "out")
+    if cmd[2] != "/some/path/l2_checker_v1.py":
+        raise AssertionError(f"build_call_cmd did not honour call['script']: {cmd}")
+    print("PASS (script override honoured): a call dict with 'script' dispatches that script, not checker_v1.py.")
+
+
+def check_build_call_cmd_script_override_mutant_killed() -> None:
+    """Mutation check: a mutant that ignores call.get('script') and always
+    uses CHECKER would silently dispatch the wrong script for an L2 call --
+    demonstrated by showing the mutant drops the override the real code
+    (and the test above) correctly honours."""
+    call = {
+        "prompt": "p.txt", "prompt_sha": "ps", "rubric": "r.txt", "rubric_sha": "rs",
+        "input": "i.txt", "input_sha": "is", "label": "session_1.checker", "run_index": None,
+        "script": "/some/path/l2_checker_v1.py",
+    }
+    real_cmd = driver.build_call_cmd(call, "out")
+    if real_cmd[2] != "/some/path/l2_checker_v1.py":
+        raise AssertionError("real build_call_cmd unexpectedly did not honour 'script' -- probe premise broken")
+
+    def mutant_ignores_script(call, out_dir):
+        cmd = [
+            str(driver.gemini_venv_python()), "-I", str(driver.CHECKER), "grade",
+            "--prompt", call["prompt"], "--prompt-sha", call["prompt_sha"],
+            "--rubric", call["rubric"], "--rubric-sha", call["rubric_sha"],
+            "--input", call["input"], "--input-sha", call["input_sha"],
+            "--label", call["label"], "--out-dir", out_dir,
+        ]
+        if call["run_index"] is not None:
+            cmd += ["--run-index", str(call["run_index"])]
+        return cmd
+
+    mutant_cmd = mutant_ignores_script(call, "out")
+    if mutant_cmd[2] == "/some/path/l2_checker_v1.py":
+        raise AssertionError("mutant unexpectedly honoured 'script' too -- this probe no longer demonstrates "
+                              "the override as load-bearing; rewrite it")
+    print("PASS (script override mutant demonstrated killed): a mutant that ignores call['script'] wrongly "
+          "dispatches checker_v1.py for an L2 call -- confirms reading the override is load-bearing.")
+
+
+def check_gemini_token_budget_boundary_at_production_line() -> None:
+    """Amendment 6 H2 (beekeeper grant): the production default moved
+    1,650,000 -> 2,100,000, before any L2 Gemini call. Re-runs the
+    boundary check from check_gemini_token_budget_boundary but against the
+    ACTUAL module default, not a parameterized budget -- so a later edit
+    that reverts the constant (or a typo) is caught here specifically."""
+    if driver.GEMINI_TOKEN_BUDGET_DEFAULT != 2_100_000:
+        raise AssertionError(
+            f"GEMINI_TOKEN_BUDGET_DEFAULT is {driver.GEMINI_TOKEN_BUDGET_DEFAULT}, expected 2,100,000 "
+            "(amendment 6 H2) -- the production line pin has drifted"
+        )
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        out_dir = root / "s5_r1.1_l2_checker"
+        budget = driver.GEMINI_TOKEN_BUDGET_DEFAULT
+        worst = driver.GEMINI_PER_CALL_WORST_CASE
+
+        _write_meta(out_dir, "a", budget - worst)
+        driver.check_gemini_token_budget(out_dir, budget, root)
+        print(
+            f"PASS (production line boundary, at limit): spend {budget - worst} + worst {worst} "
+            f"== budget {budget} (2,100,000), not tripped."
+        )
+
+        _write_meta(out_dir, "b", 1)
+        expect_system_exit(
+            lambda: driver.check_gemini_token_budget(out_dir, budget, root),
+            "Gemini cumulative token guard tripped",
+            "production line boundary, one over",
+        )
+
+
 def _write_meta(subdir: Path, stem: str, three_field: int, four_field: int | None = None) -> None:
     subdir.mkdir(parents=True, exist_ok=True)
     if four_field is None:
@@ -437,7 +533,11 @@ def main() -> int:
     check_probe_paper_not_in_manifest()
     check_build_call_cmd_uses_gemini_venv_python()
     check_build_call_cmd_guards_missing_interpreter()
+    check_build_call_cmd_script_default_unchanged()
+    check_build_call_cmd_script_override()
+    check_build_call_cmd_script_override_mutant_killed()
     check_gemini_token_budget_boundary()
+    check_gemini_token_budget_boundary_at_production_line()
     check_gemini_token_budget_missing_usage_sums_rejected()
     check_gemini_token_budget_falls_back_to_response_raw()
     check_out_dir_outside_root_refused()

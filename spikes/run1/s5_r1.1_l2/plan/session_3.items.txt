@@ -1,0 +1,178 @@
+### Item 1 (paper W2085099209)
+{"subject": "b", "relation": "depends-on", "object": "Eq. (72), integrated to b = -(1/3) ln(c + 2 sqrt 2 w)", "modality": "stated", "locator": "Eq. (73)"}
+
+_{\mu}\Gamma^{A}\partial_{A}b-{1\over 8}dx^{A}\partial^{B}f\Gamma_{AB}\cr&+{\sqrt{2}e^{-3f/2}\over
+12}\left(-dx^{A}\partial_{A}w-dx^{\mu}\Gamma_{\mu}\Gamma^{A}\partial_{A}w+2dx^{A}\Gamma_{AB}\partial^{B}w\right)\eta=0.\cr}
+
+Eq. (70): 1 8 ​ ∂ B f = 2 e − 3 f / 2 6 ​ ∂ B w , {1\over 8}\partial_{B}f={\sqrt{2}e^{-3f/2}\over 6}\partial_{B}w,
+
+Eq. (71): e 3 ​ f / 2 = c + 2 ​ 2 ​ w e^{3f/2}=c+2\sqrt{2}w
+
+Eq. (72): 1 8 ∂ A b = − e − 3 f / 2 2 12 ∂ A w = − 2 12 ∂ A w c + 2 ​ 2 ​ w . {1\over 8}\partial_{A}b=-{e^{-3f/2}\sqrt{2}\over 12}\partial_{A}w=-{\sqrt{2}\over 12}{\partial_{A}w\over c+2\sqrt{2}w}.
+
+Eq. (73): b = − 1 3 ​ ln ⁡ ( c + 2 ​ 2 ​ w ) . b=-{1\over 3}\ln(c+2\sqrt{2}w).
+
+Eq. (74): d s 2 = ( c + 2 2 w ) − 1 / 3 η μ ​ ν d x μ d x ν + ( c + 2 2 w ) 2 / 3 g A ​ B d x A d x B . ds^{2}=(c+2\sqrt{2}w)^{-1/3}\eta_{\mu\nu}dx^{\mu}dx^{\nu}+(c+2\sqrt{2}w)^{2/3}g_{AB}dx^{A}dx^{B}.
+
+Eq. (75): Δ − 1 = c + 2 ​ 2 ​ w = 1 + 2 ​ 2 ​ q R 3 , \Delta^{-1}=c+2\sqrt{2}w=1+{2\sqrt{2}q\over R^{3}},
+
+Eq. (76): d s 2 = Δ 1 / 3 η μ ​ ν d x μ d x ν + Δ − 2 / 3 δ A ​ B d x A d x B , ds^{2}=\Delta^{1/3}\eta_{\mu\nu}dx^{\mu}dx^{\nu}+\Delta^{-2/3}\delta_{AB}dx^{A}dx^{B},
+
+Eq. (77): w = ∑ i q i | x → − x → i | 3 w=\sum_{i}
+
+Grade A: not-in-paper — The provided text contains only the equation and does not state it is integrated from Eq. (72).
+Grade B: faithful — Integrating Eq. (72) "1/8 ∂_A b = −√2/12 ∂_A w/(c+2√2w)" gives Eq. (73) "b = −1/3 ln(c + 2√2 w)".
+
+### Item 2 (paper W2085099209)
+{"subject": "b", "relation": "depends-on", "object": "Eq. (42) and Eq. (46), which together give partial_11 b = -4 partial_11 psi", "modality": "stated", "locator": "Eq. (47)"}
+
+bar{a}}&=0.\cr}
+
+Eq. (43): g a ​ b ¯ ​ ∂ a ∂ b ¯ Im ​ ψ = g a ​ b ¯ ​ ∂ b ¯ ∂ a ( ψ − ψ ¯ 2 ​ i ) = 1 24 ​ 2 ​ D A ​ β A = 0 . g^{a\bar{b}}\partial_{a}\partial_{\bar{b}}{\rm Im}\,\psi=g^{a\bar{b}}\partial_{\bar{b}}\partial_{a}\left({\psi-\bar{\psi}\over 2i}\right)={1\over 24\sqrt{2}}D^{A}\beta_{A}=0.
+
+Eq. (44): γ = 8 ​ ψ + f ⁡ ( x 11 ) . \gamma=8\psi+f(x^{11}).
+
+Eq. (45): ∫ X γ ​ g ​ d 6 ​ x = 0 . \int_{X}\gamma\sqrt{g}d^{6}x=0.
+
+Eq. (46): β a ¯ = − 6 ​ i 2 ∂ a ¯ b ∂ 11 b = 2 24 ​ α . \eqalign{\beta_{\bar{a}}&=-{6i\over\sqrt{2}}\partial_{\bar{a}}b\cr\partial_{11}b&={\sqrt{2}\over 24}\alpha.}
+
+Eq. (47): b = − 4 ​ ψ b=-4\psi
+
+Eq. (48): ∂ a ¯ h b ​ b ¯ − ∂ b ¯ h b ​ a ¯ = − 2 ​ ( G b ​ a ¯ ​ b ¯ ​ 11 + i 6 ​ ( g b ​ a ¯ ​ β b ¯ − g b ​ b ¯ ​ β a ¯ ) ) g b ¯ ​ b ​ ∂ b ¯ h b ​ a ¯ = − 2 ​ i 3 ​ β a ¯ ∂ 11 h a ​ b ¯ = − 1 2 ​ ( i ​ θ a ​ b ¯ − 1 12 ​ α ​ g a ​ b ¯ ) \eqalign{\partial_{\bar{a}}h_{b\bar{b}}-\partial_{\bar{b}}h_{b\bar{a}}&=-\sqrt{2}\left(G_{b\bar{a}\bar{b}\,11}+{i\over
+6}\left(g_{b\bar{a}}\beta_{\bar{b}}-g_{b\bar{b}}\beta_{\bar{a}}\right)\right)\cr g^{\bar{b}b}\partial_{\bar{b}}h_{b\bar{a}}&=-{\sqrt{2}i\over 3}\beta_{\bar{a}}\cr\partial_{11}h_{a\bar{b}}&=-{1\over\sqrt{2}}\left(i\th
+
+Grade A: not-in-paper — The provided text contains only the equation and does not mention depending on Eq. (42) and Eq. (46).
+Grade B: faithful — Eq. (42) "∂_{11}ψ + √2/96 α = 0" and Eq. (46) "∂_{11}b = √2/24 α" together give Eq. (47) "b = −4ψ".
+
+### Item 3 (paper W2085099209)
+{"subject": "V", "relation": "depends-on", "object": "Eq. (74) and the value of w at x^11 = 0 from Eq. (81)", "modality": "stated", "locator": "Eq. (83)"}
+
+{x}_{i}|^{3}}
+
+Eq. (78): z ⁡ ( x 11 ) = ∫ K3 w ​ g ( 0 ) ​ d 4 ​ x , z(x^{11})=\int_{\rm K3}w\sqrt{g_{(0)}}d^{4}x,
+
+Eq. (79): ∂ 2 z ∂ ( x 11 ) 2 = 0 {\partial^{2}z\over\partial(x^{11})^{2}}=0
+
+Eq. (80): ∂ z ∂ x 11 = − 6 ​ π ​ 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) , {\partial z\over\partial x^{11}}=-6\pi\sqrt{2}\left(\kappa\over 4\pi\right)^{2/3}(k-12),
+
+Eq. (81): w = π ​ ρ 0 − x 11 V 0 ​ 6 ​ π ​ 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) . w={\pi\rho_{0}-x^{11}\over V_{0}}6\pi\sqrt{2}\left(\kappa\over 4\pi\right)^{2/3}(k-12).
+
+Eq. (82): w ¯ = κ 2 / 3 V 0 3 / 4 . \bar{w}={\kappa^{2/3}\over V_{0}^{3/4}}.
+
+Eq. (83): V = V 0 ​ ( c + 2 ​ 2 ​ w ​ ( x 11 = 0 ) ) 4 / 3 . V=V_{0}(c+2\sqrt{2}w(x^{11}=0))^{4/3}.
+
+Eq. (84): V = ( 24 ​ π 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) ) 4 / 3 ​ ( ρ 0 4 V 0 ) 1 / 3 . V=\left(24\pi^{2}\left({\kappa\over 4\pi}\right)^{2/3}(k-12)\right)^{4/3}\left({\rho_{0}^{4}\over V_{0}}\right)^{1/3}.
+
+Eq. (85): ρ = 3 4 ​ ( ρ 0 4 V 0 ) 1 / 3 ​ ( 24 ​ π 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) ) 1 / 3 . \rho={3\over 4}\left({\rho_{0}^{4}\over V_{0}}\right)^{1/3}\left(24\pi^{2}\left({\kappa\over 4\pi}\right)^{2/3}(k-12)\right)^{1/3}.
+
+Eq. (86): V ρ = 32 ​ π 2 ​ ( k − 12 ) ​ ( κ 4 ​ π ) 2 / 3 . {V\over\
+
+Grade A: not-in-paper — The provided text contains only the equation and does not mention depending on Eq. (74) and Eq. (81).
+Grade B: wrong-locator — Eq. (83) "V = V_0(c + 2√2 w(x^{11}=0))^{4/3}" does not yet substitute Eq. (81); the value of w from Eq. (81) is first used in Eq. (84).
+
+### Item 4 (paper W2085099209)
+{"subject": "volume modulus V = (24 pi^2 (kappa/4pi)^{2/3}(k-12))^{4/3}(rho_0^4/V_0)^{1/3}", "relation": "depends-on", "object": "linear profile dz/dx^11 = -6 pi sqrt2 (kappa/4pi)^{2/3}(k-12)", "modality": "stated", "locator": "Eq. (78)-(86)"}
+
+1\over 3}\ln(c+2\sqrt{2}w).
+
+Eq. (74): d s 2 = ( c + 2 2 w ) − 1 / 3 η μ ​ ν d x μ d x ν + ( c + 2 2 w ) 2 / 3 g A ​ B d x A d x B . ds^{2}=(c+2\sqrt{2}w)^{-1/3}\eta_{\mu\nu}dx^{\mu}dx^{\nu}+(c+2\sqrt{2}w)^{2/3}g_{AB}dx^{A}dx^{B}.
+
+Eq. (75): Δ − 1 = c + 2 ​ 2 ​ w = 1 + 2 ​ 2 ​ q R 3 , \Delta^{-1}=c+2\sqrt{2}w=1+{2\sqrt{2}q\over R^{3}},
+
+Eq. (76): d s 2 = Δ 1 / 3 η μ ​ ν d x μ d x ν + Δ − 2 / 3 δ A ​ B d x A d x B , ds^{2}=\Delta^{1/3}\eta_{\mu\nu}dx^{\mu}dx^{\nu}+\Delta^{-2/3}\delta_{AB}dx^{A}dx^{B},
+
+Eq. (77): w = ∑ i q i | x → − x → i | 3 w=\sum_{i}{q_{i}\over|\vec{x}-\vec{x}_{i}|^{3}}
+
+Eq. (78): z ⁡ ( x 11 ) = ∫ K3 w ​ g ( 0 ) ​ d 4 ​ x , z(x^{11})=\int_{\rm K3}w\sqrt{g_{(0)}}d^{4}x,
+
+Eq. (79): ∂ 2 z ∂ ( x 11 ) 2 = 0 {\partial^{2}z\over\partial(x^{11})^{2}}=0
+
+Eq. (80): ∂ z ∂ x 11 = − 6 ​ π ​ 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) , {\partial z\over\partial x^{11}}=-6\pi\sqrt{2}\left(\kappa\over 4\pi\right)^{2/3}(k-12),
+
+Eq. (81): w = π ​ ρ 0 − x 11 V 0 ​ 6 ​ π ​ 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) . w={\pi\rho_{0}-x^{11}\over V_{0}}6\pi\sqrt{2}\left(\kappa\over 4\pi\right)^{2/3}(k-12).
+
+Eq. (82): w ¯ = κ 2 / 3 V 0 3 / 4 . \bar{w}={\kappa^{2/3}\over V_{0}^{3/4}}.
+
+Eq. (83): V = V 0 ​ ( c + 2 ​ 2 ​ w ​ ( x 11 = 0 ) ) 4 / 3 . V=V_{0}(c+2\sqrt{2}w(x^{11}=0))^{4/3}.
+
+Eq. (84): V = ( 24 ​ π 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) ) 4 / 3 ​ ( ρ 0 4 V 0 ) 1 / 3 . V=\left(24\pi^{2}\left({\kappa\over 4\pi}\right)^{2/3}(k-12)\right)^{4/3}\left({\rho_{0}^{4}\over V_{0}}\right)^{1/3}.
+
+Eq. (85): ρ = 3 4 ​ ( ρ 0 4 V 0 ) 1 / 3 ​ ( 24 ​ π 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) ) 1 / 3 . \rho={3\over 4}\left({\rho_{0}^{4}\over V_{0}}\right)^{1/3}\left(24\pi^{2}\left({\kappa\over 4\pi}\right)^{2/3}(k-12)\right)^{1/3}.
+
+Eq. (86): V ρ = 32 ​ π 2 ​ ( k − 12 ) ​ ( κ 4 ​ π ) 2 / 3 . {V\over\rho}=32\pi^{2}(k-12)\left({\kappa\over 4\pi}\right)^{2/3}.
+
+
+
+Grade A: faithful — The (k−12) factor of Eq. (80) "∂z/∂x^{11} = −6π√2(κ/4π)^{2/3}(k−12)" carries through Eq. (81) into Eq. (84) "V = (24π²(κ/4π)^{2/3}(k−12))^{4/3}(ρ_0^4/V_0)^{1/3}".
+Grade B: not-in-paper — The provided text contains only equations and does not include the phrases 'volume modulus' or 'linear profile'.
+
+### Item 5 (paper W2085099209)
+{"subject": "warped metric ds^2 = Delta^{1/3} eta_{mu nu} dx^mu dx^nu + Delta^{-2/3} delta_AB dx^A dx^B", "relation": "depends-on", "object": "warp-factor solution e^{3f/2} = c + 2 sqrt2 w, b = -(1/3) ln(c + 2 sqrt2 w)", "modality": "stated", "locator": "Eq. (70)-(76)"}
+
+tial_{A}\psi-{1\over 8}dx^{\mu}\Gamma_{\mu}\Gamma^{A}\partial_{A}b-{1\over 8}dx^{A}\partial^{B}f\Gamma_{AB}\right)\tilde{\eta}.
+
+Eq. (69): − d x A ∂ A ψ − 1 8 ​ d ​ x μ ​ Γ μ ​ Γ A ​ ∂ A b − 1 8 ​ d ​ x A ​ ∂ B f ​ Γ A ​ B + 2 e − 3 f / 2 12 ( − d x A ∂ A w − d x μ Γ μ Γ A ∂ A w + 2 d x A Γ A ​ B ∂ B w ) η = 0 . \eqalign{-dx^{A}\partial_{A}\psi-&{1\over 8}dx^{\mu}\Gamma_{\mu}\Gamma^{A}\partial_{A}b-{1\over 8}dx^{A}\partial^{B}f\Gamma_{AB}\cr&+{\sqrt{2}e^{-3f/2}\over
+12}\left(-dx^{A}\partial_{A}w-dx^{\mu}\Gamma_{\mu}\Gamma^{A}\partial_{A}w+2dx^{A}\Gamma_{AB}\partial^{B}w\right)\eta=0.\cr}
+
+Eq. (70): 1 8 ​ ∂ B f = 2 e − 3 f / 2 6 ​ ∂ B w , {1\over 8}\partial_{B}f={\sqrt{2}e^{-3f/2}\over 6}\partial_{B}w,
+
+Eq. (71): e 3 ​ f / 2 = c + 2 ​ 2 ​ w e^{3f/2}=c+2\sqrt{2}w
+
+Eq. (72): 1 8 ∂ A b = − e − 3 f / 2 2 12 ∂ A w = − 2 12 ∂ A w c + 2 ​ 2 ​ w . {1\over 8}\partial_{A}b=-{e^{-3f/2}\sqrt{2}\over 12}\partial_{A}w=-{\sqrt{2}\over 12}{\partial_{A}w\over c+2\sqrt{2}w}.
+
+Eq. (73): b = − 1 3 ​ ln ⁡ ( c + 2 ​ 2 ​ w ) . b=-{1\over 3}\ln(c+2\sqrt{2}w).
+
+Eq. (74): d s 2 = ( c + 2 2 w ) − 1 / 3 η μ ​ ν d x μ d x ν + ( c + 2 2 w ) 2 / 3 g A ​ B d x A d x B . ds^{2}=(c+2\sqrt{2}w)^{-1/3}\eta_{\mu\nu}dx^{\mu}dx^{\nu}+(c+2\sqrt{2}w)^{2/3}g_{AB}dx^{A}dx^{B}.
+
+Eq. (75): Δ − 1 = c + 2 ​ 2 ​ w = 1 + 2 ​ 2 ​ q R 3 , \Delta^{-1}=c+2\sqrt{2}w=1+{2\sqrt{2}q\over R^{3}},
+
+Eq. (76): d s 2 = Δ 1 / 3 η μ ​ ν d x μ d x ν + Δ − 2 / 3 δ A ​ B d x A d x B , ds^{2}=\Delta^{1/3}\eta_{\mu\nu}dx^{\mu}dx^{\nu}+\Delta^{-2/3}\delta_{AB}dx^{A}dx^{B},
+
+Eq. (77): w = ∑ i q i | x → − x → i | 3 w=\sum_{i}{q_{i}\over|\vec{x}-\vec{x}_{i}|^{3}}
+
+Eq. (78): z ⁡ ( x 11 ) = ∫ K3 w ​ g ( 0 ) ​ d 4 ​ x , z(x^{11})=\int_{\rm K3}w\sqrt{g_{(0)}}d^{4}x,
+
+Eq. (79): ∂ 2 z ∂ ( x 11 ) 2 = 0 {\partial^{2}z\over\partial(x^{11})^{2}}=0
+
+Eq. (80): ∂ z ∂ x 11 = − 6 ​ π ​ 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) , {\partial z\over\partial x^{11}}=-6\pi\sqrt{2}\left(\kappa\over 4\pi\right)^{2/3}(k-12),
+
+Eq. (81): w =
+
+Grade A: not-in-paper — The provided text contains only equations and does not include the phrases 'warped metric' or 'warp-factor solution'.
+Grade B: faithful — Eq. (74) "ds² = (c+2√2w)^{-1/3}η dx dx + (c+2√2w)^{2/3} g dx dx" combines Eq. (71) "e^{3f/2} = c + 2√2 w" and Eq. (73), and Eq. (76) rewrites it with Δ.
+
+### Item 6 (paper W2085099209)
+{"subject": "ratio V/rho = 32 pi^2 (k-12)(kappa/4pi)^{2/3}", "relation": "depends-on", "object": "linear profile dz/dx^11 = -6 pi sqrt2 (kappa/4pi)^{2/3}(k-12)", "modality": "stated", "locator": "Eq. (78)-(86)"}
+
+1\over 3}\ln(c+2\sqrt{2}w).
+
+Eq. (74): d s 2 = ( c + 2 2 w ) − 1 / 3 η μ ​ ν d x μ d x ν + ( c + 2 2 w ) 2 / 3 g A ​ B d x A d x B . ds^{2}=(c+2\sqrt{2}w)^{-1/3}\eta_{\mu\nu}dx^{\mu}dx^{\nu}+(c+2\sqrt{2}w)^{2/3}g_{AB}dx^{A}dx^{B}.
+
+Eq. (75): Δ − 1 = c + 2 ​ 2 ​ w = 1 + 2 ​ 2 ​ q R 3 , \Delta^{-1}=c+2\sqrt{2}w=1+{2\sqrt{2}q\over R^{3}},
+
+Eq. (76): d s 2 = Δ 1 / 3 η μ ​ ν d x μ d x ν + Δ − 2 / 3 δ A ​ B d x A d x B , ds^{2}=\Delta^{1/3}\eta_{\mu\nu}dx^{\mu}dx^{\nu}+\Delta^{-2/3}\delta_{AB}dx^{A}dx^{B},
+
+Eq. (77): w = ∑ i q i | x → − x → i | 3 w=\sum_{i}{q_{i}\over|\vec{x}-\vec{x}_{i}|^{3}}
+
+Eq. (78): z ⁡ ( x 11 ) = ∫ K3 w ​ g ( 0 ) ​ d 4 ​ x , z(x^{11})=\int_{\rm K3}w\sqrt{g_{(0)}}d^{4}x,
+
+Eq. (79): ∂ 2 z ∂ ( x 11 ) 2 = 0 {\partial^{2}z\over\partial(x^{11})^{2}}=0
+
+Eq. (80): ∂ z ∂ x 11 = − 6 ​ π ​ 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) , {\partial z\over\partial x^{11}}=-6\pi\sqrt{2}\left(\kappa\over 4\pi\right)^{2/3}(k-12),
+
+Eq. (81): w = π ​ ρ 0 − x 11 V 0 ​ 6 ​ π ​ 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) . w={\pi\rho_{0}-x^{11}\over V_{0}}6\pi\sqrt{2}\left(\kappa\over 4\pi\right)^{2/3}(k-12).
+
+Eq. (82): w ¯ = κ 2 / 3 V 0 3 / 4 . \bar{w}={\kappa^{2/3}\over V_{0}^{3/4}}.
+
+Eq. (83): V = V 0 ​ ( c + 2 ​ 2 ​ w ​ ( x 11 = 0 ) ) 4 / 3 . V=V_{0}(c+2\sqrt{2}w(x^{11}=0))^{4/3}.
+
+Eq. (84): V = ( 24 ​ π 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) ) 4 / 3 ​ ( ρ 0 4 V 0 ) 1 / 3 . V=\left(24\pi^{2}\left({\kappa\over 4\pi}\right)^{2/3}(k-12)\right)^{4/3}\left({\rho_{0}^{4}\over V_{0}}\right)^{1/3}.
+
+Eq. (85): ρ = 3 4 ​ ( ρ 0 4 V 0 ) 1 / 3 ​ ( 24 ​ π 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) ) 1 / 3 . \rho={3\over 4}\left({\rho_{0}^{4}\over V_{0}}\right)^{1/3}\left(24\pi^{2}\left({\kappa\over 4\pi}\right)^{2/3}(k-12)\right)^{1/3}.
+
+Eq. (86): V ρ = 32 ​ π 2 ​ ( k − 12 ) ​ ( κ 4 ​ π ) 2 / 3 . {V\over\rho}=32\pi^{2}(k-12)\left({\kappa\over 4\pi}\right)^{2/3}.
+
+
+
+Grade A: not-in-paper — The provided text contains only equations and does not include the phrases 'ratio' or 'linear profile'.
+Grade B: faithful — Eq. (86) "V/ρ = 32π²(k−12)(κ/4π)^{2/3}" follows from Eqs. (84)-(85), whose (k−12) factor comes from Eq. (80).

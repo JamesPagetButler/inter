@@ -77,7 +77,15 @@ def gemini_venv_python() -> Path:
 # lives under HERE/s5_r1.1_*/, and the guard scans every meta under every
 # such sibling directory, not just the one it was called for; an out_dir
 # outside that root is refused outright.
-GEMINI_TOKEN_BUDGET_DEFAULT = 1_650_000
+#
+# Amendment 6 H2 (beekeeper grant, 2026-11-28): the Gemini kill line moves
+# 1,650,000 -> 2,100,000, before any L2 Gemini call. Until the audit
+# labeller's meta-write-before-parse gap is fixed (contextus-spike seq
+# 428), a hand check (guard + parse_failed_token_addendum_r11.json total +
+# k x GEMINI_PER_CALL_WORST_CASE <= this line) is posted on the bus before
+# every Gemini dispatch -- this constant alone does not account for that
+# addendum.
+GEMINI_TOKEN_BUDGET_DEFAULT = 2_100_000
 GEMINI_PER_CALL_WORST_CASE = 25_000
 ROUND_1_1_ROOT_PATTERN = "s5_r1.1_*"
 
@@ -282,11 +290,19 @@ def print_plan(plan: list) -> None:
 def build_call_cmd(call: dict, out_dir: str) -> list:
     """Pure command construction for one plan entry -- no subprocess, no
     network, exercised directly by r1_1_checker_driver_test.py so the
-    interpreter-path fix has a test that doesn't require a real Gemini call."""
+    interpreter-path fix has a test that doesn't require a real Gemini call.
+
+    Amendment 6 (L2 checker driver, contextus-spike seq 471): an optional
+    call["script"] names a different grade-subcommand script with the
+    SAME CLI shape as checker_v1.py's own `grade` (e.g. l2_checker_v1.py,
+    whose canonical prompt pin differs). Defaults to CHECKER when absent,
+    so every existing plan entry (L1, checker) is unaffected -- this is an
+    additive extension to build_call_cmd, not a redefinition of
+    execute_plan, which calls this function unchanged."""
     cmd = [
         str(gemini_venv_python()),
         "-I",
-        str(CHECKER),
+        call.get("script", str(CHECKER)),
         "grade",
         "--prompt",
         call["prompt"],

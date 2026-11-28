@@ -1,0 +1,18 @@
+[
+ {
+  "n": 16,
+  "outcome": "impasse",
+  "paper": "W2890203879",
+  "reason": "no-passage",
+  "route": "L3",
+  "why": "W2890203879 n=16: locator 'Section 1' -> parts ['Section 1'] not found word-bounded in the paper text; 2 quote sub-fragment(s) of >= 20 chars, none found after normalisation (first: 'The spectral action principle [4]')"
+ },
+ {
+  "n": 10,
+  "outcome": "impasse",
+  "paper": "W4390962404",
+  "reason": "no-passage",
+  "route": "L3",
+  "why": "W4390962404 n=10: locator 'Section 1' -> parts ['Section 1'] not found word-bounded in the paper text; 1 quote sub-fragment(s) of >= 20 chars, none found after normalisation (first: 'a six functor formalism for 𝒟-cap_X-modules has been constructed by Bo')"
+ }
+]

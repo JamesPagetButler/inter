@@ -1,0 +1,863 @@
+[
+ {
+  "A": {
+   "grade": "wrong-locator",
+   "reason": "Proposition 1 asserts \"there exist unique differential forms τ0 ..., τ3 ... so that the following equations hold: (3.7)\", and both equations are under (3.7); (3.8) appears only in Remark 5 as \"the identity (3.8)\", so the compound locator's (3.8) part is wrong.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "For any G2-structure σ∈Ω^3_+(M), there exist unique differential forms τ_0∈Ω^0(M), τ_1∈Ω^1(M), τ_2∈Ω^2_{14}(M,σ), and τ_3∈Ω^3_{27}(M,σ) so that the following equations hold...",
+   "source": "L1"
+  },
+  "n": 12,
+  "paper": "W1665497193",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": true
+  },
+  "session": "1",
+  "session_n": 1
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "Abstract: \"When the fundamental 3-form of the G_2-structure is closed, this formula implies, in particular, that the scalar curvature of the underlying metric is nonpositive and vanishes if and only if the structure is torsion-free.\"",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "not-in-paper",
+   "reason": "The Abstract does not mention \"Corollary 1\", so the dependency cannot be asserted for it at this locator.",
+   "source": "L1"
+  },
+  "n": 17,
+  "paper": "W1665497193",
+  "passage_rules": {
+   "fallback": false,
+   "l": false,
+   "q": true
+  },
+  "session": "1",
+  "session_n": 2
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "Both 'left fibration' and 'cocartesian fibration' are objects, so one cannot specialise the other; this describes a sub-object or property inclusion.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Remark 2.3 says \"A cocartesian fibration ℰ → ℬ whose fibers f^{-1}(b) are all ∞-groupoids is called a left fibration\", so a left fibration is a cocartesian fibration with an added hypothesis.",
+   "source": "verifier"
+  },
+  "n": 3,
+  "paper": "W1820708574",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "1",
+  "session_n": 3
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "The text states these observations \"form the foundations of the... theory\", which is general context rather than a premise invoked as a step of a proof, failing the depends-on admissibility test.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "wrong-modality",
+   "reason": "Remark 1.4 says \"The observations of 1.2 and 1.3 form the foundations of the extremely versatile theory of ∞-operads introduced and studied in [Lur14, Chapter 2]\". That the observations are foundational is this paper's own assertion; only the theory itself is attributed to Lur14.",
+   "source": "verifier"
+  },
+  "n": 10,
+  "paper": "W1820708574",
+  "passage_rules": {
+   "fallback": false,
+   "l": false,
+   "q": true
+  },
+  "session": "1",
+  "session_n": 4
+ },
+ {
+  "A": {
+   "grade": "wrong-direction",
+   "reason": "The claim lists the defined term as the subject and its meaning as the object, reversing the required 'defines' direction.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "wrong-modality",
+   "reason": "Definition 3.2 says \"Following [Lur09, Definition 2.4.1.1], we will say that an edge Δ^1 → E is JL-p-cartesian ... if the induced map E_{/f} → E_{/f(1)} ×_{B_{/p(f(1))}} B_{/p(f)} lies in (W ∩ F)_Joyal\", which attributes the definition to Lurie.",
+   "source": "verifier"
+  },
+  "n": 19,
+  "paper": "W1820708574",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "1",
+  "session_n": 5
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "Remark 5.4: \"In [10], Definition 1.147, the notion of scalar curvature functional was introduced for spectral triples (A,ℋ,D) of dimension 4 by the equality ℛ(a) = ∫⁻ aD⁻² (157)\", which is a definition attributed to another work, so cited.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "wrong-relation",
+   "reason": "The paper states \"In [10], Definition 1.147, the notion of scalar curvature functional was introduced\", so the defining statement is the citation, not Remark 5.4 itself.",
+   "source": "L1"
+  },
+  "n": 11,
+  "paper": "W1969605686",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "1",
+  "session_n": 6
+ },
+ {
+  "A": {
+   "grade": "not-in-paper",
+   "reason": "The text in Eq. (3.43) includes a factor of 1/2 which is missing from the extracted mathematical statement.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Eq. (3.43) asserts \"|c_N(nl)|^{-2}=\\frac{1}{2}\\int_0^π dθ sin^{N-1}θ (φ_{nl}(θ)^2+ψ_{nl}(θ)^2)\", which is an equal-value identity.",
+   "source": "verifier"
+  },
+  "n": 2,
+  "paper": "W2080238236",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "1",
+  "session_n": 7
+ },
+ {
+  "A": {
+   "grade": "wrong-locator",
+   "reason": "The equality \"= (-1)^{n-l}φ_{nl}(π-θ)\" is the second line of the display and carries the label \"(3.30)\"; Eq. (3.29) gives ψ_{nl} as the Jacobi-polynomial expression.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Eq. (3.29)-(3.30) assert the equivalence \"\\psi_{nl}(\\theta) = ... = (-1)^{n-l}\\phi_{nl}(\\pi-\\theta)\".",
+   "source": "L1"
+  },
+  "n": 3,
+  "paper": "W2080238236",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "1",
+  "session_n": 8
+ },
+ {
+  "A": {
+   "grade": "not-in-paper",
+   "reason": "The text does not mention \"Peter-Weyl-type\" anywhere.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "wrong-relation",
+   "reason": "Eq. (5.3) writes the expansion \"ψ^a(x)=\\sum_{λ∈\\hat U(τ)}\\sum_I\\sum_ξ ψ^I_{λξ}U^λ(σ^{-1}(x))…\", but the claim's object restates the expansion itself rather than naming a method or framework that produces the subject.",
+   "source": "verifier"
+  },
+  "n": 8,
+  "paper": "W2080238236",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "1",
+  "session_n": 9
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "Eq. (21) \"∑_i tr F_i∧F_i − tr R∧R over 8π² + ∑_α [C_α] = 0\" states a condition that must hold; it does not introduce a new term, so it fails the defines admissibility test.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only equations and does not include the phrase 'anomaly cancellation condition'.",
+   "source": "L1"
+  },
+  "n": 1,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "2",
+  "session_n": 1
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "Eq. (18) \"(dG)_{11 IJKL} = −3√2 δ(x^{11})/2π (κ/4π)^{2/3}(tr F_[IJ F_KL] − ½ tr R_[IJ R_KL])\" is an equation for the already-named field strength G, not the introduction of a term.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only equations and does not include the phrase 'G-flux Bianchi identity'.",
+   "source": "L1"
+  },
+  "n": 3,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "2",
+  "session_n": 2
+ },
+ {
+  "A": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only equations and does not include the phrase 'Horava-Witten M-theory'.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Eq. (13) \"G_N = κ²/16π²Vρ, α_GUT = (4πκ²)^{2/3}/2V\" comes just before the bound Eq. (14) \"G_N ≥ α_GUT²/M_GUT²\" in the cited range.",
+   "source": "verifier"
+  },
+  "n": 4,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "2",
+  "session_n": 3
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "Δ first appears at Eq. (75), \"Δ^{-1} = c + 2√2 w = 1 + 2√2 q/R³\", which lies inside the range Eq. (70)-(76).",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "wrong-relation",
+   "reason": "The text provides an equation for Delta^{-1} but does not introduce it as a definition with text or :=, making it equivalent-to.",
+   "source": "L1"
+  },
+  "n": 5,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "2",
+  "session_n": 4
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "Eq. (12) introduces the 11-dimensional action \"L = −1/2κ² ∫_{M^{11}} d^{11}x √g R − ∑_i 1/8π(4πκ²)^{2/3} ∫_{M^{10}_i} d^{10}x √g tr F_i²\".",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only equations and does not include the phrase 'Horava-Witten 11-dimensional action'.",
+   "source": "L1"
+  },
+  "n": 6,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "2",
+  "session_n": 5
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "Eq. (16) gives the variation \"δψ_I = D_I η + √2/288(Γ_{IJKLM} − 8g_{IJ}Γ_{KLM})G^{JKLM}η\" and Eq. (17) sets it to zero; a vanishing condition is not the introduction of a term.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only equations and does not include the phrase 'supersymmetry condition'.",
+   "source": "L1"
+  },
+  "n": 7,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "2",
+  "session_n": 6
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "Eq. (17) \"D_I η + √2/288(Γ_{IJKLM} − 8g_{IJ}Γ_{KLM})G^{JKLM}η = 0\" is a condition imposed on η, not the introduction of a new term.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only equations and does not include the phrase 'unbroken supersymmetry condition'.",
+   "source": "L1"
+  },
+  "n": 8,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "2",
+  "session_n": 7
+ },
+ {
+  "A": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only the equation and does not state it is integrated from Eq. (72).",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Integrating Eq. (72) \"1/8 ∂_A b = −√2/12 ∂_A w/(c+2√2w)\" gives Eq. (73) \"b = −1/3 ln(c + 2√2 w)\".",
+   "source": "verifier"
+  },
+  "n": 10,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "3",
+  "session_n": 1
+ },
+ {
+  "A": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only the equation and does not mention depending on Eq. (42) and Eq. (46).",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Eq. (42) \"∂_{11}ψ + √2/96 α = 0\" and Eq. (46) \"∂_{11}b = √2/24 α\" together give Eq. (47) \"b = −4ψ\".",
+   "source": "verifier"
+  },
+  "n": 11,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "3",
+  "session_n": 2
+ },
+ {
+  "A": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only the equation and does not mention depending on Eq. (74) and Eq. (81).",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "wrong-locator",
+   "reason": "Eq. (83) \"V = V_0(c + 2√2 w(x^{11}=0))^{4/3}\" does not yet substitute Eq. (81); the value of w from Eq. (81) is first used in Eq. (84).",
+   "source": "verifier"
+  },
+  "n": 12,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "3",
+  "session_n": 3
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "The (k−12) factor of Eq. (80) \"∂z/∂x^{11} = −6π√2(κ/4π)^{2/3}(k−12)\" carries through Eq. (81) into Eq. (84) \"V = (24π²(κ/4π)^{2/3}(k−12))^{4/3}(ρ_0^4/V_0)^{1/3}\".",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only equations and does not include the phrases 'volume modulus' or 'linear profile'.",
+   "source": "L1"
+  },
+  "n": 13,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "3",
+  "session_n": 4
+ },
+ {
+  "A": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only equations and does not include the phrases 'warped metric' or 'warp-factor solution'.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Eq. (74) \"ds² = (c+2√2w)^{-1/3}η dx dx + (c+2√2w)^{2/3} g dx dx\" combines Eq. (71) \"e^{3f/2} = c + 2√2 w\" and Eq. (73), and Eq. (76) rewrites it with Δ.",
+   "source": "verifier"
+  },
+  "n": 15,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "3",
+  "session_n": 5
+ },
+ {
+  "A": {
+   "grade": "not-in-paper",
+   "reason": "The provided text contains only equations and does not include the phrases 'ratio' or 'linear profile'.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Eq. (86) \"V/ρ = 32π²(k−12)(κ/4π)^{2/3}\" follows from Eqs. (84)-(85), whose (k−12) factor comes from Eq. (80).",
+   "source": "verifier"
+  },
+  "n": 19,
+  "paper": "W2085099209",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "3",
+  "session_n": 6
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "Proposition 2.3 says \"the associated irreducible representation is given by the Fermionic second quantization associated to the complex structure I:=i sign D\". That describes the representation associated to the state ψ_β, not an identity of ψ_β itself.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "not-in-paper",
+   "reason": "the state ψ_β is of type I and the associated irreducible representation is given by the Fermionic second quantization associated to the complex structure I:=i sign D on ℋ_ℝ.",
+   "source": "L1"
+  },
+  "n": 19,
+  "paper": "W2890203879",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "1",
+  "session_n": 10
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "The subject is an object, not a result, so 'depends-on' does not apply; Remark 4.7 states a property of the instanton.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "wrong-direction",
+   "reason": "Remark 4.7 says \"It follows from [35, Proposition 3] that an asymptotically conical G_2-instanton A must have connection at infinity A_∞ a nearly-Kähler instanton\", so the nearly Kähler property is a consequence of being an AC G_2-instanton, not a premise for it.",
+   "source": "verifier"
+  },
+  "n": 2,
+  "paper": "W2985524293",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "1",
+  "session_n": 11
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "'mu not in W_crit(P_C)' is a hypothesis of Theorem 4.10, not a premise invoked as a step in a proof, so 'depends-on' does not apply.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Theorem 4.10 states \"the extension P ... is Fredholm whenever μ ∈ ℝ∖W_crit(P_C)\", so the hypothesis is a premise of the Fredholmness statement.",
+   "source": "verifier"
+  },
+  "n": 20,
+  "paper": "W2985524293",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "1",
+  "session_n": 12
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "The text states \"Such parametrised ∞-categories are a special case of the more general notion of categories in an arbitrary ∞-topos\".",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "wrong-modality",
+   "reason": "Related work: \"Such parametrised ∞-categories are a special case of the more general notion of categories in an arbitrary ∞-topos\" is the paper's own assertion. [BDG+16] is cited only as the source of the notion.",
+   "source": "verifier"
+  },
+  "n": 19,
+  "paper": "W3146298757",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "4",
+  "session_n": 1
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "The object \"explicit formula for...\" is a noun phrase, not a mathematical statement, so `proves` is invalid.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "\"Proposition 4.7: The fluctuated Dirac operator of a finite Yang-Mills geometry satisfies D_gauge^2 = …\", with the formula labelled (4.20).",
+   "source": "verifier"
+  },
+  "n": 2,
+  "paper": "W3158550123",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "4",
+  "session_n": 2
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "The text says \"is called Yang-Mills matrix spectral triple\", which makes this an explicit definition (`defines`), not a specialization.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "wrong-locator",
+   "reason": "The specialisation is in Definition 4.1 itself, \"If moreover D_F = 0 above holds, then G_f × F is called Yang-Mills matrix spectral triple\", not in the text that follows it (that text is Theorem 4.2).",
+   "source": "verifier"
+  },
+  "n": 7,
+  "paper": "W3158550123",
+  "passage_rules": {
+   "fallback": false,
+   "l": false,
+   "q": true
+  },
+  "session": "4",
+  "session_n": 3
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "\"Lemma 3.3: The square of the Dirac operator of a fuzzy geometry G_f of signature η = diag(e_0,…,e_3) is D_f^2 = … (3.5)\".",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "wrong-relation",
+   "reason": "The object \"formula for the square D_f^2...\" is a noun phrase, not a full mathematical statement, violating the kinds for `proves`.",
+   "source": "L1"
+  },
+  "n": 15,
+  "paper": "W3158550123",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "4",
+  "session_n": 4
+ },
+ {
+  "A": {
+   "grade": "wrong-locator",
+   "reason": "The equivalence is asserted in the unnumbered Definition in the Introduction, whereas Prop. 2.1.2 is only mentioned as a cross-reference (\"cf. Prop. 2.1.2\").",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "The Introduction's \"Definition. (cf. Prop. 2.1.2)\" says \"the category of extremally disconnected compact Hausdorff spaces, or equivalently, of extremally disconnected profinite sets\".",
+   "source": "verifier"
+  },
+  "n": 5,
+  "paper": "W3162009980",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": true
+  },
+  "session": "4",
+  "session_n": 5
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "The unnumbered Theorem introduces the new symbols \"𝒫ro(π_0) : 𝒫ro(𝒜ni) → 𝒫ro(𝒮et) …\" as the \"unique cofiltered limit preserving functors\" extending π_0, π_1, π_n.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "wrong-relation",
+   "reason": "The theorem statement uses the notation Pro(pi_0), etc., but does not introduce or define them as terms in the sense of the 'defines' relation.",
+   "source": "L1"
+  },
+  "n": 9,
+  "paper": "W3162009980",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": true
+  },
+  "session": "4",
+  "session_n": 6
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "The Introduction's \"Definition and Proposition. (cf. Def. 4.2.2, Prop. 4.2.7)\" states \"One has a fully faithful embedding 𝒞 ↪ 𝒜ni(𝒞)\".",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "wrong-locator",
+   "reason": "The paper asserts this in an unnumbered 'Definition and Proposition' block in the Introduction, whereas Prop. 4.2.7 is only a cross-reference.",
+   "source": "L1"
+  },
+  "n": 20,
+  "paper": "W3162009980",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "4",
+  "session_n": 7
+ },
+ {
+  "A": {
+   "grade": "wrong-modality",
+   "reason": "Example 2.3 introduces the operators with \"The next operators appear in [Bar15]\", so they are attributed to another work and the claim should be cited, not stated.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "wrong-relation",
+   "reason": "The passage explicitly cites these operators as appearing in a prior work, not introduced here: \"The next operators appear in [Bar15]\".",
+   "source": "L1"
+  },
+  "n": 2,
+  "paper": "W4313326288",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "4",
+  "session_n": 8
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "Corollary 1.0.9 is stated \"In the notation of Theorem 1.0.8\", and its Fourier-Mukai equivalences are built from the kernels of that theorem's Cartier duality isomorphisms.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "wrong-relation",
+   "reason": "The text only borrows notation from Theorem 1.0.8, rather than invoking it as a premise in a proof.",
+   "source": "L1"
+  },
+  "n": 11,
+  "paper": "W4390962404",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": true
+  },
+  "session": "4",
+  "session_n": 9
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "Mann defines the notion of descendable maps of analytic rings and constructs a general theory of them",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Remark 0.6: \"Mann defines the notion of descendable maps of analytic rings\", attributed to [Man22].",
+   "source": "verifier"
+  },
+  "n": 2,
+  "paper": "W4390977661",
+  "passage_rules": {
+   "fallback": false,
+   "l": false,
+   "q": true
+  },
+  "session": "5",
+  "session_n": 1
+ },
+ {
+  "A": {
+   "grade": "wrong-direction",
+   "reason": "where PCoh ⁡ ( A ) is the category of pseudo-coherent complexes of A-modules and Δ is the simplex category.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Theorem 0.1: \"where PCoh(A) is the category of pseudo-coherent complexes of A-modules\" introduces the symbol.",
+   "source": "verifier"
+  },
+  "n": 5,
+  "paper": "W4390977661",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "5",
+  "session_n": 2
+ },
+ {
+  "A": {
+   "grade": "wrong-direction",
+   "reason": "The term \"condensed set\" is the subject and its meaning is the object, which is the reverse of the correct direction for `defines`.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "wrong-modality",
+   "reason": "Definition 0.1.1 (\"A condensed set is a sheaf on ∗_proét\") is introduced with \"This problem was solved in the course on condensed mathematics last semester, [Sch19] … Let us recall the definition\". That makes it a recalled, cited definition, like the rubric's example of a cited [Sch19] definition.",
+   "source": "verifier"
+  },
+  "n": 10,
+  "paper": "W7160385925",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": true
+  },
+  "session": "4",
+  "session_n": 10
+ },
+ {
+  "A": {
+   "grade": "wrong-direction",
+   "reason": "The defined term is the subject and the defining content is the object, which is the reverse of the correct direction for `defines`.",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "wrong-modality",
+   "reason": "Definition 0.1.1 is recalled from [Sch19] (\"Let us recall the definition\"), so stated should be cited. Also, the functor description (\"More concretely, a condensed set is a functor X: ProFin^op → Sets such that (1) …\") sits after the definition, not inside it.",
+   "source": "verifier"
+  },
+  "n": 11,
+  "paper": "W7160385925",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": true
+  },
+  "session": "4",
+  "session_n": 11
+ },
+ {
+  "A": {
+   "grade": "wrong-modality",
+   "reason": "Proposition 0.1.2 is \"proved last semester except for the last assertion in part (4), which can be found for example in [BS15, Lemma 4.3.7]\". So the fully-faithfulness in (4) is attributed to prior work ([Sch19]) rather than proved here.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "wrong-relation",
+   "reason": "The object field is a noun phrase (\"fully faithful functor\"), but `proves` requires the object to be a mathematical statement.",
+   "source": "L1"
+  },
+  "n": 19,
+  "paper": "W7160385925",
+  "passage_rules": {
+   "fallback": false,
+   "l": false,
+   "q": true
+  },
+  "session": "4",
+  "session_n": 12
+ },
+ {
+  "A": {
+   "grade": "wrong-relation",
+   "reason": "Spec is already introduced in Definition 4.4. Proposition 4.7 proves functoriality (\"Moreover, this construction defines a contravariant functor Spec: (tt-Cat^wcg)^op → LocSpaces\") rather than introducing a new term, so this is proves, not defines.",
+   "source": "verifier"
+  },
+  "B": {
+   "grade": "faithful",
+   "reason": "Moreover, this construction defines a contravariant functor Spec : (tt-Cat^wcg)^op → LocSpaces.",
+   "source": "L1"
+  },
+  "n": 5,
+  "paper": "W7168273025",
+  "passage_rules": {
+   "fallback": false,
+   "l": true,
+   "q": false
+  },
+  "session": "5",
+  "session_n": 3
+ },
+ {
+  "A": {
+   "grade": "faithful",
+   "reason": "Section 1 states \"Moreover, Pontryagin duality exchanges compact and discrete abelian groups.\"",
+   "source": "L1"
+  },
+  "B": {
+   "grade": "wrong-relation",
+   "reason": "\"Moreover, Pontryagin duality exchanges compact and discrete abelian groups\" ascribes a property to the duality itself. It is not a result establishing a separate statement, so this is has-property, not proves.",
+   "source": "verifier"
+  },
+  "n": 7,
+  "paper": "W7213497312",
+  "passage_rules": {
+   "fallback": false,
+   "l": false,
+   "q": true
+  },
+  "session": "5",
+  "session_n": 4
+ }
+]

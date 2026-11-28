@@ -1,0 +1,170 @@
+### Item 1 (paper W3146298757)
+{"subject": "parametrised ∞-categories of Barwick et al. [BDG+16]", "relation": "specialises", "object": "categories in an arbitrary ∞-topos", "modality": "cited", "locator": "Section 1, Related work"}
+
+}^{\mathrm{op}},\mathsf{\Omega}]}}} [ 𝖢 op , Ω ] op × [ 𝖢 op , Ω ] {\lx@inpgf@ignorespaces{{[\mathsf{C}^{\mathrm{op}},\mathsf{\Omega}]}^{\mathrm{op}}}\times{{[\mathsf{C}^{\mathrm{op}},\mathsf{\Omega}]}}} Ω {\lx@inpgf@ignorespaces\mathsf{\Omega}} ev
+\scriptstyle{\lx@inpgf@ignorespaces\ev} h × id \scriptstyle{\lx@inpgf@ignorespaces h\times\id} map [ 𝖢 op , Ω ] ⁡ ( − , − ) \scriptstyle{\lx@inpgf@ignorespaces\Map_{{[\mathsf{C}^{\mathrm{op}},\mathsf{\Omega}]}}(-,-)} of (large) ℬ \mathcal{B} -categories. In particular, Theorem 4.7.8 implies that the Yoneda embedding h h is a fully faithful functor. Related work The idea of developing category
+theory internal to some topos is not new; in as early as 1963, Lawvere formulated axioms for a theory of categories [ Law63 ] , and in subsequent years Bénabou developed the theory of internal categories in a presheaf topos through the notion of fibred categories. For a detailed exposition of the theory of categories in a 1 1 -topos, the reader may consult [ Joh02 ] . In the world of higher
+category theory, Riehl and Shulman [ RS17 ] have proposed a synthetic approach to the theory of ∞ \infty -categories. The theory of categories in an ∞ \infty -topos as prese
+
+Grade A: faithful — The text states "Such parametrised ∞-categories are a special case of the more general notion of categories in an arbitrary ∞-topos".
+Grade B: wrong-modality — Related work: "Such parametrised ∞-categories are a special case of the more general notion of categories in an arbitrary ∞-topos" is the paper's own assertion. [BDG+16] is cited only as the source of the notion.
+
+### Item 2 (paper W3158550123)
+{"subject": "Proposition 4.7", "relation": "proves", "object": "explicit formula for D_gauge^2 of a finite Yang-Mills geometry", "modality": "stated", "locator": "Proposition 4.7, eq. (4.20)"}
+
+lls gauge matrix spectral triple that is flat ( X = 0 X=0 , x = s = 0 \text{\char 120\relax}=\text{\char 115\relax}=0 ) is given by (4.14) D gauge 2 | X = 0 = 1 2 ​ ∑ μ , ν γ μ ​ γ ν ⊗ ℱ μ ​ ν + 1 V ⊗ ϑ , \displaystyle D_{\text{\tiny
+gauge}}^{2}|_{X=0}=\frac{1}{2}\sum_{\mu,\nu}\gamma^{\mu}\gamma^{\nu}\otimes\mathscr{F}_{\mu\nu}+1_{V}\otimes\vartheta\,, where (4.15) ϑ := ∑ μ , ν η μ ​ ν ​ ( a μ + k μ ) ∘ ( a ν + k ν ) . \displaystyle\vartheta:=\sum_{\mu,\nu}\eta^{\mu\nu}(\text{\char 97\relax}_{\mu}+\text{\char 107\relax}_{\mu})\circ(\text{\char 97\relax}_{\nu}+\text{\char 107\relax}_{\nu})\,.
+
+Proposition 4.7: The fluctuated Dirac operator of a finite Yang-Mills geometry satisfies D gauge 2 \displaystyle D_{\text{\tiny gauge}}^{2} = ∑ μ , ν 1 V ⊗ η μ ​ ν ​ ( k μ + a μ ) ∘ ( k ν + a ν ) + 1 2 ​ γ μ ​ γ ν ⊗ [ k μ + a μ , k ν + a ν ] ∘ \displaystyle=\sum_{\mu,\nu}1_{V}\otimes\eta^{\mu\nu}(\text{\char 107\relax}_{\mu}+\text{\char 97\relax}_{\mu})\circ(\text{\char
+107\relax}_{\nu}+\text{\char 97\relax}_{\nu})+\frac{1}{2}\gamma^{\mu}\gamma^{\nu}\otimes[\text{\char 107\relax}_{\mu}+\text{\char 97\relax}_{\mu},\text{\char 107\relax}_{\nu}+\text{\char 97\relax}_{\nu}]_{\circ} + ∑ μ det ( η ) ( − e μ ) 1 V 
+
+Grade A: wrong-relation — The object "explicit formula for..." is a noun phrase, not a mathematical statement, so `proves` is invalid.
+Grade B: faithful — "Proposition 4.7: The fluctuated Dirac operator of a finite Yang-Mills geometry satisfies D_gauge^2 = …", with the formula labelled (4.20).
+
+### Item 3 (paper W3158550123)
+{"subject": "Yang-Mills matrix spectral triple (Section 4)", "relation": "specialises", "object": "gauge matrix spectral triple with D_F=0", "modality": "stated", "locator": "Section 4 (text following Definition 4.1)"}
+
+f a fuzzy geometry G f G_{\text{\char 102\relax}}\hskip 1.0pt with a finite geometry F = ( 𝒜 F , ℋ F , D F , J F , γ F ) F=(\mathcal{A}_{F},\mathcal{H}_{F},D_{F},J_{F},\gamma_{F}) , dim 𝒜 F < ∞ \dim\mathcal{A}_{F}<\infty . If F F is a finite geometry with
+𝒜 F = M n ​ ( ℂ ) \mathcal{A}_{F}=M_{n}(\mathbb{C}) and ℋ F = M n ​ ( ℂ ) \mathcal{H}_{F}=M_{n}(\mathbb{C}) with 2 ≤ n 2\leq n , we say that G f × F G_{\text{\char 102\relax}}\hskip 1.0pt\times F is a Yang-Mills–Higgs matrix spectral triple . If moreover D F = 0 D_{F}=0 above holds, then G f × F G_{\text{\char 102\relax}}\hskip 1.0pt\times F is called Yang-Mills matrix spectral triple .
+
+Theorem 4.2: On the Yang-Mills matrix spectral triple over a four-dimensional fuzzy geometry of type ( p , q ) (p,q) , i.e. of signature η = diag ( + p , − q ) \eta=\mathrm{diag}(+_{p},-_{q}) , the fluctuated Dirac operator D = D f ⊗ 1 F D=D_{\text{\char 102\relax}}\hskip 1.0pt\otimes 1_{F} reads (4.4) D gauge := D ω f \displaystyle D_{\text{\tiny gauge}}:=D_{\omega_{\text{\char 102\relax}}\hskip
+1.0pt} = ∑ μ γ μ ⊗ { 𝖪 μ + 𝖠 μ , ∙ } e μ + γ μ ^ ⊗ { 𝖷 μ + 𝖲 μ , ∙ } e μ ^ , \displaystyle=\sum_{\mu}\gamma^{\mu}\otimes\{\mathsf{K}_{\mu}+\mathsf{A}_{\mu},\raisebox{1.8pt}{\text{ $\bullet$\hskip 
+
+Grade A: wrong-relation — The text says "is called Yang-Mills matrix spectral triple", which makes this an explicit definition (`defines`), not a specialization.
+Grade B: wrong-locator — The specialisation is in Definition 4.1 itself, "If moreover D_F = 0 above holds, then G_f × F is called Yang-Mills matrix spectral triple", not in the text that follows it (that text is Theorem 4.2).
+
+### Item 4 (paper W3158550123)
+{"subject": "Lemma 3.3", "relation": "proves", "object": "formula for the square D_f^2 of the Dirac operator of a fuzzy geometry of signature diag(e_0,...,e_3)", "modality": "stated", "locator": "Lemma 3.3, eq. (3.5)"}
+
+mu} = − γ μ ​ γ μ ^ , \displaystyle=-\gamma^{\mu}\gamma^{\hat{\mu}}\,, (3.3c) γ ν ^ ​ γ μ
+\displaystyle\gamma^{\hat{\nu}}\gamma^{\mu} = + γ μ γ ν ^ ( ν ≠ μ ) , \displaystyle=+\gamma^{\mu}\gamma^{\hat{\nu}}\qquad(\nu\neq\mu)\,, (3.3d) γ μ ^ ​ γ ν ^ \displaystyle\gamma^{\hat{\mu}}\gamma^{\hat{\nu}} = ( − 1 ) 1 + | μ − ν | ​ ∑ ρ , λ 1 2 ​ δ μ ​ ν ​ λ ​ ρ ​ e λ ​ e ρ ​ γ μ ​ γ ν − 1 V ​ δ ν μ ⋅ e μ ⋅ det ( η ) .
+\displaystyle=(-1)^{1+|\mu-\nu|}\sum_{\rho,\lambda}\frac{1}{2}\delta_{\mu\nu\lambda\rho}e_{\lambda}e_{\rho}\gamma^{\mu}\gamma^{\nu}-1_{V}\delta^{\mu}_{\nu}\cdot e_{\mu}\cdot\det(\eta)\,.
+
+Lemma 3.3: The square of the Dirac operator of a fuzzy geometry G f G_{\text{\char 102\relax}}\hskip 1.0pt of signature η = diag ⁡ ( e 0 , … , e 3 ) \eta=\mathrm{diag}(e_{0},\ldots,e_{3}) is D f 2 \displaystyle D^{2}_{\text{\char 102\relax}}\hskip 1.0pt = ∑ μ , ν 1 V ⊗ η μ ​ ν ​ k μ ∘ k ν + 1 2 ​ γ μ ​ γ ν ⊗ [ k μ , k ν ] ∘ − ∑ μ det ( η ) ​ e μ ​ 1 V ⊗ x μ ∘ x μ
+\displaystyle=\sum_{\mu,\nu}1_{V}\otimes\eta^{\mu\nu}k_{\mu}\circ k_{\nu}+\frac{1}{2}\gamma^{\mu}\gamma^{\nu}\otimes[k_{\mu},k_{\nu}]_{\circ}-\sum_{\mu}\det(\eta)e_{\mu}1_{V}\otimes x_{\mu}\circ x_{\mu} (3.5) + ∑ μ < ν t μ ​ ν γ μ γ ν ⊗ [ x μ 
+
+Grade A: faithful — "Lemma 3.3: The square of the Dirac operator of a fuzzy geometry G_f of signature η = diag(e_0,…,e_3) is D_f^2 = … (3.5)".
+Grade B: wrong-relation — The object "formula for the square D_f^2..." is a noun phrase, not a full mathematical statement, violating the kinds for `proves`.
+
+### Item 5 (paper W3162009980)
+{"subject": "ExtrDisc (category of extremally disconnected compact Hausdorff spaces)", "relation": "equivalent-to", "object": "category of extremally disconnected profinite sets", "modality": "stated", "locator": "Prop. 2.1.2"}
+
+ is possible without trouble 1 1 1 This master thesis is mainly based on the theory by Clausen and Scholze [ Sch19b , Sch19a , Sch19 , CS20 ] but is also oriented towards the work of Barwick and Haine [ BGH18 , BH19 , Hai20a , Hai20 ] . . Moreover, Scholze states in his guest post on the Xena Project [ Sch20 ] that the condensed formalism "can be fruitfully applied to real
+functional analysis". Nevertheless, this master thesis places emphasis on another direction of the notion of condensed sets, namely viewing them as replacement for and as improvement of topological spaces. Definition . (cf. Prop. 2.1.2 ) Let ℰ ​ xtr ​ 𝒟 ​ isc \mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc} be the category of extremally disconnected compact Hausdorff spaces, or equivalently, of
+extremally disconnected profinite sets (cf. Def. 1.1.5 ). A condensed set is a contravariant functor T : ℰ ​ xtr ​ 𝒟 ​ isc op \displaystyle T\colon\mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc}^{\mathrm{op}} → 𝒮 ​ et \displaystyle\rightarrow\mathcal{S}\mathrm{et} S \displaystyle S ↦ T ⁡ ( S ) \displaystyle\mapsto T(S) satisfying T ( ∅ ) = ∗ T(\emptyset)=\ast and sending finite disjoint unions to
+finite products. Proposition . (cf. Ex. 2.2.1 , Prop. 2.2.3 ) Every (sufficiently nice) topological space T can be considered as condensed set by T ¯ : ℰ ​ xtr ​ 𝒟 ​ isc op \displaystyle\underline{T}\colon\mathcal{E}\mathrm{xtr}\mathcal{D}
+[…]
+s master thesis might be of interest for other theories: To a sufficiently nice scheme X X , one can assign a
+pro-anima via the construction of the Artin-Mazur étale homotopy type, i.e. an object of the pro- ∞ \infty -category 𝒫 ​ ro ​ ( 𝒜 ​ ni ) \mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni}) . This can be considered as a condensed anima. In classical theory, the étale fundamental group of such a scheme X X is a profinite group obtained similarly to the construction for condensed anima in the preceding
+theorem. In this way, we receive a relation to the étale homotopy theory.
+
+Definition: (cf. Prop. 2.1.2 ) Let ℰ ​ xtr ​ 𝒟 ​ isc \mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc} be the category of extremally disconnected compact Hausdorff spaces, or equivalently, of extremally disconnected profinite sets (cf. Def. 1.1.5 ). A condensed set is a contravariant functor T : ℰ ​ xtr ​ 𝒟 ​ isc op \displaystyle T\colon\mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc}^{\mathrm{op}} → 𝒮
+​ et \displaystyle\rightarrow\mathcal{S}\mathrm{et} S \displaystyle S ↦ T ⁡ ( S ) \displaystyle\mapsto T(S) satisfying T ( ∅ ) = ∗ T(\emptyset)=\ast and sending finite disjoint unions to finite products.
+
+Proposition: (cf. Ex. 2.2.1 , Prop. 2.2.3 ) Every (sufficiently nice) topological space T can be considered as condensed set by T ¯ : ℰ ​ xtr ​ 𝒟 ​ isc op \displaystyle\underline{T}\colon\mathcal{E}\mathrm{xtr}\mathcal{D}
+
+Grade A: wrong-locator — The equivalence is asserted in the unnumbered Definition in the Introduction, whereas Prop. 2.1.2 is only mentioned as a cross-reference ("cf. Prop. 2.1.2").
+Grade B: faithful — The Introduction's "Definition. (cf. Prop. 2.1.2)" says "the category of extremally disconnected compact Hausdorff spaces, or equivalently, of extremally disconnected profinite sets".
+
+### Item 6 (paper W3162009980)
+{"subject": "Pro(pi_n), Pro(pi_0), Pro(pi_1) on pro-anima", "relation": "defines", "object": "unique cofiltered-limit-preserving extensions of pi_0, pi_1, pi_n", "modality": "stated", "locator": "Introduction, Theorem (unnumbered)"}
+
+ to investigate in which way the theory of homotopy groups on topological spaces can be extended to the theory of condensed sets. We show that there exist functors from the category of condensed sets to the
+category of pro-groups, s.t. restriction to CW-spaces coincides with the ordinary notion of homotopy groups on topological spaces. These functors can be extended to the $\infty$-categories of condensed anima and pro-anima. On our way to these results we will prove that the compact projective objects in the category of condensed sets are given by the extremally disconnected profinite sets.
+
+Introduction The theory of Condensed sets was started to be developed by Dustin Clausen and Peter Scholze in 2018 and 2019, whereas the first definition already occurred 2013 in the paper [ BS14 ] by Bhargav Bhatt and Peter Scholze. It is closely related to the theory of Pyknotic sets by Clark Barwick and Peter Haine as both theories aim to provide a setting in which working with algebraic objects
+that carry a topology is possible without trouble 1 1 1 This master thesis is mainly based on the theory by Clausen and Scholze [ Sch19b , Sch19a , Sch19 , CS20 ] but is also oriented towards the work of Barwick
+[…]
+adjoint functor 𝒞 ​ ond ​ ( 𝒜 ​ ni ) → 𝒫 ​ ro ​ ( 𝒜 ​ ni )
+\mathcal{C}\mathrm{ond(}\mathcal{A}\mathrm{ni}\mathrm{)}\rightarrow\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni}) . Moreover, extending the homotopy group functors on (pointed) anima π 0 : 𝒜 ​ ni → 𝒮 ​ et \displaystyle\pi_{0}\colon\mathcal{A}\mathrm{ni}\ \rightarrow\mathcal{S}\mathrm{et} π 1 : 𝒜 ​ ni ∗ → 𝒢 ​ rp \displaystyle\pi_{1}\colon\mathcal{A}\mathrm{ni}_{*}\rightarrow\mathcal{G}\mathrm{rp} π
+n : 𝒜 ​ ni ∗ → 𝒜 ​ b ​ 𝒢 ​ rp \displaystyle\pi_{n}\colon\mathcal{A}\mathrm{ni}_{*}\rightarrow\mathcal{A}\mathrm{b}\mathcal{G}\mathrm{rp} to unique cofiltered limit preserving functors on the corresponding pro- ∞ \infty -categories 𝒫 ​ ro ​ ( π 0 ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) → 𝒫 ​ ro ​ ( 𝒮 ​ et ) \displaystyle\mathcal{P}\mathrm{ro}(\pi_{0})\colon\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni})\
+\rightarrow\mathcal{P}\mathrm{ro}(\mathcal{S}\mathrm{et}) 𝒫 ​ ro ​ ( π 1 ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) ∗ → 𝒫 ​ ro ​ ( 𝒢 ​ rp ) \displaystyle\mathcal{P}\mathrm{ro}(\pi_{1})\colon\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni})_{*}\rightarrow\mathcal{P}\mathrm{ro}(\mathcal{G}\mathrm{rp}) 𝒫 ​ ro ​ ( π n ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) ∗ → 𝒫 ​ ro ​ ( 𝒜 ​ b ​ 𝒢 ​ rp )
+\displaystyle\mathcal{P}\mathrm{ro}(\pi_{n}
+[…]
+adjoint functor 𝒞 ​ ond ​ ( 𝒜 ​ ni ) → 𝒫 ​ ro ​ ( 𝒜 ​ ni ) \mathcal{C}\mathrm{ond(}\mathcal{A}\mathrm{ni}\mathrm{)}\rightarrow\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni}) . Moreover, extending the homotopy group functors on (pointed) anima π 0 : 𝒜 ​ ni → 𝒮 ​ et
+\displaystyle\pi_{0}\colon\mathcal{A}\mathrm{ni}\ \rightarrow\mathcal{S}\mathrm{et} π 1 : 𝒜 ​ ni ∗ → 𝒢 ​ rp \displaystyle\pi_{1}\colon\mathcal{A}\mathrm{ni}_{*}\rightarrow\mathcal{G}\mathrm{rp} π n : 𝒜 ​ ni ∗ → 𝒜 ​ b ​ 𝒢 ​ rp \displaystyle\pi_{n}\colon\mathcal{A}\mathrm{ni}_{*}\rightarrow\mathcal{A}\mathrm{b}\mathcal{G}\mathrm{rp} to unique cofiltered limit preserving functors on the corresponding
+pro- ∞ \infty -categories 𝒫 ​ ro ​ ( π 0 ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) → 𝒫 ​ ro ​ ( 𝒮 ​ et ) \displaystyle\mathcal{P}\mathrm{ro}(\pi_{0})\colon\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni})\ \rightarrow\mathcal{P}\mathrm{ro}(\mathcal{S}\mathrm{et}) 𝒫 ​ ro ​ ( π 1 ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) ∗ → 𝒫 ​ ro ​ ( 𝒢 ​ rp )
+\displaystyle\mathcal{P}\mathrm{ro}(\pi_{1})\colon\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni})_{*}\rightarrow\mathcal{P}\mathrm{ro}(\mathcal{G}\mathrm{rp}) 𝒫 ​ ro ​ ( π n ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) ∗ → 𝒫 ​ ro ​ ( 𝒜 ​ b ​ 𝒢 ​ rp )
+\displaystyle\mathcal{P}\mathrm{ro}(\pi_{n}
+
+Grade A: faithful — The unnumbered Theorem introduces the new symbols "𝒫ro(π_0) : 𝒫ro(𝒜ni) → 𝒫ro(𝒮et) …" as the "unique cofiltered limit preserving functors" extending π_0, π_1, π_n.
+Grade B: wrong-relation — The theorem statement uses the notation Pro(pi_0), etc., but does not introduce or define them as terms in the sense of the 'defines' relation.
+
+### Item 7 (paper W3162009980)
+{"subject": "Prop. 4.2.7", "relation": "proves", "object": "fully faithful embedding C ↪ Ani(C)", "modality": "stated", "locator": "Prop. 4.2.7"}
+
+laystyle\rightarrow\mathcal{A}\mathrm{ni} S \displaystyle S ↦ T ⁡ ( S ) \displaystyle\mapsto T(S) taking finite disjoint unions to finite products. Before coming to this definition, the ∞ \infty -category 𝒞 ​ ond ​ ( 𝒜 ​ ni ) \mathcal{C}\mathrm{ond(}\mathcal{A}\mathrm{ni}\mathrm{)} will arise from another point of view in this master thesis. Namely, the ∞ \infty -categories 𝒜 ​ ni
+\mathcal{A}\mathrm{ni} and 𝒞 ​ ond ​ ( 𝒜 ​ ni ) \mathcal{C}\mathrm{ond(}\mathcal{A}\mathrm{ni}\mathrm{)} can be obtained by a general process called animation (Ch. 4 ). Definition and Proposition . (cf. Def. 4.2.2 , Prop. 4.2.7 ) Let 𝒞 \mathcal{C} be an ordinary cocomplete category generated under small colimits by its subcategory of compact projective objects 𝒞 cp \mathcal{C}^{\mathrm{cp}} . The
+animation of 𝒞 \mathcal{C} is defined as the ∞ \infty -category 𝒜 ​ ni ​ ( 𝒞 ) \mathcal{A}\mathrm{ni}(\mathcal{C}) freely generated under sifted colimits by 𝒞 cp \mathcal{C}^{\mathrm{cp}} . One has a fully faithful embedding 𝒞 ↪ 𝒜 ​ ni ​ ( 𝒞 ) \mathcal{C}\hookrightarrow\mathcal{A}\mathrm{ni}(\mathcal{C}) . The ∞ \infty -category 𝒜 ​ ni ​ ( 𝒮 ​ et ) \mathcal{A}\mathrm{ni}(\mathcal{S}\mathrm{et}) ,
+respectively 𝒞 ​ ond ​ ( 𝒜 
+[…]
+}\mathcal{S}\mathrm{et)} of condensed sets.
+
+Definition: (cf. Def. 6.1.5 ) We identify the category ℰ ​ xtr ​ 𝒟 ​ isc \mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc} with its ∞ \infty -category obtained by the nerve construction. A condensed anima is a contravariant ∞ \infty -functor T : ℰ ​ xtr ​ 𝒟 ​ isc op \displaystyle T\colon\mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc}^{\mathrm{op}} → 𝒜 ​ ni
+\displaystyle\rightarrow\mathcal{A}\mathrm{ni} S \displaystyle S ↦ T ⁡ ( S ) \displaystyle\mapsto T(S) taking finite disjoint unions to finite products.
+
+Definition and Proposition: (cf. Def. 4.2.2 , Prop. 4.2.7 ) Let 𝒞 \mathcal{C} be an ordinary cocomplete category generated under small colimits by its subcategory of compact projective objects 𝒞 cp \mathcal{C}^{\mathrm{cp}} . The animation of 𝒞 \mathcal{C} is defined as the ∞ \infty -category 𝒜 ​ ni ​ ( 𝒞 ) \mathcal{A}\mathrm{ni}(\mathcal{C}) freely generated under sifted colimits by 𝒞 cp
+\mathcal{C}^{\mathrm{cp}} . One has a fully faithful embedding 𝒞 ↪ 𝒜 ​ ni ​ ( 𝒞 ) \mathcal{C}\hookrightarrow\mathcal{A}\mathrm{ni}(\mathcal{C}) .
+
+Theorem: (cf. Thm. 3.2.6 ) The subcategory 𝒞 ​ ond ​ ( 𝒮 ​ et ) cp \mathcal{C}\mathrm{ond(}\mathcal{S}\mathrm{et)}^{\m
+
+Grade A: faithful — The Introduction's "Definition and Proposition. (cf. Def. 4.2.2, Prop. 4.2.7)" states "One has a fully faithful embedding 𝒞 ↪ 𝒜ni(𝒞)".
+Grade B: wrong-locator — The paper asserts this in an unnumbered 'Definition and Proposition' block in the Introduction, whereas Prop. 4.2.7 is only a cross-reference.
+
+### Item 8 (paper W4313326288)
+{"subject": "Dirac operators of fuzzy d=2 geometries of types (0,2), (1,1), (2,0)", "relation": "defines", "object": "D^(0,2), D^(1,1), D^(2,0) in terms of gamma matrices and commutators/anticommutators with L, H", "modality": "stated", "locator": "Example 2.3"}
+
+b)J^{-1}]=0\qquad\mbox{for all }a,b\in\mathcal{A} ∙ \bullet a chirality Γ = γ ⊗ 1 𝒜 \Gamma=\gamma\otimes
+1_{\mathcal{A}} for ℋ \mathcal{H} , where γ \gamma is the chirality of V V . These signs impose on the operators the following conditions: J 2 = ϵ , J ​ D = ϵ ′ ​ D ​ J , J ​ Γ = ϵ ′′ ​ Γ ​ J . \displaystyle J^{2}=\epsilon\,,\qquad JD=\epsilon^{\prime}DJ\,,\qquad J\Gamma=\epsilon^{\prime\prime}\Gamma J\,. For s s odd, Γ \Gamma can be thought of as the identity 1 ℋ 1_{\mathcal{H}} . The number d =
+p + q d=p+q is the dimension of the spectral triple and s = q − p s=q-p is its KO-dimension .
+
+Example 2.3 (Fuzzy d = 2 d=2 geometries): The next operators appear in [ Bar15 ] : ∙ \bullet Type (0,2). Then s = d = 2 s=d=2 , so ϵ ′ = 1 \epsilon^{\prime}=1 . The gamma matrices are anti-Hermitian and satisfy ( γ i ) 2 = − 1 (\gamma^{i})^{2}=-1 . The Dirac operator is D ( 0 , 2 ) = γ 1 ˙ ⊗ [ L 1 , ∙ ] + γ 2 ˙ ⊗ [ L 2 , ∙ ] D^{(0,2)}=\gamma^{\dot{1}}\otimes[L_{1},\raisebox{2.0pt}{\text{ $\bullet$
+}}\,]+\gamma^{\dot{2}}\otimes[L_{2},\raisebox{2.0pt}{\text{ $\bullet$ }}\,] ∙ \bullet Type (1,1). Then d = 2 d=2 , s = 0 s=0 , so ϵ ′ = 1 \epsilon^{\prime}=1 . D ( 1 , 1 ) = γ 1 ⊗ { H , ∙ } + γ 2 ˙ ⊗ [ L , ∙ ] 
+
+Grade A: wrong-modality — Example 2.3 introduces the operators with "The next operators appear in [Bar15]", so they are attributed to another work and the claim should be cited, not stated.
+Grade B: wrong-relation — The passage explicitly cites these operators as appearing in a prior work, not introduced here: "The next operators appear in [Bar15]".
+
+### Item 9 (paper W4390962404)
+{"subject": "Fourier-Mukai equivalences FM_1 and FM_2", "relation": "depends-on", "object": "analytic Cartier duality (Theorem 1.0.8)", "modality": "stated", "locator": "Corollary 1.0.9"}
+
+→ B ​ 𝔾 m
+G:\mathbb{V}(\mathscr{F})^{\an}\times(X/\mathbb{V}(\mathscr{F}^{\vee})^{\dagger})\to B\mathbb{G}_{m} such that G ∗ ​ ( 𝒪 ​ ( 1 ) ) G^{*}(\mathscr{O}(1)) is an isomorphism 𝕍 ​ ( ℱ ) an → ∼ X / 𝕍 ​ ( ℱ ∨ ) † \mathbb{V}(\mathscr{F})^{\an}\xrightarrow{\sim}X/\mathbb{V}(\mathscr{F}^{\vee})^{\dagger} in the category of Fourier-Moukai kernels for the six functor formalisms of solid quasi-coherent
+sheaves. Furthermore, the inverse of G ∗ ​ ( 𝒪 ​ ( 1 ) ) G^{*}(\mathscr{O}(1)) is given by G ∗ ​ ( 𝒪 ⁡ ( − 1 ) ) ⊗ ⋀ d ℱ ∨ ​ [ d ] G^{*}(\mathscr{O}(-1))\otimes\bigwedge^{d}\mathscr{F}^{\vee}[d] . Corollary 1.0.9 . In the notation of Theorem 1.0.8 , there are natural equivalences of stable ∞ \infty -categories given by Fourier-Mukai transforms F ​ M 1 : Mod □ ⁡ ( 𝕍 ​ ( ℱ ) † ) → ∼ Mod □ ⁡ ( X / 𝕍
+​ ( ℱ ∨ ) an ) . FM_{1}:\Mod_{{\square}}(\mathbb{V}(\mathscr{F})^{\dagger})\xrightarrow{\sim}\Mod_{{\square}}(X/\mathbb{V}(\mathscr{F}^{\vee})^{\an}). and F ​ M 2 : Mod □ ⁡ ( 𝕍 ​ ( ℱ ) an ) → ∼ Mod □ ⁡ ( X / 𝕍 ​ ( ℱ ∨ ) † ) . FM_{2}:\Mod_{{\square}}(\mathbb{V}(\mathscr{F})^{\an})\xrightarrow{\sim}\Mod_{{\square}}(X/\mathbb{V}(\mathscr{F}^{\vee})^{\dagger}). We also review algebraic Cartier duality
+in Theorem 4.2.7 , and show two other versions
+
+Grade A: faithful — Corollary 1.0.9 is stated "In the notation of Theorem 1.0.8", and its Fourier-Mukai equivalences are built from the kernels of that theorem's Cartier duality isomorphisms.
+Grade B: wrong-relation — The text only borrows notation from Theorem 1.0.8, rather than invoking it as a premise in a proof.
+
+### Item 10 (paper W7160385925)
+{"subject": "condensed set", "relation": "defines", "object": "sheaf on the pro-étale site of the point (ProFin with finite jointly surjective covers)", "modality": "stated", "locator": "Definition 0.1.1"}
+
+ an isomorphism of underlying abelian groups but merely changes the topology, say ( ℝ , discrete ​ topology ) → ( ℝ , natural ​ topology ) , (\mathbb{R},\mathrm{discrete\ topology})\to(\mathbb{R},\mathrm{natural\ topology}), has trivial kernel and cokernel, but is not an isomorphism. This problem was solved in the course on condensed
+mathematics last semester, [ Sch19 ] , by replacing the category of topological spaces with the much more algebraic category of condensed sets, and accordingly topological abelian groups with abelian group objects in condensed sets, i.e. condensed abelian groups. Let us recall the definition. Definition 0.1.1 . Consider the pro-étale site ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} of the point
+∗ \ast , i.e. the category ProFin ≅ Pro ⁡ ( Fin ) \ProFin\cong\Pro(\Fin) of profinite sets S S with covers given by finite families of jointly surjective maps. A condensed set is a sheaf on ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} ; similarly, a condensed abelian group, ring, etc. is a sheaf of abelian groups, rings, etc. on ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} . 2 2 2 As discussed
+last semester, this definition has minor set-theoretic issues. We explained then how to resolve them; we will m
+
+Grade A: wrong-direction — The term "condensed set" is the subject and its meaning is the object, which is the reverse of the correct direction for `defines`.
+Grade B: wrong-modality — Definition 0.1.1 ("A condensed set is a sheaf on ∗_proét") is introduced with "This problem was solved in the course on condensed mathematics last semester, [Sch19] … Let us recall the definition". That makes it a recalled, cited definition, like the rubric's example of a cited [Sch19] definition.
+
+### Item 11 (paper W7160385925)
+{"subject": "condensed set", "relation": "defines", "object": "sheaf on the pro-étale site of the point, i.e. a functor X: ProFin^op -> Sets with X(empty)=*, X(S_1 ⊔ S_2) -> X(S_1) x X(S_2) bijective, and the sheaf condition for surjections S' -> S", "modality": "stated", "locator": "Definition 0.1.1"}
+
+ an isomorphism of underlying abelian groups but merely changes the topology, say ( ℝ , discrete ​ topology ) → ( ℝ , natural ​ topology ) , (\mathbb{R},\mathrm{discrete\ topology})\to(\mathbb{R},\mathrm{natural\ topology}), has trivial kernel and cokernel, but is not an isomorphism. This problem was solved in the course on condensed
+mathematics last semester, [ Sch19 ] , by replacing the category of topological spaces with the much more algebraic category of condensed sets, and accordingly topological abelian groups with abelian group objects in condensed sets, i.e. condensed abelian groups. Let us recall the definition. Definition 0.1.1 . Consider the pro-étale site ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} of the point
+∗ \ast , i.e. the category ProFin ≅ Pro ⁡ ( Fin ) \ProFin\cong\Pro(\Fin) of profinite sets S S with covers given by finite families of jointly surjective maps. A condensed set is a sheaf on ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} ; similarly, a condensed abelian group, ring, etc. is a sheaf of abelian groups, rings, etc. on ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} . 2 2 2 As discussed
+last semester, this definition has minor set-theoretic issues. We explained then how to resolve them; we will m
+
+Grade A: wrong-direction — The defined term is the subject and the defining content is the object, which is the reverse of the correct direction for `defines`.
+Grade B: wrong-modality — Definition 0.1.1 is recalled from [Sch19] ("Let us recall the definition"), so stated should be cited. Also, the functor description ("More concretely, a condensed set is a functor X: ProFin^op → Sets such that (1) …") sits after the definition, not inside it.
+
+### Item 12 (paper W7160385925)
+{"subject": "Proposition 0.1.2(4)", "relation": "proves", "object": "fully faithful functor from compactly generated weak Hausdorff spaces to quasiseparated condensed sets", "modality": "stated", "locator": "Proposition 0.1.2(4)"}
+
+s to condensed sets. (1) The functor has a left adjoint X ↦ X ​ ( ∗ ) top X\mapsto X(\ast)_{\mathrm{top}} sending any condensed set X X to its underlying set X ⁡ ( ∗ ) X(\ast)
+equipped with the quotient topology arising from the map ⨆ S , a ∈ X ⁡ ( S ) S → X ⁡ ( ∗ ) . \bigsqcup_{S,a\in X(S)}S\to X(\ast). (2) Restricted to compactly generated (e.g., first-countable, e.g., metrizable) topological spaces, the functor is fully faithful. (3) The functor induces an equivalence between the category of compact Hausdorff spaces, and quasicompact quasiseparated condensed sets.
+(4) The functor induces a fully faithful functor from the category of compactly generated weak Hausdorff spaces (the standard “convenient category of topological spaces” in algebraic topology), to quasiseparated condensed sets. The category of quasiseparated condensed sets is equivalent to the category of ind-compact Hausdorff spaces ` ​ ` ​ lim → i ⁡ " ​ T i ``\varinjlim_{i}"T_{i} where all
+transition maps T i → T j T_{i}\to T_{j} are closed immersions. If X 0 ↪ X 1 ↪ … X_{0}\hookrightarrow X_{1}\hookrightarrow\ldots is a sequence of compact Hausdorff spaces with closed immersions and X = lim → n ⁡ X n X=\varinjlim_{n}X_{n} as a topologica
+
+Grade A: wrong-modality — Proposition 0.1.2 is "proved last semester except for the last assertion in part (4), which can be found for example in [BS15, Lemma 4.3.7]". So the fully-faithfulness in (4) is attributed to prior work ([Sch19]) rather than proved here.
+Grade B: wrong-relation — The object field is a noun phrase ("fully faithful functor"), but `proves` requires the object to be a mathematical statement.

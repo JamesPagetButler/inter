@@ -1,0 +1,194 @@
+### Item 1 (paper W2085099209)
+{"subject": "anomaly cancellation condition", "relation": "defines", "object": "(sum_i tr F_i wedge F_i - tr R wedge R)/(8 pi^2) + sum_alpha [C_alpha] = 0", "modality": "stated", "locator": "Eq. (16)-(21)"}
+
+appa^{2})^{2/3}}\int_{M^{10}_{i}}d^{10}x\sqrt{g}{\rm tr}F_{i}^{2}.
+
+Eq. (13): G N = κ 2 16 ​ π 2 ​ V ​ ρ α G ​ U ​ T = ( 4 ​ π ​ κ 2 ) 2 / 3 2 ​ V . \eqalign{G_{N}&={\kappa^{2}\over 16\pi^{2}V\rho}\cr\alpha_{GUT}&={(4\pi\kappa^{2})^{2/3}\over 2V}.\cr}
+
+Eq. (14): G N ≥ α G ​ U ​ T 2 M G ​ U ​ T 2 . G_{N}\geq{\alpha_{GUT}^{2}\over M_{GUT}^{2}}.
+
+Eq. (15): G N c ​ r ​ i ​ t = α G ​ U ​ T 2 16 ​ π 2 ​ | ∫ X ω ∧ tr ​ F ∧ F − 1 2 ​ tr ​ R ∧ R 8 ​ π 2 | , G_{N}^{crit}={\alpha_{GUT}^{2}\over 16\pi^{2}}\left|\int_{X}\omega\wedge{{\rm tr}F\wedge F-{1\over 2}{\rm tr}R\wedge R\over 8\pi^{2}}\right|,
+
+Eq. (16): δ ​ ψ I = D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ g I ​ J ​ Γ K ​ L ​ M ) ​ G J ​ K ​ L ​ M ​ η . \delta\psi_{I}=D_{I}\eta+{\sqrt{2}\over 288}(\Gamma_{IJKLM}-8g_{IJ}\Gamma_{KLM})G^{JKLM}\eta.
+
+Eq. (17): D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ g I ​ J ​ Γ K ​ L ​ M ) ​ G J ​ K ​ L ​ M ​ η = 0 . D_{I}\eta+{\sqrt{2}\over 288}(\Gamma_{IJKLM}-8g_{IJ}\Gamma_{KLM})G^{JKLM}\eta=0.
+
+Eq. (18): ( d G ) 11 ​ I ​ J ​ K ​ L = − 3 ​ 2 ​ δ ​ ( x 11 ) 2 ​ π ( κ 4 ​ π ) 2 / 3 ( tr F [ I J F K L ] − 1 2 tr R [ I J R K L ] ) . (dG)_{11\,IJKL}=-{3\sqrt{2}\delta(x^{11})\over 2\pi}\left(\kappa\over 4\pi\right)^{2/3}\left({\rm tr}F_{[IJ}F_{KL]}-{1\over 2}{\rm tr}R_{[IJ}R_{KL]}\right).
+
+Eq. (19): D I ​ G I ​ J ​ K ​ L = 0 , D^{I}G_{IJKL}=0,
+
+Eq. (20): D I ​ G J ​ K ​ L ​ M ± permutations = sources , D_{I}G_{JKLM}\pm{\rm permutations}={\rm sources},
+
+Eq. (21): ∑ i tr ​ F i ∧ F i − tr ​ R ∧ R 8 ​ π 2 + ∑ α [ C α ] = 0 . {\sum_{i}{\rm tr}F_{i}\wedge F_{i}-{\rm tr}R\wedge R\over 8\pi^{2}}+\sum_{\alpha}[C_{\alpha}]=0.
+
+Eq. (22): β A = ω B ​ C ​ G A ​ B ​ C ​ 11 θ A ​ B = G A ​ B ​ C ​ D ​ ω C ​ D α = ω A ​ B ​ θ A ​ B = ω A ​ B ​ ω C ​ D ​ G A ​ B ​ C ​ D . \eqalign{\beta_{A}&=\omega^{BC}G_{ABC\,11}\cr\theta_{AB}&=G_{ABCD}\omega^{CD}\cr\alpha&=\omega^{AB}\theta_{AB}=\omega^{AB}\omega^{CD}G_{ABCD}.\cr}
+
+Eq. (23): D a ¯ ​ G a ​ b ¯ ​ c ¯ ​ 11 + D b ¯ ​ G a ​ c ¯ ​ a ¯ ​ 11 + D c ¯ ​ G a ​ a ¯ ​ b ¯ ​ 11 = 0 . D_{\bar{a}}G_{a\bar{b}\bar{c}\,11}+D_{\bar{b
+
+Grade A: wrong-relation — Eq. (21) "∑_i tr F_i∧F_i − tr R∧R over 8π² + ∑_α [C_α] = 0" states a condition that must hold; it does not introduce a new term, so it fails the defines admissibility test.
+Grade B: not-in-paper — The provided text contains only equations and does not include the phrase 'anomaly cancellation condition'.
+
+### Item 2 (paper W2085099209)
+{"subject": "G-flux Bianchi identity", "relation": "defines", "object": "(dG)_{11 IJKL} = -(3 sqrt2 delta(x^11)/2pi)(kappa/4pi)^{2/3}(tr F_[IJ F_KL] - (1/2) tr R_[IJ R_KL])", "modality": "stated", "locator": "Eq. (16)-(21)"}
+
+appa^{2})^{2/3}}\int_{M^{10}_{i}}d^{10}x\sqrt{g}{\rm tr}F_{i}^{2}.
+
+Eq. (13): G N = κ 2 16 ​ π 2 ​ V ​ ρ α G ​ U ​ T = ( 4 ​ π ​ κ 2 ) 2 / 3 2 ​ V . \eqalign{G_{N}&={\kappa^{2}\over 16\pi^{2}V\rho}\cr\alpha_{GUT}&={(4\pi\kappa^{2})^{2/3}\over 2V}.\cr}
+
+Eq. (14): G N ≥ α G ​ U ​ T 2 M G ​ U ​ T 2 . G_{N}\geq{\alpha_{GUT}^{2}\over M_{GUT}^{2}}.
+
+Eq. (15): G N c ​ r ​ i ​ t = α G ​ U ​ T 2 16 ​ π 2 ​ | ∫ X ω ∧ tr ​ F ∧ F − 1 2 ​ tr ​ R ∧ R 8 ​ π 2 | , G_{N}^{crit}={\alpha_{GUT}^{2}\over 16\pi^{2}}\left|\int_{X}\omega\wedge{{\rm tr}F\wedge F-{1\over 2}{\rm tr}R\wedge R\over 8\pi^{2}}\right|,
+
+Eq. (16): δ ​ ψ I = D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ g I ​ J ​ Γ K ​ L ​ M ) ​ G J ​ K ​ L ​ M ​ η . \delta\psi_{I}=D_{I}\eta+{\sqrt{2}\over 288}(\Gamma_{IJKLM}-8g_{IJ}\Gamma_{KLM})G^{JKLM}\eta.
+
+Eq. (17): D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ g I ​ J ​ Γ K ​ L ​ M ) ​ G J ​ K ​ L ​ M ​ η = 0 . D_{I}\eta+{\sqrt{2}\over 288}(\Gamma_{IJKLM}-8g_{IJ}\Gamma_{KLM})G^{JKLM}\eta=0.
+
+Eq. (18): ( d G ) 11 ​ I ​ J ​ K ​ L = − 3 ​ 2 ​ δ ​ ( x 11 ) 2 ​ π ( κ 4 ​ π ) 2 / 3 ( tr F [ I J F K L ] − 1 2 tr R [ I J R K L ] ) . (dG)_{11\,IJKL}=-{3\sqrt{2}\delta(x^{11})\over 2\pi}\left(\kappa\over 4\pi\right)^{2/3}\left({\rm tr}F_{[IJ}F_{KL]}-{1\over 2}{\rm tr}R_{[IJ}R_{KL]}\right).
+
+Eq. (19): D I ​ G I ​ J ​ K ​ L = 0 , D^{I}G_{IJKL}=0,
+
+Eq. (20): D I ​ G J ​ K ​ L ​ M ± permutations = sources , D_{I}G_{JKLM}\pm{\rm permutations}={\rm sources},
+
+Eq. (21): ∑ i tr ​ F i ∧ F i − tr ​ R ∧ R 8 ​ π 2 + ∑ α [ C α ] = 0 . {\sum_{i}{\rm tr}F_{i}\wedge F_{i}-{\rm tr}R\wedge R\over 8\pi^{2}}+\sum_{\alpha}[C_{\alpha}]=0.
+
+Eq. (22): β A = ω B ​ C ​ G A ​ B ​ C ​ 11 θ A ​ B = G A ​ B ​ C ​ D ​ ω C ​ D α = ω A ​ B ​ θ A ​ B = ω A ​ B ​ ω C ​ D ​ G A ​ B ​ C ​ D . \eqalign{\beta_{A}&=\omega^{BC}G_{ABC\,11}\cr\theta_{AB}&=G_{ABCD}\omega^{CD}\cr\alpha&=\omega^{AB}\theta_{AB}=\omega^{AB}\omega^{CD}G_{ABCD}.\cr}
+
+Eq. (23): D a ¯ ​ G a ​ b ¯ ​ c ¯ ​ 11 + D b ¯ ​ G a ​ c ¯ ​ a ¯ ​ 11 + D c ¯ ​ G a ​ a ¯ ​ b ¯ ​ 11 = 0 . D_{\bar{a}}G_{a\bar{b}\bar{c}\,11}+D_{\bar{b
+
+Grade A: wrong-relation — Eq. (18) "(dG)_{11 IJKL} = −3√2 δ(x^{11})/2π (κ/4π)^{2/3}(tr F_[IJ F_KL] − ½ tr R_[IJ R_KL])" is an equation for the already-named field strength G, not the introduction of a term.
+Grade B: not-in-paper — The provided text contains only equations and does not include the phrase 'G-flux Bianchi identity'.
+
+### Item 3 (paper W2085099209)
+{"subject": "bound G_N >= alpha_GUT^2/M_GUT^2 (Horava-Witten M-theory)", "relation": "depends-on", "object": "G_N = kappa^2/(16 pi^2 V rho) and alpha_GUT = (4 pi kappa^2)^{2/3}/(2V)", "modality": "stated", "locator": "Eq. (12)-(14)"}
+
+e ​ f ​ f = − ∫ d 4 x g I V I ( 4 ​ e − 2 ​ ϕ I ( α ′ ) 4 R + e − ϕ I ( α ′ ) 3 tr F 2 + … ) L_{eff}=-\int d^{4}x\sqrt{g}_{I}V_{I}\left({4e^{-2\phi_{I}}\over(\alpha^{\prime})^{4}}R+{e^{-\phi_{I}}\over(\alpha^{\prime})^{3}}{\rm tr}F^{2}+\dots\right)
+
+Eq. (10): G N = e 2 ​ ϕ I ​ ( α ′ ) 4 64 ​ π ​ V I α G ​ U ​ T = e ϕ I ​ ( α ′ ) 3 16 ​ π ​ V I . \eqalign{G_{N}&={e^{2\phi_{I}}(\alpha^{\prime})^{4}\over 64\pi V_{I}}\cr\alpha_{GUT}&={e^{\phi_{I}}(\alpha^{\prime})^{3}\over 16\pi V_{I}}.\cr}
+
+Eq. (11): G N = e ϕ I ​ α G ​ U ​ T ​ α ′ 4 , G_{N}={e^{\phi_{I}}\alpha_{GUT}\alpha^{\prime}\over 4},
+
+Eq. (12): L = − 1 2 ​ κ 2 ∫ M 11 d 11 x g R − ∑ i 1 8 ​ π ​ ( 4 ​ π ​ κ 2 ) 2 / 3 ∫ M i 10 d 10 x g tr F i 2 . L=-{1\over 2\kappa^{2}}\int_{M^{11}}d^{11}x\sqrt{g}R-\sum_{i}{1\over 8\pi(4\pi\kappa^{2})^{2/3}}\int_{M^{10}_{i}}d^{10}x\sqrt{g}{\rm tr}F_{i}^{2}.
+
+Eq. (13): G N = κ 2 16 ​ π 2 ​ V ​ ρ α G ​ U ​ T = ( 4 ​ π ​ κ 2 ) 2 / 3 2 ​ V . \eqalign{G_{N}&={\kappa^{2}\over 16\pi^{2}V\rho}\cr\alpha_{GUT}&={(4\pi\kappa^{2})^{2/3}\over 2V}.\cr}
+
+Eq. (14): G N ≥ α G ​ U ​ T 2 M G ​ U ​ T 2 . G_{N}\geq{\alpha_{GUT}^{2}\over M_{GUT}^{2}}.
+
+Eq. (15): G N c ​ r ​ i ​ t = α G ​ U ​ T 2 16 ​ π 2 ​ | ∫ X ω ∧ tr ​ F ∧ F − 1 2 ​ tr ​ R ∧ R 8 ​ π 2 | , G_{N}^{crit}={\alpha_{GUT}^{2}\over 16\pi^{2}}\left|\int_{X}\omega\wedge{{\rm tr}F\wedge F-{1\over 2}{\rm tr}R\wedge R\over 8\pi^{2}}\right|,
+
+Eq. (16): δ ​ ψ I = D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ g I ​ J ​ Γ K ​ L ​ M ) ​ G J ​ K ​ L ​ M ​ η . \delta\psi_{I}=D_{I}\eta+{\sqrt{2}\over 288}(\Gamma_{IJKLM}-8g_{IJ}\Gamma_{KLM})G^{JKLM}\eta.
+
+Eq. (17): D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ 
+
+Grade A: not-in-paper — The provided text contains only equations and does not include the phrase 'Horava-Witten M-theory'.
+Grade B: faithful — Eq. (13) "G_N = κ²/16π²Vρ, α_GUT = (4πκ²)^{2/3}/2V" comes just before the bound Eq. (14) "G_N ≥ α_GUT²/M_GUT²" in the cited range.
+
+### Item 4 (paper W2085099209)
+{"subject": "Delta^{-1}", "relation": "defines", "object": "Delta^{-1} = c + 2 sqrt2 w = 1 + 2 sqrt2 q/R^3", "modality": "stated", "locator": "Eq. (70)-(76)"}
+
+tial_{A}\psi-{1\over 8}dx^{\mu}\Gamma_{\mu}\Gamma^{A}\partial_{A}b-{1\over 8}dx^{A}\partial^{B}f\Gamma_{AB}\right)\tilde{\eta}.
+
+Eq. (69): − d x A ∂ A ψ − 1 8 ​ d ​ x μ ​ Γ μ ​ Γ A ​ ∂ A b − 1 8 ​ d ​ x A ​ ∂ B f ​ Γ A ​ B + 2 e − 3 f / 2 12 ( − d x A ∂ A w − d x μ Γ μ Γ A ∂ A w + 2 d x A Γ A ​ B ∂ B w ) η = 0 . \eqalign{-dx^{A}\partial_{A}\psi-&{1\over 8}dx^{\mu}\Gamma_{\mu}\Gamma^{A}\partial_{A}b-{1\over 8}dx^{A}\partial^{B}f\Gamma_{AB}\cr&+{\sqrt{2}e^{-3f/2}\over
+12}\left(-dx^{A}\partial_{A}w-dx^{\mu}\Gamma_{\mu}\Gamma^{A}\partial_{A}w+2dx^{A}\Gamma_{AB}\partial^{B}w\right)\eta=0.\cr}
+
+Eq. (70): 1 8 ​ ∂ B f = 2 e − 3 f / 2 6 ​ ∂ B w , {1\over 8}\partial_{B}f={\sqrt{2}e^{-3f/2}\over 6}\partial_{B}w,
+
+Eq. (71): e 3 ​ f / 2 = c + 2 ​ 2 ​ w e^{3f/2}=c+2\sqrt{2}w
+
+Eq. (72): 1 8 ∂ A b = − e − 3 f / 2 2 12 ∂ A w = − 2 12 ∂ A w c + 2 ​ 2 ​ w . {1\over 8}\partial_{A}b=-{e^{-3f/2}\sqrt{2}\over 12}\partial_{A}w=-{\sqrt{2}\over 12}{\partial_{A}w\over c+2\sqrt{2}w}.
+
+Eq. (73): b = − 1 3 ​ ln ⁡ ( c + 2 ​ 2 ​ w ) . b=-{1\over 3}\ln(c+2\sqrt{2}w).
+
+Eq. (74): d s 2 = ( c + 2 2 w ) − 1 / 3 η μ ​ ν d x μ d x ν + ( c + 2 2 w ) 2 / 3 g A ​ B d x A d x B . ds^{2}=(c+2\sqrt{2}w)^{-1/3}\eta_{\mu\nu}dx^{\mu}dx^{\nu}+(c+2\sqrt{2}w)^{2/3}g_{AB}dx^{A}dx^{B}.
+
+Eq. (75): Δ − 1 = c + 2 ​ 2 ​ w = 1 + 2 ​ 2 ​ q R 3 , \Delta^{-1}=c+2\sqrt{2}w=1+{2\sqrt{2}q\over R^{3}},
+
+Eq. (76): d s 2 = Δ 1 / 3 η μ ​ ν d x μ d x ν + Δ − 2 / 3 δ A ​ B d x A d x B , ds^{2}=\Delta^{1/3}\eta_{\mu\nu}dx^{\mu}dx^{\nu}+\Delta^{-2/3}\delta_{AB}dx^{A}dx^{B},
+
+Eq. (77): w = ∑ i q i | x → − x → i | 3 w=\sum_{i}{q_{i}\over|\vec{x}-\vec{x}_{i}|^{3}}
+
+Eq. (78): z ⁡ ( x 11 ) = ∫ K3 w ​ g ( 0 ) ​ d 4 ​ x , z(x^{11})=\int_{\rm K3}w\sqrt{g_{(0)}}d^{4}x,
+
+Eq. (79): ∂ 2 z ∂ ( x 11 ) 2 = 0 {\partial^{2}z\over\partial(x^{11})^{2}}=0
+
+Eq. (80): ∂ z ∂ x 11 = − 6 ​ π ​ 2 ​ ( κ 4 ​ π ) 2 / 3 ​ ( k − 12 ) , {\partial z\over\partial x^{11}}=-6\pi\sqrt{2}\left(\kappa\over 4\pi\right)^{2/3}(k-12),
+
+Eq. (81): w =
+
+Grade A: faithful — Δ first appears at Eq. (75), "Δ^{-1} = c + 2√2 w = 1 + 2√2 q/R³", which lies inside the range Eq. (70)-(76).
+Grade B: wrong-relation — The text provides an equation for Delta^{-1} but does not introduce it as a definition with text or :=, making it equivalent-to.
+
+### Item 5 (paper W2085099209)
+{"subject": "Horava-Witten 11-dimensional action on S^1/Z_2", "relation": "defines", "object": "L = -(1/2kappa^2) int_{M^11} sqrt(g) R - sum_i (1/(8 pi (4 pi kappa^2)^{2/3})) int_{M^10_i} sqrt(g) tr F_i^2", "modality": "stated", "locator": "Eq. (12)-(14)"}
+
+e ​ f ​ f = − ∫ d 4 x g I V I ( 4 ​ e − 2 ​ ϕ I ( α ′ ) 4 R + e − ϕ I ( α ′ ) 3 tr F 2 + … ) L_{eff}=-\int d^{4}x\sqrt{g}_{I}V_{I}\left({4e^{-2\phi_{I}}\over(\alpha^{\prime})^{4}}R+{e^{-\phi_{I}}\over(\alpha^{\prime})^{3}}{\rm tr}F^{2}+\dots\right)
+
+Eq. (10): G N = e 2 ​ ϕ I ​ ( α ′ ) 4 64 ​ π ​ V I α G ​ U ​ T = e ϕ I ​ ( α ′ ) 3 16 ​ π ​ V I . \eqalign{G_{N}&={e^{2\phi_{I}}(\alpha^{\prime})^{4}\over 64\pi V_{I}}\cr\alpha_{GUT}&={e^{\phi_{I}}(\alpha^{\prime})^{3}\over 16\pi V_{I}}.\cr}
+
+Eq. (11): G N = e ϕ I ​ α G ​ U ​ T ​ α ′ 4 , G_{N}={e^{\phi_{I}}\alpha_{GUT}\alpha^{\prime}\over 4},
+
+Eq. (12): L = − 1 2 ​ κ 2 ∫ M 11 d 11 x g R − ∑ i 1 8 ​ π ​ ( 4 ​ π ​ κ 2 ) 2 / 3 ∫ M i 10 d 10 x g tr F i 2 . L=-{1\over 2\kappa^{2}}\int_{M^{11}}d^{11}x\sqrt{g}R-\sum_{i}{1\over 8\pi(4\pi\kappa^{2})^{2/3}}\int_{M^{10}_{i}}d^{10}x\sqrt{g}{\rm tr}F_{i}^{2}.
+
+Eq. (13): G N = κ 2 16 ​ π 2 ​ V ​ ρ α G ​ U ​ T = ( 4 ​ π ​ κ 2 ) 2 / 3 2 ​ V . \eqalign{G_{N}&={\kappa^{2}\over 16\pi^{2}V\rho}\cr\alpha_{GUT}&={(4\pi\kappa^{2})^{2/3}\over 2V}.\cr}
+
+Eq. (14): G N ≥ α G ​ U ​ T 2 M G ​ U ​ T 2 . G_{N}\geq{\alpha_{GUT}^{2}\over M_{GUT}^{2}}.
+
+Eq. (15): G N c ​ r ​ i ​ t = α G ​ U ​ T 2 16 ​ π 2 ​ | ∫ X ω ∧ tr ​ F ∧ F − 1 2 ​ tr ​ R ∧ R 8 ​ π 2 | , G_{N}^{crit}={\alpha_{GUT}^{2}\over 16\pi^{2}}\left|\int_{X}\omega\wedge{{\rm tr}F\wedge F-{1\over 2}{\rm tr}R\wedge R\over 8\pi^{2}}\right|,
+
+Eq. (16): δ ​ ψ I = D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ g I ​ J ​ Γ K ​ L ​ M ) ​ G J ​ K ​ L ​ M ​ η . \delta\psi_{I}=D_{I}\eta+{\sqrt{2}\over 288}(\Gamma_{IJKLM}-8g_{IJ}\Gamma_{KLM})G^{JKLM}\eta.
+
+Eq. (17): D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ 
+
+Grade A: faithful — Eq. (12) introduces the 11-dimensional action "L = −1/2κ² ∫_{M^{11}} d^{11}x √g R − ∑_i 1/8π(4πκ²)^{2/3} ∫_{M^{10}_i} d^{10}x √g tr F_i²".
+Grade B: not-in-paper — The provided text contains only equations and does not include the phrase 'Horava-Witten 11-dimensional action'.
+
+### Item 6 (paper W2085099209)
+{"subject": "supersymmetry condition", "relation": "defines", "object": "vanishing gravitino variation delta psi_I = D_I eta + (sqrt2/288)(Gamma_{IJKLM} - 8 g_{IJ} Gamma_{KLM}) G^{JKLM} eta", "modality": "stated", "locator": "Eq. (16)-(21)"}
+
+appa^{2})^{2/3}}\int_{M^{10}_{i}}d^{10}x\sqrt{g}{\rm tr}F_{i}^{2}.
+
+Eq. (13): G N = κ 2 16 ​ π 2 ​ V ​ ρ α G ​ U ​ T = ( 4 ​ π ​ κ 2 ) 2 / 3 2 ​ V . \eqalign{G_{N}&={\kappa^{2}\over 16\pi^{2}V\rho}\cr\alpha_{GUT}&={(4\pi\kappa^{2})^{2/3}\over 2V}.\cr}
+
+Eq. (14): G N ≥ α G ​ U ​ T 2 M G ​ U ​ T 2 . G_{N}\geq{\alpha_{GUT}^{2}\over M_{GUT}^{2}}.
+
+Eq. (15): G N c ​ r ​ i ​ t = α G ​ U ​ T 2 16 ​ π 2 ​ | ∫ X ω ∧ tr ​ F ∧ F − 1 2 ​ tr ​ R ∧ R 8 ​ π 2 | , G_{N}^{crit}={\alpha_{GUT}^{2}\over 16\pi^{2}}\left|\int_{X}\omega\wedge{{\rm tr}F\wedge F-{1\over 2}{\rm tr}R\wedge R\over 8\pi^{2}}\right|,
+
+Eq. (16): δ ​ ψ I = D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ g I ​ J ​ Γ K ​ L ​ M ) ​ G J ​ K ​ L ​ M ​ η . \delta\psi_{I}=D_{I}\eta+{\sqrt{2}\over 288}(\Gamma_{IJKLM}-8g_{IJ}\Gamma_{KLM})G^{JKLM}\eta.
+
+Eq. (17): D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ g I ​ J ​ Γ K ​ L ​ M ) ​ G J ​ K ​ L ​ M ​ η = 0 . D_{I}\eta+{\sqrt{2}\over 288}(\Gamma_{IJKLM}-8g_{IJ}\Gamma_{KLM})G^{JKLM}\eta=0.
+
+Eq. (18): ( d G ) 11 ​ I ​ J ​ K ​ L = − 3 ​ 2 ​ δ ​ ( x 11 ) 2 ​ π ( κ 4 ​ π ) 2 / 3 ( tr F [ I J F K L ] − 1 2 tr R [ I J R K L ] ) . (dG)_{11\,IJKL}=-{3\sqrt{2}\delta(x^{11})\over 2\pi}\left(\kappa\over 4\pi\right)^{2/3}\left({\rm tr}F_{[IJ}F_{KL]}-{1\over 2}{\rm tr}R_{[IJ}R_{KL]}\right).
+
+Eq. (19): D I ​ G I ​ J ​ K ​ L = 0 , D^{I}G_{IJKL}=0,
+
+Eq. (20): D I ​ G J ​ K ​ L ​ M ± permutations = sources , D_{I}G_{JKLM}\pm{\rm permutations}={\rm sources},
+
+Eq. (21): ∑ i tr ​ F i ∧ F i − tr ​ R ∧ R 8 ​ π 2 + ∑ α [ C α ] = 0 . {\sum_{i}{\rm tr}F_{i}\wedge F_{i}-{\rm tr}R\wedge R\over 8\pi^{2}}+\sum_{\alpha}[C_{\alpha}]=0.
+
+Eq. (22): β A = ω B ​ C ​ G A ​ B ​ C ​ 11 θ A ​ B = G A ​ B ​ C ​ D ​ ω C ​ D α = ω A ​ B ​ θ A ​ B = ω A ​ B ​ ω C ​ D ​ G A ​ B ​ C ​ D . \eqalign{\beta_{A}&=\omega^{BC}G_{ABC\,11}\cr\theta_{AB}&=G_{ABCD}\omega^{CD}\cr\alpha&=\omega^{AB}\theta_{AB}=\omega^{AB}\omega^{CD}G_{ABCD}.\cr}
+
+Eq. (23): D a ¯ ​ G a ​ b ¯ ​ c ¯ ​ 11 + D b ¯ ​ G a ​ c ¯ ​ a ¯ ​ 11 + D c ¯ ​ G a ​ a ¯ ​ b ¯ ​ 11 = 0 . D_{\bar{a}}G_{a\bar{b}\bar{c}\,11}+D_{\bar{b
+
+Grade A: wrong-relation — Eq. (16) gives the variation "δψ_I = D_I η + √2/288(Γ_{IJKLM} − 8g_{IJ}Γ_{KLM})G^{JKLM}η" and Eq. (17) sets it to zero; a vanishing condition is not the introduction of a term.
+Grade B: not-in-paper — The provided text contains only equations and does not include the phrase 'supersymmetry condition'.
+
+### Item 7 (paper W2085099209)
+{"subject": "unbroken supersymmetry condition", "relation": "defines", "object": "D_I eta + (sqrt(2)/288)(Gamma_{IJKLM} - 8 g_{IJ} Gamma_{KLM}) G^{JKLM} eta = 0", "modality": "stated", "locator": "Eq. (17)"}
+
+a_{GUT}&={(4\pi\kappa^{2})^{2/3}\over 2V}.\cr}
+
+Eq. (14): G N ≥ α G ​ U ​ T 2 M G ​ U ​ T 2 . G_{N}\geq{\alpha_{GUT}^{2}\over M_{GUT}^{2}}.
+
+Eq. (15): G N c ​ r ​ i ​ t = α G ​ U ​ T 2 16 ​ π 2 ​ | ∫ X ω ∧ tr ​ F ∧ F − 1 2 ​ tr ​ R ∧ R 8 ​ π 2 | , G_{N}^{crit}={\alpha_{GUT}^{2}\over 16\pi^{2}}\left|\int_{X}\omega\wedge{{\rm tr}F\wedge F-{1\over 2}{\rm tr}R\wedge R\over 8\pi^{2}}\right|,
+
+Eq. (16): δ ​ ψ I = D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ g I ​ J ​ Γ K ​ L ​ M ) ​ G J ​ K ​ L ​ M ​ η . \delta\psi_{I}=D_{I}\eta+{\sqrt{2}\over 288}(\Gamma_{IJKLM}-8g_{IJ}\Gamma_{KLM})G^{JKLM}\eta.
+
+Eq. (17): D I ​ η + 2 288 ​ ( Γ I ​ J ​ K ​ L ​ M − 8 ​ g I ​ J ​ Γ K ​ L ​ M ) ​ G J ​ K ​ L ​ M ​ η = 0 . D_{I}\eta+{\sqrt{2}\over 288}(\Gamma_{IJKLM}-8g_{IJ}\Gamma_{KLM})G^{JKLM}\eta=0.
+
+Eq. (18): ( d G ) 11 ​ I ​ J ​ K ​ L = − 3 ​ 2 ​ δ ​ ( x 11 ) 2 ​ π ( κ 4 ​ π ) 2 / 3 ( tr F [ I J F K L ] − 1 2 tr R [ I J R K L ] ) . (dG)_{11\,IJKL}=-{3\sqrt{2}\delta(x^{11})\over 2\pi}\left(\kappa\over 4\pi\right)^{2/3}\left({\rm tr}F_{[IJ}F_{KL]}-{1\over 2}{\rm tr}R_{[IJ}R_{KL]}\right).
+
+Eq. (19): D I ​ G I ​ J ​ K ​ L = 0 , D^{I}G_{IJKL}=0,
+
+Eq. (20): D I ​ G J ​ K ​ L ​ M ± permutations = sources , D_{I}G_{J
+
+Grade A: wrong-relation — Eq. (17) "D_I η + √2/288(Γ_{IJKLM} − 8g_{IJ}Γ_{KLM})G^{JKLM}η = 0" is a condition imposed on η, not the introduction of a new term.
+Grade B: not-in-paper — The provided text contains only equations and does not include the phrase 'unbroken supersymmetry condition'.
