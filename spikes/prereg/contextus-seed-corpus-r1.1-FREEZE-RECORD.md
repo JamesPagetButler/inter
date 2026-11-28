@@ -58,3 +58,11 @@ The Gemini unit correction (D3) was **found after the probe**. It is what makes 
 - **Fleiss' κ = 0.932**, 19/20 unanimous. Claim 6 splits 2/3 and is doubted in every run, the same pattern as gate 0b. **κ ≥ 0.8, so single runs stand under dispatch v2.**
 - Run 3 appended a line `GRADES-END-NOTE: none` after its P4 report. Grades are read only from before the exact `GRADES-END` line, so no grade is affected; recorded for L0.
 - Opus ledger 2,031,836 (probe 1,373,127; run 658,709). Next: 19 paper runs (15 untouched + 4 fresh), size gate per E5, batches with `--k`.
+
+## Addendum: verifier phase complete (2026-11-28)
+- **v2 paper runs:** 19, raw outputs at inter `b844b7a`, `7c4cafc`, `94c78b4`, `1999c3e` and `dbcfd15` (`s5_r1.1_run/verifier_v2/`). 18 were clean (2 calls, 59,166–100,950). **1 is budget-incomplete: W4235693166** (3 calls, 133,289, over the 110k stop; a return-protocol split). It is aborted, recorded, and never retried.
+- **Kept from batch 1:** W1820708574 (2 calls, 85,505).
+- **Verifier coverage of the 120 double-graded claims: 114/120.** The 6 claims of W4235693166 have no verifier grade and are reported as budget-incomplete.
+- **Doubt:** 26 of the 114 are doubted, across 14 papers (`s5_r1.1_run/verifier_doubts_r11.json`). These are the inputs to L1.
+- **Opus ledger final:** about 3,687,134 four-field (3,606,586 + 80,548), under the 3.75M line.
+- **Input-quality note** (from the P4 reports, no grade affected): W2085099209's grader input holds equations only, with no prose; W3134337821's holds the abstract only (7 claims); several inputs end mid-text. These are recorded for the 1.1 write-up.
