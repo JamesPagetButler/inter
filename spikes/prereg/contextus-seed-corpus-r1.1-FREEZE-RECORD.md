@@ -52,3 +52,9 @@ The Gemini unit correction (D3) was **found after the probe**. It is what makes 
   - Opus remaining 2,121,200; after the re-run about 1.69–1.72M is left for 19 paper runs (about 89–90k each), against measured runs of 80–98k;
   - an expected 1–3 of the 19 papers end **budget-incomplete**, through the return-protocol split (about 1 in 16 runs at about 141k, over the 110k stop) and the `--k × 110k` pre-dispatch refusal near the line. At least 1 is near-certain. Each will be named in the result.
 - **κ re-probe 2:** 5 fresh v2 runs on W7168273025, identical dispatch (sha `1e42209a…ab34` as sent); outputs to `s5_r1.1_probe4_kappa/`; `opus_ledger.py --k 5` checked first. Gates 7 and 8 stand at `4171a64` unchanged.
+
+## Addendum: κ re-probe 2, gate E3 passed (2026-11-28)
+- 5 v2 runs on W7168273025. Raw outputs at inter `cb539f8` (`s5_r1.1_probe4_kappa/`). **All 5 made 2 API calls** (80,357–80,789), so E3's call condition is met as frozen.
+- **Fleiss' κ = 0.932**, 19/20 unanimous. Claim 6 splits 2/3 and is doubted in every run, the same pattern as gate 0b. **κ ≥ 0.8, so single runs stand under dispatch v2.**
+- Run 3 appended a line `GRADES-END-NOTE: none` after its P4 report. Grades are read only from before the exact `GRADES-END` line, so no grade is affected; recorded for L0.
+- Opus ledger 2,031,836 (probe 1,373,127; run 658,709). Next: 19 paper runs (15 untouched + 4 fresh), size gate per E5, batches with `--k`.
