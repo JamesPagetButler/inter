@@ -1,0 +1,3 @@
+Alright, I've got the task laid out. I need to carefully examine each of these 20 claims about this math paper, verifying their accuracy against the provided text and following the given rubric for evaluation. I'll be meticulously checking each claim's subject, relation, and object, paying close attention to the direction of the "defines" relation and the correct usage of "proves". I'll be providing a "faithful" grade if the claim is supported by the text, or identifying the specific issue if there is any problem, such as `wrong-relation` or `wrong-direction`, while providing the rationale for my assessment for each claim. Let's get started.
+
+

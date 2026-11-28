@@ -1,0 +1,21 @@
+{"n": 1, "grade": "wrong-relation", "reason": "The subject is a mathematical object, not a result, so it cannot prove a statement; this should be 'has-property' instead."}
+{"n": 2, "grade": "faithful", "reason": "Corollary 5.2: ... (2). Let 𝔛,𝔜 ∈ FSch^qt. If there is a symmetric monoidal triangulated equivalence Ho(Nuc^CS(𝔛)) ≅ Ho(Nuc^CS(𝔜)), then 𝔛 ≅ 𝔜."}
+{"n": 3, "grade": "wrong-modality", "reason": "The definition is attributed to another work: \"Definition 2.5 ( [ 7 , Definitions 8.5] )\"."}
+{"n": 4, "grade": "wrong-relation", "reason": "The subject is a functor (an object), not a result, so it cannot be used with the 'proves' relation."}
+{"n": 5, "grade": "faithful", "reason": "Moreover, this construction defines a contravariant functor Spec : (tt-Cat^wcg)^op → LocSpaces."}
+{"n": 6, "grade": "wrong-relation", "reason": "The text \"Theorem 1.1 (Corollary 5.2 ) .\" is a cross-reference indicating they are the same textually, not a mathematical equivalence relation."}
+{"n": 7, "grade": "wrong-direction", "reason": "The rubric specifies the direction as 'definition → term', but here the term (Nuc(C)) is the subject and the defining content is the object."}
+{"n": 8, "grade": "faithful", "reason": "Proposition 4.7: Let F : T → T′ be a cg-preserving homomorphism of weakly compactly generated tt-categories. Then there is a natural morphism of ringed spaces Spec(T′) → Spec(T)"}
+{"n": 9, "grade": "faithful", "reason": "Theorem 1.2 . Let k = 𝐙 or a field. The following functors are fully faithful: ... ( fin . aff . FSch k ) op → CAlg k ​ ( Cat st dual ) : 𝔛 ↦ Nuc CS ​ ( 𝔛 ) ."}
+{"n": 10, "grade": "faithful", "reason": "Corollary 5.2: ... (2). Let 𝔛 , 𝔜 ∈ FSch qt . If there is a symmetric monoidal triangulated equivalence Ho ⁡ ( Nuc CS ​ ( 𝔛 ) ) ≅ Ho ⁡ ( Nuc CS ​ ( 𝔜 ) ) , then 𝔛 ≅ 𝔜 ."}
+{"n": 11, "grade": "faithful", "reason": "Theorem 1.2 . Let k = 𝐙 or a field. The following functors are fully faithful: ( fin . FSch k ) op → CAlg k ​ ( Cat st dual ) : 𝔛 ↦ Nuc Ef ​ ( 𝔛 )"}
+{"n": 12, "grade": "faithful", "reason": "Moreover, D tors ​ ( 𝔛 ) is a strongly compactly generated localizing ideal of Nuc CS ​ ( 𝔛 ) ."}
+{"n": 13, "grade": "faithful", "reason": "Proposition 2.8: For formal schemes, the assignment 𝔛 ↦ Nuc Ef ​ ( 𝔛 ) satisfies Zariski descent in Pr st L . Moreover, for every open subset U ⊂ 𝔛 , the restriction functor Nuc Ef ​ ( 𝔛 ) → Nuc Ef ​ ( U ) is a quotient functor and its kernel is a smashing ideal."}
+{"n": 14, "grade": "faithful", "reason": "Definition 4.4: The ringed space Spec ⁡ ( T ) = ( Spc ⁡ ( T ) , 𝒪 T ) is called the Balmer spectrum of a weakly compactly generated tt-category T ."}
+{"n": 15, "grade": "faithful", "reason": "If 𝔛 , 𝔜 ∈ FSch k sq , then Map CAlg k ​ ( Cat st dual ) ⁡ ( Nuc CS ​ ( 𝔛 ) , Nuc CS ​ ( 𝔜 ) ) ≅ Hom ⁡ ( 𝔜 , 𝔛 ) ."}
+{"n": 16, "grade": "faithful", "reason": "Lemma A.1: ... Then F is a quotient functor and its kernel is a smashing ideal."}
+{"n": 17, "grade": "faithful", "reason": "Theorem 6.5: ... Then the map of sets ϕ : { x ∈ 𝔛 ∣ tr . deg k ( κ ( x ) ) < 𝔠 } → π 0 ( ( Fld k ) Nuc Ef ( 𝔛 ) / ) : x ↦ ( Nuc Ef ( 𝔛 ) → Nuc Ef ( κ ( x ) ) ≅ D ( κ ( x ) ) ) is bijective."}
+{"n": 18, "grade": "faithful", "reason": "Theorem 1.2 . Let k = 𝐙 or a field. The following functors are fully faithful: ... ( fin . aff . FSch k ) op → CAlg k ​ ( Cat st dual ) : 𝔛 ↦ Nuc CS ​ ( 𝔛 ) ."}
+{"n": 19, "grade": "faithful", "reason": "Theorem 6.7: Let k be 𝐙 or a field, and let 𝔛, 𝔜 be Noetherian formal schemes over k. Assume that 𝔜 is nearly of < 𝔠 -type over k. Then Map CAlg k ( Cat st dual ) ( Nuc Ef ( 𝔛 ) , Nuc Ef ( 𝔜 ) ) ≅ Hom ( 𝔜 , 𝔛 ) ."}
+{"n": 20, "grade": "faithful", "reason": "Corollary A.4: ... Assume that f is ω 1 -compact. Then E rig → ( E / I ) rig is a quotient functor and its kernel is a smashing ideal."}
+GRADES-END

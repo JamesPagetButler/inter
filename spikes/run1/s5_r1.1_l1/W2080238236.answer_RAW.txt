@@ -1,0 +1,21 @@
+{"n": 1, "grade": "faithful", "reason": "The text asserts equality in Eq. (3.79), stating \"\\mu(\\lambda)=|c_{0}(\\lambda)|^{-2}\"."}
+{"n": 2, "grade": "not-in-paper", "reason": "The text in Eq. (3.43) includes a factor of 1/2 which is missing from the extracted mathematical statement."}
+{"n": 3, "grade": "faithful", "reason": "Eq. (3.29)-(3.30) assert the equivalence \"\\psi_{nl}(\\theta) = ... = (-1)^{n-l}\\phi_{nl}(\\pi-\\theta)\"."}
+{"n": 4, "grade": "wrong-relation", "reason": "The subject \"heat kernel on S^N\" is a mathematical object, not a result, so this should be has-property or equivalent-to."}
+{"n": 5, "grade": "wrong-relation", "reason": "The subject \"pair (phi_nl, psi_nl)\" is a mathematical object, not a result, so it cannot prove a statement."}
+{"n": 6, "grade": "wrong-relation", "reason": "The subject is a mathematical object (\"heat kernel\"), not a result, so it cannot prove a statement."}
+{"n": 7, "grade": "wrong-relation", "reason": "The subject \"heat kernel K(x,y,t) on U/K\" is an object, not a result, so it cannot prove."}
+{"n": 8, "grade": "not-in-paper", "reason": "The text does not mention \"Peter-Weyl-type\" anywhere."}
+{"n": 9, "grade": "wrong-relation", "reason": "The subject \"f_N(theta,t)\" is an object, not a result, so it cannot prove."}
+{"n": 10, "grade": "wrong-relation", "reason": "The subject \"eigenspinors\" is a set of objects, not a result, so it cannot prove a statement."}
+{"n": 11, "grade": "wrong-relation", "reason": "The subject \"eigenspinors\" is an object, not a result."}
+{"n": 12, "grade": "wrong-relation", "reason": "The term c_l(lambda) was already introduced with an asymptotic equivalence in Eq. (3.74)-(3.75), so Eq. (3.76) evaluates it rather than defines it, making this equivalent-to."}
+{"n": 13, "grade": "wrong-relation", "reason": "The subject \"heat kernel on S^N\" is a mathematical object, not a result."}
+{"n": 14, "grade": "wrong-relation", "reason": "The subject \"heat kernel K on S^N\" is a mathematical object, not a result."}
+{"n": 15, "grade": "wrong-relation", "reason": "The object \"zonal spherical function \\varphi_\\lambda\" is a mathematical object rather than a premise, statement, or label, failing the kind check for depends-on."}
+{"n": 16, "grade": "wrong-direction", "reason": "The subject and object are reversed: the eigenfunctions (construction) are obtained by using analytic continuation (the technique)."}
+{"n": 17, "grade": "wrong-relation", "reason": "The subject is a mathematical object (a quantity), not a result, so it cannot prove a statement."}
+{"n": 18, "grade": "wrong-relation", "reason": "The subject \"heat kernel on H^N\" is a mathematical object, not a result."}
+{"n": 19, "grade": "faithful", "reason": "The paper explicitly states that the spinor eigenfunctions on H^N are obtained by analytically continuing those on S^N using this substitution."}
+{"n": 20, "grade": "wrong-relation", "reason": "The subject \"partner function psi_nl(theta)\" is an object, not a result, so it cannot prove."}
+GRADES-END

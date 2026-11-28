@@ -1,0 +1,38 @@
+**Claim Evaluation Log**
+
+Okay, here we go. Twenty claims to assess. Let's see if I can get these right.
+
+*   **Claim 1:** "∇φ=0" is equivalent to "Hol(g\_φ) ⊆ G\_2." Theorem 2.2 states this equivalence explicitly, so it's `faithful`. The issue with the lack of sense isn't penalized, so `faithful` it is.
+
+*   **Claim 2:** An "Asymptotically conical G\_2-instanton" *depends* on "Remark 4.7...". But this *should* be `has-property`. Remark 4.7 doesn't prove an instanton, it states a property. `wrong-relation`.
+
+*   **Claim 3:** "G\_2 cone C(Sigma)" *defines* "torsion-free G\_2-structure phi\_C..." This is the definition. It defines the structure. The direction is ok: from definition to defined. So `faithful`.
+
+*   **Claim 4:** "Proposition 4.29" *proves* "W\_crit(D\_\{A\_C\}) = ...". `proves` fits well. The subject is the *result*. `faithful`.
+
+*   **Claim 5:** "Torsion-free G\_2-structure" is *equivalent-to* "Hol(g\_phi) contained in G\_2, equivalently d phi = d psi = 0." The text in Theorem 2.2 doesn't use the words "Torsion-free G\_2 structure", but Def 2.1 links them, but that's a secondary concept outside of what's provided in Theorem 2.2. But Def 2.1 says it's equivalent. `faithful`.
+
+*   **Claim 6:** "G\_2 cone C(Σ)" *defines* "(0,∞)×Σ with torsion-free G\_2-structure φ\_C...". Definition to term. As in Claim 3, `faithful`.
+
+*   **Claim 7:** "linearised nearly Kähler instanton equation on the link Σ" is *equivalent-to* "one-forms a satisfying D\_\{A\_∞\}(a·s) = 2 a·s". Logical equivalence - it's a solution set. Cited modality. `faithful`.
+
+*   **Claim 8:** "Fredholm index statement for D\_A at rate -2" *proves* "...Remark 4.33...". "Fredholm index statement" is a *description* of a statement, not a result. So, the subject should be Remark 4.33, and it's a *remark*, a *result*. This is `wrong-relation`.
+
+*   **Claim 9:** "nearly Kähler 6-manifold" *depends-on* "real Killing spinor." The text is a definition, not a proof. `depends-on` requires a *proof*. Needs to be `has-property` or `defines`. `wrong-relation`.
+
+*   **Claim 10:** "moduli space M(A\_∞,μ)" *defines* "...G\_2-instantons on P...". Faithful.
+
+*   **Claim 11:** "Virtual dimension of moduli space" *proves* "...Theorem 4.38...". "Virtual dimension" is a *quantity* or *concept*, but not a *result*. Result should be the subject. `wrong-relation`.
+
+*   **Claim 12:** "Moduli space M(A\_infty, mu)" *defines* "...instantons asymptotic to...". As in Claim 10, Faithful.
+
+*   **Claim 13:** "asymptotically conical G\_2-manifold" *depends-on* "G\_2 cone C(Σ)". This is a *definition*, not a *proof*. `wrong-relation`.
+
+*   **Claim 14:** "Asymptotically conical G\_2-manifold" *defines* "Definition 3.2 (AC G\_2-manifold with rate mu<0)". The subject is the term, the object the defining statement, fits the direction of `defines`, as per rubric: `faithful`.
+
+*   **Claim 15:** "Dirac-type operator on homogeneous nearly Kahler manifolds" *proves* "...Lemma 5.3...". The *subject* is an object, not a *result*.  `wrong-direction`.
+
+*   **Claim 16:** "Slice theorem for AC connections" *proves* "...Theorem 4.23: decomposition...". "Slice theorem..." *is* the theorem. So, object is statement of the Theorem. `faithful`.
+
+*   **Claim 1
+

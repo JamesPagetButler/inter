@@ -1,0 +1,23 @@
+```json
+{"n": 1, "grade": "wrong-relation", "reason": "The full Ricci tensor expression is a consequence derived in Remark 11, not a premise used by it, so the admissibility test for depends-on fails."}
+{"n": 2, "grade": "faithful", "reason": "Their argument is rather involved, but Corollary 2 yields a simple proof: Suppose that \u03c3 is a closed G2-structure whose underlying metric g_\u03c3 is Einstein."}
+{"n": 3, "grade": "faithful", "reason": "Proposition 2 implies the 1982 result of Fern\u00e1ndez and Gray [6] that a vector cross product... is g-parallel if and only if the corresponding 3-form is closed and coclosed (with respect to g)."}
+{"n": 4, "grade": "faithful", "reason": "A closed G2-structure \u03c3 \u2208 \u03a9^3_+(M) has an Einstein underlying metric if and only if it satisfies d*\u03c3 = \u03c4_2 \u2227 \u03c3 where d\u03c4_2 = \u215d|\u03c4_2|^2 \u03c3 + \u00bd *(\u03c4_2 \u2227 \u03c4_2)."}
+{"n": 5, "grade": "faithful", "reason": "Consequently, the tangent bundle of M splits as an orthogonal direct sum of two integrable subbundles... T M = P \u2295 Q... The P-leaves are calibrated by... orient the P-leaves as associative submanifolds and the Q-leaves as coassociative submanifolds."}
+{"n": 6, "grade": "wrong-relation", "reason": "The subject is a result establishing a mathematical statement, which is the definition of proves, not equivalent-to."}
+{"n": 7, "grade": "not-in-paper", "reason": "The Abstract mentions a formula in terms of torsion, but does not explicitly name the torsion forms \u03c4_0, \u03c4_1, \u03c4_2, \u03c4_3."}
+{"n": 8, "grade": "faithful", "reason": "A 3-form \u03c3 on M that takes values in \u039b^3_+(T^*M) will be said to be a definite 3-form on M. The set of definite 3-forms on M will be denoted \u03a9^3_+(M)."}
+{"n": 9, "grade": "faithful", "reason": "V^{\\prime}_{2}(\\operatorname{\\mathfrak{g}}_{2})\\simeq\\mathsf{V}_{2,0}\\oplus\\mathsf{V}_{1,1}\\oplus\\mathsf{V}_{0,2}."}
+{"n": 10, "grade": "faithful", "reason": "A G2-structure \u03c3\u2208\u03a9^3_+(M) is flat to first order if and only if its torsion forms all vanish, i.e., if and only if d\u03c3=d*_\u03c3\u03c3=0."}
+{"n": 11, "grade": "faithful", "reason": "For any closed G2-structure \u03c3 \u2208 \u03a9^3_+(M), the scalar curvature of the underlying metric is non-positive..."}
+{"n": 12, "grade": "faithful", "reason": "For any G2-structure \u03c3\u2208\u03a9^3_+(M), there exist unique differential forms \u03c4_0\u2208\u03a9^0(M), \u03c4_1\u2208\u03a9^1(M), \u03c4_2\u2208\u03a9^2_{14}(M,\u03c3), and \u03c4_3\u2208\u03a9^3_{27}(M,\u03c3) so that the following equations hold..."}
+{"n": 13, "grade": "faithful", "reason": "If C < 1, then \u03c3 is also coclosed."}
+{"n": 14, "grade": "faithful", "reason": "Conversely, by an observation due to Gray [9], these two necessary conditions are also sufficient"}
+{"n": 15, "grade": "faithful", "reason": "Consequently, the tangent bundle of M splits as an orthogonal direct sum of two integrable subbundles (4.56) TM = P \u2295 Q with P ... of rank 3 and Q ... of rank 4."}
+{"n": 16, "grade": "faithful", "reason": "It then follows from (4.54) that |\u03c4|^2 must be a constant. Of course, if |\u03c4|^2=0, then \u03c4=0 and \u03c3 is coclosed and hence g_\u03c3-parallel."}
+{"n": 17, "grade": "not-in-paper", "reason": "The Abstract does not mention \"Corollary 1\", so the dependency cannot be asserted for it at this locator."}
+{"n": 18, "grade": "faithful", "reason": "Combining this with (4.50) yields (4.54) \\Delta_{\\sigma}(|\\tau|^{2}\\bigr)=0."}
+{"n": 19, "grade": "faithful", "reason": "Consequently, any solution of (4.49) must satisfy ... (4.53) \\mathrm{d}\\bigl(|\\tau|^{2}\\bigr)={\\textstyle\\frac{2}{9}}\\mskip 1.0mu\\mathord{*\\kern-0.5pt_{\\sigma}}\\mskip 1.0mu(\\tau^{3})."}
+{"n": 20, "grade": "faithful", "reason": "Their argument is rather involved, but Corollary 2 yields a simple proof"}
+GRADES-END
+```

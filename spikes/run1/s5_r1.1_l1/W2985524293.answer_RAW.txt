@@ -1,0 +1,21 @@
+{"n": 1, "grade": "faithful", "reason": "Theorem 2.2 states that '∇φ=0' and 'Hol(g_φ) ⊆ G_2' are equivalent."}
+{"n": 2, "grade": "wrong-relation", "reason": "The subject is an object, not a result, so 'depends-on' does not apply; Remark 4.7 states a property of the instanton."}
+{"n": 3, "grade": "faithful", "reason": "Definition 3.1 introduces the term 'G_2 cone' along with its torsion-free G_2-structure."}
+{"n": 4, "grade": "faithful", "reason": "Proposition 4.29 explicitly establishes the set of critical weights and its properties."}
+{"n": 5, "grade": "faithful", "reason": "Theorem 2.2 establishes the equivalence between '∇φ=0' (which Definition 2.1 calls torsion free) and 'Hol(g_φ) ⊆ G_2'."}
+{"n": 6, "grade": "faithful", "reason": "Definition 3.1 introduces the G_2 cone and defines its torsion-free structure and link."}
+{"n": 7, "grade": "faithful", "reason": "Remark 4.30 cites [9] to state that the linearised nearly Kähler instanton equation is solved by one forms satisfying D_{A_∞}(a·s) = 2 a·s."}
+{"n": 8, "grade": "wrong-relation", "reason": "The subject 'Fredholm index statement for D_A at rate -2' is a description of a statement rather than a result, failing the admissibility test for 'proves'."}
+{"n": 9, "grade": "wrong-relation", "reason": "Definition 2.7 introduces a term rather than being a proof that depends on premises, so 'depends-on' is incorrect."}
+{"n": 10, "grade": "faithful", "reason": "Definition 4.6 introduces the term 'moduli space' and its formula."}
+{"n": 11, "grade": "wrong-relation", "reason": "The subject 'Virtual dimension of moduli space' is a mathematical quantity, not a result, failing the admissibility test for 'proves'."}
+{"n": 12, "grade": "faithful", "reason": "Definition 4.6 defines the moduli space M(A_∞, μ) as stated."}
+{"n": 13, "grade": "wrong-relation", "reason": "Definition 3.2 is a definition, not a proof, so it cannot have 'depends-on' premises."}
+{"n": 14, "grade": "wrong-direction", "reason": "The direction for 'defines' is definition -> term, but here the term is the subject and the defining statement is the object."}
+{"n": 15, "grade": "wrong-direction", "reason": "The subject is an object and the object is a result; for 'proves', the result must be the subject establishing the statement."}
+{"n": 16, "grade": "faithful", "reason": "Theorem 4.23 (Slice Theorem) proves the stated decomposition."}
+{"n": 17, "grade": "faithful", "reason": "Theorem 3.9 (Weighted Sobolev Embedding Theorem) proves the stated continuous embedding."}
+{"n": 18, "grade": "faithful", "reason": "Theorem 4.38 proves that 'the virtual dimension of the moduli space is dim I(A,μ) - dim O(A,μ)'."}
+{"n": 19, "grade": "faithful", "reason": "Lemma 5.3 proves that the operator preserves the splitting and gives its explicit action."}
+{"n": 20, "grade": "wrong-relation", "reason": "'mu not in W_crit(P_C)' is a hypothesis of Theorem 4.10, not a premise invoked as a step in a proof, so 'depends-on' does not apply."}
+GRADES-END

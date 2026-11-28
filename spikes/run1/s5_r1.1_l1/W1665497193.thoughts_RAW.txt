@@ -1,0 +1,32 @@
+**Grading Mathematical Claims: A Deep Dive**
+
+Okay, here's how I'm approaching these grading tasks. I'm carefully reading each claim, comparing it to the text, and assessing the relationship between the subject and the object according to the rubric's definitions of relations. My goal is to determine if the relationship claimed by the extractor is accurately reflected in the paper. Here's a rundown of my thought process for each one:
+
+1.  **Claim 1:** This one's tricky. The extractor says "Remark 11" *depends-on* the "full Ricci tensor...". But the text says Remark 11 *implies* a statement about the Ricci tensor. The Ricci tensor isn't a *premise* used *by* Remark 11, it's a *conclusion*. The relation "depends-on" implies the object is the premise for the subject's argument. Thus, this fails the admissibility test and I'm going with `wrong-relation`.
+
+2.  **Claim 2:** Here, "Remark 12" *proves* the "Cleyton–Ivanov theorem". The text states "Their argument is rather involved, but Corollary 2 yields a simple proof: Suppose..." So, the paper itself *asserts* Remark 12 contains a proof of the theorem. This is `faithful`.
+
+3.  **Claim 3:** Similar to the previous one. "Proposition 2" *proves* the "Fernández–Gray theorem". The text says "Proposition 2 implies...". It's the same idea, and so I will grade it as `faithful`.
+
+4.  **Claim 4:** This one's straightforward. "Corollary 2" *proves* a statement about Einstein metrics and G2-structures. The text explicitly states what must be satisfied for an Einstein underlying metric. This is `faithful`.
+
+5.  **Claim 5:** "Remark 13" *proves* a statement about the orthogonal splitting of the tangent bundle. The text in Remark 13 is clear: "Consequently, the tangent bundle of M splits...".  `faithful`.
+
+6.  **Claim 6:** The extractor claims "Proposition 2" is *equivalent-to* a statement. However, the text says "A G2-structure sigma is flat to first order if and only if...". The text does *not* state that these are *equivalent*, it states that the propositions holds. This result implies the statement of the object, so I will grade it as `wrong-relation`. This is closer to `proves` than `equivalent-to`.
+
+7.  **Claim 7:** This is about a formula depending on torsion forms. The Abstract says a formula is derived *in terms of* the torsion forms. The specific torsion forms (tau_0, etc.) are *defined* later in the paper, and this isn't in the Abstract. While it might be a valid relationship, I'm going with `not-in-paper`, as the Abstract does *not* assert the dependency of Corollary 1. Alternatively, `wrong-relation` works as a formula isn't a premise.
+
+8.  **Claim 8:** "Definition 2" *defines* a "definite 3-form". The text directly defines this. This is a clear definition, so it gets a `faithful`.
+
+9.  **Claim 9:** The claim is that a combination of values is `equivalent-to` another combination of values. This uses the term isomorphism, or equivalency, in an equation.  The text clearly shows a relationship through an equation, which is `faithful`.
+
+10. **Claim 10:** This is another "Proposition 2" and it proves that "a G2-structure is flat to first order". The text says "A G2-structure sigma ... is flat to first order if and only if...". This is `faithful`.
+
+11. **Claim 11:** The claim is that "Corollary 1" *proves* that scalar curvature is non-positive. The text says exactly that. `faithful`.
+
+12. **Claim 12:** "Proposition 1" *proves* the existence of torsion forms. The text shows the equations for which these forms apply. This is `faithful`. I had to think carefully since there are two equations numbered in the text, so the locator needed to be correct.
+
+13. **Claim 13:** "Corollary 3" *proves* a coclosed statement under certain conditions. The text confirms exactly this in the provided text. This is `faithful`.
+
+14. **Claim 14:**  This asserts a "Gray [9] result" that *proves* a manifold admits a G2-structure. The text says "Conversely
+

@@ -1,0 +1,36 @@
+**Claim-by-Claim Assessment of Physics Paper Claims**
+
+Okay, here's my breakdown of those 20 claims, playing the role of the diligent physicist. I'm going through each one, meticulously checking the definitions, the equations, and the relationships. I am treating the "relation" as though it's the arrow in a diagram: "subject" -> "relation" -> "object". My goal is to determine the accuracy of the claim as stated within the context of the provided text.
+
+Here's my thinking, claim by claim:
+
+*   **Claim 1:** Straightforward. The equation directly states the equivalence. `faithful`.
+
+*   **Claim 2:** This is tricky. The paper does show an equation, but it includes a factor of 1/2. The claim omits it. The claim is that `|c_N(nl)|^{-2}` is equivalent-to the *integral*. The paper's equation shows `|c_N(nl)|^{-2}` as *1/2 the integral*. Because the claim *omits* the 1/2, the claim is `not-in-paper`. The 1/2 is critical, so the omission is significant.
+
+*   **Claim 3:** Easy one. The equality is explicitly stated across equations 3.29 and 3.30. The text contains the relevant equations. It's a `faithful` match.
+
+*   **Claim 4:** This one's about the rubric. The subject is "heat kernel on S^N", which is a *thing*, an object. The relation is "proves", and the object is a statement or formula. According to the rubric, it should be `has-property`. So, I'm marking it `wrong-relation`.
+
+*   **Claim 5:** Same logic as above. The subject is a "pair (phi\_nl, psi\_nl)", which is an object. They don't *prove* a "coupled first-order recursion". Rather, this "pair" is *associated with* that recursion. So, the relationship should be `has-property`. Therefore, I mark it `wrong-relation`.
+
+*   **Claim 6:** Again, the subject is "heat kernel... U/K", an object. It's not *proving* the formula, it *possesses* or *is expressed* using that formula. `wrong-relation`.
+
+*   **Claim 7:** Identical to Claim 6. The "heat kernel" is an object, not a result. `wrong-relation`.
+
+*   **Claim 8:** This is a subtle one. The claim asserts that the "expansion" *uses* a "sum over irreducible representations". But does the provided text say "uses-technique"? No, it just gives the formula. The expression is given. Also, I don't see "Peter-Weyl" in the provided text. Therefore it's `not-in-paper`.
+
+*   **Claim 9:** The subject is f\_N(theta, t), an object/function. It's not *proving* the stated equation, it's *defined by* that equation, or *is equivalent* to that expression. Again, `wrong-relation`.
+
+*   **Claim 10:** The subject is an eigenspinor, an object, but `proves` is for results. So, it's a `wrong-relation`.
+
+*   **Claim 11:** The subject is "eigenspinors", which is an object. The subject does *not prove* orthonormality. The orthonormality is a property. Therefore, `wrong-relation`.
+
+*   **Claim 12:** The subject, `c_l(lambda)`, is a *definition* that's *being evaluated*. It doesn't *define* the equation, the equation *evaluates* the definition. The subject is introduced in previous equations, and 3.76 provides a value for it. Hence, I'll flag it as `wrong-relation` because it is actually equivalent-to.
+
+*   **Claim 13:** The "heat kernel" is an object. Again, it's *described by* an equation, not *proving* it. Thus, `wrong-relation`.
+
+*   **Claim 14:** The "heat kernel" is an object. `wrong-relation`.
+
+*   **Claim 15:** This is tricky. The claim says the heat kernel *depends-on* the zonal spherical function. Yes, Eq. 5.16 expresses K in terms of phi. However, the "heat kernel on ... U/K" is an object, not a result or construction. The "zonal spherical function" is *not* a premise or external label
+

@@ -1,0 +1,42 @@
+**Grading Claims: A Thought Process**
+
+Alright, let's dive into these claims from the math paper. My job is to meticulously check each one against the provided text, using the rubric definitions. It's all about precision here, making sure each piece aligns perfectly.
+
+For Claim 1, Theorem 4.7.8 proves the commutativity of that diagram. The text explicitly states this in Theorem 4.7.8. So that's `faithful`.
+
+Claim 2 says the internal Yoneda lemma "depends-on" the internal Grothendieck construction. The related work says that "By making use of the Grothendieck construction, we derive our second main result, an internal version of Yoneda’s lemma." and "However, our approach is different in that it is derived from the internal Grothendieck construction". So the statement of "depends-on" is true, and the locators in main results and related work seem valid. I will give `faithful` even though there are two locators.
+
+Claim 3 claims that a monomorphism is equivalent to a map whose diagonal is an equivalence. The text says "a map in 𝒞 is a monomorphism if and only if its diagonal is an equivalence" (in Example 2.5.9). So, this is a `faithful` equivalence.
+
+Claim 4 states Cat(B) is equivalent to Shv_{Cat_∞}(B). The text says "one obtains an equivalence Cat(ℬ) ≃ Shv_{Cat_∞}(ℬ)". That makes it `faithful`.
+
+Claim 5 says that Theorem 4.5.1 proves the canonical equivalence [C,Ω] ≃ LFib_C. Theorem 4.5.1 says so. `faithful`.
+
+Claim 6 states that LFib_C defines large B-category whose objects are left fibrations over C, and section 1 states it. `faithful`.
+
+Claim 7 has a composite functor that is equivalent to the identity functor. Proposition 3.1.2 explicitly states this equivalence. `faithful`.
+
+Claim 8, S-category equivalent to complete Segal space? Proposition 3.2.7 says an S-category is precisely a complete Segal space. `faithful`.
+
+Claim 9: a saturated class of maps defines a class that satisfies the conditions in Definition 2.5.5. Definition 2.5.5 does exactly that. `faithful`.
+
+Claim 10 is interesting. It's about how Remark 3.2.3 uses left properness of the Quillen model structure on simplicial sets. The text says it "presents homotopy pushouts". The text says "is left proper, ordinary pushouts ... present homotopy pushouts...". "uses-technique" is the relation. However, left properness acts more like a premise. "uses-technique" needs a method. I have to change it to `wrong-relation`.
+
+Claim 11, Proposition 2.5.2 proves that L and R are stable under retracts. Proposition 2.5.2(4) explicitly confirms this. `faithful`.
+
+Claim 12, Proposition 3.2.9 proves that Cat(B) is an accessible localization of B_Δ, and that's presentable. The proposition states this. `faithful`.
+
+Claim 13 concerns B-categories. Proposition 3.2.7 defines a B-category. It is an equivalence of the stated property. So, `faithful`.
+
+Claim 14, strong epimorphism defines a map internally left orthogonal to every monomorphism. This is precisely what's stated in Example 2.5.9. `faithful`.
+
+Claim 15, the ∞-category of complete Segal spaces is equivalent to Cat_∞. The example cites that the ∞-category of complete Segal spaces is equivalent to Cat_∞. It's a "theorem". `faithful`.
+
+Claim 16, [Lur09a, Proposition 5.5.5.7] proves the existence of a factorization system. This is correct as stated in Proposition 2.5.4. `faithful`.
+
+Claim 17, strong epimorphism is equivalent to a cover (effective epimorphism) in an ∞-topos. Stated in Example 2.5.9 and true. `faithful`.
+
+Claim 18: B-category generalises complete Segal space. The text doesn't use the word "generalise". However, B-category is defined generally. Complete Segal space = S-category which fixes B = S. So that counts as "generalises" or at least a faithful relation. And Section 1 says that these parametrized categories are a "special case". `faithful`.
+
+Claim 19, parametrized ∞-categories specialises categories in an arbitrary ∞-
+

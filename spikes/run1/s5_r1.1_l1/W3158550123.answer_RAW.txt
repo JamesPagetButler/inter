@@ -1,0 +1,21 @@
+{"n": 1, "grade": "faithful", "reason": "The text explicitly defines the symbol using \":=\", matching the `defines` relation."}
+{"n": 2, "grade": "wrong-relation", "reason": "The object \"explicit formula for...\" is a noun phrase, not a mathematical statement, so `proves` is invalid."}
+{"n": 3, "grade": "wrong-relation", "reason": "The text merely states that finite geometries were classified by Paschke-Sitarz, which is a citation of a result, not the use of a technique to obtain the subject."}
+{"n": 4, "grade": "wrong-relation", "reason": "The Dirac operator is a quantity already named, so giving a formula for it in a specific signature is `equivalent-to`, not `defines`."}
+{"n": 5, "grade": "faithful", "reason": "The text explicitly states that Proposition 4.6 gives the given formula for the square of the fluctuated Dirac operator."}
+{"n": 6, "grade": "not-in-paper", "reason": "There is no text in or around Corollary 5.2 that invokes Proposition 5.1 as a step in a proof."}
+{"n": 7, "grade": "wrong-relation", "reason": "The text says \"is called Yang-Mills matrix spectral triple\", which makes this an explicit definition (`defines`), not a specialization."}
+{"n": 8, "grade": "faithful", "reason": "Definition 4.1 explicitly introduces the term \"gauge matrix spectral triples\" as the spectral triple product of a fuzzy geometry with a finite geometry."}
+{"n": 9, "grade": "wrong-relation", "reason": "The text introduces the term via \"we say that ... is a Yang-Mills-Higgs matrix spectral triple\", which is `defines`, not `specialises`."}
+{"n": 10, "grade": "wrong-relation", "reason": "The text cites [Pér19] for having computed the Spectral Action, which is context or a specific cited result, not a method or framework used to obtain a result here (`uses-technique`)."}
+{"n": 11, "grade": "faithful", "reason": "The abstract explicitly asserts that one can \"state Yang-Mills-Higgs theory ... as an explicit random multimatrix model\"."}
+{"n": 12, "grade": "not-in-paper", "reason": "The text says the new framework is \"in contrast to\" almost-commutative manifolds, not that it generalises them."}
+{"n": 13, "grade": "faithful", "reason": "The text introduces the term by stating \"If moreover D_F=0 above holds, then G_f x F is called Yang-Mills matrix spectral triple.\""}
+{"n": 14, "grade": "faithful", "reason": "Proposition 4.6 explicitly asserts the given equation for D_gauge^2 at X=0."}
+{"n": 15, "grade": "wrong-relation", "reason": "The object \"formula for the square D_f^2...\" is a noun phrase, not a full mathematical statement, violating the kinds for `proves`."}
+{"n": 16, "grade": "faithful", "reason": "Proposition 5.3 explicitly states how the field strength transforms under the gauge group."}
+{"n": 17, "grade": "faithful", "reason": "Definition 4.1 introduces the term via \"we say that ... is a Yang-Mills-Higgs matrix spectral triple\" for these specific matrix algebras."}
+{"n": 18, "grade": "faithful", "reason": "Lemma 4.13 explicitly asserts that \"The following sequence of groups is exact: ...\""}
+{"n": 19, "grade": "wrong-relation", "reason": "The Dirac operator is already defined generally; giving its specific form for type (0,4) is an evaluation or equivalence, not `defines`."}
+{"n": 20, "grade": "faithful", "reason": "Lemma 4.4 explicitly establishes the stated formula for the innerly fluctuated Dirac operator restricted to K=0."}
+GRADES-END

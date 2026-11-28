@@ -1,0 +1,23 @@
+```json
+{"n": 1, "grade": "faithful", "reason": "The text states \"There is a commutative diagram ... of (large) ℬ-categories.\""}
+{"n": 2, "grade": "faithful", "reason": "The text in Section 1 (Main results/Related work) says \"our approach is different in that it is derived from the internal Grothendieck construction\"."}
+{"n": 3, "grade": "faithful", "reason": "The text states \"a map in 𝒞 is a monomorphism if and only if its diagonal is an equivalence.\""}
+{"n": 4, "grade": "faithful", "reason": "The text states \"one obtains an equivalence Cat(ℬ) ≃ Shv_{Cat_∞}(ℬ) between the ∞-category of ℬ-categories and the ∞-category of Cat_∞-valued sheaves on ℬ.\""}
+{"n": 5, "grade": "faithful", "reason": "Theorem 4.5.1 states \"There is a canonical equivalence [𝖢,Ω] ≃ 𝖫𝖥𝗂𝖻_𝖢 that is natural in 𝖢.\""}
+{"n": 6, "grade": "faithful", "reason": "The text introduces the term by saying \"we define a large ℬ-category 𝖫𝖥𝗂𝖻_𝖢 whose objects are given by left fibrations over 𝖢.\""}
+{"n": 7, "grade": "faithful", "reason": "Proposition 3.1.2 states \"The composite functor ... is equivalent to the identity functor on ℬ_Δ.\""}
+{"n": 8, "grade": "faithful", "reason": "Example 3.2.15 states \"an 𝒮-category is precisely a complete Segal space\"."}
+{"n": 9, "grade": "faithful", "reason": "Definition 2.5.5 introduces the term \"saturated\" for a class of maps satisfying the listed conditions."}
+{"n": 10, "grade": "wrong-relation", "reason": "The left properness of the Quillen model structure is invoked as a property/premise that justifies a step, making it a dependency (`depends-on`), not a named framework or method."}
+{"n": 11, "grade": "faithful", "reason": "Proposition 2.5.2(4) states \"both ℛ and ℒ are stable under taking retracts.\""}
+{"n": 12, "grade": "faithful", "reason": "Proposition 3.2.9 states \"The inclusion ... exhibits Cat(ℬ) as an accessible localisation of ℬ_Δ. In particular, the ∞-category Cat(ℬ) is presentable.\""}
+{"n": 13, "grade": "faithful", "reason": "Proposition 3.2.7 states \"The following conditions are equivalent: (1) C is a ℬ-category; (2) for all n ≥ 2 the maps ... as well as the map ... are equivalences.\""}
+{"n": 14, "grade": "faithful", "reason": "Example 2.5.9 introduces the term by stating \"we say that a map is a strong epimorphism if it is internally left orthogonal to every monomorphism.\""}
+{"n": 15, "grade": "faithful", "reason": "Example 3.2.15 cites JT07 to state \"the ∞-category of complete Segal spaces is a model for the ∞-category of ∞-categories Cat_∞\"."}
+{"n": 16, "grade": "faithful", "reason": "Proposition 2.5.4 attributes the theorem to [Lur09a, Proposition 5.5.5.7] establishing the factorisation system with the given properties."}
+{"n": 17, "grade": "faithful", "reason": "Example 2.5.9 states \"strong epimorphisms are precisely covers, i.e. effective epimorphisms in the terminology of [Lur09a].\""}
+{"n": 18, "grade": "faithful", "reason": "Example 3.2.15 obtains the object by fixing the parameter ℬ to 𝒮, stating \"an 𝒮-category is precisely a complete Segal space\"."}
+{"n": 19, "grade": "faithful", "reason": "The text states \"Such parametrised ∞-categories are a special case of the more general notion of categories in an arbitrary ∞-topos\"."}
+{"n": 20, "grade": "wrong-modality", "reason": "The text asserts the equivalence itself as an observation (\"they precisely correspond to...\"), rather than attributing this correspondence to the cited source [BDG+16]."}
+GRADES-END
+```

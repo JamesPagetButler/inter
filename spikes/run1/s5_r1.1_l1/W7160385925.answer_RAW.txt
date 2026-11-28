@@ -1,0 +1,23 @@
+```json
+{"n": 1, "grade": "wrong-relation", "reason": "The subject \"Z[S] for a profinite set S\" is a mathematical object rather than a result, so `has-property` should be used instead of `proves`."}
+{"n": 2, "grade": "wrong-relation", "reason": "The subject is a short exact sequence, which is a mathematical object rather than a result, so it cannot be the subject of a `proves` relation."}
+{"n": 3, "grade": "faithful", "reason": "The text states \"ℤ[ℕ∪{∞}]^□/([∞]=0) = ... = ℤ[[T]] is the power series algebra\", establishing the equivalence."}
+{"n": 4, "grade": "wrong-relation", "reason": "The subject is a short exact sequence, which is an object rather than a result, so it cannot prove a statement."}
+{"n": 5, "grade": "wrong-direction", "reason": "The subject is the defined term and the object is its defining content, which is the reverse of the correct direction for `defines`."}
+{"n": 6, "grade": "faithful", "reason": "Remark 0.2.2 invokes the lemma by stating \"Moreover, by Lemma 0.1.3, the addition ... is continuous\"."}
+{"n": 7, "grade": "faithful", "reason": "The text explicitly states \"Proposition 0.2.8. The class of profinite F_p-vector spaces forms an abelian subcategory... stable under all limits, cokernels, and extensions.\""}
+{"n": 8, "grade": "wrong-relation", "reason": "The subject is a category (a mathematical object), not a result, so it cannot prove a statement; `has-property` must be used instead."}
+{"n": 9, "grade": "wrong-direction", "reason": "The subject is the term being introduced and the object is its definition, but the `defines` relation points from the defining statement to the term."}
+{"n": 10, "grade": "wrong-direction", "reason": "The term \"condensed set\" is the subject and its meaning is the object, which is the reverse of the correct direction for `defines`."}
+{"n": 11, "grade": "wrong-direction", "reason": "The defined term is the subject and the defining content is the object, which is the reverse of the correct direction for `defines`."}
+{"n": 12, "grade": "wrong-relation", "reason": "The subject is a mathematical object (condensed abelian groups), not a result, so its properties must be asserted using `has-property` rather than `proves`."}
+{"n": 13, "grade": "wrong-relation", "reason": "The subject is an object, so `has-property` must be used instead of `proves` to state its properties."}
+{"n": 14, "grade": "wrong-direction", "reason": "The subject is the term being defined (Q) and the object is the definition, but `defines` points from the defining content to the term."}
+{"n": 15, "grade": "faithful", "reason": "The text states \"Theorem 0.2.9. A condensed F_p-module M is solid if and only if it is a filtered colimit of profinite F_p-vector spaces.\""}
+{"n": 16, "grade": "wrong-relation", "reason": "The subject is a functor (an object), not a result, so its properties should be stated using `has-property` rather than `proves`."}
+{"n": 17, "grade": "faithful", "reason": "The text states \"Lemma 0.1.3. ... the natural map ... is a homeomorphism\", establishing the stated object."}
+{"n": 18, "grade": "wrong-relation", "reason": "The exact sequence is a mathematical object, but the head of a `depends-on` relation must be a result, statement, or construction."}
+{"n": 19, "grade": "wrong-relation", "reason": "The object field is a noun phrase (\"fully faithful functor\"), but `proves` requires the object to be a mathematical statement."}
+{"n": 20, "grade": "faithful", "reason": "The text attributes Theorem 0.2.5 to an external source (\"[Sch19, Theorem 5.8(i), Theorem 6.2(i)]\"), which proves that the inclusion functor admits a left adjoint."}
+GRADES-END
+```

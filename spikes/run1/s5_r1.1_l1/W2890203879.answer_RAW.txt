@@ -1,0 +1,21 @@
+{"n": 1, "grade": "faithful", "reason": "the entropy of the partition of the unit interval in two intervals with ratio of size x, is given by ℰ(x):=log(x+1)−xlog(x)/(x+1)."}
+{"n": 2, "grade": "faithful", "reason": "Let T∈ℒ^1(ℋ)^+ be a positive trace class operator and ϕ the state associated to ⋀T then S(ϕ)=Tr(ℰ(T))."}
+{"n": 3, "grade": "wrong-relation", "reason": "In particular c(4) is a rational multiple of ζ(5) and c(2) a rational multiple of ζ(3)."}
+{"n": 4, "grade": "faithful", "reason": "One has h(x)=∫_0^∞ e^{−tx^2} g~(t) dt."}
+{"n": 5, "grade": "faithful", "reason": "The coefficient of t^a in the heat expansion is the term γ(a)=[(1−2^{−2a})/a]π^{−a}ξ(2a)."}
+{"n": 6, "grade": "faithful", "reason": "its von Neumann entropy is equal to the spectral action Tr(h(βD)) for the spectral function h(x):=ℰ(e^{−x})."}
+{"n": 7, "grade": "faithful", "reason": "If exp(−β|D|) is of trace class the state ψ_β is of type I and is given by ψ_β(A)=(1/Z)Tr(⋀exp(−β|D|)γ_I(A))."}
+{"n": 8, "grade": "faithful", "reason": "One has 2∫_0^∞ h(x)x dx = 9ζ(3)/2, 2∫_0^∞ h(x)x^3 dx = 225ζ(5)/4."}
+{"n": 9, "grade": "wrong-relation", "reason": "In particular c(4) is a rational multiple of ζ(5) and c(2) a rational multiple of ζ(3)."}
+{"n": 10, "grade": "faithful", "reason": "One has, for x≥0, ∑_Z [(2πn+π)^2−x]/[((2πn+π)^2+x)^2] = 1/[4cosh^2(√x/2)]."}
+{"n": 11, "grade": "faithful", "reason": "One has ℰ(x)=ℰ(1/x) for any x>0."}
+{"n": 12, "grade": "faithful", "reason": "Thus one indeed obtains an additive functional of spectral triples in this way, which we simply call the “entropy” S(𝒜,ℋ,D) of the spectral triple."}
+{"n": 13, "grade": "faithful", "reason": "Its derivative is h′(x)=−x/[4cosh^2(x/2)]."}
+{"n": 14, "grade": "faithful", "reason": "Let T∈ℒ^1(ℋ)^+ be a positive trace class operator and ϕ the state associated to ⋀T then S(ϕ)=Tr(ℰ(T))."}
+{"n": 15, "grade": "faithful", "reason": "More generally ∫_0^∞ h(x)x^α dx = [(1−2^{−α−1})/(α+1)]Γ(α+3)ζ(α+2)."}
+{"n": 16, "grade": "not-in-paper", "reason": "The spectral action principle [ 4 ] has so far been developed for arbitrary test functions of the form χ⁡(D2/Λ2) of a spectral triple (𝒜,ℋ,D)."}
+{"n": 17, "grade": "faithful", "reason": "The function h(x) is an even positive function of the variable x∈ℝ. Its derivative is h′(x)=−x/[4cosh^2(x/2)]."}
+{"n": 18, "grade": "faithful", "reason": "One has ℰ(x)=ℰ(1/x) for any x>0."}
+{"n": 19, "grade": "not-in-paper", "reason": "the state ψ_β is of type I and the associated irreducible representation is given by the Fermionic second quantization associated to the complex structure I:=i sign D on ℋ_ℝ."}
+{"n": 20, "grade": "faithful", "reason": "Then for any β>0 there exists a unique KMS_β state ψ_β on the C^*-dynamical system (C,σ_t)."}
+GRADES-END

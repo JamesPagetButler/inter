@@ -1,0 +1,23 @@
+```json
+{"n": 1, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'anomaly cancellation condition'."}
+{"n": 2, "grade": "faithful", "reason": "Eq. (5): G_{N}={\\alpha_{GUT}\\alpha^{\\prime}\\over 4}."}
+{"n": 3, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'G-flux Bianchi identity'."}
+{"n": 4, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'Horava-Witten M-theory'."}
+{"n": 5, "grade": "wrong-relation", "reason": "The text provides an equation for Delta^{-1} but does not introduce it as a definition with text or :=, making it equivalent-to."}
+{"n": 6, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'Horava-Witten 11-dimensional action'."}
+{"n": 7, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'supersymmetry condition'."}
+{"n": 8, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'unbroken supersymmetry condition'."}
+{"n": 9, "grade": "wrong-relation", "reason": "G_N (Newton's constant) has a prior meaning, so its formula is equivalent-to rather than defines."}
+{"n": 10, "grade": "not-in-paper", "reason": "The provided text contains only the equation and does not state it is integrated from Eq. (72)."}
+{"n": 11, "grade": "not-in-paper", "reason": "The provided text contains only the equation and does not mention depending on Eq. (42) and Eq. (46)."}
+{"n": 12, "grade": "not-in-paper", "reason": "The provided text contains only the equation and does not mention depending on Eq. (74) and Eq. (81)."}
+{"n": 13, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrases 'volume modulus' or 'linear profile'."}
+{"n": 14, "grade": "wrong-relation", "reason": "The text provides an equation for rho_c but does not introduce it as a definition with text or :=, making it equivalent-to."}
+{"n": 15, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrases 'warped metric' or 'warp-factor solution'."}
+{"n": 16, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'quantized self-dual G-flux on a Calabi-Yau'."}
+{"n": 17, "grade": "wrong-relation", "reason": "The text provides an equation for gamma but does not introduce it as a definition with text or :=, making it equivalent-to."}
+{"n": 18, "grade": "wrong-relation", "reason": "The text provides an equation for w but does not introduce it as a definition with text or :=, making it equivalent-to."}
+{"n": 19, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrases 'ratio' or 'linear profile'."}
+{"n": 20, "grade": "wrong-relation", "reason": "The text provides an equation for Delta^{-1} but does not introduce it as a definition with text or :=, making it equivalent-to."}
+GRADES-END
+```

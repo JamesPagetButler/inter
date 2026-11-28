@@ -1,0 +1,21 @@
+{"n": 1, "grade": "faithful", "reason": "The paper states \"The category Pro(C) is equivalent to the full subcategory of Fun(C, Set)^op whose objects are cofiltered limits of { Hom_C(X_i, .) }_i in I\"."}
+{"n": 2, "grade": "wrong-relation", "reason": "The subject \"limits of compact Hausdorff spaces\" is a mathematical object, not a result, so it cannot be used with 'proves'."}
+{"n": 3, "grade": "faithful", "reason": "The paper introduces the term by stating \"The space beta X is called Stone-Cech compactification of X\"."}
+{"n": 4, "grade": "faithful", "reason": "The theorem states \"extending the homotopy group functors on (pointed) anima ... to unique cofiltered limit preserving functors ... yields ... a notion of homotopy pro-groups\"."}
+{"n": 5, "grade": "wrong-locator", "reason": "The equivalence is asserted in the unnumbered Definition in the Introduction, whereas Prop. 2.1.2 is only mentioned as a cross-reference (\"cf. Prop. 2.1.2\")."}
+{"n": 6, "grade": "faithful", "reason": "The paper states \"Corollary 1.1.10: Every compact Hausdorff space admits a surjection from an extremally disconnected space.\""}
+{"n": 7, "grade": "faithful", "reason": "The paper states \"The small functors are precisely given by the small colimits of representables.\""}
+{"n": 8, "grade": "wrong-relation", "reason": "The subject \"Stone space X\" is an object, not a result, so it cannot be used with 'proves'."}
+{"n": 9, "grade": "wrong-relation", "reason": "The theorem statement uses the notation Pro(pi_0), etc., but does not introduce or define them as terms in the sense of the 'defines' relation."}
+{"n": 10, "grade": "faithful", "reason": "The paper states \"Remark 1.1.6: Hausdorff extremally disconnected spaces are totally disconnected.\""}
+{"n": 11, "grade": "faithful", "reason": "The paper states \"The category ProFin of profinite sets is equivalent to the category Stone of Stone spaces\"."}
+{"n": 12, "grade": "faithful", "reason": "The paper states \"Proposition 1.1.1: Every surjection of compact Hausdorff spaces is a quotient map.\""}
+{"n": 13, "grade": "wrong-relation", "reason": "The subject \"compact Hausdorff spaces\" is a mathematical object, not a result, so it cannot 'prove' a statement."}
+{"n": 14, "grade": "faithful", "reason": "The paper states \"A condensed anima is a contravariant infinity-functor ... taking finite disjoint unions to finite products.\""}
+{"n": 15, "grade": "faithful", "reason": "The paper states \"Lemma 1.1.4: Compact Hausdorff spaces are closed under finite coproducts and retracts.\""}
+{"n": 16, "grade": "wrong-relation", "reason": "The subject \"embedding Pro(Ani) -> Cond(Ani)\" is a mathematical object/functor, not a result, so it cannot be used with 'proves'."}
+{"n": 17, "grade": "faithful", "reason": "The paper states \"The category ProFin of profinite sets is equivalent to the category Stone of Stone spaces\"."}
+{"n": 18, "grade": "wrong-relation", "reason": "The subject \"X -> beta X assignment\" is a mathematical object/construction, not a result, so it cannot be used with 'proves'."}
+{"n": 19, "grade": "faithful", "reason": "The paper states \"A topological space is called extremally disconnected if the closure of every open subset is open.\""}
+{"n": 20, "grade": "wrong-locator", "reason": "The paper asserts this in an unnumbered 'Definition and Proposition' block in the Introduction, whereas Prop. 4.2.7 is only a cross-reference."}
+GRADES-END

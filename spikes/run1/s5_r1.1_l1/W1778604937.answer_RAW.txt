@@ -1,0 +1,23 @@
+```json
+{"n": 1, "grade": "not-in-paper", "reason": "\"One of our results generalizes Deligne's gluing theory developed in the construction of the extraordinary pushforward operation in étale cohomology of schemes.\""}
+{"n": 2, "grade": "faithful", "reason": "\"Then the natural map \\delta_{2}^{*}\\mathrm{N}(\\mathcal{S}\\mathrm{ch}^{\\prime\\prime})^{\\mathrm{cart}}_{P,I}\\to\\mathrm{N}(\\mathcal{S}\\mathrm{ch}^{\\prime\\prime}) is a categorical equivalence.\""}
+{"n": 3, "grade": "faithful", "reason": "\"Then the natural map ( 0.9 ) g\\colon\\delta^{*}_{k}\\mathrm{N}(\\mathcal{C})^{\\mathrm{cart}}_{\\mathcal{E}_{1},\\mathcal{E}_{2},\\mathcal{E}_{3},\\dots,\\mathcal{E}_{k}}\\to\\delta^{*}_{k-1}\\mathrm{N}(\\mathcal{C})^{\\mathrm{cart}}_{\\mathcal{E}_{0},\\mathcal{E}_{3},\\dots,\\mathcal{E}_{k}} is a categorical equivalence (Definition 1.7 ).\""}
+{"n": 4, "grade": "faithful", "reason": "\"This follows immediately from Corollary 0.2 applied to \\mathcal{C}=\\mathcal{S}\\mathrm{ch}^{\\prime} , \\mathcal{E}_{1}=P , \\mathcal{E}_{2}=J .\""}
+{"n": 5, "grade": "faithful", "reason": "\"the simplicial set \\Gamma_{\\Phi}(\\mathcal{R}) is nonempty and connected, hence a connected component of \\Gamma(\\mathcal{R}) .\""}
+{"n": 6, "grade": "faithful", "reason": "\"Then the natural map \\delta_{2}^{*}\\mathrm{N}(\\mathcal{S}\\mathrm{ch}^{\\prime\\prime})^{\\mathrm{cart}}_{P,I}\\to\\mathrm{N}(\\mathcal{S}\\mathrm{ch}^{\\prime\\prime}) is a categorical equivalence.\""}
+{"n": 7, "grade": "wrong-modality", "reason": "\"Let us mention in passing that there exists a canonical categorical equivalence from the simplicial set \\delta^{*}_{2,\\{2\\}}\\mathcal{C}^{\\mathrm{cart}}_{\\mathcal{E}_{1},\\mathcal{E}_{2}} to the \\infty-category of correspondences introduced in [ 9 ] (Example 4.30 ).\""}
+{"n": 8, "grade": "faithful", "reason": "\"This follows immediately from Corollary 0.2 applied to \\mathcal{C}=\\mathcal{S}\\mathrm{ch}^{\\prime} , \\mathcal{E}_{1}=P , \\mathcal{E}_{2}=J .\""}
+{"n": 9, "grade": "faithful", "reason": "\"Taking k=2 and \\mathcal{E}_{0}=\\mathrm{Ar}(\\mathcal{C}) we obtain the following. Corollary 0.2 .\""}
+{"n": 10, "grade": "wrong-relation", "reason": "Modality (cited) is never a relation type; the text says \"Lemma 2.5 ( [ 12 ] *Lemma 3.1.3) :\"."}
+{"n": 11, "grade": "wrong-relation", "reason": "\"The map g can be decomposed as ... We prove that both g^{\\prime} and g^{\\prime\\prime} are categorical equivalences.\" establishes a proof strategy, not a specific premise or result invoked as a step."}
+{"n": 12, "grade": "faithful", "reason": "\"For homotopic morphisms \\Phi,\\Phi^{\\prime}\\colon\\mathcal{N}\\to\\mathcal{R} , we have \\Gamma_{\\Phi}(\\mathcal{R})=\\Gamma_{\\Phi^{\\prime}}(\\mathcal{R}) .\""}
+{"n": 13, "grade": "faithful", "reason": "\"The fact that g^{\\prime\\prime} is a categorical equivalence is an \\infty-categorical generalization of Deligne’s result [ 6 ] *Proposition 3.3.2.\""}
+{"n": 14, "grade": "faithful", "reason": "\"This follows immediately from Corollary 0.2 applied to \\mathcal{C}=\\mathcal{S}\\mathrm{ch}^{\\prime} , \\mathcal{E}_{1}=P , \\mathcal{E}_{2}=J .\""}
+{"n": 15, "grade": "faithful", "reason": "\"Definition 1.7 (Categorical equivalence) . A map f\\colon T\\to S of simplicial sets is a categorical equivalence if...\""}
+{"n": 16, "grade": "faithful", "reason": "\"In the language of \\infty-categories [ 20 ] , such an enhancement is a functor F^{\\infty}\\colon\\mathrm{N}(\\mathcal{S}\\mathrm{ch}^{\\prime})\\to\\mathcal{C}\\mathrm{at}_{\\infty} ... such that the induced functor \\mathrm{h}f_{!}^{\\infty} between homotopy categories is equivalent to the classical f_{!} .\""}
+{"n": 17, "grade": "faithful", "reason": "\"The functoriality of this operation is encoded by a pseudofunctor F\\colon\\mathcal{S}\\mathrm{ch}^{\\prime}\\to\\mathcal{C}\\mathrm{at}_{1} sending a scheme X in \\mathcal{S}\\mathrm{ch}^{\\prime} to \\mathrm{D}(X,\\Lambda) and a morphism f\\colon Y\\to X in \\mathcal{S}\\mathrm{ch}^{\\prime} to the functor f_{!} .\""}
+{"n": 18, "grade": "wrong-relation", "reason": "\"The fact that g^{\\prime\\prime} is a categorical equivalence is an \\infty-categorical generalization of Deligne’s result [ 6 ] *Proposition 3.3.2.\""}
+{"n": 19, "grade": "faithful", "reason": "\"Then the natural map g\\colon\\delta^{*}_{2}\\mathrm{N}(\\mathcal{C})^{\\mathrm{cart}}_{\\mathcal{E}_{1},\\mathcal{E}_{2}}\\to\\mathrm{N}(\\mathcal{C}) is a categorical equivalence.\""}
+{"n": 20, "grade": "faithful", "reason": "\"The extraordinary pushforward, one of Grothendieck’s six operations, in étale cohomology of schemes was constructed in SGA 4 XVII [ 6 ] .\""}
+```
+GRADES-END

@@ -1,0 +1,21 @@
+{"n": 1, "grade": "faithful", "reason": "The text states \"The Brown–Comenetz spectrum is the essentially unique t-injective spectrum I_{Q/Z}... such that pi_0 I_{Q/Z} \\cong Q/Z\" in Definition 2.7."}
+{"n": 2, "grade": "wrong-relation", "reason": "The object is a specific mathematical result (vanishing of higher Ext groups), not a named method or framework as required for uses-technique."}
+{"n": 3, "grade": "faithful", "reason": "The Introduction states \"The purpose of this paper is to construct a common generalization of these two dualities [including Brown-Comenetz duality] in the category of condensed spectra.\""}
+{"n": 4, "grade": "faithful", "reason": "Corollary 4.11 states \"For every spectrum E, the canonical map E^{disc} \\to \\widehat{\\widehat{E^{disc}}} is an equivalence of condensed spectra.\""}
+{"n": 5, "grade": "faithful", "reason": "The text states \"define its Brown–Comenetz–Pontryagin dual by X^ := Hom_{Cond(Sp)}(X, I_T).\""}
+{"n": 6, "grade": "faithful", "reason": "Lemma 4.3 states \"There is a canonical equivalence R(I_T) \\simeq HT in D(Cond(Ab)).\""}
+{"n": 7, "grade": "faithful", "reason": "Section 1 states \"Moreover, Pontryagin duality exchanges compact and discrete abelian groups.\""}
+{"n": 8, "grade": "faithful", "reason": "The Main theorem states \"For every X \\in Cond(Sp)_{lc} and n \\in Z, there is a natural isomorphism \\pi_n \\widehat{X} \\to \\widehat{\\pi_{-n}X}.\""}
+{"n": 9, "grade": "faithful", "reason": "Theorem 4.10 states \"For every locally compact condensed spectrum X \\in Cond(Sp)_{lc}, the canonical biduality morphism d_X: X \\to \\widehat{\\widehat{X}} is an equivalence.\""}
+{"n": 10, "grade": "faithful", "reason": "Corollary 4.7 states \"In particular, \\widehat{X} \\in Cond(Sp)_{lc}.\""}
+{"n": 11, "grade": "faithful", "reason": "The Theorem in Section 1 states \"The spectrum I_T is coconnective, and there is a canonical isomorphism \\pi_0 I_T \\cong T.\""}
+{"n": 12, "grade": "faithful", "reason": "Lemma 4.6 states \"For every locally compact abelian group A, there is a natural equivalence \\widehat{HA} \\simeq H\\widehat{A}\""}
+{"n": 13, "grade": "faithful", "reason": "The abstract states \"In particular, every ordinary spectrum... satisfies biduality\", presenting it as a special case of the main theorem."}
+{"n": 14, "grade": "faithful", "reason": "Proposition 3.16 states \"I_T \\in Cond(Sp)_{\\le 0}\" and \"There is a canonical isomorphism \\pi_0 I_T \\cong T\"."}
+{"n": 15, "grade": "faithful", "reason": "Theorem 4.9 states \"the following diagram of condensed abelian groups commutes\" and shows the diagram relating \\pi_n(d_X) and the biduality maps."}
+{"n": 16, "grade": "faithful", "reason": "Definition 3.15 states \"Define I_T \\in Cond(Sp) by the following pushout square:\"."}
+{"n": 17, "grade": "faithful", "reason": "Proposition 3.16 states \"I_T \\in Cond(Sp)_{\\le 0}\"."}
+{"n": 18, "grade": "faithful", "reason": "Lemma 3.13 states \"Then B_S is an injective abelian group\" where B_S is defined as (Q/Z)^{disc}(S)."}
+{"n": 19, "grade": "faithful", "reason": "Remark 4.12 asserts \"For example, condensed duality gives \\widehat{H(\\mathbb{Z}^{disc})} \\simeq H\\mathbb{T}, \\widehat{H\\mathbb{T}} \\simeq H(\\mathbb{Z}^{disc}).\""}
+{"n": 20, "grade": "faithful", "reason": "Remark 4.12 states \"\\widehat{H(\\mathbb{Z}^{disc})} \\simeq H\\mathbb{T}, \\widehat{H\\mathbb{T}} \\simeq H(\\mathbb{Z}^{disc}).\""}
+GRADES-END

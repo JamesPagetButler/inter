@@ -1,0 +1,21 @@
+{"n": 1, "grade": "faithful", "reason": "The text states \"we say that a morphism e1 \u2192 e2 in E is f-cartesian (or simply cartesian) if...\" in Definition 2.1(2)."}
+{"n": 2, "grade": "wrong-relation", "reason": "The forgetful functor is an object that has the property of being a cartesian fibration, which is 'has-property', not 'specialises' (which requires both to be results, theories or constructions)."}
+{"n": 3, "grade": "wrong-relation", "reason": "Both 'left fibration' and 'cocartesian fibration' are objects, so one cannot specialise the other; this describes a sub-object or property inclusion."}
+{"n": 4, "grade": "faithful", "reason": "The text states \"Theorem 3.3: Let E \u21a0 B... Suppose that a map... presents a p-cartesian morphism... Then the edge f in E_1 is JL-p-cartesian.\""}
+{"n": 5, "grade": "faithful", "reason": "The text explicitly defines the term: \"a morphism in C^\u2297 is called p-inert (or simply inert) if it is p-cocartesian and lies over an inert morphism in Fin_*.\""}
+{"n": 6, "grade": "faithful", "reason": "Definition 2.1(1) introduces the term: \"We say that a morphism e1 \u2192 e2 in E is f-cocartesian...\""}
+{"n": 7, "grade": "wrong-relation", "reason": "The forgetful functor is an object being asserted to belong to a class (cartesian fibration), which is 'has-property', not 'specialises'."}
+{"n": 8, "grade": "wrong-relation", "reason": "Asserting that a specific functor is a cartesian fibration is 'has-property', not 'specialises'."}
+{"n": 9, "grade": "faithful", "reason": "The text states \"a symmetric monoidal functor... is equivalent data to that of a morphism of cocartesian fibrations... and the fact that the functor respects the monoidal products is encoded by the fact that it preserves cocartesian morphisms.\""}
+{"n": 10, "grade": "wrong-relation", "reason": "The text states these observations \"form the foundations of the... theory\", which is general context rather than a premise invoked as a step of a proof, failing the depends-on admissibility test."}
+{"n": 11, "grade": "faithful", "reason": "Theorem 3.3 asserts that if f presents a p-cartesian morphism, then it is JL-p-cartesian."}
+{"n": 12, "grade": "wrong-relation", "reason": "The identity functor is a specific object, so asserting it is a cocartesian fibration is 'has-property', not 'specialises'."}
+{"n": 13, "grade": "not-in-paper", "reason": "The text states Corollary 3.4 but provides no proof text invoking Theorem 3.3 as a premise."}
+{"n": 14, "grade": "faithful", "reason": "The text asserts \"we can equivalently consider a symmetric monoidal category... as a cocartesian fibration...\""}
+{"n": 15, "grade": "wrong-direction", "reason": "The relation 'defines' goes from the definition (e.g. Definition 2.1) to the term introduced, not from the term to its defining content."}
+{"n": 16, "grade": "wrong-direction", "reason": "The subject is the defined term and the object is the defining content, which reverses the definition \u2192 term direction required for 'defines'."}
+{"n": 17, "grade": "wrong-direction", "reason": "The subject is the term and the object is its meaning, reversing the definition \u2192 term direction for 'defines'."}
+{"n": 18, "grade": "wrong-relation", "reason": "Asserting an object (a specific functor) belongs to a class (cartesian fibration) is 'has-property', not 'specialises'."}
+{"n": 19, "grade": "wrong-direction", "reason": "The claim lists the defined term as the subject and its meaning as the object, reversing the required 'defines' direction."}
+{"n": 20, "grade": "wrong-direction", "reason": "The defined term is the subject and the definition content is the object, which is the reverse of the 'defines' relation direction."}
+GRADES-END

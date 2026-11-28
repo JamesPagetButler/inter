@@ -1,0 +1,23 @@
+```json
+{"n": 1, "grade": "faithful", "reason": "We use this formalism to define the analytic de Rham stack in rigid geometry, extending the theory of $D$-cap-modules of Ardakov and Wadsley to the theory of analytic $D$-modules."}
+{"n": 2, "grade": "wrong-direction", "reason": "The relation direction for defines is from the definition to the defined term, but here the subject is the term and the object is its defining content."}
+{"n": 3, "grade": "wrong-relation", "reason": "The subject is a morphism rather than a result, so it cannot prove a statement."}
+{"n": 4, "grade": "wrong-direction", "reason": "The relation direction for defines is from the definition to the defined term, but here the subject is the term and the object is its defining content."}
+{"n": 5, "grade": "faithful", "reason": "Simpson's de Rham stack is defined as the stack in the étale topology given by X_{dR}^{alg}(R)=X(R^{\\red}), where R^{\\red} is the reduction of the ring R."}
+{"n": 6, "grade": "wrong-direction", "reason": "The relation direction for defines is from the definition to the defined term, but here the subject is the term and the object is its defining content."}
+{"n": 7, "grade": "faithful", "reason": "The study of D-modules via the de Rham stack, and its application to geometric Langlands, can be found in the work of Gaitsgory and Rozenblyum [GR14]."}
+{"n": 8, "grade": "faithful", "reason": "there are natural equivalences of stable \\infty-categories given by Fourier-Mukai transforms FM_{1}:\\Mod_{{\\square}}(\\mathbb{V}(\\mathscr{F})^{\\dagger})\\xrightarrow{\\sim}\\Mod_{{\\square}}(X/\\mathbb{V}(\\mathscr{F}^{\\vee})^{\\an})."}
+{"n": 9, "grade": "faithful", "reason": "Then there is an equivalence of analytic de Rham stacks X_{dR}=Y^{\\dagger/X}_{dR}."}
+{"n": 10, "grade": "wrong-relation", "reason": "The object is a mathematical construction rather than a statement, so the relation cannot be proves."}
+{"n": 11, "grade": "wrong-relation", "reason": "The text only borrows notation from Theorem 1.0.8, rather than invoking it as a premise in a proof."}
+{"n": 12, "grade": "wrong-relation", "reason": "The subject is a morphism rather than a result, so it cannot prove a statement."}
+{"n": 13, "grade": "faithful", "reason": "Then there are natural equivalences of de Rham cohomology DR(X/Y):=f_{dR,Y,*}^{\\alg}1_{X_{dR,Y}^{\\alg}}=f_{dR,Y,*}1_{X_{dR,Y}}... Furthermore, DR(X/Y) can be naturally promoted to a filtered object given by the Hodge filtration, with graded pieces \\gr^{i}DR(X/Y)=\\Omega^{i}_{X/Y}."}
+{"n": 14, "grade": "faithful", "reason": "Let f:\\mathbb{V}(\\mathscr{F})^{\\an}\\to X, then f is cohomologically smooth and there are natural equivalences f^{!}1_{X}=f^{*}\\bigwedge^{d}\\mathscr{F}^{\\vee}[d] and f_{!}f^{!}1_{X}=\\mathrm{Sym}^{\\dagger}_{X}(\\mathscr{F})."}
+{"n": 15, "grade": "faithful", "reason": "Then g:X/(G^{la}/\\mathbb{H}^{\\dagger})\\to Y is cohomologically smooth and its underlying G^{la}-equivariant invertible sheaf is equivalent to \\Omega^{d}_{X/Y}[d]\\otimes\\bigwedge^{g}\\Lie G[g]\\otimes\\bigwedge^{e}\\ell_{\\mathbb{H}^{\\dagger}/X}[-e]."}
+{"n": 16, "grade": "faithful", "reason": "There is a natural equivalence G^{la}_{dR}=G^{sm}."}
+{"n": 17, "grade": "wrong-relation", "reason": "The subject is a category of modules rather than a result, so it cannot prove a statement."}
+{"n": 18, "grade": "wrong-relation", "reason": "The subject is a morphism rather than a result, so it cannot prove a statement."}
+{"n": 19, "grade": "faithful", "reason": "There is a natural equivalence G^{la}_{dR}=G^{sm}."}
+{"n": 20, "grade": "wrong-relation", "reason": "The subject is a morphism rather than a result, so it cannot prove a statement."}
+GRADES-END
+```
