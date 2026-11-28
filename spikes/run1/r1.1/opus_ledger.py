@@ -4,7 +4,7 @@
 Sums the four-field Anthropic usage over every meta under RUN1/s5_r1.1_*/ that declares
 rater "opus-verifier-v1", and refuses the next verifier dispatch if
 cumulative + PER_RUN_STOP > OPUS_LINE. A verifier-tagged meta without usage is an error.
-Exit 0 = OK to dispatch, 3 = refuse. Run it before every dispatch; post its output at paper 10.
+Exit 0 = OK to dispatch, 3 = refuse. Use --k N before a batch of N concurrent dispatches. Run it before every dispatch; post its output at paper 10.
 """
 import json
 import sys
@@ -35,14 +35,22 @@ def cumulative(root=RUN1):
     return {"opus_four_field": total, "probe": probe, "run": total - probe, "metas": n}
 
 
-def decide(c):
-    return c["opus_four_field"] + PER_RUN_STOP <= OPUS_LINE
+def decide(c, k=1):
+    """OK to dispatch k concurrent runs: cumulative + k x PER_RUN_STOP <= OPUS_LINE (deming seq 382)."""
+    if not isinstance(k, int) or k < 1:
+        raise SystemExit(f"k must be a positive integer, got {k!r}")
+    return c["opus_four_field"] + k * PER_RUN_STOP <= OPUS_LINE
 
 
 def main(argv):
-    root = Path(argv[1]) if len(argv) > 1 else RUN1
+    args = argv[1:]
+    k = 1
+    if "--k" in args:
+        i = args.index("--k"); k = int(args[i + 1]); del args[i:i + 2]
+    root = Path(args[0]) if args else RUN1
     c = cumulative(root)
-    ok = decide(c)
+    ok = decide(c, k)
+    c["k"] = k
     c["checkpoint_over"] = c["run"] > CHECKPOINT_RUN_SPEND
     c["dispatch"] = "OK" if ok else "REFUSE"
     print(json.dumps(c, sort_keys=True))

@@ -1,6 +1,6 @@
 # contextus-seed-corpus round 1.1: amendment 5 (read cap, read-plan dispatch, beekeeper budget override)
 
-*Revision 2. It supersedes the unsigned text at inter `c091fb2` (sha `36818e01…0828`) and adds deming's and cartan's seq 374–378 conditions. Nothing was signed against revision 1.*
+*Revision 3 (adds deming seq 382 fix 1; fix 2, budget-incomplete, was already in revision 2). Revision 2 superseded the unsigned text at inter `c091fb2` (sha `36818e01…0828`) and adds deming's and cartan's seq 374–378 conditions. Nothing was signed against revision 1.*
 
 **Amends:** the pre-reg `68cf5822…e2e6` together with amendments 1–4 (`ff4bb2db…5455`, `8df3e597…0d42d`, `5937d1e3…f2bf`, `0031dbb1…f870`). None of them is edited.
 
@@ -32,7 +32,7 @@ The read plan changes the rater configuration, so gate 0b's κ 0.932 does not ca
 - Batch-1 outputs of the 4 aborted runs never enter any measurement.
 
 ## E5. Opus line and stops (beekeeper override)
-- **Opus kill line: 3.75M** four-field (was 2.25M), enforced cumulatively by `opus_ledger.py`. Before each batch of k concurrent dispatches: cumulative + k × 110k ≤ 3.75M, or the batch is refused.
+- **Opus kill line: 3.75M** four-field (was 2.25M), enforced cumulatively by `opus_ledger.py`. Before each batch of k concurrent dispatches: cumulative + k × 110k ≤ 3.75M, or the batch is refused. This is implemented as `opus_ledger.py --k <k>` (`decide(c, k)`), run before every batch, with boundary tests at k = 1 and k = 5, a CLI test, and both k-mutants KILLED (deming seq 382, fix 1).
 - **Per-run stop: 110k** (was 95k). As in E1, it classifies after the run: a run over 110k is recorded as aborted and is not used.
 - **Projection:** 1,164,839 spent (probe 506,130, including the call-count check; batch 1 658,709) + κ re-probe about 0.45M + 19 runs × about 98k ≈ **3.5M**.
 - **Checkpoint:** after the 10th v2 run paper, post the ledger and a re-cost.

@@ -37,3 +37,18 @@ assert "**Opus kill line: 3.75M**" in am and L.OPUS_LINE == 3_750_000, "OPUS_LIN
 assert "**Per-run stop: 110k**" in am and L.PER_RUN_STOP == 110_000, "PER_RUN_STOP differs from amendment 5"
 assert L.decide({"opus_four_field": 3_750_000 - 110_000}) and not L.decide({"opus_four_field": 3_750_000 - 110_000 + 1})
 print("opus_ledger amendment-5 binding: passed")
+# batch size k (deming seq 382): boundary at k=1 and k=5
+for k in (1, 5):
+    edge = L.OPUS_LINE - k * L.PER_RUN_STOP
+    assert L.decide({"opus_four_field": edge}, k) and not L.decide({"opus_four_field": edge + 1}, k), k
+assert not L.decide({"opus_four_field": L.OPUS_LINE - 4 * L.PER_RUN_STOP}, 5)  # k=1 check would pass here
+for bad in (0, -1, 2.5):
+    try: L.decide({"opus_four_field": 0}, bad); raise SystemExit("bad k accepted")
+    except SystemExit as e: assert "positive integer" in str(e), e
+print("opus_ledger batch-k boundary: passed")
+# CLI honours --k: a batch that cannot fit is refused (exit 3); k=1 on the same state is OK
+import io, contextlib
+with contextlib.redirect_stdout(io.StringIO()):
+    assert L.main(["opus_ledger.py", str(L.RUN1), "--k", "30"]) == 3
+    assert L.main(["opus_ledger.py", str(L.RUN1), "--k", "1"]) == 0
+print("opus_ledger CLI --k: passed")
