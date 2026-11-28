@@ -1,0 +1,33 @@
+{
+ "api_calls": 2,
+ "dispatch_sha256_as_sent": "f574e6dc78fbd98f64a5a2735ac6aefdcca229c413a8d50aac39b5a574684c82",
+ "files_read": [
+  "spikes/run1/s5_grader_inputs_A2/W7160385925.grader_input.txt",
+  "spikes/run1/vocab/relation-rubric-v1.txt"
+ ],
+ "paper": "W7160385925",
+ "per_call": [
+  {
+   "cache_creation_input_tokens": 21066,
+   "cache_read_input_tokens": 1964,
+   "input_tokens": 2,
+   "output_tokens": 440
+  },
+  {
+   "cache_creation_input_tokens": 31632,
+   "cache_read_input_tokens": 23030,
+   "input_tokens": 2,
+   "output_tokens": 6450
+  }
+ ],
+ "prompt_sha": "6d417edb1ea05eb3c9870208a479d7c523c2b02c71969a3377fbd3b668176289",
+ "rater": "opus-verifier-v1",
+ "rubric_sha": "f950c385c016e8c0b23b6e8e8941d0448fcb049a31eb7fa404f3ed7f1b4eed23",
+ "sum": {
+  "cache_creation_input_tokens": 52698,
+  "cache_read_input_tokens": 24994,
+  "input_tokens": 4,
+  "output_tokens": 6890
+ },
+ "sum_all": 84586
+}
