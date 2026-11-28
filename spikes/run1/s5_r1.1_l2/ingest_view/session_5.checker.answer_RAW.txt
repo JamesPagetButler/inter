@@ -1,0 +1,5 @@
+{"n": 1, "grade": "wrong-relation", "reason": "RULE-MEANING: The rubric explicitly identifies this claim's subject (\"Mann's descendable maps of analytic rings\") as degenerate for `defines`; the proper subject would be the source or defining statement."}
+{"n": 2, "grade": "wrong-direction", "reason": "The text defines the term PCoh(A) as the category of pseudo-coherent complexes, but the rubric requires the direction to be definition \u2192 term, making this backwards."}
+{"n": 3, "grade": "wrong-relation", "reason": "The term Spec is already in use (e.g., \"Spec(T) = ...\"); Proposition 4.7 establishes a property of this construction rather than introducing the term, so this is not `defines`."}
+{"n": 4, "grade": "wrong-relation", "reason": "The subject \"Pontryagin duality\" acts as an object or theory here, not a result, so asserting that it exchanges certain groups is a property of the duality, making this `has-property` rather than `proves`."}
+GRADES-END
