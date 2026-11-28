@@ -1,0 +1,1522 @@
+{
+ "items": [
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-locator",
+     "reason": "Proposition 1 asserts the equations under the label (3.7), while (3.8) does not appear in the excerpt, making the compound locator wrong.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "Proposition 1 states \"there exist unique differential forms \u03c40 \u2208 \u03a9^0(M), \u03c41 \u2208 \u03a9^1(M), \u03c42 \u2208 \u03a9^2_14(M,\u03c3), and \u03c43 \u2208 \u03a9^3_27(M,\u03c3) so that the following equations hold: (3.7) d\u03c3 = \u03c40 *\u03c3 \u03c3 + 3 \u03c41 \u2227 \u03c3 + *\u03c3 \u03c43, d*\u03c3 \u03c3 = 4 \u03c41 \u2227 *\u03c3 \u03c3 + \u03c42 \u2227 \u03c3\", which matches the claim's content and its Proposition 1 / (3.7) locator.",
+     "status": "ok"
+    }
+   },
+   "n": 12,
+   "outcome": "impasse",
+   "paper": "W1665497193",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": true
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "1",
+   "session_n": 1
+  },
+  {
+   "grade": "not-in-paper",
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The Abstract does not mention \"Corollary 1\", so the paper's text does not assert this dependency at this locator.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "not-in-paper",
+     "reason": "The Abstract says only \"A formula is derived for the scalar curvature and Ricci curvature of a G_2-structure in terms of its torsion. When the fundamental 3-form of the G_2-structure is closed, this formula implies...\" and never names Corollary 1 or says what it depends on.",
+     "status": "ok"
+    }
+   },
+   "n": 17,
+   "outcome": "converged",
+   "paper": "W1665497193",
+   "passage_rules": {
+    "fallback": false,
+    "l": false,
+    "q": true
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "1",
+   "session_n": 2
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "Both 'left fibration' and 'cocartesian fibration' are objects, so one cannot specialise the other; 'generalises' requires both to be results, theories, or constructions.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: Remark 2.3 says \"A cocartesian fibration \u2130 \u2192 \u212c whose fibers f^{-1}(b) are all \u221e-groupoids is called a left fibration\". That adds a hypothesis to the general notion, so generalises(cocartesian fibration, left fibration) holds. It also says \"These assemble into the full subcategory LFib(\u212c) \u2282 coCFib(\u212c)\".",
+     "status": "ok"
+    }
+   },
+   "n": 3,
+   "outcome": "impasse",
+   "paper": "W1820708574",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "1",
+   "session_n": 3
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The observations are described as \"the foundations of the extremely versatile theory\", which provides general context rather than a premise invoked as a step of a proof.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: Remark 1.4 says \"The observations of 1.2 and 1.3 form the foundations of the extremely versatile theory of \u221e-operads introduced and studied in [Lur14, Chapter 2]\". This parallels the rubric's depends-on example (a), where a theory rests on a \"crucial ingredient\", and the theory is attributed to Lur14.",
+     "status": "ok"
+    }
+   },
+   "n": 10,
+   "outcome": "impasse",
+   "paper": "W1820708574",
+   "passage_rules": {
+    "fallback": false,
+    "l": false,
+    "q": true
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "1",
+   "session_n": 4
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-direction",
+     "reason": "The claim lists the defined term as the subject and its meaning as the object, which reverses the required 'defines' direction of definition \u2192 term.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-modality",
+     "reason": "Definition 3.2 says \"Following [Lur09, Definition 2.4.1.1], we will say that an edge \u0394^1 \u2192 E is JL-p-cartesian ... if the induced map E_{/f} \u2192 E_{/f(1)} \u00d7_{B_{/p(f(1))}} B_{/p(f)} lies in (W \u2229 F)_Joyal\". This attributes the definition to Lurie, so it should be cited, as in the rubric's example \"Definition 1.6 defines ..., cited [Sch19]\".",
+     "status": "ok"
+    }
+   },
+   "n": 19,
+   "outcome": "impasse",
+   "paper": "W1820708574",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "1",
+   "session_n": 5
+  },
+  {
+   "grade": "faithful",
+   "l2": {
+    "checker": {
+     "grade": "faithful",
+     "reason": "Remark 5.4 states \"In [10], Definition 1.147, the notion of scalar curvature functional was introduced ... by the equality \u211b(a) = \u222b\u207b aD\u207b\u00b2\".",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "Remark 5.4 says \"In [10], Definition 1.147, the notion of scalar curvature functional was introduced for spectral triples (A,\u210b,D) of dimension 4 by the equality \u211b(a) = \u222b\u2212 aD^{-2}, \u2200a \u2208 A. (157)\". That is a definition attributed to [10] and reproduced at Eq. (157), and the claim correctly marks it cited.",
+     "status": "ok"
+    }
+   },
+   "n": 11,
+   "outcome": "converged",
+   "paper": "W1969605686",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "1",
+   "session_n": 6
+  },
+  {
+   "grade": "not-in-paper",
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The excerpt asserts the equation with a factor of 1/2, which is missing from the extracted claim's object.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "not-in-paper",
+     "reason": "Eq. (3.43) asserts \"|c_N(nl)|^{-2} = \\\\frac{1}{2}\\\\int_0^\u03c0 d\u03b8 sin^{N-1}\u03b8 (\u03c6_{nl}(\u03b8)^2 + \u03c8_{nl}(\u03b8)^2)\". The claim leaves out the factor 1/2, so the identity it states is not the one the paper asserts.",
+     "status": "ok"
+    }
+   },
+   "n": 2,
+   "outcome": "converged",
+   "paper": "W2080238236",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "1",
+   "session_n": 7
+  },
+  {
+   "grade": "wrong-locator",
+   "l2": {
+    "checker": {
+     "grade": "wrong-locator",
+     "reason": "The equivalence to (-1)^{n-l}\\phi_{nl}(\\pi-\\theta) is asserted on the line labeled (3.30), not at Eq. (3.29).",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-locator",
+     "reason": "The display reads \"\u03c8_{nl}(\u03b8) = (cos \u03b8/2)^l (sin \u03b8/2)^{l+1} P_{n-l}^{(N/2+l, N/2+l-1)}(cos \u03b8) = (-1)^{n-l} \u03c6_{nl}(\u03c0-\u03b8). (3.30)\". The equality with (-1)^{n-l} \u03c6_{nl}(\u03c0-\u03b8) is the line labelled (3.30), not (3.29).",
+     "status": "ok"
+    }
+   },
+   "n": 3,
+   "outcome": "converged",
+   "paper": "W2080238236",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "1",
+   "session_n": 8
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The excerpt does not mention \"Peter-Weyl-type\" anywhere.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-relation",
+     "reason": "Eq. (5.3) gives the expansion \"\u03c8^a(x) = \\\\sum_{\u03bb\u2208\\\\hat U(\u03c4)} \\\\sum_I \\\\sum_\u03be \u03c8^I_{\u03bb\u03be} U^\u03bb(\u03c3^{-1}(x))^{a\u03be}_I\". The claim's object restates this expansion rather than naming a method or framework that produces it, so the uses-technique test fails.",
+     "status": "ok"
+    }
+   },
+   "n": 8,
+   "outcome": "impasse",
+   "paper": "W2080238236",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "1",
+   "session_n": 9
+  },
+  {
+   "grade": "wrong-relation",
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "Proposition 2.3 states that \"the associated irreducible representation is given by the Fermionic second quantization\", relating the quantization to the state's representation rather than stating they are identical.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-relation",
+     "reason": "Proposition 2.3 says \"the state \u03c8_\u03b2 is of type I and the associated irreducible representation is given by the Fermionic second quantization associated to the complex structure I := i sign D on \u210b_\u211d\". It identifies \u03c8_\u03b2's associated representation, not \u03c8_\u03b2 itself, with the second quantization.",
+     "status": "ok"
+    }
+   },
+   "n": 19,
+   "outcome": "converged",
+   "paper": "W2890203879",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "1",
+   "session_n": 10
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The subject is an object (an instanton), not a result, so 'depends-on' does not apply.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-direction",
+     "reason": "RULE-MEANING: Remark 4.7 says \"It follows from [35, Proposition 3] that an asymptotically conical G_2-instanton A must have connection at infinity A_\u221e a nearly-K\u00e4hler instanton\". The nearly-K\u00e4hler property is a consequence of being an AC G_2-instanton, not a premise for it. This is the rubric's RCA item 16 near-miss, whose fix is described as \"in the correct direction\".",
+     "status": "ok"
+    }
+   },
+   "n": 2,
+   "outcome": "impasse",
+   "paper": "W2985524293",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "1",
+   "session_n": 11
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The condition \"\\mu \\notin W_{\\text{crit}}(P_C)\" is a hypothesis of Theorem 4.10, not a premise invoked as a step in a proof, so 'depends-on' does not apply.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: Theorem 4.10 states \"the extension P : L^p_{k+l,\u03bc}(E) \u2192 L^p_{k,\u03bc-\u03bd}(F) is Fredholm whenever \u03bc \u2208 \u211d\u2216W_crit(P_C)\". The rubric's depends-on covers \"the statement or proof of the head\" and lists \"hypothesis\" as an allowed tail kind, so this hypothesis is a premise of the statement.",
+     "status": "ok"
+    }
+   },
+   "n": 20,
+   "outcome": "impasse",
+   "paper": "W2985524293",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "1",
+   "session_n": 12
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not include the phrase 'anomaly cancellation condition'.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-relation",
+     "reason": "Eq. (21) \"\u2211_i tr F_i\u2227F_i \u2212 tr R\u2227R over 8\u03c0\u00b2 + \u2211_\u03b1 [C_\u03b1] = 0\" imposes a condition on already-named quantities and introduces no new term, so it fails the defines admissibility test.",
+     "status": "ok"
+    }
+   },
+   "n": 1,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "2",
+   "session_n": 1
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not include the phrase 'G-flux Bianchi identity'.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-relation",
+     "reason": "Eq. (18) \"(dG)_{11 IJKL} = \u22123\u221a2 \u03b4(x^{11})/2\u03c0 (\u03ba/4\u03c0)^{2/3}(tr F_[IJ F_KL] \u2212 \u00bd tr R_[IJ R_KL])\" is an equation for G, which already appears in Eq. (16), not the introduction of a term.",
+     "status": "ok"
+    }
+   },
+   "n": 3,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "2",
+   "session_n": 2
+  },
+  {
+   "grade": "not-in-paper",
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not include the phrase 'Horava-Witten M-theory'.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "not-in-paper",
+     "reason": "The excerpt only puts Eq. (13) \"G_N = \u03ba\u00b2/16\u03c0\u00b2V\u03c1, \u03b1_GUT = (4\u03c0\u03ba\u00b2)^{2/3}/2V\" next to Eq. (14) \"G_N \u2265 \u03b1_GUT\u00b2/M_GUT\u00b2\"; no passage says Eq. (13) is used as a step to get the bound.",
+     "status": "ok"
+    }
+   },
+   "n": 4,
+   "outcome": "converged",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "2",
+   "session_n": 3
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "Eq. (75) provides an equation for \\Delta^{-1} but does not introduce it with a `:=` or defining text, so this is an equality (`equivalent-to`), not a definition.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: \u0394 first appears in Eq. (75) \"\u0394^{-1} = c + 2\u221a2 w = 1 + 2\u221a2 q/R\u00b3\" and is then used in Eq. (76) \"ds\u00b2 = \u0394^{1/3}\u03b7_{\u03bc\u03bd}dx^\u03bcdx^\u03bd + \u2026\", so this is where the symbol is introduced, though with '=' rather than ':='.",
+     "status": "ok"
+    }
+   },
+   "n": 5,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "2",
+   "session_n": 4
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not include the phrase 'Horava-Witten 11-dimensional action'.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "Eq. (12) introduces the 11-dimensional action \"L = \u22121/2\u03ba\u00b2 \u222b_{M^{11}} d^{11}x \u221ag R \u2212 \u2211_i 1/8\u03c0(4\u03c0\u03ba\u00b2)^{2/3} \u222b_{M^{10}_i} d^{10}x \u221ag tr F_i\u00b2\", and L is a new symbol here, inside the range Eq. (12)-(14).",
+     "status": "ok"
+    }
+   },
+   "n": 6,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "2",
+   "session_n": 5
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not include the phrases 'supersymmetry condition' or 'vanishing gravitino variation'.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-relation",
+     "reason": "Eq. (16) gives the variation \"\u03b4\u03c8_I = D_I \u03b7 + \u221a2/288(\u0393_{IJKLM} \u2212 8g_{IJ}\u0393_{KLM})G^{JKLM}\u03b7\" and Eq. (17) sets it to zero; a vanishing condition is not the introduction of a term.",
+     "status": "ok"
+    }
+   },
+   "n": 7,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "2",
+   "session_n": 6
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not include the phrase 'unbroken supersymmetry condition'.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-relation",
+     "reason": "Eq. (17) \"D_I \u03b7 + \u221a2/288(\u0393_{IJKLM} \u2212 8g_{IJ}\u0393_{KLM})G^{JKLM}\u03b7 = 0\" is a condition imposed on \u03b7, not the introduction of a new term.",
+     "status": "ok"
+    }
+   },
+   "n": 8,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "2",
+   "session_n": 7
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not include the phrase \"integrated to\" or explicitly assert the dependence.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: Eq. (72) \"{1\\\\over 8}\\\\partial_{A}b=-{\\\\sqrt{2}\\\\over 12}{\\\\partial_{A}w\\\\over c+2\\\\sqrt{2}w}\" integrates directly to Eq. (73) \"b=-{1\\\\over 3}\\\\ln(c+2\\\\sqrt{2}w)\", so (72) is used as a step even though no prose sentence names it.",
+     "status": "ok"
+    }
+   },
+   "n": 10,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "3",
+   "session_n": 1
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text does not contain Eq. (42) or explicitly assert the dependence between these equations.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: Eq. (46) gives \"\\\\partial_{11}b={\\\\sqrt{2}\\\\over 24}\\\\alpha\", and together with Eq. (42) relating \\\\partial_{11}\\\\psi to \\\\alpha this yields Eq. (47) \"b=-4\\\\psi\".",
+     "status": "ok"
+    }
+   },
+   "n": 11,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "3",
+   "session_n": 2
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not explicitly assert that Eq. (83) depends on Eq. (74) and Eq. (81).",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-locator",
+     "reason": "Eq. (83) \"V=V_{0}(c+2\\\\sqrt{2}w(x^{11}=0))^{4/3}\" follows from the metric factor in Eq. (74) but leaves w(x^{11}=0) symbolic, and the Eq. (81) value \"w={\\\\pi\\\\rho_{0}-x^{11}\\\\over V_{0}}6\\\\pi\\\\sqrt{2}...\" is first substituted in Eq. (84).",
+     "status": "ok"
+    }
+   },
+   "n": 12,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "3",
+   "session_n": 3
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not include the phrases \"volume modulus\" or \"linear profile\".",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: the factor of Eq. (80) \"\\\\partial z\\\\over\\\\partial x^{11}=-6\\\\pi\\\\sqrt{2}(\\\\kappa/4\\\\pi)^{2/3}(k-12)\" reappears in Eq. (81) and, via Eq. (83), gives Eq. (84) \"V=(24\\\\pi^{2}(\\\\kappa/4\\\\pi)^{2/3}(k-12))^{4/3}(\\\\rho_{0}^{4}/V_{0})^{1/3}\", all within the locator range (78)-(86).",
+     "status": "ok"
+    }
+   },
+   "n": 13,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "3",
+   "session_n": 4
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not include the phrases \"warped metric\" or \"warp-factor solution\".",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: Eq. (74) \"ds^{2}=(c+2\\\\sqrt{2}w)^{-1/3}\\\\eta_{\\\\mu\\\\nu}dx^{\\\\mu}dx^{\\\\nu}+(c+2\\\\sqrt{2}w)^{2/3}g_{AB}dx^{A}dx^{B}\" builds on Eq. (71) \"e^{3f/2}=c+2\\\\sqrt{2}w\" and Eq. (73), and Eq. (76) rewrites it using \"\\\\Delta^{-1}=c+2\\\\sqrt{2}w\".",
+     "status": "ok"
+    }
+   },
+   "n": 15,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "3",
+   "session_n": 5
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "not-in-paper",
+     "reason": "The provided text contains only equations and does not include the phrases \"ratio\" or \"linear profile\".",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: Eq. (86) \"{V\\\\over\\\\rho}=32\\\\pi^{2}(k-12)(\\\\kappa/4\\\\pi)^{2/3}\" is the ratio of Eqs. (84) and (85), whose (k-12) factor comes from Eq. (80) \"-6\\\\pi\\\\sqrt{2}(\\\\kappa/4\\\\pi)^{2/3}(k-12)\" through Eq. (81).",
+     "status": "ok"
+    }
+   },
+   "n": 19,
+   "outcome": "impasse",
+   "paper": "W2085099209",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "3",
+   "session_n": 6
+  },
+  {
+   "grade": "wrong-modality",
+   "l2": {
+    "checker": {
+     "grade": "wrong-modality",
+     "reason": "The text states \"Such parametrised \\infty-categories are a special case of the more general notion...\" as the paper's own assertion, so the modality should be stated rather than cited.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-modality",
+     "reason": "Both earlier grades quote the paper's own sentence \"Such parametrised \u221e-categories are a special case of the more general notion of categories in an arbitrary \u221e-topos\", which is this paper's assertion (stated), while [BDG+16] is cited only as the source of the notion. The excerpt itself breaks off at \"The theory of categories in an \u221e-topos as prese\".",
+     "status": "ok"
+    }
+   },
+   "n": 19,
+   "outcome": "converged",
+   "paper": "W3146298757",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "4",
+   "session_n": 1
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The object \"explicit formula for D_gauge^2 of a finite Yang-Mills geometry\" is a noun phrase, not a mathematical statement, violating the kinds requirement for the 'proves' relation.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: \"Proposition 4.7: The fluctuated Dirac operator of a finite Yang-Mills geometry satisfies D_gauge^2 = \u2026\" establishes the formula. Whether an object phrased as \"explicit formula for \u2026\" fails the statement kind, or is only a form defect like the conjectures near-miss marked \"form only\", turns on how the rule is read.",
+     "status": "ok"
+    }
+   },
+   "n": 2,
+   "outcome": "impasse",
+   "paper": "W3158550123",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "4",
+   "session_n": 2
+  },
+  {
+   "grade": "wrong-relation",
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The phrase \"is called Yang-Mills matrix spectral triple\" introduces a new term, which corresponds to the 'defines' relation rather than 'specialises'.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-relation",
+     "reason": "\"If moreover D_F = 0 above holds, then G_f \u00d7 F is called Yang-Mills matrix spectral triple\" introduces a term by \"is called\" (defines), and does not relate a more general result to a special case.",
+     "status": "ok"
+    }
+   },
+   "n": 7,
+   "outcome": "converged",
+   "paper": "W3158550123",
+   "passage_rules": {
+    "fallback": false,
+    "l": false,
+    "q": true
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "4",
+   "session_n": 3
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The object \"formula for the square D_f^2...\" is a noun phrase rather than a mathematical statement, which is not permitted for the 'proves' relation.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: \"Lemma 3.3: The square of the Dirac operator of a fuzzy geometry G_f of signature \u03b7 = diag(e_0,\u2026,e_3) is D_f^2 = \u2026 (3.5)\" establishes the formula at the given locator. Only the noun-phrase form of the object is at issue, and that turns on how the rule is read.",
+     "status": "ok"
+    }
+   },
+   "n": 15,
+   "outcome": "impasse",
+   "paper": "W3158550123",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "4",
+   "session_n": 4
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-locator",
+     "reason": "The equivalence is asserted in the unnumbered Definition in the Introduction, whereas Prop. 2.1.2 is only mentioned as a cross-reference (\"cf. Prop. 2.1.2\").",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "The Introduction's \"Definition. (cf. Prop. 2.1.2)\" says \"the category of extremally disconnected compact Hausdorff spaces, or equivalently, of extremally disconnected profinite sets\". The paper itself points to Prop. 2.1.2 as where this equivalence is established.",
+     "status": "ok"
+    }
+   },
+   "n": 5,
+   "outcome": "impasse",
+   "paper": "W3162009980",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": true
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "4",
+   "session_n": 5
+  },
+  {
+   "grade": "wrong-relation",
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The theorem asserts the existence of unique cofiltered limit preserving functors and denotes them using Pro(\\pi_n), but does not introduce this as a definition.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-relation",
+     "reason": "RULE-MEANING: the passage asserts a theorem, \"extending the homotopy group functors \u2026 to unique cofiltered limit preserving functors \u2026 Pro(\u03c0_0): Pro(Ani) \u2192 Pro(Set)\". That is an existence-and-uniqueness claim with no Definition, := or \"we call\". Whether naming a new symbol inside a theorem counts as introducing the term turns on how the admissibility test is read.",
+     "status": "ok"
+    }
+   },
+   "n": 9,
+   "outcome": "converged",
+   "paper": "W3162009980",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": true
+   },
+   "reason": null,
+   "rule_meaning": true,
+   "session": "4",
+   "session_n": 6
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-locator",
+     "reason": "The text asserts the fully faithful embedding in the unnumbered Definition and Proposition in the Introduction, while Prop. 4.2.7 is only given as a cross-reference.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "The Introduction's \"Definition and Proposition. (cf. Def. 4.2.2, Prop. 4.2.7)\" states \"One has a fully faithful embedding C \u21aa Ani(C)\". The paper ties this assertion to Prop. 4.2.7.",
+     "status": "ok"
+    }
+   },
+   "n": 20,
+   "outcome": "impasse",
+   "paper": "W3162009980",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "4",
+   "session_n": 7
+  },
+  {
+   "grade": "wrong-modality",
+   "l2": {
+    "checker": {
+     "grade": "wrong-modality",
+     "reason": "The text introduces the operators by stating \"The next operators appear in [Bar15]\", meaning they are attributed to another work and should be cited rather than stated.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-modality",
+     "reason": "Example 2.3 introduces the operators with \"The next operators appear in [Bar15]\", so the definition is attributed to another work. The rubric allows defines with modality cited (its example \"Definition 1.6 defines \u2026 cited [Sch19]\"), so the fault is the modality, not the relation.",
+     "status": "ok"
+    }
+   },
+   "n": 2,
+   "outcome": "converged",
+   "paper": "W4313326288",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "4",
+   "session_n": 8
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The phrase \"In the notation of Theorem 1.0.8\" merely borrows notation and does not invoke the theorem as a premise in a proof, so 'depends-on' does not apply.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "\"Corollary 1.0.9. In the notation of Theorem 1.0.8, there are natural equivalences \u2026 given by Fourier-Mukai transforms\". These are built from the kernel G^*(O(1)), which Theorem 1.0.8 shows \"is an isomorphism \u2026 in the category of Fourier-Moukai kernels\". So the corollary uses that theorem.",
+     "status": "ok"
+    }
+   },
+   "n": 11,
+   "outcome": "impasse",
+   "paper": "W4390962404",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": true
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "4",
+   "session_n": 9
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-direction",
+     "reason": "The subject is the defined term and the object is the defining content, which reverses the required definition-to-term direction for the 'defines' relation.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-modality",
+     "reason": "\"This problem was solved in the course on condensed mathematics last semester, [Sch19] \u2026 Let us recall the definition. Definition 0.1.1 \u2026 A condensed set is a sheaf on \u2217_pro\u00e9t\" is a recalled definition from [Sch19], so it is cited. The rubric's kinds allow the defined term as subject, so the direction is not wrong.",
+     "status": "ok"
+    }
+   },
+   "n": 10,
+   "outcome": "impasse",
+   "paper": "W7160385925",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": true
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "4",
+   "session_n": 10
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-direction",
+     "reason": "Placing the defined term in the subject and the defining content in the object reverses the definition-to-term direction required for 'defines'.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-modality",
+     "reason": "Definition 0.1.1 is introduced with \"Let us recall the definition\" after citing \"[Sch19]\", so the modality should be cited, not stated.",
+     "status": "ok"
+    }
+   },
+   "n": 11,
+   "outcome": "impasse",
+   "paper": "W7160385925",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": true
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "4",
+   "session_n": 11
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The object \"fully faithful functor from...\" is a noun phrase rather than a full mathematical statement, violating the kinds requirement for the 'proves' relation.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "\"(4) The functor induces a fully faithful functor from the category of compactly generated weak Hausdorff spaces \u2026 to quasiseparated condensed sets.\"",
+     "status": "ok"
+    }
+   },
+   "n": 19,
+   "outcome": "impasse",
+   "paper": "W7160385925",
+   "passage_rules": {
+    "fallback": false,
+    "l": false,
+    "q": true
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "4",
+   "session_n": 12
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "RULE-MEANING: The rubric explicitly identifies this claim's subject (\"Mann's descendable maps of analytic rings\") as degenerate for `defines`; the proper subject would be the source or defining statement.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "RULE-MEANING: Remark 0.6 says \"Mann defines the notion of descendable maps of analytic rings\", attributed to [Man22], and the rubric's Kinds field allows the subject to be \"the defined term\", although rubric example (b) rewrites this same claim with the subject [Man22] as \"non-degenerate\".",
+     "status": "ok"
+    }
+   },
+   "n": 2,
+   "outcome": "impasse",
+   "paper": "W4390977661",
+   "passage_rules": {
+    "fallback": false,
+    "l": false,
+    "q": true
+   },
+   "reason": "grade-split",
+   "rule_meaning": true,
+   "session": "5",
+   "session_n": 1
+  },
+  {
+   "grade": null,
+   "l2": {
+    "checker": {
+     "grade": "wrong-direction",
+     "reason": "The text defines the term PCoh(A) as the category of pseudo-coherent complexes, but the rubric requires the direction to be definition \u2192 term, making this backwards.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "faithful",
+     "reason": "Theorem 0.1 introduces the symbol with \"where PCoh(A) is the category of pseudo-coherent complexes of A-modules\", and the excerpt shows no earlier use of PCoh; the subject is the defined term and the object is its defining content, so the direction fits the rubric's Kinds.",
+     "status": "ok"
+    }
+   },
+   "n": 5,
+   "outcome": "impasse",
+   "paper": "W4390977661",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": "grade-split",
+   "rule_meaning": false,
+   "session": "5",
+   "session_n": 2
+  },
+  {
+   "grade": "wrong-relation",
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The term Spec is already in use (e.g., \"Spec(T) = ...\"); Proposition 4.7 establishes a property of this construction rather than introducing the term, so this is not `defines`.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-relation",
+     "reason": "Spec is already named earlier (\"Spec(T)=(Spc(T),O_T) is called the Balmer spectrum\"), and Proposition 4.7 establishes functoriality (\"Moreover, this construction defines a contravariant functor Spec\"), so the term is not introduced here and the claim is proves, not defines.",
+     "status": "ok"
+    }
+   },
+   "n": 5,
+   "outcome": "converged",
+   "paper": "W7168273025",
+   "passage_rules": {
+    "fallback": false,
+    "l": true,
+    "q": false
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "5",
+   "session_n": 3
+  },
+  {
+   "grade": "wrong-relation",
+   "l2": {
+    "checker": {
+     "grade": "wrong-relation",
+     "reason": "The subject \"Pontryagin duality\" acts as an object or theory here, not a result, so asserting that it exchanges certain groups is a property of the duality, making this `has-property` rather than `proves`.",
+     "status": "ok"
+    },
+    "verifier": {
+     "grade": "wrong-relation",
+     "reason": "\"Moreover, Pontryagin duality exchanges compact and discrete abelian groups\" asserts a property of the duality itself, an object and not a result establishing a statement, so per the rubric's proves test (\"If the subject is an object rather than a result, use has-property\") this is has-property.",
+     "status": "ok"
+    }
+   },
+   "n": 7,
+   "outcome": "converged",
+   "paper": "W7213497312",
+   "passage_rules": {
+    "fallback": false,
+    "l": false,
+    "q": true
+   },
+   "reason": null,
+   "rule_meaning": false,
+   "session": "5",
+   "session_n": 4
+  },
+  {
+   "grade": null,
+   "l2": null,
+   "n": 16,
+   "outcome": "impasse",
+   "paper": "W2890203879",
+   "passage_rules": {
+    "fallback": false,
+    "l": false,
+    "no_passage": true,
+    "q": false
+   },
+   "reason": "no-passage",
+   "rule_meaning": false,
+   "session": null,
+   "session_n": null
+  },
+  {
+   "grade": null,
+   "l2": null,
+   "n": 10,
+   "outcome": "impasse",
+   "paper": "W4390962404",
+   "passage_rules": {
+    "fallback": false,
+    "l": false,
+    "no_passage": true,
+    "q": false
+   },
+   "reason": "no-passage",
+   "rule_meaning": false,
+   "session": null,
+   "session_n": null
+  }
+ ],
+ "summary": {
+  "counts": {
+   "by_passage_rule": {
+    "fallback": {
+     "converged": 0,
+     "impasse": 0,
+     "impasse_grade_split": 0,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 0,
+     "pending": 0,
+     "rule_meaning": 0
+    },
+    "l": {
+     "converged": 9,
+     "impasse": 26,
+     "impasse_grade_split": 26,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 35,
+     "pending": 0,
+     "rule_meaning": 12
+    },
+    "q": {
+     "converged": 4,
+     "impasse": 8,
+     "impasse_grade_split": 8,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 12,
+     "pending": 0,
+     "rule_meaning": 3
+    }
+   },
+   "by_passage_rule_set": {
+    "l": {
+     "converged": 8,
+     "impasse": 21,
+     "impasse_grade_split": 21,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 29,
+     "pending": 0,
+     "rule_meaning": 11
+    },
+    "no-passage": {
+     "converged": 0,
+     "impasse": 2,
+     "impasse_grade_split": 0,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 2,
+     "items": 2,
+     "pending": 0,
+     "rule_meaning": 0
+    },
+    "q": {
+     "converged": 3,
+     "impasse": 3,
+     "impasse_grade_split": 3,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 6,
+     "pending": 0,
+     "rule_meaning": 2
+    },
+    "q+l": {
+     "converged": 1,
+     "impasse": 5,
+     "impasse_grade_split": 5,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 6,
+     "pending": 0,
+     "rule_meaning": 1
+    }
+   },
+   "no_passage": 2,
+   "overall": {
+    "converged": 12,
+    "impasse": 31,
+    "impasse_grade_split": 29,
+    "impasse_l0_reject": 0,
+    "impasse_no_passage": 2,
+    "items": 43,
+    "pending": 0,
+    "rule_meaning": 14
+   },
+   "per_session": {
+    "1": {
+     "converged": 5,
+     "impasse": 7,
+     "impasse_grade_split": 7,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 12,
+     "pending": 0,
+     "rule_meaning": 4
+    },
+    "2": {
+     "converged": 1,
+     "impasse": 6,
+     "impasse_grade_split": 6,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 7,
+     "pending": 0,
+     "rule_meaning": 1
+    },
+    "3": {
+     "converged": 0,
+     "impasse": 6,
+     "impasse_grade_split": 6,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 6,
+     "pending": 0,
+     "rule_meaning": 5
+    },
+    "4": {
+     "converged": 4,
+     "impasse": 8,
+     "impasse_grade_split": 8,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 12,
+     "pending": 0,
+     "rule_meaning": 3
+    },
+    "5": {
+     "converged": 2,
+     "impasse": 2,
+     "impasse_grade_split": 2,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 4,
+     "pending": 0,
+     "rule_meaning": 1
+    }
+   }
+  },
+  "counts_without_W1820708574": {
+   "by_passage_rule": {
+    "fallback": {
+     "converged": 0,
+     "impasse": 0,
+     "impasse_grade_split": 0,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 0,
+     "pending": 0,
+     "rule_meaning": 0
+    },
+    "l": {
+     "converged": 9,
+     "impasse": 24,
+     "impasse_grade_split": 24,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 33,
+     "pending": 0,
+     "rule_meaning": 11
+    },
+    "q": {
+     "converged": 4,
+     "impasse": 7,
+     "impasse_grade_split": 7,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 11,
+     "pending": 0,
+     "rule_meaning": 2
+    }
+   },
+   "by_passage_rule_set": {
+    "l": {
+     "converged": 8,
+     "impasse": 19,
+     "impasse_grade_split": 19,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 27,
+     "pending": 0,
+     "rule_meaning": 10
+    },
+    "no-passage": {
+     "converged": 0,
+     "impasse": 2,
+     "impasse_grade_split": 0,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 2,
+     "items": 2,
+     "pending": 0,
+     "rule_meaning": 0
+    },
+    "q": {
+     "converged": 3,
+     "impasse": 2,
+     "impasse_grade_split": 2,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 5,
+     "pending": 0,
+     "rule_meaning": 1
+    },
+    "q+l": {
+     "converged": 1,
+     "impasse": 5,
+     "impasse_grade_split": 5,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 6,
+     "pending": 0,
+     "rule_meaning": 1
+    }
+   },
+   "no_passage": 2,
+   "overall": {
+    "converged": 12,
+    "impasse": 28,
+    "impasse_grade_split": 26,
+    "impasse_l0_reject": 0,
+    "impasse_no_passage": 2,
+    "items": 40,
+    "pending": 0,
+    "rule_meaning": 12
+   },
+   "per_session": {
+    "1": {
+     "converged": 5,
+     "impasse": 4,
+     "impasse_grade_split": 4,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 9,
+     "pending": 0,
+     "rule_meaning": 2
+    },
+    "2": {
+     "converged": 1,
+     "impasse": 6,
+     "impasse_grade_split": 6,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 7,
+     "pending": 0,
+     "rule_meaning": 1
+    },
+    "3": {
+     "converged": 0,
+     "impasse": 6,
+     "impasse_grade_split": 6,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 6,
+     "pending": 0,
+     "rule_meaning": 5
+    },
+    "4": {
+     "converged": 4,
+     "impasse": 8,
+     "impasse_grade_split": 8,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 12,
+     "pending": 0,
+     "rule_meaning": 3
+    },
+    "5": {
+     "converged": 2,
+     "impasse": 2,
+     "impasse_grade_split": 2,
+     "impasse_l0_reject": 0,
+     "impasse_no_passage": 0,
+     "items": 4,
+     "pending": 0,
+     "rule_meaning": 1
+    }
+   }
+  },
+  "parser_pin": {
+   "commit": "4448e85",
+   "sha256": "5f2997e15f2e87ab6f36d386197994b3b61e6ebaa09b5a996cc7e736290d0eb5"
+  },
+  "plan_manifest_sha256": "6afd18c49aea22c143632e81f287184f4df103ba6e717ad67daca0b979ca6998",
+  "sides": {
+   "1": {
+    "checker": {
+     "errors": [],
+     "h7": {
+      "backslashes_doubled": 0,
+      "fence_dropped": false
+     },
+     "status": "ok"
+    },
+    "verifier": {
+     "errors": [],
+     "h7": {
+      "backslashes_doubled": 0,
+      "fence_dropped": false
+     },
+     "status": "ok"
+    }
+   },
+   "2": {
+    "checker": {
+     "errors": [],
+     "h7": {
+      "backslashes_doubled": 0,
+      "fence_dropped": false
+     },
+     "status": "ok"
+    },
+    "verifier": {
+     "errors": [],
+     "h7": {
+      "backslashes_doubled": 0,
+      "fence_dropped": false
+     },
+     "status": "ok"
+    }
+   },
+   "3": {
+    "checker": {
+     "errors": [],
+     "h7": {
+      "backslashes_doubled": 0,
+      "fence_dropped": false
+     },
+     "status": "ok"
+    },
+    "verifier": {
+     "errors": [],
+     "h7": {
+      "backslashes_doubled": 0,
+      "fence_dropped": false
+     },
+     "status": "ok"
+    }
+   },
+   "4": {
+    "checker": {
+     "errors": [],
+     "h7": {
+      "backslashes_doubled": 0,
+      "fence_dropped": true
+     },
+     "status": "ok"
+    },
+    "verifier": {
+     "errors": [],
+     "h7": {
+      "backslashes_doubled": 0,
+      "fence_dropped": false
+     },
+     "status": "ok"
+    }
+   },
+   "5": {
+    "checker": {
+     "errors": [],
+     "h7": {
+      "backslashes_doubled": 0,
+      "fence_dropped": false
+     },
+     "status": "ok"
+    },
+    "verifier": {
+     "errors": [],
+     "h7": {
+      "backslashes_doubled": 0,
+      "fence_dropped": false
+     },
+     "status": "ok"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "L3": [
+  {
+   "n": 12,
+   "paper": "W1665497193",
+   "reason": "grade-split"
+  },
+  {
+   "n": 19,
+   "paper": "W1820708574",
+   "reason": "grade-split"
+  },
+  {
+   "n": 8,
+   "paper": "W2080238236",
+   "reason": "grade-split"
+  },
+  {
+   "n": 1,
+   "paper": "W2085099209",
+   "reason": "grade-split"
+  },
+  {
+   "n": 3,
+   "paper": "W2085099209",
+   "reason": "grade-split"
+  },
+  {
+   "n": 6,
+   "paper": "W2085099209",
+   "reason": "grade-split"
+  },
+  {
+   "n": 7,
+   "paper": "W2085099209",
+   "reason": "grade-split"
+  },
+  {
+   "n": 8,
+   "paper": "W2085099209",
+   "reason": "grade-split"
+  },
+  {
+   "n": 12,
+   "paper": "W2085099209",
+   "reason": "grade-split"
+  },
+  {
+   "n": 16,
+   "paper": "W2890203879",
+   "reason": "no-passage"
+  },
+  {
+   "n": 5,
+   "paper": "W3162009980",
+   "reason": "grade-split"
+  },
+  {
+   "n": 20,
+   "paper": "W3162009980",
+   "reason": "grade-split"
+  },
+  {
+   "n": 10,
+   "paper": "W4390962404",
+   "reason": "no-passage"
+  },
+  {
+   "n": 11,
+   "paper": "W4390962404",
+   "reason": "grade-split"
+  },
+  {
+   "n": 5,
+   "paper": "W4390977661",
+   "reason": "grade-split"
+  },
+  {
+   "n": 10,
+   "paper": "W7160385925",
+   "reason": "grade-split"
+  },
+  {
+   "n": 11,
+   "paper": "W7160385925",
+   "reason": "grade-split"
+  },
+  {
+   "n": 19,
+   "paper": "W7160385925",
+   "reason": "grade-split"
+  }
+ ],
+ "L4": [
+  {
+   "n": 3,
+   "paper": "W1820708574"
+  },
+  {
+   "n": 10,
+   "paper": "W1820708574"
+  },
+  {
+   "n": 5,
+   "paper": "W2085099209"
+  },
+  {
+   "n": 10,
+   "paper": "W2085099209"
+  },
+  {
+   "n": 11,
+   "paper": "W2085099209"
+  },
+  {
+   "n": 13,
+   "paper": "W2085099209"
+  },
+  {
+   "n": 15,
+   "paper": "W2085099209"
+  },
+  {
+   "n": 19,
+   "paper": "W2085099209"
+  },
+  {
+   "n": 2,
+   "paper": "W2985524293"
+  },
+  {
+   "n": 20,
+   "paper": "W2985524293"
+  },
+  {
+   "n": 2,
+   "paper": "W3158550123"
+  },
+  {
+   "n": 15,
+   "paper": "W3158550123"
+  },
+  {
+   "n": 2,
+   "paper": "W4390977661"
+  }
+ ],
+ "note": "Routing per amendment 6 H6 / A-R3: rule-meaning impasses go to L4 and skip L3; L3 cap 30."
+}
