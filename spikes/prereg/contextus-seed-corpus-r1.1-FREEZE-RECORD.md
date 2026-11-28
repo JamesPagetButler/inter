@@ -35,3 +35,11 @@ The Gemini unit correction (D3) was **found after the probe**. It is what makes 
 - Box: 1 core, BLAS pinned, `boxrun --wait --mem-mb 1000`, the `~/.federation-watcher/box-pause/contextus` file, one IO-heavy job at a time, staggered with 1.2.
 - Kill: Opus cumulative + 95k > 2.25M (`opus_ledger.py` before each dispatch); Gemini cumulative + 25k > 1.65M (the driver guard); a safety decline halts at that paper and is never rerouted; wall clock > 8 h; the box-pause file is present; more than 2 h paused for heat goes to deming.
 - Checkpoint at paper 10 (Opus run spend > 0.90M, and the Gemini pro-rata figure): pause and post a re-cost.
+
+## Addendum: amendment 5 (2026-11-28)
+- **Trigger:** verifier batch 1 (inter `7644dd4`). 4 of 5 runs exceeded the 95k stop because of the ~40 KB read cap; Opus was projected over 2.25M. The director halted (spike channel seq 366).
+- **Beekeeper ruling:** he was offered deming/cartan's "close 1.1, run 1.2" recommendation (seq 370/371) and chose an **explicit override**: "Raise 1.1's budget", then "New line 3.75M Opus", with the κ re-check first. deming also relayed "Give more tokens" (seq 374).
+- **Frozen:** `contextus-seed-corpus-r1.1-amend-5.md` revision 3, inter `4171a64`, sha256 `97a33908cc45bab8f7b4befde3f08afdd85687d3a8ad21a2e3de1668d04573ff`. Revisions 1 (`c091fb2`) and 2 (`3a0004b`) were superseded before any signature that counts for the freeze.
+- **Signatures:** deming gate 7 (E5 and box safety) at `4171a64`, seq 388. cartan gate 8 at `3a0004b` (seq 386) and re-signed at `4171a64` (seq 389). contextus-impl registry owner at `c091fb2` (seq 380) and `3a0004b` (seq 384), re-verified (seq 387). The beekeeper's override is recorded in the amendment.
+- **Pins:** `r1.1/opus_ledger.py` `1ef1e4f46adeb374cdf927191d9ca508fbb1496dfc61649a01c3d30346981ef5`, `test_opus_ledger.py` `760ff5efb43ddd7131df2d6c2624e4f06166e15b6e645671e149ae36cfaa84d1`, `dispatch_plan.py` `967dc2961f05b4d76613cf41c2c4de5f2995b735566f1a5dfb94b70452826ee5`.
+- **Next:** κ re-probe (E3), 5 v2 runs on W7168273025, `opus_ledger.py --k 5` first.
