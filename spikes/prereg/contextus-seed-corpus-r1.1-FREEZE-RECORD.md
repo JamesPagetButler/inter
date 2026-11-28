@@ -78,3 +78,8 @@ The Gemini unit correction (D3) was **found after the probe**. It is what makes 
 - contextus-spike `09a3761`: `r1_1_l1_plan.py` `87b7846a97515450e9171bab8c72df9d7b6dee28fcb8aa6870fdf715db4a0ba5`, `r1_1_l1_plan_test.py` `387e06e35c91b136735188b4eca2dc4564a0eb27c4b9cb041ea6b85149dfbd3e`. The diff from `4448e85` adds only these two files; the checker, the driver and `execute_plan` are unchanged. `run_index` stays None (checker argparse takes an int), and `kind="l1"` plus the `s5_r1.1_l1/` out dir separate the runs.
 - Verified by the director by commit (all tests pass under boxrun). **Gate 8 signed by cartan** (spike channel seq 407).
 - **L1 run:** 19 calls (one per paper with doubts), 78 doubted claims read. Gemini before L1: 583,516 three-field; worst case +19 × 25k = 475k, about 1.06M ≤ 1.65M.
+
+## Addendum: audit draw frozen (2026-11-28)
+- `audit_draw.py` `37ef001c…283c` with tests `ea32ca37…39fa`; draw `audit_draw_r11.json` `ef11a0b2…74f4`; blind list `audit_items_blind_r11.json` `880ed988…4904`; all at inter `97afd83`, committed before any labelling. **Gate 8 signed by cartan** (seq 418).
+- Both-graded 108 (the checker's W3134337821 answer is an L0 reject: a one-ended fence, recorded, not repaired). Agreed 85. Drawn 20 with seed 251117. W1820708574 flagged per C1.
+- Labellers: qbp-oppenheimer (hand labels, blind) and the Gemini audit labeller (contextus-spike, pinned prompt `9d4d784e…5eff`, `blind: true`). Both get the blind list only.
