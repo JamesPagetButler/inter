@@ -1,0 +1,15 @@
+**Grading the Relations: My Assessment**
+
+Okay, here's my breakdown of these relations. I'm going to walk through each one, explaining my thought process as I go.
+
+*   **Item 1:** My initial thought: the claim says "Mann's descendable maps of analytic rings" *defines* "descendable maps of analytic rings". Seems a bit odd, the subject and object are too similar. But let's check the rubric for `defines`. It's a cited definition, and the rubric gives an example like this and states "RCA item 3, rewritten with a non-degenerate subject: [Man22] defines...". The rubric is clear. The original item had a "degenerate subject," and this is it! The subject is the defined term, not the defining statement or source. So, *wrong-relation* – the relation type is incorrect.
+
+*   **Item 2:** This one presents "PCoh(A)" *defines* "category of pseudo-coherent complexes of A-modules". Here, `defines` requires the direction "definition -> term" per the rubric. The direction appears reversed. The subject is the term itself, and the object is the defining content. The rubric says "subject is the defining statement... or the defined term; object is the term or its defining content." So if subject = term and object = definition, it's *wrong-direction*.
+
+*   **Item 3:** The claim states "Proposition 4.7" *defines* a contravariant functor "Spec". I immediately think: Is it *defining* Spec, or is it *doing something else* with Spec? The rubric's admissibility test says it should be the point of introduction, or a definition. I check the excerpt. And in my mind, I remember the other references (Definition 4.4 and the "Balmer spectrum") where `Spec` has already been introduced. Proposition 4.7 is *proving* something about the functor (that is contravariant). It is *not* the defining moment, so, *wrong-relation* – the correct relation should be something like `proves` or `has-property`.
+
+*   **Item 4:** Here, "Pontryagin duality" *proves* "Pontryagin duality exchanges...". This feels tricky. The question is: is "Pontryagin duality" the *result*, or the *object* with the property? The rubric states for `proves`: subject is a *result*; object is a *statement*. Does Pontryagin duality fit? The excerpt, I recall, describes the "Pontryagin duality theorem" and this feels very close to "exchanges compact and discrete groups." Is the subject a result *establishing* the object? Not exactly. The subject is a concept (Pontryagin Duality). The object is a statement about that concept. The text says "Pontryagin duality exchanges...". This is about the *duality itself*, not a result *proving* this statement. So, the subject is an object/concept, and it’s asserting a *property*. Therefore, it should be `has-property`, not `proves`. Thus, *wrong-relation* – wrong type.
+
+In summary: I’m confident that each claim has an incorrect relation type.
+
+

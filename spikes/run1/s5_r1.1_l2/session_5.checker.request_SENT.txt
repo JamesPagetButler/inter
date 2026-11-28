@@ -1,0 +1,261 @@
+# Checker v1 prompt (round 1.1; frozen with the round 1.1 pre-registration)
+
+You are checking claims extracted from one mathematics or physics paper. Below this prompt come two blocks, in order:
+1. **The rubric.** Its first line is `RUBRIC-ID: …`. It defines each relation type: meaning, subject and object kinds, direction, an admissibility test, examples, near-misses, and the boundary with its nearest neighbour.
+2. **The grader input.** It contains the paper's own text and a numbered list of claims in JSON. You do not know which system extracted them.
+
+For each claim, judge it **against the paper's text, using the rubric's definitions and admissibility tests**. Do not use outside knowledge of the paper or its field to supply what the text doesn't say. Give exactly one grade:
+- `faithful`: the relation, as the rubric defines it, holds between subject and object, with the right direction; the modality is right (`stated` = this paper asserts it; `cited` = attributed to another work); and the locator is right.
+- `wrong-relation`: the paper relates subject and object, but the rubric's definition of this relation is not met. For example, the admissibility test fails, or a neighbouring relation applies instead.
+- `wrong-direction`: the relation holds the other way round.
+- `wrong-modality`: stated and cited are swapped.
+- `wrong-locator`: the claim is correct, but not asserted at the given location. Every part of a compound locator must be correct.
+- `not-in-paper`: the paper's text does not assert this.
+
+If more than one error applies, give the first in this order: not-in-paper, wrong-relation, wrong-direction, wrong-modality, wrong-locator.
+
+**Output.** Output exactly these lines, in this order, and nothing else:
+1. One JSON line per claim, in claim order:
+   `{"n": <claim number>, "grade": "<grade>", "reason": "<one sentence quoting the paper's words>"}`
+2. One line exactly: `GRADES-END`
+# L2 addendum v1 (round 1.1, amendment 6; appended after the frozen verifier-v1 or checker-v1 prompt)
+
+**This is a second-round review. It changes the input and adds one rule. Everything else in the prompt above still applies.**
+
+**Input.** In place of a full grader input, you get an **items file**. It holds one or more items, each headed `### Item <k> (paper <id>)`. Each item gives:
+- one claim, as a JSON line;
+- an **excerpt** of that paper's text. Gaps are marked `[…]`;
+- two earlier grades for the claim, labelled **Grade A** and **Grade B**, each with its reason. They come from two independent graders who disagreed.
+
+Items from different papers are independent. Judge each item **only** against its own excerpt and the rubric. Never use text from another item.
+
+**Task.** Grade each claim yourself, against its excerpt and the rubric, exactly as the prompt above defines the grades. You may agree with Grade A, with Grade B, or with neither. Neither earlier grade is presumed correct, and their order means nothing. Weigh the reasons only as far as the excerpt bears them out.
+
+**Rule meaning.** If you find that the case turns on **what the rubric's rule means**, not on what the excerpt says, start your `reason` with `RULE-MEANING:`. That applies when two readings of the rule's own words would give different grades. Still give your best grade.
+
+**Numbering.** Use `n` = the item number `<k>` from each item's header, in item order. Grade every item.
+
+**Output format.** Output the lines the prompt above requires and nothing else:
+- don't wrap them in a code fence;
+- inside JSON strings, write every backslash as `\\` (so LaTeX `\alpha` becomes `\\alpha`);
+- where the prompt above asks you to echo the rubric's first line, echo the rubric file's first line.
+
+
+RUBRIC-ID: relation-types-v1 source_sha256=ea3f245e3794afbf11c2759459a44aab3a52ab90b49716f80f3ddd9420e0f2d4 registry_sha256=edc8fd5fcd35d254c716c1f094503727ca4306b50d974884d3bc67eb578e8d13
+
+Rejected: `cites` is not a relation type -- modality, never a relation type (field conventions, all types)
+
+**Field conventions (all types):**
+- A claim has `subject`, `relation_type`, `object`, `modality ∈ {stated, cited}`, `locator` and **`quote`** (a verbatim span, checked mechanically against the source).
+- **Modality is never a relation.** `cites` is rejected by the validator.
+- "Result" means a theorem, proposition, lemma, corollary, remark or claim, or the paper itself.
+- "Statement" means a mathematical assertion. "Object" means a mathematical object, structure, space, category or quantity. "Predicate" means a property phrase that can be asserted of an object.
+
+### 1. `proves`
+1. **Meaning:** the result *subject* establishes the statement *object*.
+2. **Kinds:** subject is a result; object is a statement.
+3. **Direction:** result → statement.
+4. **Admissibility test:** "Is the subject a result, and does the quoted passage say that this result establishes the object?" If the subject is an object rather than a result, use `has-property`.
+5. **Examples:**
+   - (a) W2015765968 c12: `Proposition 2.24 proves "moduli space C_3 ≅ (U(3)×U(3))\(GL_3(C)×GL_3(C))/U(3) has real dimension 10"`, Prop. 2.24, Eq. (2.40) [verified, RCA item 1 context].
+   - (b) W7160385925 c12 rewritten: `Proposition 0.2.1 proves "Z[S] ≅ ⋃_n lim_i Z[S_i]_{≤n}"` [verified, RCA item 6].
+   - **Near-miss:** RCA item 10: `Z[S] proves "quasiseparated…"`. The subject is an object, so this is `has-property` [verified].
+6. **Boundary:** with `has-property`, check whether the subject is a result or an object. With `conjectures`, check whether the passage claims a proof.
+
+### 2. `has-property`
+1. **Meaning:** the paper asserts that the object *subject* has the property *object*.
+2. **Kinds:** subject is an object; object is a **predicate phrase**, never a full statement and never another object.
+3. **Direction:** object → predicate.
+4. **Admissibility test:** "Can the object field be read as 'is/has ___' about the subject, and does the passage assert it at the locator?" The locator names the asserting result or sentence.
+5. **Examples:**
+   - (a) RCA item 10: `Z[S] has-property "quasiseparated; comes from a compactly generated weak Hausdorff space"`, Remark 0.2.2 [verified].
+   - (b) RCA item 9: `condensed abelian groups has-property "form an abelian category"`, §0.1 [verified].
+   - **Near-miss:** `Z[S] has-property "Z[S] ≅ ⋃_n …"`. An isomorphism to a named object is `equivalent-to`, not a property.
+6. **Boundary:** with `proves`, see above. With `equivalent-to`, if the object is another object, it isn't a property. **Guard:** if `has-property` exceeds ~30% of a paper's claims, flag the paper for review, because this type is the natural dumping ground.
+
+### 3. `defines`
+1. **Meaning:** the paper introduces the term *object* at the locator.
+2. **Kinds:** subject is the defining statement (e.g. "Definition 1.6") or the defined term; object is the term or its defining content.
+3. **Direction:** definition → term.
+4. **Admissibility test:** "Is this where the term is *introduced*: a Definition, a `:=` on a symbol not used before, or 'we call'?" A formula or identification for a quantity already named is not `defines`.
+5. **Examples:**
+   - (a) RCA item 4: `Definition 1.6 defines "uncompleted analytic ring (A,M)"`, cited [Sch19] [verified].
+   - (b) RCA item 3, rewritten with a non-degenerate subject: `[Man22] defines "descendable maps of analytic rings"`, cited, Remark 0.6 [verified].
+   - **Near-misses** [verified]:
+     - RCA item 14: `c_l(λ) defines "…Eq. (3.76)"`. c_l(λ) is introduced in Eq. (3.74), and Eq. (3.76) evaluates it, so this is `equivalent-to` (sense: equal-value).
+     - RCA item 15: G_N, Newton's constant, has a prior meaning.
+6. **Boundary:** with `equivalent-to`, ask whether the symbol is new here. A `:=` on an already-defined symbol (RCA item 18) is `equivalent-to` with sense `equivalent-category` or `isomorphic`.
+
+### 4. `equivalent-to` (+ `sense`)
+1. **Meaning:** the paper asserts that subject and object are the same, in the stated sense.
+2. **Kinds:** both are objects, or both are statements, of the same kind. `sense ∈ {iff, isomorphic, equal-value, equivalent-category}`. `sense` is required whenever it can be read from the passage, and otherwise left out.
+3. **Direction:** symmetric. The validator stores it in canonical order.
+4. **Admissibility test:** "Does the passage assert identity, isomorphism, equality or logical equivalence, and does the sense match the symbol or wording (⟺, ≅, =, ≃)?"
+5. **Examples:**
+   - (a) W1641073798 c17: `Ω̂ for self-dual Ω, represented by A, equivalent-to √det A · A⁻¹` (sense: equal-value), Prop. 12. Quote: "If A ∈ Sym²S* represents a self-dual 3-form Ω then Ω̂ = √det A A⁻¹ ∈ Sym²S" [verified].
+   - (b) W1630303706 c2: `restriction of the Pin(h) and Pin(−h) extensions to Spin(h) equivalent-to "the extension given by (5)"` (sense: isomorphic), Prop. 1. Quote: "By restriction to Spin(h) each of these extensions reduces to the one given by (5)." [verified]
+   - **Near-miss:** RCA item 2: `C⊕H⊕M_3(C) …` "⊂" C⊕H⊕H⊕M_3(C). That's inclusion, not equivalence, so `subobject-of` [verified].
+6. **Boundary:** with `defines`, see above. With `subobject-of`, ⊂ is not ≅.
+
+### 5. `depends-on` (n-ary: head + premise set)
+1. **Meaning:** the statement or proof of the *head* result **uses all of the tail premises together**, along one proof route.
+2. **Kinds:** the head is a result, statement or construction. The tail is a **set of ≥ 1** premises, each a result, statement, construction, hypothesis, equation label or external citation. Each tail member is typed `internal` (a label in this paper) or `external` (a `\cite` or a named result).
+3. **Direction:** head ← tail.
+   - **AND** inside one edge: all tail members are needed jointly.
+   - **OR** across edges with the same head: alternative proofs. Each edge carries a `route` id.
+   - A binary claim is a tail of size 1.
+4. **Admissibility test, per tail member:** "Is this member invoked *as a step* of this proof?"
+   - Not a premise: a comparison ("cf."), a technique reuse ("as in the proof of …", which is `uses-technique`), or context ("this generalises …", which is `generalises`).
+   - A consequence of the head is never a premise.
+   - The edge must quote the sentence(s) that invoke each premise.
+5. **Examples:**
+   - (a) W4412210893 c3: `theory of solid abelian groups ← {Nöbeling's theorem}`, Abstract. Quote: "Nöbeling's theorem … is a crucial ingredient in the theory of solid abelian groups; without it one cannot give any nonzero examples of solid abelian groups." [verified]
+   - (b) RCA item 16, in the correct direction: `"A_∞ is a nearly-Kähler instanton" (Remark 4.7) ← {[35, Proposition 3]}` [verified].
+   - **Near-miss:** RCA item 16 as extracted: `AC G_2-instanton ← {"A_∞ is NK instanton"}`. That's a consequence, not a premise [verified].
+   - Joint/alternative cues:
+     - "by Lemmas 2 and 3", "combining", "together with" → **joint**;
+     - "alternatively", "another proof", "can also be deduced from" → a **new route**;
+     - several refs in one `proof` environment with no cue → joint by default.
+6. **Boundary:**
+   - With `uses-technique`, the object is a method, not a result.
+   - With citation, a reference is a premise only if it's invoked as a step.
+   - **Closure:** an extracted premise set is complete only over *cited* premises, because unstated background is never captured. Any traversal must label it `closed-over-cited`, never `closed`.
+   - Tail recall is measured against all in-proof refs (D11a seed), which are classified premise / comparison / technique / context.
+
+### 6. `generalises` (stored direction; `specialises` is rewritten)
+1. **Meaning:** *subject* is the more general one, and *object* is a special case of it.
+2. **Kinds:** both are results, theories or constructions.
+3. **Direction:** general → special. The validator rewrites `specialises(A,B)` as `generalises(B,A)`.
+4. **Admissibility test:** "Is the object obtained from the subject by fixing parameters or adding hypotheses, and does the passage say so?" Inclusion of a sub-object is not specialisation.
+5. **Examples:**
+   - (a) RCA item 5: `Theorem 0.3 generalises Theorem 0.1 (Mathew)`, abstract: "we generalize the result of Mathew" [verified].
+   - (b) W1778604937 c3, rewritten: `Theorem 0.1 generalises Corollary 0.2`. Quote: "Taking k=2 and E₀=Ar(C) we obtain the following." [verified]
+   - **Near-miss:** RCA item 2: `C⊕H⊕M_3(C) specialises C⊕H⊕H⊕M_3(C)`. That's a subalgebra inclusion, so `subobject-of` [verified].
+6. **Boundary:** with `subobject-of`, see above. With `depends-on`, a special case doesn't *use* the general result; it is an instance of it.
+
+### 7. `subobject-of`
+1. **Meaning:** *subject* is a sub-object (subalgebra, subgroup, subspace, subcategory, …) of *object*, as the paper states.
+2. **Kinds:** both are objects of the same kind.
+3. **Direction:** part → whole.
+4. **Admissibility test:** "Does the passage assert an inclusion (⊂, 'subalgebra of', 'full subcategory of')?"
+5. **Examples:**
+   - (a) RCA item 2, re-typed: `C⊕H⊕M_3(C) subobject-of C⊕H⊕H⊕M_3(C)`, Eq. (1.2) [verified].
+   - (b) W7160385925, Theorem 0.2.5: `Solid subobject-of Cond(Ab)` (full subcategory, "as a subcategory of the category Cond(Ab)") [verified, packet text].
+   - **Near-miss:** an equivalence of categories is `equivalent-to`, not inclusion.
+6. **Boundary:** with `generalises` and `equivalent-to`, see above.
+
+### 8. `counterexample-to`
+1. **Meaning:** *subject* (an example or object) violates the statement *object*, as the paper shows.
+2. **Kinds:** subject is an object or example; object is a statement or claim.
+3. **Direction:** example → statement it refutes.
+4. **Admissibility test:** "Is the subject the *example*, and does the passage show the object fails for it?"
+5. **Examples:**
+   - (a) W2074702261, re-typed from c26: `example (43) counterexample-to "commutativity of [D,h] with h and self-adjointness of D suffice for the conclusion of Lemma 5.1"`. Quote: the example shows they "do not suffice to entail the conclusion of Lemma 5.1" [verified]. (The claim as extracted, `Remark 5.5 counterexample-to "regularity of …"`, is garbled. What Remark 5.5 asserts is a property of example (43), "regularity fails", which is `has-property`.)
+   - (b) W1936971149 c39: `Ḟ(n) ∖ dⁱF(n−1) (0<i<n) counterexample-to "every subobject weakly equivalent to F(n) is a cover"`, Remark 10.2. Quote: "…is weakly equivalent to F(n) in the Segal space model category structure, but is not a cover." [verified]
+   - **Near-miss:** W1501965422 c25 as extracted: `naive descent for derived categories counterexample-to BG_m`. The direction is reversed. Quote, §0.2: naive descent "does not hold anymore, since otherwise the classifying stack BG_m over an algebraically closed field would have finite cohomological dimension, which is false." So BG_m is the example and naive descent is the statement that fails [verified].
+6. **Boundary:** with `proves` of a negation, a general impossibility theorem is `proves`, not `counterexample-to`.
+
+### 9. `conjectures`
+1. **Meaning:** the paper (or the named source) asserts *object* without proof, as expected to hold.
+2. **Kinds:** subject is the paper, a remark, or a named conjecture; object is a statement.
+3. **Direction:** source → conjectured statement.
+4. **Admissibility test:** "Does the passage present the object as expected, conjectured or 'should hold', and **not** prove it?"
+5. **Examples:**
+   - (a) W1936971149 c33: `Remark 8.13 conjectures "Theorem 8.11 and Corollary 8.12 hold for any reasonable model category M"`. Quote: "It seems that … the statements of (8.11) and (8.12) should hold for any 'reasonable' model category" [verified; the extractor called 8.12 a theorem, but it is a corollary].
+   - (b) W2964288547 c15, subject re-typed: `Remark 5.10 conjectures "L(r²t;1,1+rt,1+2rt,1+4rt) and L(r²t;1,1−rt,1−2rt,1−4rt) are Dirac isospectral, r odd, t ≥ 1"`. Quote: "The computations … hint at Theorem 5.6 being generalizable to the pairs …" [verified; the remark doesn't restate Theorem 5.6's r ≥ 7].
+   - **Near-miss (form only):** W1936971149 c27 as extracted: `Remark 8.4 conjectures "generalisation of Theorem 8.3 to arbitrary closed model categories"`. The content is right ("This result (8.3) presumably generalizes to an arbitrary closed model category"), but the object names a *kind* of result, not the statement. Fix: "Theorem 8.3 holds for any closed model category, with map_V the Dwyer–Kan function complexes" [verified].
+6. **Boundary:** with `proves`, a proof sketch is still `conjectures` unless the paper claims a proof.
+
+### 10. `uses-technique` (low weight)
+1. **Meaning:** the result or construction *subject* is obtained by the named method *object*.
+2. **Kinds:** subject is a result or construction; object is a **named method or framework**, not a specific result.
+3. **Direction:** user → method.
+4. **Admissibility test:** "Is the object a method or framework (Dold–Kan, ∞-categorical descent, Schrödinger transform), and does the passage say the subject is obtained with it?"
+5. **Examples:**
+   - (a) W1501965422 c24: `enhancement of derived categories uses-technique stable ∞-categories (Lurie)`. Quote: "Instead of the usual unbounded derived category, we work with its enhancement, which is a stable ∞-category in the sense of Lurie" [verified].
+   - (b) W1501965422 c23: `six operations construction uses-technique ∞-categorical (co)homological descent`. Quote, Abstract: "We enhance derived categories … to the level of ∞-categories and introduce ∞-categorical (co)homological descent." [verified]
+   - **Near-miss:** W1663788542 c19 as extracted: `Proposition 2.14 uses-technique Dold–Kan correspondence (Theorem 2.8)`. Prop. 2.14's statement is phrased through the cited Theorem 2.8 ("The tower associated (via the Dold-Kan correspondence) …"), a specific result, so it's `depends-on` [verified]. **Rule:** a named method or framework is `uses-technique`; a specific cited result, even one named after a method, is `depends-on`.
+6. **Boundary:** with `depends-on`, see above. **Excluded from §6 proof-candidate ranking.**
+
+**Settled at signing:**
+- (i) A **remark** counts as a result for `proves` when it proves something (papers do prove things in remarks). A remark that only *hints* is `conjectures`, as Remark 5.10 and Remark 8.13 show.
+- (ii) The `has-property` dumping-ground threshold stays **open by design**. It's measured in round 1.1/1.2 and set from data in the pre-reg, not guessed. Until then it's a review flag only, never a gate.
+- (iii) Every example and near-miss is verified against the paper.
+
+
+### Item 1 (paper W4390977661)
+{"subject": "Mann's descendable maps of analytic rings", "relation": "defines", "object": "descendable maps of analytic rings", "modality": "cited", "locator": "Remark 0.6 ([Man22])"}
+
+r reducing faithfully flat descent for admissible 𝒪 K \mathcal{O}_{K} -algebras to fppf descent for discrete rings (see the proof
+of Theorem 4.13 ). Remark 0.6 . While writing this paper, the author was informed that Mann proves faithfully flat descent for discrete rings by a slightly different approach in his thesis [ Man22 ] . In this paper, it will be proved by using N B / A N_{B/A} . On the other hand, Mann considers a stable monoidal ∞ \infty -category ℰ ⁡ ( A ■ ) \mathcal{E}(A_{\blacksquare}) instead of 𝒟 ⁡ ( A ■ )
+\mathcal{D}(A_{\blacksquare}) . By using it instead of N B / A N_{B/A} , Mann defines the notion of descendable maps of analytic rings and constructs a general theory of them to prove faithfully flat descent. Outline of the paper This paper is organized as follows. In Section 1, we begin with the definition of analytic rings, then recall the construction of analytic rings from affinoid pairs. For
+more details, see [ Sch19 , Sch20 , And21 ] . In Section 2, we prove fppf descent for discrete rings in the context of condensed mathematics. In Section 3, we introduce the notion of adic completeness in the context of condensed mathematics, then introduce the notion of small adic rings. In Section 4, we prove Theorem 0.3 . Finally,
+[…]
+𝒟 ⁡ ( ( B n / A ) ■ ) .
+\mathcal{D}(A_{\blacksquare})\overset{\sim}{\longrightarrow}\varprojlim_{[n]\in\Delta}\mathcal{D}((B^{n/A})_{\blacksquare}).
+
+Remark 0.6: While writing this paper, the author was informed that Mann proves faithfully flat descent for discrete rings by a slightly different approach in his thesis [ Man22 ] . In this paper, it will be proved by using N B / A N_{B/A} . On the other hand, Mann considers a stable monoidal ∞ \infty -category ℰ ⁡ ( A ■ ) \mathcal{E}(A_{\blacksquare}) instead of 𝒟 ⁡ ( A ■ )
+\mathcal{D}(A_{\blacksquare}) . By using it instead of N B / A N_{B/A} , Mann defines the notion of descendable maps of analytic rings and constructs a general theory of them to prove faithfully flat descent.
+
+Definition 1.1 ( [ Sch19 , Definition 1.2] ): Let ∗ pro ​ e ´ ​ t \ast_{{\mathrm{pro\acute{e}t}}} denote the pro-étale site of the point ∗ \ast , i.e., the category of profinite sets with covers given by finite families of jointly surjective maps. A condensed set is a sheaf of sets on ∗ pro ​ e ´ ​ t \ast_{{\mathrm{pro\acute{e}t}}} . Similarly, a condensed ring, group, etc. is a sheaf of rings,
+groups, etc. on ∗ pro ​ e ´ ​ t \ast_{{\mathrm{pro\acute{e}t}}} respectively. We denote the category of condensed sets by Cond
+
+Grade A: wrong-relation — Mann defines the notion of descendable maps of analytic rings and constructs a general theory of them
+Grade B: faithful — Remark 0.6: "Mann defines the notion of descendable maps of analytic rings", attributed to [Man22].
+
+### Item 2 (paper W4390977661)
+{"subject": "PCoh(A)", "relation": "defines", "object": "category of pseudo-coherent complexes of A-modules", "modality": "stated", "locator": "Theorem 0.1"}
+
+ classical theory of faithfully flat descent in rigid geometry. Let K K be a complete non-archimedean
+field, and let A → B A\to B be a map of affinoid K K -algebras which is faithfully flat as a map of ordinary rings. Then a coherent A A -module can be described as a coherent B B -module N N with an isomorphism τ : B ⊗ A N ≅ N ⊗ A B \tau\colon B\otimes_{A}N\cong N\otimes_{A}B of B ⊗ A B B\otimes_{A}B -modules which satisfies the cocycle condition (such τ \tau is called a descent datum ); see [
+BG98 , Con03 ] for more details. This result has been generalized by Mathew in [ Mat22 ] as follows: Theorem 0.1 ( [ Mat22 , Theorem 1.4] ) . Let K K and A → B A\to B be as above. Let B n / A B^{n/A} denote the ( n + 1 ) (n+1) -fold completed tensor product of B B over A A . Then we have an equivalence of ∞ \infty -categories PCoh ⁡ ( A ) ​ ⟶ ∼ ​ lim ← [ n ] ∈ Δ ⁡ PCoh ⁡ ( B n / A ) ,
+{\mathrm{PCoh}}(A)\overset{\sim}{\longrightarrow}\varprojlim_{[n]\in\Delta}{\mathrm{PCoh}}(B^{n/A}), where PCoh ⁡ ( A ) {\mathrm{PCoh}}(A) is the category of pseudo-coherent complexes of A A -modules and Δ \Delta is the simplex category. Unlike commutative algebra, in rigid geometry we only treat objects which satisfy some
+[…]
+owing is the main theorem in this paper. Theorem 0.3 . Let K K be a complete non-archimedean field, and let A → B A\to B be a faithfully flat map of affinoid K K -algebras. Let B n / A B^{n/A} denote the ( n + 1 ) (n+1) -fold completed tensor product of B B over A A . Then we
+have an equivalence of ∞ \infty -categories 𝒟 ⁡ ( ( A , A ∘ ) ■ ) ​ ⟶ ∼ ​ lim ← [ n ] ∈ Δ ⁡ 𝒟 ⁡ ( ( B n / A , ( B n / A ) ∘ ) ■ ) . \mathcal{D}((A,A^{\circ})_{\blacksquare})\overset{\sim}{\longrightarrow}\varprojlim_{[n]\in\Delta}\mathcal{D}((B^{n/A},(B^{n/A})^{\circ})_{\blacksquare}). This theorem is a generalization of Theorem 0.1 . In the proof, we will consider formal models and prove
+faithfully flat descent for them. We explain two difficulties appearing in the proof. First, we briefly review a “descendable property” introduced by Mathew in [ Mat16 ] . Let f : A → B f\colon A\to B be a map of discrete rings. We say that the map f f is descendable if the pro-object { Tot n ( B ∙ / A ) } n \{{\mathrm{Tot}}_{n}(B^{\bullet/A})\}_{n} of 𝒟 ⁡ ( A ) \mathcal{D}(A) is a constant
+pro-object which converges to A A , where B ∙ / A B^{\bullet/A} is the Čech nerve of A → B A\to B and Tot n ( B ∙ / A ) {\mathrm{Tot}}_{n}(B^{\bulle
+[…]
+theory of them to prove faithfully flat descent. Outline of the paper This paper is organized as follows. In Section 1, we begin with the definition of analytic rings, then recall the construction of analytic rings from affinoid pairs. For
+more details, see [ Sch19 , Sch20 , And21 ] . In Section 2, we prove fppf descent for discrete rings in the context of condensed mathematics. In Section 3, we introduce the notion of adic completeness in the context of condensed mathematics, then introduce the notion of small adic rings. In Section 4, we prove Theorem 0.3 . Finally, in Section 5, we recover Theorem 0.1 from Theorem 0.3 by using
+the method used in [ And21 , Section 5] . Convention • All rings, including condensed ones, are assumed unital and commutative. • For an ∞ \infty -category 𝒞 \mathcal{C} , 0 0 -truncated objects of 𝒞 \mathcal{C} are called discrete objects in [ Lur09 ] . However, this term conflicts with the term “discrete” in the topological sense, so we use the term static object to refer to an 0 0 -truncated
+object . • In contrast to [ And21 , Man22 ] , we use the term ring to refer to an ordinary ring (not an animated ring). • All complete adic rings are assumed Hausdorff. • We u
+[…]
+by Δ s , ≤ m \Delta_{s,\leq m} . • For an f-adic ring A A , we denote the ring of power-bounded elements of A A by A ∘ A^{\circ} . • For a topological ring A A , we denote the discrete ring whose underlying ring is the underlying ring of A A by A disc A_{{\mathrm{disc}}} . Acknowledgements The author is grateful to Yoichi
+Mieda for his support during the studies of the author. In addition, the author is grateful to Ko Aoki for his answers in questions about higher algebra, and to Lucas Mann for his comments on this paper. Finally, the author would like to the referee for several corrections.
+
+Theorem 0.1 ( [ Mat22 , Theorem 1.4] ): Let K K and A → B A\to B be as above. Let B n / A B^{n/A} denote the ( n + 1 ) (n+1) -fold completed tensor product of B B over A A . Then we have an equivalence of ∞ \infty -categories PCoh ⁡ ( A ) ​ ⟶ ∼ ​ lim ← [ n ] ∈ Δ ⁡ PCoh ⁡ ( B n / A ) , {\mathrm{PCoh}}(A)\overset{\sim}{\longrightarrow}\varprojlim_{[n]\in\Delta}{\mathrm{PCoh}}(B^{n/A}), where PCoh ⁡
+( A ) {\mathrm{PCoh}}(A) is the category of pseudo-coherent complexes of A A -modules and Δ \Delta is the simplex category.
+
+Theorem 0.2 ( [ And21 , Theorem 4.1] ): Let X X be an analytic affinoid adic space and
+
+Grade A: wrong-direction — where PCoh ⁡ ( A ) is the category of pseudo-coherent complexes of A-modules and Δ is the simplex category.
+Grade B: faithful — Theorem 0.1: "where PCoh(A) is the category of pseudo-coherent complexes of A-modules" introduces the symbol.
+
+### Item 3 (paper W7168273025)
+{"subject": "Proposition 4.7", "relation": "defines", "object": "contravariant functor Spec: (tt-Cat^wcg)^op → LocSpaces", "modality": "stated", "locator": "Proposition 4.7"}
+
+) , 𝒪 T ) \mathrm{Spec}(T)=(\mathrm{Spc}(T),\mathcal{O}_{T}) is called the Balmer spectrum of a weakly compactly generated tt-category T T .
+
+Remark 4.5: If T T is a compactly generated tt-category, then our spectrum coincides with the usual Balmer spectrum of T ω T^{\omega} .
+
+Definition 4.6: Let T , T ′ T,T^{\prime} be weakly compactly generated tt-categories. A homomorphism F : T → T ′ F:T\to T^{\prime} of tt-categories is called cg-preserving if, for every a ∈ T ω a\in T^{\omega} , the localizing ideal ⟨ F ⁡ ( a ) ⟩ ⊗ \langle{F(a)}\rangle_{\otimes} is weakly finitely compactly generated.
+
+Proposition 4.7: Let F : T → T ′ F:T\to T^{\prime} be a cg-preserving homomorphism of weakly compactly generated tt-categories. Then there is a natural morphism of ringed spaces Spec ⁡ ( T ′ ) → Spec ⁡ ( T ) : Q ↦ ⟨ { a ∈ T ω ∣ F ⁡ ( a ) ∈ Q } ⟩ . \mathrm{Spec}(T^{\prime})\to\mathrm{Spec}(T):Q\mapsto\langle{\{a\in T^{\omega}\mid F(a)\in Q\}}\rangle. Moreover, this construction defines a
+contravariant functor Spec : ( tt ​ - ​ Cat wcg ) op → LocSpaces . \mathrm{Spec}:(\mathrm{tt}\text{-}\mathrm{Cat}^{\mathrm{wcg}})^{\mathrm{op}}\to\mathrm{LocSpaces}.
+
+Proposition 4.8: Let T T be a weakly compactly generated t
+
+Grade A: wrong-relation — Spec is already introduced in Definition 4.4. Proposition 4.7 proves functoriality ("Moreover, this construction defines a contravariant functor Spec: (tt-Cat^wcg)^op → LocSpaces") rather than introducing a new term, so this is proves, not defines.
+Grade B: faithful — Moreover, this construction defines a contravariant functor Spec : (tt-Cat^wcg)^op → LocSpaces.
+
+### Item 4 (paper W7213497312)
+{"subject": "Pontryagin duality", "relation": "proves", "object": "Pontryagin duality exchanges compact and discrete abelian groups", "modality": "cited", "locator": "Section 1"}
+
+lizing object. The purpose of this paper is to construct a common generalization of these two dualities in the category of condensed spectra. Let A A be a locally compact abelian group. Its Pontryagin dual is A ^ = Hom cont ⁡ ( A , 𝕋 ) , \widehat{A}=\operatorname{Hom}_{\mathrm{cont}}\left(A,\mathbb{T}\right), endowed with the compact-open topology, where 𝕋 = ℝ / ℤ
+\mathbb{T}=\mathbb{R}/\mathbb{Z} is the circle group. The Pontryagin duality theorem states that A ^ \widehat{A} is again locally compact and that the evaluation map d A : A → A ^ ^ d_{A}:A\to\widehat{\widehat{A}} is an isomorphism. Moreover, Pontryagin duality exchanges compact and discrete abelian groups. We use the formulation in [ 9 , Theorem 4.1(ii)–(iii)] . If topological abelian groups are
+regarded as condensed abelian groups, then the condensed internal Hom recovers the compact-open topology: for a compactly generated Hausdorff topological abelian group A A and a Hausdorff topological abelian group B B , there is a natural isomorphism Hom ¯ Cond ⁡ ( Ab ) ​ ( A , B ) ≅ Hom cont ⁡ ( A , B )
+\underline{\operatorname{Hom}}_{\mathrm{Cond}(\mathrm{Ab})}(A,B)\cong\operatorname{Hom}_{\mathrm{cont}}(A,B) of condensed abelian groups, where the right-hand side is the condensed abelian group associa
+
+Grade A: faithful — Section 1 states "Moreover, Pontryagin duality exchanges compact and discrete abelian groups."
+Grade B: wrong-relation — "Moreover, Pontryagin duality exchanges compact and discrete abelian groups" ascribes a property to the duality itself. It is not a result establishing a separate statement, so this is has-property, not proves.

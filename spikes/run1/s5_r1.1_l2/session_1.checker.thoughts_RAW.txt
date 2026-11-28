@@ -1,0 +1,31 @@
+**Grading Claims: A Deep Dive**
+
+Alright, let's break down this grading process. My primary objective is clear: assess claims against mathematical and physics papers, applying a strict rubric for specified relation types. The rubric is the absolute guide. I'll adhere to admissibility tests rigorously, paying close attention to directionality and locator accuracy. Rule interpretations will be key when the excerpt text alone doesn't provide the answer.
+
+First, I examined Proposition 1, where a compound locator was given. The excerpt didn't support the entire locator. The compound locator's "3.8" part was wrong, thus the assessment was *wrong-locator*.
+
+Next was Corollary 1. The claim stated a dependency on a formula, but this claim has the *not-in-paper* assertion due to the fact that Corollary 1 was not mentioned anywhere within the abstract.
+
+Item 3: A "left fibration" was claimed to "specialise" a "cocartesian fibration." This is where I quickly realized the relationship "specialises" or "generalises" doesn't apply to those types of objects, and concluded *wrong-relation* – it should be a property or subobject relationship.
+
+The fourth claim concerned the "theory of ∞-operads" and its dependency on observations. While the observations were relevant context, the relationship claimed was incorrect, because forming a foundation does not count as being used in a proof. This resulted in *wrong-relation*.
+
+In the fifth claim, the "JL-p-cartesian edge" and its definition. The definition's direction was backwards based on the rubric, which resulted in a *wrong-direction*.
+
+In item 6, where Remark 5.4 was said to define a scalar curvature functional. Upon detailed review, even though there was a cited definition in the text, and Remark 5.4 was in the Excerpt, I found this claim was indeed *faithful*.
+
+Item 7: There was a claimed equivalence concerning a normalisation constant. The excerpt was missing a crucial `1/2` factor, resulting in a *not-in-paper* assessment.
+
+Item 8 presented another locator issue. The claimed equivalence to an equation in 3.29 was located at 3.30, thus the *wrong-locator* assessment.
+
+Claim 9: a "Peter-Weyl-type expansion." This was assessed *not-in-paper* since the claim had text that was not present in the excerpt.
+
+The tenth item involved an equivalence of a state `ψ_β` with the fermionic second quantization. In this case the correct assessment was *wrong-relation*, because the paper asserted the fermionic second quantization was the associated representation of ψ_β, not equivalent to ψ_β.
+
+In the eleventh claim, the dependency of an "Asymptotically conical G_2-instanton" on Remark 4.7. *wrong-relation* since the given subject, an object, needed to be a result for the dependence relation.
+
+And finally, the twelfth item dealt with Fredholmness and a condition `mu not in W_crit(P_C)`. This condition is a hypothesis within the Theorem statement, and is *wrong-relation*, because this requirement does not qualify as being used as a step in the proof, as per the rubric's criteria.
+
+This review was meticulous, and based on the very specific rubric provided.
+
+

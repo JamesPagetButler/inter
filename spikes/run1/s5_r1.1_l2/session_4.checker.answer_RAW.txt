@@ -1,0 +1,15 @@
+```json
+{"n": 1, "grade": "wrong-modality", "reason": "The text states \"Such parametrised \\infty-categories are a special case of the more general notion...\" as the paper's own assertion, so the modality should be stated rather than cited."}
+{"n": 2, "grade": "wrong-relation", "reason": "The object \"explicit formula for D_gauge^2 of a finite Yang-Mills geometry\" is a noun phrase, not a mathematical statement, violating the kinds requirement for the 'proves' relation."}
+{"n": 3, "grade": "wrong-relation", "reason": "The phrase \"is called Yang-Mills matrix spectral triple\" introduces a new term, which corresponds to the 'defines' relation rather than 'specialises'."}
+{"n": 4, "grade": "wrong-relation", "reason": "The object \"formula for the square D_f^2...\" is a noun phrase rather than a mathematical statement, which is not permitted for the 'proves' relation."}
+{"n": 5, "grade": "wrong-locator", "reason": "The equivalence is asserted in the unnumbered Definition in the Introduction, whereas Prop. 2.1.2 is only mentioned as a cross-reference (\"cf. Prop. 2.1.2\")."}
+{"n": 6, "grade": "wrong-relation", "reason": "The theorem asserts the existence of unique cofiltered limit preserving functors and denotes them using Pro(\\pi_n), but does not introduce this as a definition."}
+{"n": 7, "grade": "wrong-locator", "reason": "The text asserts the fully faithful embedding in the unnumbered Definition and Proposition in the Introduction, while Prop. 4.2.7 is only given as a cross-reference."}
+{"n": 8, "grade": "wrong-modality", "reason": "The text introduces the operators by stating \"The next operators appear in [Bar15]\", meaning they are attributed to another work and should be cited rather than stated."}
+{"n": 9, "grade": "wrong-relation", "reason": "The phrase \"In the notation of Theorem 1.0.8\" merely borrows notation and does not invoke the theorem as a premise in a proof, so 'depends-on' does not apply."}
+{"n": 10, "grade": "wrong-direction", "reason": "The subject is the defined term and the object is the defining content, which reverses the required definition-to-term direction for the 'defines' relation."}
+{"n": 11, "grade": "wrong-direction", "reason": "Placing the defined term in the subject and the defining content in the object reverses the definition-to-term direction required for 'defines'."}
+{"n": 12, "grade": "wrong-relation", "reason": "The object \"fully faithful functor from...\" is a noun phrase rather than a full mathematical statement, violating the kinds requirement for the 'proves' relation."}
+```
+GRADES-END

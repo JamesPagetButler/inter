@@ -1,0 +1,8 @@
+{"n": 1, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'anomaly cancellation condition'."}
+{"n": 2, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'G-flux Bianchi identity'."}
+{"n": 3, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'Horava-Witten M-theory'."}
+{"n": 4, "grade": "wrong-relation", "reason": "Eq. (75) provides an equation for \\Delta^{-1} but does not introduce it with a `:=` or defining text, so this is an equality (`equivalent-to`), not a definition."}
+{"n": 5, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'Horava-Witten 11-dimensional action'."}
+{"n": 6, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrases 'supersymmetry condition' or 'vanishing gravitino variation'."}
+{"n": 7, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase 'unbroken supersymmetry condition'."}
+GRADES-END

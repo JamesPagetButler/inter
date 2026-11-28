@@ -1,0 +1,355 @@
+# Checker v1 prompt (round 1.1; frozen with the round 1.1 pre-registration)
+
+You are checking claims extracted from one mathematics or physics paper. Below this prompt come two blocks, in order:
+1. **The rubric.** Its first line is `RUBRIC-ID: …`. It defines each relation type: meaning, subject and object kinds, direction, an admissibility test, examples, near-misses, and the boundary with its nearest neighbour.
+2. **The grader input.** It contains the paper's own text and a numbered list of claims in JSON. You do not know which system extracted them.
+
+For each claim, judge it **against the paper's text, using the rubric's definitions and admissibility tests**. Do not use outside knowledge of the paper or its field to supply what the text doesn't say. Give exactly one grade:
+- `faithful`: the relation, as the rubric defines it, holds between subject and object, with the right direction; the modality is right (`stated` = this paper asserts it; `cited` = attributed to another work); and the locator is right.
+- `wrong-relation`: the paper relates subject and object, but the rubric's definition of this relation is not met. For example, the admissibility test fails, or a neighbouring relation applies instead.
+- `wrong-direction`: the relation holds the other way round.
+- `wrong-modality`: stated and cited are swapped.
+- `wrong-locator`: the claim is correct, but not asserted at the given location. Every part of a compound locator must be correct.
+- `not-in-paper`: the paper's text does not assert this.
+
+If more than one error applies, give the first in this order: not-in-paper, wrong-relation, wrong-direction, wrong-modality, wrong-locator.
+
+**Output.** Output exactly these lines, in this order, and nothing else:
+1. One JSON line per claim, in claim order:
+   `{"n": <claim number>, "grade": "<grade>", "reason": "<one sentence quoting the paper's words>"}`
+2. One line exactly: `GRADES-END`
+# L2 addendum v1 (round 1.1, amendment 6; appended after the frozen verifier-v1 or checker-v1 prompt)
+
+**This is a second-round review. It changes the input and adds one rule. Everything else in the prompt above still applies.**
+
+**Input.** In place of a full grader input, you get an **items file**. It holds one or more items, each headed `### Item <k> (paper <id>)`. Each item gives:
+- one claim, as a JSON line;
+- an **excerpt** of that paper's text. Gaps are marked `[…]`;
+- two earlier grades for the claim, labelled **Grade A** and **Grade B**, each with its reason. They come from two independent graders who disagreed.
+
+Items from different papers are independent. Judge each item **only** against its own excerpt and the rubric. Never use text from another item.
+
+**Task.** Grade each claim yourself, against its excerpt and the rubric, exactly as the prompt above defines the grades. You may agree with Grade A, with Grade B, or with neither. Neither earlier grade is presumed correct, and their order means nothing. Weigh the reasons only as far as the excerpt bears them out.
+
+**Rule meaning.** If you find that the case turns on **what the rubric's rule means**, not on what the excerpt says, start your `reason` with `RULE-MEANING:`. That applies when two readings of the rule's own words would give different grades. Still give your best grade.
+
+**Numbering.** Use `n` = the item number `<k>` from each item's header, in item order. Grade every item.
+
+**Output format.** Output the lines the prompt above requires and nothing else:
+- don't wrap them in a code fence;
+- inside JSON strings, write every backslash as `\\` (so LaTeX `\alpha` becomes `\\alpha`);
+- where the prompt above asks you to echo the rubric's first line, echo the rubric file's first line.
+
+
+RUBRIC-ID: relation-types-v1 source_sha256=ea3f245e3794afbf11c2759459a44aab3a52ab90b49716f80f3ddd9420e0f2d4 registry_sha256=edc8fd5fcd35d254c716c1f094503727ca4306b50d974884d3bc67eb578e8d13
+
+Rejected: `cites` is not a relation type -- modality, never a relation type (field conventions, all types)
+
+**Field conventions (all types):**
+- A claim has `subject`, `relation_type`, `object`, `modality ∈ {stated, cited}`, `locator` and **`quote`** (a verbatim span, checked mechanically against the source).
+- **Modality is never a relation.** `cites` is rejected by the validator.
+- "Result" means a theorem, proposition, lemma, corollary, remark or claim, or the paper itself.
+- "Statement" means a mathematical assertion. "Object" means a mathematical object, structure, space, category or quantity. "Predicate" means a property phrase that can be asserted of an object.
+
+### 1. `proves`
+1. **Meaning:** the result *subject* establishes the statement *object*.
+2. **Kinds:** subject is a result; object is a statement.
+3. **Direction:** result → statement.
+4. **Admissibility test:** "Is the subject a result, and does the quoted passage say that this result establishes the object?" If the subject is an object rather than a result, use `has-property`.
+5. **Examples:**
+   - (a) W2015765968 c12: `Proposition 2.24 proves "moduli space C_3 ≅ (U(3)×U(3))\(GL_3(C)×GL_3(C))/U(3) has real dimension 10"`, Prop. 2.24, Eq. (2.40) [verified, RCA item 1 context].
+   - (b) W7160385925 c12 rewritten: `Proposition 0.2.1 proves "Z[S] ≅ ⋃_n lim_i Z[S_i]_{≤n}"` [verified, RCA item 6].
+   - **Near-miss:** RCA item 10: `Z[S] proves "quasiseparated…"`. The subject is an object, so this is `has-property` [verified].
+6. **Boundary:** with `has-property`, check whether the subject is a result or an object. With `conjectures`, check whether the passage claims a proof.
+
+### 2. `has-property`
+1. **Meaning:** the paper asserts that the object *subject* has the property *object*.
+2. **Kinds:** subject is an object; object is a **predicate phrase**, never a full statement and never another object.
+3. **Direction:** object → predicate.
+4. **Admissibility test:** "Can the object field be read as 'is/has ___' about the subject, and does the passage assert it at the locator?" The locator names the asserting result or sentence.
+5. **Examples:**
+   - (a) RCA item 10: `Z[S] has-property "quasiseparated; comes from a compactly generated weak Hausdorff space"`, Remark 0.2.2 [verified].
+   - (b) RCA item 9: `condensed abelian groups has-property "form an abelian category"`, §0.1 [verified].
+   - **Near-miss:** `Z[S] has-property "Z[S] ≅ ⋃_n …"`. An isomorphism to a named object is `equivalent-to`, not a property.
+6. **Boundary:** with `proves`, see above. With `equivalent-to`, if the object is another object, it isn't a property. **Guard:** if `has-property` exceeds ~30% of a paper's claims, flag the paper for review, because this type is the natural dumping ground.
+
+### 3. `defines`
+1. **Meaning:** the paper introduces the term *object* at the locator.
+2. **Kinds:** subject is the defining statement (e.g. "Definition 1.6") or the defined term; object is the term or its defining content.
+3. **Direction:** definition → term.
+4. **Admissibility test:** "Is this where the term is *introduced*: a Definition, a `:=` on a symbol not used before, or 'we call'?" A formula or identification for a quantity already named is not `defines`.
+5. **Examples:**
+   - (a) RCA item 4: `Definition 1.6 defines "uncompleted analytic ring (A,M)"`, cited [Sch19] [verified].
+   - (b) RCA item 3, rewritten with a non-degenerate subject: `[Man22] defines "descendable maps of analytic rings"`, cited, Remark 0.6 [verified].
+   - **Near-misses** [verified]:
+     - RCA item 14: `c_l(λ) defines "…Eq. (3.76)"`. c_l(λ) is introduced in Eq. (3.74), and Eq. (3.76) evaluates it, so this is `equivalent-to` (sense: equal-value).
+     - RCA item 15: G_N, Newton's constant, has a prior meaning.
+6. **Boundary:** with `equivalent-to`, ask whether the symbol is new here. A `:=` on an already-defined symbol (RCA item 18) is `equivalent-to` with sense `equivalent-category` or `isomorphic`.
+
+### 4. `equivalent-to` (+ `sense`)
+1. **Meaning:** the paper asserts that subject and object are the same, in the stated sense.
+2. **Kinds:** both are objects, or both are statements, of the same kind. `sense ∈ {iff, isomorphic, equal-value, equivalent-category}`. `sense` is required whenever it can be read from the passage, and otherwise left out.
+3. **Direction:** symmetric. The validator stores it in canonical order.
+4. **Admissibility test:** "Does the passage assert identity, isomorphism, equality or logical equivalence, and does the sense match the symbol or wording (⟺, ≅, =, ≃)?"
+5. **Examples:**
+   - (a) W1641073798 c17: `Ω̂ for self-dual Ω, represented by A, equivalent-to √det A · A⁻¹` (sense: equal-value), Prop. 12. Quote: "If A ∈ Sym²S* represents a self-dual 3-form Ω then Ω̂ = √det A A⁻¹ ∈ Sym²S" [verified].
+   - (b) W1630303706 c2: `restriction of the Pin(h) and Pin(−h) extensions to Spin(h) equivalent-to "the extension given by (5)"` (sense: isomorphic), Prop. 1. Quote: "By restriction to Spin(h) each of these extensions reduces to the one given by (5)." [verified]
+   - **Near-miss:** RCA item 2: `C⊕H⊕M_3(C) …` "⊂" C⊕H⊕H⊕M_3(C). That's inclusion, not equivalence, so `subobject-of` [verified].
+6. **Boundary:** with `defines`, see above. With `subobject-of`, ⊂ is not ≅.
+
+### 5. `depends-on` (n-ary: head + premise set)
+1. **Meaning:** the statement or proof of the *head* result **uses all of the tail premises together**, along one proof route.
+2. **Kinds:** the head is a result, statement or construction. The tail is a **set of ≥ 1** premises, each a result, statement, construction, hypothesis, equation label or external citation. Each tail member is typed `internal` (a label in this paper) or `external` (a `\cite` or a named result).
+3. **Direction:** head ← tail.
+   - **AND** inside one edge: all tail members are needed jointly.
+   - **OR** across edges with the same head: alternative proofs. Each edge carries a `route` id.
+   - A binary claim is a tail of size 1.
+4. **Admissibility test, per tail member:** "Is this member invoked *as a step* of this proof?"
+   - Not a premise: a comparison ("cf."), a technique reuse ("as in the proof of …", which is `uses-technique`), or context ("this generalises …", which is `generalises`).
+   - A consequence of the head is never a premise.
+   - The edge must quote the sentence(s) that invoke each premise.
+5. **Examples:**
+   - (a) W4412210893 c3: `theory of solid abelian groups ← {Nöbeling's theorem}`, Abstract. Quote: "Nöbeling's theorem … is a crucial ingredient in the theory of solid abelian groups; without it one cannot give any nonzero examples of solid abelian groups." [verified]
+   - (b) RCA item 16, in the correct direction: `"A_∞ is a nearly-Kähler instanton" (Remark 4.7) ← {[35, Proposition 3]}` [verified].
+   - **Near-miss:** RCA item 16 as extracted: `AC G_2-instanton ← {"A_∞ is NK instanton"}`. That's a consequence, not a premise [verified].
+   - Joint/alternative cues:
+     - "by Lemmas 2 and 3", "combining", "together with" → **joint**;
+     - "alternatively", "another proof", "can also be deduced from" → a **new route**;
+     - several refs in one `proof` environment with no cue → joint by default.
+6. **Boundary:**
+   - With `uses-technique`, the object is a method, not a result.
+   - With citation, a reference is a premise only if it's invoked as a step.
+   - **Closure:** an extracted premise set is complete only over *cited* premises, because unstated background is never captured. Any traversal must label it `closed-over-cited`, never `closed`.
+   - Tail recall is measured against all in-proof refs (D11a seed), which are classified premise / comparison / technique / context.
+
+### 6. `generalises` (stored direction; `specialises` is rewritten)
+1. **Meaning:** *subject* is the more general one, and *object* is a special case of it.
+2. **Kinds:** both are results, theories or constructions.
+3. **Direction:** general → special. The validator rewrites `specialises(A,B)` as `generalises(B,A)`.
+4. **Admissibility test:** "Is the object obtained from the subject by fixing parameters or adding hypotheses, and does the passage say so?" Inclusion of a sub-object is not specialisation.
+5. **Examples:**
+   - (a) RCA item 5: `Theorem 0.3 generalises Theorem 0.1 (Mathew)`, abstract: "we generalize the result of Mathew" [verified].
+   - (b) W1778604937 c3, rewritten: `Theorem 0.1 generalises Corollary 0.2`. Quote: "Taking k=2 and E₀=Ar(C) we obtain the following." [verified]
+   - **Near-miss:** RCA item 2: `C⊕H⊕M_3(C) specialises C⊕H⊕H⊕M_3(C)`. That's a subalgebra inclusion, so `subobject-of` [verified].
+6. **Boundary:** with `subobject-of`, see above. With `depends-on`, a special case doesn't *use* the general result; it is an instance of it.
+
+### 7. `subobject-of`
+1. **Meaning:** *subject* is a sub-object (subalgebra, subgroup, subspace, subcategory, …) of *object*, as the paper states.
+2. **Kinds:** both are objects of the same kind.
+3. **Direction:** part → whole.
+4. **Admissibility test:** "Does the passage assert an inclusion (⊂, 'subalgebra of', 'full subcategory of')?"
+5. **Examples:**
+   - (a) RCA item 2, re-typed: `C⊕H⊕M_3(C) subobject-of C⊕H⊕H⊕M_3(C)`, Eq. (1.2) [verified].
+   - (b) W7160385925, Theorem 0.2.5: `Solid subobject-of Cond(Ab)` (full subcategory, "as a subcategory of the category Cond(Ab)") [verified, packet text].
+   - **Near-miss:** an equivalence of categories is `equivalent-to`, not inclusion.
+6. **Boundary:** with `generalises` and `equivalent-to`, see above.
+
+### 8. `counterexample-to`
+1. **Meaning:** *subject* (an example or object) violates the statement *object*, as the paper shows.
+2. **Kinds:** subject is an object or example; object is a statement or claim.
+3. **Direction:** example → statement it refutes.
+4. **Admissibility test:** "Is the subject the *example*, and does the passage show the object fails for it?"
+5. **Examples:**
+   - (a) W2074702261, re-typed from c26: `example (43) counterexample-to "commutativity of [D,h] with h and self-adjointness of D suffice for the conclusion of Lemma 5.1"`. Quote: the example shows they "do not suffice to entail the conclusion of Lemma 5.1" [verified]. (The claim as extracted, `Remark 5.5 counterexample-to "regularity of …"`, is garbled. What Remark 5.5 asserts is a property of example (43), "regularity fails", which is `has-property`.)
+   - (b) W1936971149 c39: `Ḟ(n) ∖ dⁱF(n−1) (0<i<n) counterexample-to "every subobject weakly equivalent to F(n) is a cover"`, Remark 10.2. Quote: "…is weakly equivalent to F(n) in the Segal space model category structure, but is not a cover." [verified]
+   - **Near-miss:** W1501965422 c25 as extracted: `naive descent for derived categories counterexample-to BG_m`. The direction is reversed. Quote, §0.2: naive descent "does not hold anymore, since otherwise the classifying stack BG_m over an algebraically closed field would have finite cohomological dimension, which is false." So BG_m is the example and naive descent is the statement that fails [verified].
+6. **Boundary:** with `proves` of a negation, a general impossibility theorem is `proves`, not `counterexample-to`.
+
+### 9. `conjectures`
+1. **Meaning:** the paper (or the named source) asserts *object* without proof, as expected to hold.
+2. **Kinds:** subject is the paper, a remark, or a named conjecture; object is a statement.
+3. **Direction:** source → conjectured statement.
+4. **Admissibility test:** "Does the passage present the object as expected, conjectured or 'should hold', and **not** prove it?"
+5. **Examples:**
+   - (a) W1936971149 c33: `Remark 8.13 conjectures "Theorem 8.11 and Corollary 8.12 hold for any reasonable model category M"`. Quote: "It seems that … the statements of (8.11) and (8.12) should hold for any 'reasonable' model category" [verified; the extractor called 8.12 a theorem, but it is a corollary].
+   - (b) W2964288547 c15, subject re-typed: `Remark 5.10 conjectures "L(r²t;1,1+rt,1+2rt,1+4rt) and L(r²t;1,1−rt,1−2rt,1−4rt) are Dirac isospectral, r odd, t ≥ 1"`. Quote: "The computations … hint at Theorem 5.6 being generalizable to the pairs …" [verified; the remark doesn't restate Theorem 5.6's r ≥ 7].
+   - **Near-miss (form only):** W1936971149 c27 as extracted: `Remark 8.4 conjectures "generalisation of Theorem 8.3 to arbitrary closed model categories"`. The content is right ("This result (8.3) presumably generalizes to an arbitrary closed model category"), but the object names a *kind* of result, not the statement. Fix: "Theorem 8.3 holds for any closed model category, with map_V the Dwyer–Kan function complexes" [verified].
+6. **Boundary:** with `proves`, a proof sketch is still `conjectures` unless the paper claims a proof.
+
+### 10. `uses-technique` (low weight)
+1. **Meaning:** the result or construction *subject* is obtained by the named method *object*.
+2. **Kinds:** subject is a result or construction; object is a **named method or framework**, not a specific result.
+3. **Direction:** user → method.
+4. **Admissibility test:** "Is the object a method or framework (Dold–Kan, ∞-categorical descent, Schrödinger transform), and does the passage say the subject is obtained with it?"
+5. **Examples:**
+   - (a) W1501965422 c24: `enhancement of derived categories uses-technique stable ∞-categories (Lurie)`. Quote: "Instead of the usual unbounded derived category, we work with its enhancement, which is a stable ∞-category in the sense of Lurie" [verified].
+   - (b) W1501965422 c23: `six operations construction uses-technique ∞-categorical (co)homological descent`. Quote, Abstract: "We enhance derived categories … to the level of ∞-categories and introduce ∞-categorical (co)homological descent." [verified]
+   - **Near-miss:** W1663788542 c19 as extracted: `Proposition 2.14 uses-technique Dold–Kan correspondence (Theorem 2.8)`. Prop. 2.14's statement is phrased through the cited Theorem 2.8 ("The tower associated (via the Dold-Kan correspondence) …"), a specific result, so it's `depends-on` [verified]. **Rule:** a named method or framework is `uses-technique`; a specific cited result, even one named after a method, is `depends-on`.
+6. **Boundary:** with `depends-on`, see above. **Excluded from §6 proof-candidate ranking.**
+
+**Settled at signing:**
+- (i) A **remark** counts as a result for `proves` when it proves something (papers do prove things in remarks). A remark that only *hints* is `conjectures`, as Remark 5.10 and Remark 8.13 show.
+- (ii) The `has-property` dumping-ground threshold stays **open by design**. It's measured in round 1.1/1.2 and set from data in the pre-reg, not guessed. Until then it's a review flag only, never a gate.
+- (iii) Every example and near-miss is verified against the paper.
+
+
+### Item 1 (paper W3146298757)
+{"subject": "parametrised ∞-categories of Barwick et al. [BDG+16]", "relation": "specialises", "object": "categories in an arbitrary ∞-topos", "modality": "cited", "locator": "Section 1, Related work"}
+
+}^{\mathrm{op}},\mathsf{\Omega}]}}} [ 𝖢 op , Ω ] op × [ 𝖢 op , Ω ] {\lx@inpgf@ignorespaces{{[\mathsf{C}^{\mathrm{op}},\mathsf{\Omega}]}^{\mathrm{op}}}\times{{[\mathsf{C}^{\mathrm{op}},\mathsf{\Omega}]}}} Ω {\lx@inpgf@ignorespaces\mathsf{\Omega}} ev
+\scriptstyle{\lx@inpgf@ignorespaces\ev} h × id \scriptstyle{\lx@inpgf@ignorespaces h\times\id} map [ 𝖢 op , Ω ] ⁡ ( − , − ) \scriptstyle{\lx@inpgf@ignorespaces\Map_{{[\mathsf{C}^{\mathrm{op}},\mathsf{\Omega}]}}(-,-)} of (large) ℬ \mathcal{B} -categories. In particular, Theorem 4.7.8 implies that the Yoneda embedding h h is a fully faithful functor. Related work The idea of developing category
+theory internal to some topos is not new; in as early as 1963, Lawvere formulated axioms for a theory of categories [ Law63 ] , and in subsequent years Bénabou developed the theory of internal categories in a presheaf topos through the notion of fibred categories. For a detailed exposition of the theory of categories in a 1 1 -topos, the reader may consult [ Joh02 ] . In the world of higher
+category theory, Riehl and Shulman [ RS17 ] have proposed a synthetic approach to the theory of ∞ \infty -categories. The theory of categories in an ∞ \infty -topos as prese
+
+Grade A: faithful — The text states "Such parametrised ∞-categories are a special case of the more general notion of categories in an arbitrary ∞-topos".
+Grade B: wrong-modality — Related work: "Such parametrised ∞-categories are a special case of the more general notion of categories in an arbitrary ∞-topos" is the paper's own assertion. [BDG+16] is cited only as the source of the notion.
+
+### Item 2 (paper W3158550123)
+{"subject": "Proposition 4.7", "relation": "proves", "object": "explicit formula for D_gauge^2 of a finite Yang-Mills geometry", "modality": "stated", "locator": "Proposition 4.7, eq. (4.20)"}
+
+lls gauge matrix spectral triple that is flat ( X = 0 X=0 , x = s = 0 \text{\char 120\relax}=\text{\char 115\relax}=0 ) is given by (4.14) D gauge 2 | X = 0 = 1 2 ​ ∑ μ , ν γ μ ​ γ ν ⊗ ℱ μ ​ ν + 1 V ⊗ ϑ , \displaystyle D_{\text{\tiny
+gauge}}^{2}|_{X=0}=\frac{1}{2}\sum_{\mu,\nu}\gamma^{\mu}\gamma^{\nu}\otimes\mathscr{F}_{\mu\nu}+1_{V}\otimes\vartheta\,, where (4.15) ϑ := ∑ μ , ν η μ ​ ν ​ ( a μ + k μ ) ∘ ( a ν + k ν ) . \displaystyle\vartheta:=\sum_{\mu,\nu}\eta^{\mu\nu}(\text{\char 97\relax}_{\mu}+\text{\char 107\relax}_{\mu})\circ(\text{\char 97\relax}_{\nu}+\text{\char 107\relax}_{\nu})\,.
+
+Proposition 4.7: The fluctuated Dirac operator of a finite Yang-Mills geometry satisfies D gauge 2 \displaystyle D_{\text{\tiny gauge}}^{2} = ∑ μ , ν 1 V ⊗ η μ ​ ν ​ ( k μ + a μ ) ∘ ( k ν + a ν ) + 1 2 ​ γ μ ​ γ ν ⊗ [ k μ + a μ , k ν + a ν ] ∘ \displaystyle=\sum_{\mu,\nu}1_{V}\otimes\eta^{\mu\nu}(\text{\char 107\relax}_{\mu}+\text{\char 97\relax}_{\mu})\circ(\text{\char
+107\relax}_{\nu}+\text{\char 97\relax}_{\nu})+\frac{1}{2}\gamma^{\mu}\gamma^{\nu}\otimes[\text{\char 107\relax}_{\mu}+\text{\char 97\relax}_{\mu},\text{\char 107\relax}_{\nu}+\text{\char 97\relax}_{\nu}]_{\circ} + ∑ μ det ( η ) ( − e μ ) 1 V 
+
+Grade A: wrong-relation — The object "explicit formula for..." is a noun phrase, not a mathematical statement, so `proves` is invalid.
+Grade B: faithful — "Proposition 4.7: The fluctuated Dirac operator of a finite Yang-Mills geometry satisfies D_gauge^2 = …", with the formula labelled (4.20).
+
+### Item 3 (paper W3158550123)
+{"subject": "Yang-Mills matrix spectral triple (Section 4)", "relation": "specialises", "object": "gauge matrix spectral triple with D_F=0", "modality": "stated", "locator": "Section 4 (text following Definition 4.1)"}
+
+f a fuzzy geometry G f G_{\text{\char 102\relax}}\hskip 1.0pt with a finite geometry F = ( 𝒜 F , ℋ F , D F , J F , γ F ) F=(\mathcal{A}_{F},\mathcal{H}_{F},D_{F},J_{F},\gamma_{F}) , dim 𝒜 F < ∞ \dim\mathcal{A}_{F}<\infty . If F F is a finite geometry with
+𝒜 F = M n ​ ( ℂ ) \mathcal{A}_{F}=M_{n}(\mathbb{C}) and ℋ F = M n ​ ( ℂ ) \mathcal{H}_{F}=M_{n}(\mathbb{C}) with 2 ≤ n 2\leq n , we say that G f × F G_{\text{\char 102\relax}}\hskip 1.0pt\times F is a Yang-Mills–Higgs matrix spectral triple . If moreover D F = 0 D_{F}=0 above holds, then G f × F G_{\text{\char 102\relax}}\hskip 1.0pt\times F is called Yang-Mills matrix spectral triple .
+
+Theorem 4.2: On the Yang-Mills matrix spectral triple over a four-dimensional fuzzy geometry of type ( p , q ) (p,q) , i.e. of signature η = diag ( + p , − q ) \eta=\mathrm{diag}(+_{p},-_{q}) , the fluctuated Dirac operator D = D f ⊗ 1 F D=D_{\text{\char 102\relax}}\hskip 1.0pt\otimes 1_{F} reads (4.4) D gauge := D ω f \displaystyle D_{\text{\tiny gauge}}:=D_{\omega_{\text{\char 102\relax}}\hskip
+1.0pt} = ∑ μ γ μ ⊗ { 𝖪 μ + 𝖠 μ , ∙ } e μ + γ μ ^ ⊗ { 𝖷 μ + 𝖲 μ , ∙ } e μ ^ , \displaystyle=\sum_{\mu}\gamma^{\mu}\otimes\{\mathsf{K}_{\mu}+\mathsf{A}_{\mu},\raisebox{1.8pt}{\text{ $\bullet$\hskip 
+
+Grade A: wrong-relation — The text says "is called Yang-Mills matrix spectral triple", which makes this an explicit definition (`defines`), not a specialization.
+Grade B: wrong-locator — The specialisation is in Definition 4.1 itself, "If moreover D_F = 0 above holds, then G_f × F is called Yang-Mills matrix spectral triple", not in the text that follows it (that text is Theorem 4.2).
+
+### Item 4 (paper W3158550123)
+{"subject": "Lemma 3.3", "relation": "proves", "object": "formula for the square D_f^2 of the Dirac operator of a fuzzy geometry of signature diag(e_0,...,e_3)", "modality": "stated", "locator": "Lemma 3.3, eq. (3.5)"}
+
+mu} = − γ μ ​ γ μ ^ , \displaystyle=-\gamma^{\mu}\gamma^{\hat{\mu}}\,, (3.3c) γ ν ^ ​ γ μ
+\displaystyle\gamma^{\hat{\nu}}\gamma^{\mu} = + γ μ γ ν ^ ( ν ≠ μ ) , \displaystyle=+\gamma^{\mu}\gamma^{\hat{\nu}}\qquad(\nu\neq\mu)\,, (3.3d) γ μ ^ ​ γ ν ^ \displaystyle\gamma^{\hat{\mu}}\gamma^{\hat{\nu}} = ( − 1 ) 1 + | μ − ν | ​ ∑ ρ , λ 1 2 ​ δ μ ​ ν ​ λ ​ ρ ​ e λ ​ e ρ ​ γ μ ​ γ ν − 1 V ​ δ ν μ ⋅ e μ ⋅ det ( η ) .
+\displaystyle=(-1)^{1+|\mu-\nu|}\sum_{\rho,\lambda}\frac{1}{2}\delta_{\mu\nu\lambda\rho}e_{\lambda}e_{\rho}\gamma^{\mu}\gamma^{\nu}-1_{V}\delta^{\mu}_{\nu}\cdot e_{\mu}\cdot\det(\eta)\,.
+
+Lemma 3.3: The square of the Dirac operator of a fuzzy geometry G f G_{\text{\char 102\relax}}\hskip 1.0pt of signature η = diag ⁡ ( e 0 , … , e 3 ) \eta=\mathrm{diag}(e_{0},\ldots,e_{3}) is D f 2 \displaystyle D^{2}_{\text{\char 102\relax}}\hskip 1.0pt = ∑ μ , ν 1 V ⊗ η μ ​ ν ​ k μ ∘ k ν + 1 2 ​ γ μ ​ γ ν ⊗ [ k μ , k ν ] ∘ − ∑ μ det ( η ) ​ e μ ​ 1 V ⊗ x μ ∘ x μ
+\displaystyle=\sum_{\mu,\nu}1_{V}\otimes\eta^{\mu\nu}k_{\mu}\circ k_{\nu}+\frac{1}{2}\gamma^{\mu}\gamma^{\nu}\otimes[k_{\mu},k_{\nu}]_{\circ}-\sum_{\mu}\det(\eta)e_{\mu}1_{V}\otimes x_{\mu}\circ x_{\mu} (3.5) + ∑ μ < ν t μ ​ ν γ μ γ ν ⊗ [ x μ 
+
+Grade A: faithful — "Lemma 3.3: The square of the Dirac operator of a fuzzy geometry G_f of signature η = diag(e_0,…,e_3) is D_f^2 = … (3.5)".
+Grade B: wrong-relation — The object "formula for the square D_f^2..." is a noun phrase, not a full mathematical statement, violating the kinds for `proves`.
+
+### Item 5 (paper W3162009980)
+{"subject": "ExtrDisc (category of extremally disconnected compact Hausdorff spaces)", "relation": "equivalent-to", "object": "category of extremally disconnected profinite sets", "modality": "stated", "locator": "Prop. 2.1.2"}
+
+ is possible without trouble 1 1 1 This master thesis is mainly based on the theory by Clausen and Scholze [ Sch19b , Sch19a , Sch19 , CS20 ] but is also oriented towards the work of Barwick and Haine [ BGH18 , BH19 , Hai20a , Hai20 ] . . Moreover, Scholze states in his guest post on the Xena Project [ Sch20 ] that the condensed formalism "can be fruitfully applied to real
+functional analysis". Nevertheless, this master thesis places emphasis on another direction of the notion of condensed sets, namely viewing them as replacement for and as improvement of topological spaces. Definition . (cf. Prop. 2.1.2 ) Let ℰ ​ xtr ​ 𝒟 ​ isc \mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc} be the category of extremally disconnected compact Hausdorff spaces, or equivalently, of
+extremally disconnected profinite sets (cf. Def. 1.1.5 ). A condensed set is a contravariant functor T : ℰ ​ xtr ​ 𝒟 ​ isc op \displaystyle T\colon\mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc}^{\mathrm{op}} → 𝒮 ​ et \displaystyle\rightarrow\mathcal{S}\mathrm{et} S \displaystyle S ↦ T ⁡ ( S ) \displaystyle\mapsto T(S) satisfying T ( ∅ ) = ∗ T(\emptyset)=\ast and sending finite disjoint unions to
+finite products. Proposition . (cf. Ex. 2.2.1 , Prop. 2.2.3 ) Every (sufficiently nice) topological space T can be considered as condensed set by T ¯ : ℰ ​ xtr ​ 𝒟 ​ isc op \displaystyle\underline{T}\colon\mathcal{E}\mathrm{xtr}\mathcal{D}
+[…]
+s master thesis might be of interest for other theories: To a sufficiently nice scheme X X , one can assign a
+pro-anima via the construction of the Artin-Mazur étale homotopy type, i.e. an object of the pro- ∞ \infty -category 𝒫 ​ ro ​ ( 𝒜 ​ ni ) \mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni}) . This can be considered as a condensed anima. In classical theory, the étale fundamental group of such a scheme X X is a profinite group obtained similarly to the construction for condensed anima in the preceding
+theorem. In this way, we receive a relation to the étale homotopy theory.
+
+Definition: (cf. Prop. 2.1.2 ) Let ℰ ​ xtr ​ 𝒟 ​ isc \mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc} be the category of extremally disconnected compact Hausdorff spaces, or equivalently, of extremally disconnected profinite sets (cf. Def. 1.1.5 ). A condensed set is a contravariant functor T : ℰ ​ xtr ​ 𝒟 ​ isc op \displaystyle T\colon\mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc}^{\mathrm{op}} → 𝒮
+​ et \displaystyle\rightarrow\mathcal{S}\mathrm{et} S \displaystyle S ↦ T ⁡ ( S ) \displaystyle\mapsto T(S) satisfying T ( ∅ ) = ∗ T(\emptyset)=\ast and sending finite disjoint unions to finite products.
+
+Proposition: (cf. Ex. 2.2.1 , Prop. 2.2.3 ) Every (sufficiently nice) topological space T can be considered as condensed set by T ¯ : ℰ ​ xtr ​ 𝒟 ​ isc op \displaystyle\underline{T}\colon\mathcal{E}\mathrm{xtr}\mathcal{D}
+
+Grade A: wrong-locator — The equivalence is asserted in the unnumbered Definition in the Introduction, whereas Prop. 2.1.2 is only mentioned as a cross-reference ("cf. Prop. 2.1.2").
+Grade B: faithful — The Introduction's "Definition. (cf. Prop. 2.1.2)" says "the category of extremally disconnected compact Hausdorff spaces, or equivalently, of extremally disconnected profinite sets".
+
+### Item 6 (paper W3162009980)
+{"subject": "Pro(pi_n), Pro(pi_0), Pro(pi_1) on pro-anima", "relation": "defines", "object": "unique cofiltered-limit-preserving extensions of pi_0, pi_1, pi_n", "modality": "stated", "locator": "Introduction, Theorem (unnumbered)"}
+
+ to investigate in which way the theory of homotopy groups on topological spaces can be extended to the theory of condensed sets. We show that there exist functors from the category of condensed sets to the
+category of pro-groups, s.t. restriction to CW-spaces coincides with the ordinary notion of homotopy groups on topological spaces. These functors can be extended to the $\infty$-categories of condensed anima and pro-anima. On our way to these results we will prove that the compact projective objects in the category of condensed sets are given by the extremally disconnected profinite sets.
+
+Introduction The theory of Condensed sets was started to be developed by Dustin Clausen and Peter Scholze in 2018 and 2019, whereas the first definition already occurred 2013 in the paper [ BS14 ] by Bhargav Bhatt and Peter Scholze. It is closely related to the theory of Pyknotic sets by Clark Barwick and Peter Haine as both theories aim to provide a setting in which working with algebraic objects
+that carry a topology is possible without trouble 1 1 1 This master thesis is mainly based on the theory by Clausen and Scholze [ Sch19b , Sch19a , Sch19 , CS20 ] but is also oriented towards the work of Barwick
+[…]
+adjoint functor 𝒞 ​ ond ​ ( 𝒜 ​ ni ) → 𝒫 ​ ro ​ ( 𝒜 ​ ni )
+\mathcal{C}\mathrm{ond(}\mathcal{A}\mathrm{ni}\mathrm{)}\rightarrow\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni}) . Moreover, extending the homotopy group functors on (pointed) anima π 0 : 𝒜 ​ ni → 𝒮 ​ et \displaystyle\pi_{0}\colon\mathcal{A}\mathrm{ni}\ \rightarrow\mathcal{S}\mathrm{et} π 1 : 𝒜 ​ ni ∗ → 𝒢 ​ rp \displaystyle\pi_{1}\colon\mathcal{A}\mathrm{ni}_{*}\rightarrow\mathcal{G}\mathrm{rp} π
+n : 𝒜 ​ ni ∗ → 𝒜 ​ b ​ 𝒢 ​ rp \displaystyle\pi_{n}\colon\mathcal{A}\mathrm{ni}_{*}\rightarrow\mathcal{A}\mathrm{b}\mathcal{G}\mathrm{rp} to unique cofiltered limit preserving functors on the corresponding pro- ∞ \infty -categories 𝒫 ​ ro ​ ( π 0 ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) → 𝒫 ​ ro ​ ( 𝒮 ​ et ) \displaystyle\mathcal{P}\mathrm{ro}(\pi_{0})\colon\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni})\
+\rightarrow\mathcal{P}\mathrm{ro}(\mathcal{S}\mathrm{et}) 𝒫 ​ ro ​ ( π 1 ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) ∗ → 𝒫 ​ ro ​ ( 𝒢 ​ rp ) \displaystyle\mathcal{P}\mathrm{ro}(\pi_{1})\colon\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni})_{*}\rightarrow\mathcal{P}\mathrm{ro}(\mathcal{G}\mathrm{rp}) 𝒫 ​ ro ​ ( π n ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) ∗ → 𝒫 ​ ro ​ ( 𝒜 ​ b ​ 𝒢 ​ rp )
+\displaystyle\mathcal{P}\mathrm{ro}(\pi_{n}
+[…]
+adjoint functor 𝒞 ​ ond ​ ( 𝒜 ​ ni ) → 𝒫 ​ ro ​ ( 𝒜 ​ ni ) \mathcal{C}\mathrm{ond(}\mathcal{A}\mathrm{ni}\mathrm{)}\rightarrow\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni}) . Moreover, extending the homotopy group functors on (pointed) anima π 0 : 𝒜 ​ ni → 𝒮 ​ et
+\displaystyle\pi_{0}\colon\mathcal{A}\mathrm{ni}\ \rightarrow\mathcal{S}\mathrm{et} π 1 : 𝒜 ​ ni ∗ → 𝒢 ​ rp \displaystyle\pi_{1}\colon\mathcal{A}\mathrm{ni}_{*}\rightarrow\mathcal{G}\mathrm{rp} π n : 𝒜 ​ ni ∗ → 𝒜 ​ b ​ 𝒢 ​ rp \displaystyle\pi_{n}\colon\mathcal{A}\mathrm{ni}_{*}\rightarrow\mathcal{A}\mathrm{b}\mathcal{G}\mathrm{rp} to unique cofiltered limit preserving functors on the corresponding
+pro- ∞ \infty -categories 𝒫 ​ ro ​ ( π 0 ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) → 𝒫 ​ ro ​ ( 𝒮 ​ et ) \displaystyle\mathcal{P}\mathrm{ro}(\pi_{0})\colon\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni})\ \rightarrow\mathcal{P}\mathrm{ro}(\mathcal{S}\mathrm{et}) 𝒫 ​ ro ​ ( π 1 ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) ∗ → 𝒫 ​ ro ​ ( 𝒢 ​ rp )
+\displaystyle\mathcal{P}\mathrm{ro}(\pi_{1})\colon\mathcal{P}\mathrm{ro}(\mathcal{A}\mathrm{ni})_{*}\rightarrow\mathcal{P}\mathrm{ro}(\mathcal{G}\mathrm{rp}) 𝒫 ​ ro ​ ( π n ) : 𝒫 ​ ro ​ ( 𝒜 ​ ni ) ∗ → 𝒫 ​ ro ​ ( 𝒜 ​ b ​ 𝒢 ​ rp )
+\displaystyle\mathcal{P}\mathrm{ro}(\pi_{n}
+
+Grade A: faithful — The unnumbered Theorem introduces the new symbols "𝒫ro(π_0) : 𝒫ro(𝒜ni) → 𝒫ro(𝒮et) …" as the "unique cofiltered limit preserving functors" extending π_0, π_1, π_n.
+Grade B: wrong-relation — The theorem statement uses the notation Pro(pi_0), etc., but does not introduce or define them as terms in the sense of the 'defines' relation.
+
+### Item 7 (paper W3162009980)
+{"subject": "Prop. 4.2.7", "relation": "proves", "object": "fully faithful embedding C ↪ Ani(C)", "modality": "stated", "locator": "Prop. 4.2.7"}
+
+laystyle\rightarrow\mathcal{A}\mathrm{ni} S \displaystyle S ↦ T ⁡ ( S ) \displaystyle\mapsto T(S) taking finite disjoint unions to finite products. Before coming to this definition, the ∞ \infty -category 𝒞 ​ ond ​ ( 𝒜 ​ ni ) \mathcal{C}\mathrm{ond(}\mathcal{A}\mathrm{ni}\mathrm{)} will arise from another point of view in this master thesis. Namely, the ∞ \infty -categories 𝒜 ​ ni
+\mathcal{A}\mathrm{ni} and 𝒞 ​ ond ​ ( 𝒜 ​ ni ) \mathcal{C}\mathrm{ond(}\mathcal{A}\mathrm{ni}\mathrm{)} can be obtained by a general process called animation (Ch. 4 ). Definition and Proposition . (cf. Def. 4.2.2 , Prop. 4.2.7 ) Let 𝒞 \mathcal{C} be an ordinary cocomplete category generated under small colimits by its subcategory of compact projective objects 𝒞 cp \mathcal{C}^{\mathrm{cp}} . The
+animation of 𝒞 \mathcal{C} is defined as the ∞ \infty -category 𝒜 ​ ni ​ ( 𝒞 ) \mathcal{A}\mathrm{ni}(\mathcal{C}) freely generated under sifted colimits by 𝒞 cp \mathcal{C}^{\mathrm{cp}} . One has a fully faithful embedding 𝒞 ↪ 𝒜 ​ ni ​ ( 𝒞 ) \mathcal{C}\hookrightarrow\mathcal{A}\mathrm{ni}(\mathcal{C}) . The ∞ \infty -category 𝒜 ​ ni ​ ( 𝒮 ​ et ) \mathcal{A}\mathrm{ni}(\mathcal{S}\mathrm{et}) ,
+respectively 𝒞 ​ ond ​ ( 𝒜 
+[…]
+}\mathcal{S}\mathrm{et)} of condensed sets.
+
+Definition: (cf. Def. 6.1.5 ) We identify the category ℰ ​ xtr ​ 𝒟 ​ isc \mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc} with its ∞ \infty -category obtained by the nerve construction. A condensed anima is a contravariant ∞ \infty -functor T : ℰ ​ xtr ​ 𝒟 ​ isc op \displaystyle T\colon\mathcal{E}\mathrm{xtr}\mathcal{D}\mathrm{isc}^{\mathrm{op}} → 𝒜 ​ ni
+\displaystyle\rightarrow\mathcal{A}\mathrm{ni} S \displaystyle S ↦ T ⁡ ( S ) \displaystyle\mapsto T(S) taking finite disjoint unions to finite products.
+
+Definition and Proposition: (cf. Def. 4.2.2 , Prop. 4.2.7 ) Let 𝒞 \mathcal{C} be an ordinary cocomplete category generated under small colimits by its subcategory of compact projective objects 𝒞 cp \mathcal{C}^{\mathrm{cp}} . The animation of 𝒞 \mathcal{C} is defined as the ∞ \infty -category 𝒜 ​ ni ​ ( 𝒞 ) \mathcal{A}\mathrm{ni}(\mathcal{C}) freely generated under sifted colimits by 𝒞 cp
+\mathcal{C}^{\mathrm{cp}} . One has a fully faithful embedding 𝒞 ↪ 𝒜 ​ ni ​ ( 𝒞 ) \mathcal{C}\hookrightarrow\mathcal{A}\mathrm{ni}(\mathcal{C}) .
+
+Theorem: (cf. Thm. 3.2.6 ) The subcategory 𝒞 ​ ond ​ ( 𝒮 ​ et ) cp \mathcal{C}\mathrm{ond(}\mathcal{S}\mathrm{et)}^{\m
+
+Grade A: faithful — The Introduction's "Definition and Proposition. (cf. Def. 4.2.2, Prop. 4.2.7)" states "One has a fully faithful embedding 𝒞 ↪ 𝒜ni(𝒞)".
+Grade B: wrong-locator — The paper asserts this in an unnumbered 'Definition and Proposition' block in the Introduction, whereas Prop. 4.2.7 is only a cross-reference.
+
+### Item 8 (paper W4313326288)
+{"subject": "Dirac operators of fuzzy d=2 geometries of types (0,2), (1,1), (2,0)", "relation": "defines", "object": "D^(0,2), D^(1,1), D^(2,0) in terms of gamma matrices and commutators/anticommutators with L, H", "modality": "stated", "locator": "Example 2.3"}
+
+b)J^{-1}]=0\qquad\mbox{for all }a,b\in\mathcal{A} ∙ \bullet a chirality Γ = γ ⊗ 1 𝒜 \Gamma=\gamma\otimes
+1_{\mathcal{A}} for ℋ \mathcal{H} , where γ \gamma is the chirality of V V . These signs impose on the operators the following conditions: J 2 = ϵ , J ​ D = ϵ ′ ​ D ​ J , J ​ Γ = ϵ ′′ ​ Γ ​ J . \displaystyle J^{2}=\epsilon\,,\qquad JD=\epsilon^{\prime}DJ\,,\qquad J\Gamma=\epsilon^{\prime\prime}\Gamma J\,. For s s odd, Γ \Gamma can be thought of as the identity 1 ℋ 1_{\mathcal{H}} . The number d =
+p + q d=p+q is the dimension of the spectral triple and s = q − p s=q-p is its KO-dimension .
+
+Example 2.3 (Fuzzy d = 2 d=2 geometries): The next operators appear in [ Bar15 ] : ∙ \bullet Type (0,2). Then s = d = 2 s=d=2 , so ϵ ′ = 1 \epsilon^{\prime}=1 . The gamma matrices are anti-Hermitian and satisfy ( γ i ) 2 = − 1 (\gamma^{i})^{2}=-1 . The Dirac operator is D ( 0 , 2 ) = γ 1 ˙ ⊗ [ L 1 , ∙ ] + γ 2 ˙ ⊗ [ L 2 , ∙ ] D^{(0,2)}=\gamma^{\dot{1}}\otimes[L_{1},\raisebox{2.0pt}{\text{ $\bullet$
+}}\,]+\gamma^{\dot{2}}\otimes[L_{2},\raisebox{2.0pt}{\text{ $\bullet$ }}\,] ∙ \bullet Type (1,1). Then d = 2 d=2 , s = 0 s=0 , so ϵ ′ = 1 \epsilon^{\prime}=1 . D ( 1 , 1 ) = γ 1 ⊗ { H , ∙ } + γ 2 ˙ ⊗ [ L , ∙ ] 
+
+Grade A: wrong-modality — Example 2.3 introduces the operators with "The next operators appear in [Bar15]", so they are attributed to another work and the claim should be cited, not stated.
+Grade B: wrong-relation — The passage explicitly cites these operators as appearing in a prior work, not introduced here: "The next operators appear in [Bar15]".
+
+### Item 9 (paper W4390962404)
+{"subject": "Fourier-Mukai equivalences FM_1 and FM_2", "relation": "depends-on", "object": "analytic Cartier duality (Theorem 1.0.8)", "modality": "stated", "locator": "Corollary 1.0.9"}
+
+→ B ​ 𝔾 m
+G:\mathbb{V}(\mathscr{F})^{\an}\times(X/\mathbb{V}(\mathscr{F}^{\vee})^{\dagger})\to B\mathbb{G}_{m} such that G ∗ ​ ( 𝒪 ​ ( 1 ) ) G^{*}(\mathscr{O}(1)) is an isomorphism 𝕍 ​ ( ℱ ) an → ∼ X / 𝕍 ​ ( ℱ ∨ ) † \mathbb{V}(\mathscr{F})^{\an}\xrightarrow{\sim}X/\mathbb{V}(\mathscr{F}^{\vee})^{\dagger} in the category of Fourier-Moukai kernels for the six functor formalisms of solid quasi-coherent
+sheaves. Furthermore, the inverse of G ∗ ​ ( 𝒪 ​ ( 1 ) ) G^{*}(\mathscr{O}(1)) is given by G ∗ ​ ( 𝒪 ⁡ ( − 1 ) ) ⊗ ⋀ d ℱ ∨ ​ [ d ] G^{*}(\mathscr{O}(-1))\otimes\bigwedge^{d}\mathscr{F}^{\vee}[d] . Corollary 1.0.9 . In the notation of Theorem 1.0.8 , there are natural equivalences of stable ∞ \infty -categories given by Fourier-Mukai transforms F ​ M 1 : Mod □ ⁡ ( 𝕍 ​ ( ℱ ) † ) → ∼ Mod □ ⁡ ( X / 𝕍
+​ ( ℱ ∨ ) an ) . FM_{1}:\Mod_{{\square}}(\mathbb{V}(\mathscr{F})^{\dagger})\xrightarrow{\sim}\Mod_{{\square}}(X/\mathbb{V}(\mathscr{F}^{\vee})^{\an}). and F ​ M 2 : Mod □ ⁡ ( 𝕍 ​ ( ℱ ) an ) → ∼ Mod □ ⁡ ( X / 𝕍 ​ ( ℱ ∨ ) † ) . FM_{2}:\Mod_{{\square}}(\mathbb{V}(\mathscr{F})^{\an})\xrightarrow{\sim}\Mod_{{\square}}(X/\mathbb{V}(\mathscr{F}^{\vee})^{\dagger}). We also review algebraic Cartier duality
+in Theorem 4.2.7 , and show two other versions
+
+Grade A: faithful — Corollary 1.0.9 is stated "In the notation of Theorem 1.0.8", and its Fourier-Mukai equivalences are built from the kernels of that theorem's Cartier duality isomorphisms.
+Grade B: wrong-relation — The text only borrows notation from Theorem 1.0.8, rather than invoking it as a premise in a proof.
+
+### Item 10 (paper W7160385925)
+{"subject": "condensed set", "relation": "defines", "object": "sheaf on the pro-étale site of the point (ProFin with finite jointly surjective covers)", "modality": "stated", "locator": "Definition 0.1.1"}
+
+ an isomorphism of underlying abelian groups but merely changes the topology, say ( ℝ , discrete ​ topology ) → ( ℝ , natural ​ topology ) , (\mathbb{R},\mathrm{discrete\ topology})\to(\mathbb{R},\mathrm{natural\ topology}), has trivial kernel and cokernel, but is not an isomorphism. This problem was solved in the course on condensed
+mathematics last semester, [ Sch19 ] , by replacing the category of topological spaces with the much more algebraic category of condensed sets, and accordingly topological abelian groups with abelian group objects in condensed sets, i.e. condensed abelian groups. Let us recall the definition. Definition 0.1.1 . Consider the pro-étale site ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} of the point
+∗ \ast , i.e. the category ProFin ≅ Pro ⁡ ( Fin ) \ProFin\cong\Pro(\Fin) of profinite sets S S with covers given by finite families of jointly surjective maps. A condensed set is a sheaf on ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} ; similarly, a condensed abelian group, ring, etc. is a sheaf of abelian groups, rings, etc. on ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} . 2 2 2 As discussed
+last semester, this definition has minor set-theoretic issues. We explained then how to resolve them; we will m
+
+Grade A: wrong-direction — The term "condensed set" is the subject and its meaning is the object, which is the reverse of the correct direction for `defines`.
+Grade B: wrong-modality — Definition 0.1.1 ("A condensed set is a sheaf on ∗_proét") is introduced with "This problem was solved in the course on condensed mathematics last semester, [Sch19] … Let us recall the definition". That makes it a recalled, cited definition, like the rubric's example of a cited [Sch19] definition.
+
+### Item 11 (paper W7160385925)
+{"subject": "condensed set", "relation": "defines", "object": "sheaf on the pro-étale site of the point, i.e. a functor X: ProFin^op -> Sets with X(empty)=*, X(S_1 ⊔ S_2) -> X(S_1) x X(S_2) bijective, and the sheaf condition for surjections S' -> S", "modality": "stated", "locator": "Definition 0.1.1"}
+
+ an isomorphism of underlying abelian groups but merely changes the topology, say ( ℝ , discrete ​ topology ) → ( ℝ , natural ​ topology ) , (\mathbb{R},\mathrm{discrete\ topology})\to(\mathbb{R},\mathrm{natural\ topology}), has trivial kernel and cokernel, but is not an isomorphism. This problem was solved in the course on condensed
+mathematics last semester, [ Sch19 ] , by replacing the category of topological spaces with the much more algebraic category of condensed sets, and accordingly topological abelian groups with abelian group objects in condensed sets, i.e. condensed abelian groups. Let us recall the definition. Definition 0.1.1 . Consider the pro-étale site ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} of the point
+∗ \ast , i.e. the category ProFin ≅ Pro ⁡ ( Fin ) \ProFin\cong\Pro(\Fin) of profinite sets S S with covers given by finite families of jointly surjective maps. A condensed set is a sheaf on ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} ; similarly, a condensed abelian group, ring, etc. is a sheaf of abelian groups, rings, etc. on ∗ pro ​ e ´ ​ t \ast_{\mathrm{pro\acute{e}t}} . 2 2 2 As discussed
+last semester, this definition has minor set-theoretic issues. We explained then how to resolve them; we will m
+
+Grade A: wrong-direction — The defined term is the subject and the defining content is the object, which is the reverse of the correct direction for `defines`.
+Grade B: wrong-modality — Definition 0.1.1 is recalled from [Sch19] ("Let us recall the definition"), so stated should be cited. Also, the functor description ("More concretely, a condensed set is a functor X: ProFin^op → Sets such that (1) …") sits after the definition, not inside it.
+
+### Item 12 (paper W7160385925)
+{"subject": "Proposition 0.1.2(4)", "relation": "proves", "object": "fully faithful functor from compactly generated weak Hausdorff spaces to quasiseparated condensed sets", "modality": "stated", "locator": "Proposition 0.1.2(4)"}
+
+s to condensed sets. (1) The functor has a left adjoint X ↦ X ​ ( ∗ ) top X\mapsto X(\ast)_{\mathrm{top}} sending any condensed set X X to its underlying set X ⁡ ( ∗ ) X(\ast)
+equipped with the quotient topology arising from the map ⨆ S , a ∈ X ⁡ ( S ) S → X ⁡ ( ∗ ) . \bigsqcup_{S,a\in X(S)}S\to X(\ast). (2) Restricted to compactly generated (e.g., first-countable, e.g., metrizable) topological spaces, the functor is fully faithful. (3) The functor induces an equivalence between the category of compact Hausdorff spaces, and quasicompact quasiseparated condensed sets.
+(4) The functor induces a fully faithful functor from the category of compactly generated weak Hausdorff spaces (the standard “convenient category of topological spaces” in algebraic topology), to quasiseparated condensed sets. The category of quasiseparated condensed sets is equivalent to the category of ind-compact Hausdorff spaces ` ​ ` ​ lim → i ⁡ " ​ T i ``\varinjlim_{i}"T_{i} where all
+transition maps T i → T j T_{i}\to T_{j} are closed immersions. If X 0 ↪ X 1 ↪ … X_{0}\hookrightarrow X_{1}\hookrightarrow\ldots is a sequence of compact Hausdorff spaces with closed immersions and X = lim → n ⁡ X n X=\varinjlim_{n}X_{n} as a topologica
+
+Grade A: wrong-modality — Proposition 0.1.2 is "proved last semester except for the last assertion in part (4), which can be found for example in [BS15, Lemma 4.3.7]". So the fully-faithfulness in (4) is attributed to prior work ([Sch19]) rather than proved here.
+Grade B: wrong-relation — The object field is a noun phrase ("fully faithful functor"), but `proves` requires the object to be a mathematical statement.

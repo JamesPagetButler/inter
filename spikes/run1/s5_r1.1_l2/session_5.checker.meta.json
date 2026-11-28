@@ -1,0 +1,24 @@
+{
+  "label": "session_5.checker",
+  "run_index": null,
+  "model": "gemini-3.1-pro-preview",
+  "thinking_budget": 10000,
+  "prompt_sha": "063d63161646733c42f6d42de200edd6922c24514fd95ce29b0253adaf43aa68",
+  "rubric_sha": "f950c385c016e8c0b23b6e8e8941d0448fcb049a31eb7fa404f3ed7f1b4eed23",
+  "input_sha": "2d4f8cab69f9a20157f2ea692443b09aeabe31702538b2713ab14958bc6c4e63",
+  "request_sha": "94e82e40ea9e47896f2e284bc3c9746cff54a9b1b890741718429a08e5def270",
+  "rubric_id_line": "RUBRIC-ID: relation-types-v1 source_sha256=ea3f245e3794afbf11c2759459a44aab3a52ab90b49716f80f3ddd9420e0f2d4 registry_sha256=edc8fd5fcd35d254c716c1f094503727ca4306b50d974884d3bc67eb578e8d13",
+  "finish_reason": "FinishReason.STOP",
+  "thought_tokens": 3103,
+  "usage": {
+    "prompt_token_count": 8963,
+    "cached_content_token_count": null,
+    "thoughts_token_count": 3103,
+    "candidates_token_count": 260
+  },
+  "usage_sums": {
+    "four_field": 12326,
+    "three_field": 12326
+  },
+  "rater": "gemini-l2-checker-v1"
+}

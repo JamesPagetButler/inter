@@ -1,0 +1,7 @@
+{"n": 1, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrase \"integrated to\" or explicitly assert the dependence."}
+{"n": 2, "grade": "not-in-paper", "reason": "The provided text does not contain Eq. (42) or explicitly assert the dependence between these equations."}
+{"n": 3, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not explicitly assert that Eq. (83) depends on Eq. (74) and Eq. (81)."}
+{"n": 4, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrases \"volume modulus\" or \"linear profile\"."}
+{"n": 5, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrases \"warped metric\" or \"warp-factor solution\"."}
+{"n": 6, "grade": "not-in-paper", "reason": "The provided text contains only equations and does not include the phrases \"ratio\" or \"linear profile\"."}
+GRADES-END

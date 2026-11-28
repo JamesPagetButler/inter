@@ -1,0 +1,13 @@
+{"n": 1, "grade": "wrong-locator", "reason": "Proposition 1 asserts the equations under the label (3.7), while (3.8) does not appear in the excerpt, making the compound locator wrong."}
+{"n": 2, "grade": "not-in-paper", "reason": "The Abstract does not mention \"Corollary 1\", so the paper's text does not assert this dependency at this locator."}
+{"n": 3, "grade": "wrong-relation", "reason": "Both 'left fibration' and 'cocartesian fibration' are objects, so one cannot specialise the other; 'generalises' requires both to be results, theories, or constructions."}
+{"n": 4, "grade": "wrong-relation", "reason": "The observations are described as \"the foundations of the extremely versatile theory\", which provides general context rather than a premise invoked as a step of a proof."}
+{"n": 5, "grade": "wrong-direction", "reason": "The claim lists the defined term as the subject and its meaning as the object, which reverses the required 'defines' direction of definition \u2192 term."}
+{"n": 6, "grade": "faithful", "reason": "Remark 5.4 states \"In [10], Definition 1.147, the notion of scalar curvature functional was introduced ... by the equality \u211b(a) = \u222b\u207b aD\u207b\u00b2\"."}
+{"n": 7, "grade": "not-in-paper", "reason": "The excerpt asserts the equation with a factor of 1/2, which is missing from the extracted claim's object."}
+{"n": 8, "grade": "wrong-locator", "reason": "The equivalence to (-1)^{n-l}\\phi_{nl}(\\pi-\\theta) is asserted on the line labeled (3.30), not at Eq. (3.29)."}
+{"n": 9, "grade": "not-in-paper", "reason": "The excerpt does not mention \"Peter-Weyl-type\" anywhere."}
+{"n": 10, "grade": "wrong-relation", "reason": "Proposition 2.3 states that \"the associated irreducible representation is given by the Fermionic second quantization\", relating the quantization to the state's representation rather than stating they are identical."}
+{"n": 11, "grade": "wrong-relation", "reason": "The subject is an object (an instanton), not a result, so 'depends-on' does not apply."}
+{"n": 12, "grade": "wrong-relation", "reason": "The condition \"\\mu \\notin W_{\\text{crit}}(P_C)\" is a hypothesis of Theorem 4.10, not a premise invoked as a step in a proof, so 'depends-on' does not apply."}
+GRADES-END
