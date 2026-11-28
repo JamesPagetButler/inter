@@ -28,15 +28,20 @@ with tempfile.TemporaryDirectory() as td:
         assert "without four-field usage" in str(e), e
 # the real committed probe: 5 runs, 408,257 four-field
 real = L.cumulative(L.RUN1)
-assert real["probe"] == 79534 + 80171 + 83005 + 82838 + 82709 + 97873 == 506130, real  # gate-0b probe + amendment-5 re-probe
+# committed probe spend (amendment 6 H1): gate-0b probe 408,257 + call-count probe 97,873 + kappa re-probe 1 (void) 463,961 + kappa re-probe 2 403,036
+assert real["probe"] == 408257 + 97873 + 463961 + 403036 == 1373127, real
+assert real["opus_four_field"] == 3687134, real  # the amendment-6 H1 base
 print("opus_ledger tests: all passed; real probe", real)
 # amendment 5: constants must match the frozen amendment text (deming seq 376)
 import re
-am = (L.RUN1.parent / "prereg" / "contextus-seed-corpus-r1.1-amend-5.md").read_text()
-assert "**Opus kill line: 3.75M**" in am and L.OPUS_LINE == 3_750_000, "OPUS_LINE differs from amendment 5"
-assert "**Per-run stop: 110k**" in am and L.PER_RUN_STOP == 110_000, "PER_RUN_STOP differs from amendment 5"
-assert L.decide({"opus_four_field": 3_750_000 - 110_000}) and not L.decide({"opus_four_field": 3_750_000 - 110_000 + 1})
-print("opus_ledger amendment-5 binding: passed")
+am5 = (L.RUN1.parent / "prereg" / "contextus-seed-corpus-r1.1-amend-5.md").read_text()
+assert "**Per-run stop: 110k**" in am5 and L.PER_RUN_STOP == 110_000, "PER_RUN_STOP differs from amendment 5"
+am = (L.RUN1.parent / "prereg" / "contextus-seed-corpus-r1.1-amend-6.md").read_text()
+assert "**Opus kill line: 4.65M**" in am and L.OPUS_LINE == 4_650_000, "OPUS_LINE differs from amendment 6"
+# amendment 6 boundary from the H1 base (deming seq 437/450): 8 sessions OK, 9 REFUSE
+H1 = {"opus_four_field": 3_687_134}
+assert L.decide(H1, 8) and not L.decide(H1, 9)
+print("opus_ledger amendment-6 binding: passed")
 # batch size k (deming seq 382): boundary at k=1 and k=5
 for k in (1, 5):
     edge = L.OPUS_LINE - k * L.PER_RUN_STOP
@@ -51,4 +56,6 @@ import io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
     assert L.main(["opus_ledger.py", str(L.RUN1), "--k", "30"]) == 3
     assert L.main(["opus_ledger.py", str(L.RUN1), "--k", "1"]) == 0
+    assert L.main(["opus_ledger.py", str(L.RUN1), "--k", "8"]) == 0
+    assert L.main(["opus_ledger.py", str(L.RUN1), "--k", "9"]) == 3
 print("opus_ledger CLI --k: passed")

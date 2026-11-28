@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 RUN1 = Path(__file__).resolve().parent.parent
-OPUS_LINE = 3_750_000  # amendment 5 (beekeeper override, 2026-11-28); was 2,250,000
+OPUS_LINE = 4_650_000  # amendment 6 (beekeeper grant, 2026-11-28); was 3,750,000 (amendment 5), 2,250,000 before
 PER_RUN_STOP = 110_000  # amendment 5; was 95,000
 CHECKPOINT_RUN_SPEND = 900_000  # run spend (excluding the probe) at paper 10
 FIELDS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")

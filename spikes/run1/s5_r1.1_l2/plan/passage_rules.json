@@ -1,0 +1,1146 @@
+[
+ {
+  "excerpt_chars": 1618,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 2,
+  "l_parts": [
+   "Proposition 1, (3.7)/(3.8)",
+   "Proposition 1",
+   "(3.7)",
+   "(3.8)"
+  ],
+  "n": 12,
+  "no_passage": false,
+  "paper": "W1665497193",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 1,
+  "q_subfragments": [
+   "there exist unique differential forms τ0",
+   "so that the following equations hold: (3.7)"
+  ],
+  "windows": [
+   [
+    11623,
+    13241
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1421,
+  "fallback": false,
+  "l": false,
+  "l_occurrences": 0,
+  "l_parts": [
+   "Abstract"
+  ],
+  "n": 17,
+  "no_passage": false,
+  "paper": "W1665497193",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 1,
+  "q_subfragments": [
+   "When the fundamental 3-form of the G_2-structure is closed, this formula implies, in particular, that the scalar curvature of the underlying metric is nonpositive and vanishes if and only if the structure is torsion-free."
+  ],
+  "windows": [
+   [
+    32,
+    1453
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1210,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Remark 2.3"
+  ],
+  "n": 3,
+  "no_passage": false,
+  "paper": "W1820708574",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "A cocartesian fibration ℰ → ℬ whose fibers f^-1(b) are all ∞-groupoids is called a left fibration"
+  ],
+  "windows": [
+   [
+    28184,
+    29394
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1227,
+  "fallback": false,
+  "l": false,
+  "l_occurrences": 0,
+  "l_parts": [
+   "Remark 1.4 ([Lur14, Chapter 2])",
+   "Remark 1.4 ([Lur14",
+   "Chapter 2])"
+  ],
+  "n": 10,
+  "no_passage": false,
+  "paper": "W1820708574",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 1,
+  "q_subfragments": [
+   "The observations of 1.2 and 1.3 form the foundations of the extremely versatile theory of ∞-operads introduced and studied in [Lur14, Chapter 2]",
+   "form the foundations of the"
+  ],
+  "windows": [
+   [
+    18524,
+    19751
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1214,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Definition 3.2"
+  ],
+  "n": 19,
+  "no_passage": false,
+  "paper": "W1820708574",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "Following [Lur09, Definition 2.4.1.1], we will say that an edge Δ^1 → E is JL-p-cartesian",
+   "if the induced map E_/f → E_/f(1) ×_B_/p(f(1)) B_/p(f) lies in (W ∩ F)_Joyal"
+  ],
+  "windows": [
+   [
+    31138,
+    32352
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1210,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Remark 5.4, Eq. (157) (citing [10, Definition 1.147])",
+   "Remark 5.4",
+   "Eq. (157) (citing [10",
+   "Definition 1.147])"
+  ],
+  "n": 11,
+  "no_passage": false,
+  "paper": "W1969605686",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "In [10], Definition 1.147, the notion of scalar curvature functional was introduced for spectral triples (A,ℋ,D) of dimension 4 by the equality ℛ(a) = ∫⁻ aD⁻² (157)",
+   "In [10], Definition 1.147, the notion of scalar curvature functional was introduced"
+  ],
+  "windows": [
+   [
+    33907,
+    35117
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1210,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Eq. (3.43)"
+  ],
+  "n": 2,
+  "no_passage": false,
+  "paper": "W2080238236",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "|c_N(nl)|^-2=\\frac12\\int_0^π dθ sin^N-1θ (φ_nl(θ)^2+ψ_nl(θ)^2)"
+  ],
+  "windows": [
+   [
+    15234,
+    16444
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1210,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Eq. (3.29)"
+  ],
+  "n": 3,
+  "no_passage": false,
+  "paper": "W2080238236",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "= (-1)^n-l\\phi_nl(\\pi-\\theta)"
+  ],
+  "windows": [
+   [
+    12355,
+    13565
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1209,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Eq. (5.3)"
+  ],
+  "n": 8,
+  "no_passage": false,
+  "paper": "W2080238236",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "ψ^a(x)=\\sum_λ∈\\hat U(τ)\\sum_I\\sum_ξ ψ^I_λξU^λ(σ^-1(x))"
+  ],
+  "windows": [
+   [
+    32995,
+    34204
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 2063,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 6,
+  "l_parts": [
+   "Eq. (16)-(21)",
+   "(16)",
+   "(17)",
+   "(18)",
+   "(19)",
+   "(20)",
+   "(21)"
+  ],
+  "n": 1,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "∑_i tr F_i∧F_i − tr R∧R over 8π² + ∑_α [C_α] = 0"
+  ],
+  "windows": [
+   [
+    2067,
+    4130
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 2063,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 6,
+  "l_parts": [
+   "Eq. (16)-(21)",
+   "(16)",
+   "(17)",
+   "(18)",
+   "(19)",
+   "(20)",
+   "(21)"
+  ],
+  "n": 3,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "(dG)_11 IJKL = −3√2 δ(x^11)/2π (κ/4π)^2/3(tr F_[IJ F_KL] − ½ tr R_[IJ R_KL])"
+  ],
+  "windows": [
+   [
+    2067,
+    4130
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1648,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 3,
+  "l_parts": [
+   "Eq. (12)-(14)",
+   "(12)",
+   "(13)",
+   "(14)"
+  ],
+  "n": 4,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "G_N = κ²/16π²Vρ, α_GUT = (4πκ²)^2/3/2V"
+  ],
+  "windows": [
+   [
+    1280,
+    2928
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1970,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 7,
+  "l_parts": [
+   "Eq. (70)-(76)",
+   "(70)",
+   "(71)",
+   "(72)",
+   "(73)",
+   "(74)",
+   "(75)",
+   "(76)"
+  ],
+  "n": 5,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "Δ^-1 = c + 2√2 w = 1 + 2√2 q/R³"
+  ],
+  "windows": [
+   [
+    14528,
+    16498
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1648,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 3,
+  "l_parts": [
+   "Eq. (12)-(14)",
+   "(12)",
+   "(13)",
+   "(14)"
+  ],
+  "n": 6,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "L = −1/2κ² ∫_M^11 d^11x √g R − ∑_i 1/8π(4πκ²)^2/3 ∫_M^10_i d^10x √g tr F_i²"
+  ],
+  "windows": [
+   [
+    1280,
+    2928
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 2063,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 6,
+  "l_parts": [
+   "Eq. (16)-(21)",
+   "(16)",
+   "(17)",
+   "(18)",
+   "(19)",
+   "(20)",
+   "(21)"
+  ],
+  "n": 7,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "δψ_I = D_I η + √2/288(Γ_IJKLM − 8g_IJΓ_KLM)G^JKLMη"
+  ],
+  "windows": [
+   [
+    2067,
+    4130
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1208,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Eq. (17)"
+  ],
+  "n": 8,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "D_I η + √2/288(Γ_IJKLM − 8g_IJΓ_KLM)G^JKLMη = 0"
+  ],
+  "windows": [
+   [
+    2272,
+    3480
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1208,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Eq. (73)"
+  ],
+  "n": 10,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "1/8 ∂_A b = −√2/12 ∂_A w/(c+2√2w)",
+   "b = −1/3 ln(c + 2√2 w)"
+  ],
+  "windows": [
+   [
+    14900,
+    16108
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1208,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Eq. (47)"
+  ],
+  "n": 11,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 0,
+  "q_occurrences": 0,
+  "q_subfragments": [],
+  "windows": [
+   [
+    9733,
+    10941
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1208,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Eq. (83)"
+  ],
+  "n": 12,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "V = V_0(c + 2√2 w(x^11=0))^4/3"
+  ],
+  "windows": [
+   [
+    16132,
+    17340
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1849,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 9,
+  "l_parts": [
+   "Eq. (78)-(86)",
+   "(78)",
+   "(79)",
+   "(80)",
+   "(81)",
+   "(82)",
+   "(83)",
+   "(84)",
+   "(85)",
+   "(86)"
+  ],
+  "n": 13,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "∂z/∂x^11 = −6π√2(κ/4π)^2/3(k−12)",
+   "V = (24π²(κ/4π)^2/3(k−12))^4/3(ρ_0^4/V_0)^1/3"
+  ],
+  "windows": [
+   [
+    15551,
+    17400
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1970,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 7,
+  "l_parts": [
+   "Eq. (70)-(76)",
+   "(70)",
+   "(71)",
+   "(72)",
+   "(73)",
+   "(74)",
+   "(75)",
+   "(76)"
+  ],
+  "n": 15,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "ds² = (c+2√2w)^-1/3η dx dx + (c+2√2w)^2/3 g dx dx"
+  ],
+  "windows": [
+   [
+    14528,
+    16498
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1849,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 9,
+  "l_parts": [
+   "Eq. (78)-(86)",
+   "(78)",
+   "(79)",
+   "(80)",
+   "(81)",
+   "(82)",
+   "(83)",
+   "(84)",
+   "(85)",
+   "(86)"
+  ],
+  "n": 19,
+  "no_passage": false,
+  "paper": "W2085099209",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "V/ρ = 32π²(k−12)(κ/4π)^2/3"
+  ],
+  "windows": [
+   [
+    15551,
+    17400
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1215,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Proposition 2.3"
+  ],
+  "n": 19,
+  "no_passage": false,
+  "paper": "W2890203879",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "the associated irreducible representation is given by the Fermionic second quantization associated to the complex structure I:=i sign D"
+  ],
+  "windows": [
+   [
+    4838,
+    6053
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1210,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Remark 4.7"
+  ],
+  "n": 2,
+  "no_passage": false,
+  "paper": "W2985524293",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "It follows from [35, Proposition 3] that an asymptotically conical G_2-instanton A must have connection at infinity A_∞ a nearly-Kähler instanton"
+  ],
+  "windows": [
+   [
+    21296,
+    22506
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1212,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Theorem 4.10"
+  ],
+  "n": 20,
+  "no_passage": false,
+  "paper": "W2985524293",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "is Fredholm whenever μ ∈ ℝ∖W_crit(P_C)"
+  ],
+  "windows": [
+   [
+    23180,
+    24392
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1212,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Section 1, Related work",
+   "Section 1",
+   "Related work"
+  ],
+  "n": 19,
+  "no_passage": false,
+  "paper": "W3146298757",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "Such parametrised ∞-categories are a special case of the more general notion of categories in an arbitrary ∞-topos"
+  ],
+  "windows": [
+   [
+    10335,
+    11547
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1215,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Proposition 4.7, eq. (4.20)",
+   "Proposition 4.7",
+   "eq. (4.20)"
+  ],
+  "n": 2,
+  "no_passage": false,
+  "paper": "W3158550123",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "Proposition 4.7: The fluctuated Dirac operator of a finite Yang-Mills geometry satisfies D_gauge^2 =",
+   "explicit formula for"
+  ],
+  "windows": [
+   [
+    31522,
+    32737
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1243,
+  "fallback": false,
+  "l": false,
+  "l_occurrences": 0,
+  "l_parts": [
+   "Section 4 (text following Definition 4.1)"
+  ],
+  "n": 7,
+  "no_passage": false,
+  "paper": "W3158550123",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 1,
+  "q_subfragments": [
+   "If moreover D_F = 0 above holds, then G_f × F is called Yang-Mills matrix spectral triple",
+   "is called Yang-Mills matrix spectral triple"
+  ],
+  "windows": [
+   [
+    26501,
+    27744
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1209,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Lemma 3.3, eq. (3.5)",
+   "Lemma 3.3",
+   "eq. (3.5)"
+  ],
+  "n": 15,
+  "no_passage": false,
+  "paper": "W3158550123",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "Lemma 3.3: The square of the Dirac operator of a fuzzy geometry G_f of signature η = diag(e_0,",
+   "formula for the square D_f^2"
+  ],
+  "windows": [
+   [
+    23626,
+    24835
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 2825,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 2,
+  "l_parts": [
+   "Prop. 2.1.2"
+  ],
+  "n": 5,
+  "no_passage": false,
+  "paper": "W3162009980",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 2,
+  "q_subfragments": [
+   "Definition. (cf. Prop. 2.1.2)",
+   "the category of extremally disconnected compact Hausdorff spaces, or equivalently, of extremally disconnected profinite sets"
+  ],
+  "windows": [
+   [
+    1229,
+    2639
+   ],
+   [
+    17596,
+    19006
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 3708,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Introduction, Theorem (unnumbered)",
+   "Introduction",
+   "Theorem (unnumbered)"
+  ],
+  "n": 9,
+  "no_passage": false,
+  "paper": "W3162009980",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 2,
+  "q_subfragments": [
+   "𝒫ro(π_0) : 𝒫ro(𝒜ni) → 𝒫ro(𝒮et)",
+   "unique cofiltered limit preserving functors"
+  ],
+  "windows": [
+   [
+    207,
+    1419
+   ],
+   [
+    15020,
+    16263
+   ],
+   [
+    22609,
+    23852
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 2427,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 2,
+  "l_parts": [
+   "Prop. 4.2.7"
+  ],
+  "n": 20,
+  "no_passage": false,
+  "paper": "W3162009980",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "Definition and Proposition. (cf. Def. 4.2.2, Prop. 4.2.7)",
+   "One has a fully faithful embedding 𝒞 ↪ 𝒜ni(𝒞)"
+  ],
+  "windows": [
+   [
+    6735,
+    7946
+   ],
+   [
+    19452,
+    20663
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1211,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Example 2.3"
+  ],
+  "n": 2,
+  "no_passage": false,
+  "paper": "W4313326288",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "The next operators appear in [Bar15]"
+  ],
+  "windows": [
+   [
+    17762,
+    18973
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1250,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Corollary 1.0.9"
+  ],
+  "n": 11,
+  "no_passage": false,
+  "paper": "W4390962404",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 1,
+  "q_subfragments": [
+   "In the notation of Theorem 1.0.8"
+  ],
+  "windows": [
+   [
+    25923,
+    27173
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 2527,
+  "fallback": false,
+  "l": false,
+  "l_occurrences": 0,
+  "l_parts": [
+   "Remark 0.6 ([Man22])"
+  ],
+  "n": 2,
+  "no_passage": false,
+  "paper": "W4390977661",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 2,
+  "q_subfragments": [
+   "Mann defines the notion of descendable maps of analytic rings"
+  ],
+  "windows": [
+   [
+    10092,
+    11353
+   ],
+   [
+    15875,
+    17136
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 4859,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 4,
+  "l_parts": [
+   "Theorem 0.1"
+  ],
+  "n": 5,
+  "no_passage": false,
+  "paper": "W4390977661",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "where PCoh(A) is the category of pseudo-coherent complexes of A-modules"
+  ],
+  "windows": [
+   [
+    1012,
+    2223
+   ],
+   [
+    4387,
+    5598
+   ],
+   [
+    10779,
+    11990
+   ],
+   [
+    12683,
+    13894
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1246,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Definition 0.1.1"
+  ],
+  "n": 10,
+  "no_passage": false,
+  "paper": "W7160385925",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 3,
+  "q_occurrences": 1,
+  "q_subfragments": [
+   "A condensed set is a sheaf on ∗_proét",
+   "This problem was solved in the course on condensed mathematics last semester, [Sch19]",
+   "Let us recall the definition"
+  ],
+  "windows": [
+   [
+    4896,
+    6142
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1246,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Definition 0.1.1"
+  ],
+  "n": 11,
+  "no_passage": false,
+  "paper": "W7160385925",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 1,
+  "q_subfragments": [
+   "Let us recall the definition",
+   "More concretely, a condensed set is a functor X: ProFin^op → Sets such that (1)"
+  ],
+  "windows": [
+   [
+    4896,
+    6142
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1222,
+  "fallback": false,
+  "l": false,
+  "l_occurrences": 0,
+  "l_parts": [
+   "Proposition 0.1.2(4)"
+  ],
+  "n": 19,
+  "no_passage": false,
+  "paper": "W7160385925",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 1,
+  "q_subfragments": [
+   "proved last semester except for the last assertion in part (4), which can be found for example in [BS15, Lemma 4.3.7]",
+   "fully faithful functor"
+  ],
+  "windows": [
+   [
+    9838,
+    11060
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1215,
+  "fallback": false,
+  "l": true,
+  "l_occurrences": 1,
+  "l_parts": [
+   "Proposition 4.7"
+  ],
+  "n": 5,
+  "no_passage": false,
+  "paper": "W7168273025",
+  "q": false,
+  "q_claims_section_only": false,
+  "q_fragments": 1,
+  "q_occurrences": 0,
+  "q_subfragments": [
+   "Moreover, this construction defines a contravariant functor Spec: (tt-Cat^wcg)^op → LocSpaces"
+  ],
+  "windows": [
+   [
+    13102,
+    14317
+   ]
+  ]
+ },
+ {
+  "excerpt_chars": 1275,
+  "fallback": false,
+  "l": false,
+  "l_occurrences": 0,
+  "l_parts": [
+   "Section 1"
+  ],
+  "n": 7,
+  "no_passage": false,
+  "paper": "W7213497312",
+  "q": true,
+  "q_claims_section_only": false,
+  "q_fragments": 2,
+  "q_occurrences": 2,
+  "q_subfragments": [
+   "Moreover, Pontryagin duality exchanges compact and discrete abelian groups",
+   "Moreover, Pontryagin duality exchanges compact and discrete abelian groups."
+  ],
+  "windows": [
+   [
+    1269,
+    2544
+   ]
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+{
+ "note": "Real H7 fixtures (amendment 6 H7). Bytes copied verbatim by `git show <commit>:<path>`; sha256 in SHA256SUMS. expected_ns = the claim list the rater was asked to grade, read from that call's own request_SENT.txt: the last '## Claims' section for the L1 and checker calls (equal to s5_grader_inputs_A2/<paper>.grader_input.txt), the '## Claims to label' section for the audit labeller calls.",
+ "fixtures": [
+  {"file": "l1_W1778604937.answer_RAW.txt", "source": "caf58d2:spikes/run1/s5_r1.1_l1/W1778604937.answer_RAW.txt", "role": "L1-checker", "paper": "W1778604937", "ns_source": "caf58d2:spikes/run1/s5_r1.1_l1/W1778604937.request_SENT.txt '## Claims'", "expected_ns": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20], "shape": "fence closed, then GRADES-END"},
+  {"file": "checker_W3134337821.answer_RAW.txt", "source": "839468d:spikes/run1/s5_r1.1_checker/W3134337821.answer_RAW.txt", "role": "checker", "paper": "W3134337821", "ns_source": "839468d:spikes/run1/s5_r1.1_checker/W3134337821.request_SENT.txt '## Claims'", "expected_ns": [1,2,3,4,5,6,7], "shape": "fence closed, then GRADES-END"},
+  {"file": "audit_W2080238236.answer_RAW.txt", "source": "eefa8ce:spikes/run1/s5_r1.1_audit/W2080238236.answer_RAW.txt", "role": "audit-labeller", "paper": "W2080238236", "ns_source": "eefa8ce:spikes/run1/s5_r1.1_audit/W2080238236.request_SENT.txt '## Claims to label'", "expected_ns": [1,19,20], "shape": "fence closed, then GRADES-END"},
+  {"file": "audit_W4313326288.answer_RAW.txt", "source": "eefa8ce:spikes/run1/s5_r1.1_audit/W4313326288.answer_RAW.txt", "role": "audit-labeller", "paper": "W4313326288", "ns_source": "eefa8ce:spikes/run1/s5_r1.1_audit/W4313326288.request_SENT.txt '## Claims to label'", "expected_ns": [7], "shape": "no fence; unescaped LaTeX backslashes"}
+ ]
+}

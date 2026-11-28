@@ -1,0 +1,76 @@
+### Item 1 (paper W4390977661)
+{"subject": "Mann's descendable maps of analytic rings", "relation": "defines", "object": "descendable maps of analytic rings", "modality": "cited", "locator": "Remark 0.6 ([Man22])"}
+
+r reducing faithfully flat descent for admissible 𝒪 K \mathcal{O}_{K} -algebras to fppf descent for discrete rings (see the proof
+of Theorem 4.13 ). Remark 0.6 . While writing this paper, the author was informed that Mann proves faithfully flat descent for discrete rings by a slightly different approach in his thesis [ Man22 ] . In this paper, it will be proved by using N B / A N_{B/A} . On the other hand, Mann considers a stable monoidal ∞ \infty -category ℰ ⁡ ( A ■ ) \mathcal{E}(A_{\blacksquare}) instead of 𝒟 ⁡ ( A ■ )
+\mathcal{D}(A_{\blacksquare}) . By using it instead of N B / A N_{B/A} , Mann defines the notion of descendable maps of analytic rings and constructs a general theory of them to prove faithfully flat descent. Outline of the paper This paper is organized as follows. In Section 1, we begin with the definition of analytic rings, then recall the construction of analytic rings from affinoid pairs. For
+more details, see [ Sch19 , Sch20 , And21 ] . In Section 2, we prove fppf descent for discrete rings in the context of condensed mathematics. In Section 3, we introduce the notion of adic completeness in the context of condensed mathematics, then introduce the notion of small adic rings. In Section 4, we prove Theorem 0.3 . Finally,
+[…]
+𝒟 ⁡ ( ( B n / A ) ■ ) .
+\mathcal{D}(A_{\blacksquare})\overset{\sim}{\longrightarrow}\varprojlim_{[n]\in\Delta}\mathcal{D}((B^{n/A})_{\blacksquare}).
+
+Remark 0.6: While writing this paper, the author was informed that Mann proves faithfully flat descent for discrete rings by a slightly different approach in his thesis [ Man22 ] . In this paper, it will be proved by using N B / A N_{B/A} . On the other hand, Mann considers a stable monoidal ∞ \infty -category ℰ ⁡ ( A ■ ) \mathcal{E}(A_{\blacksquare}) instead of 𝒟 ⁡ ( A ■ )
+\mathcal{D}(A_{\blacksquare}) . By using it instead of N B / A N_{B/A} , Mann defines the notion of descendable maps of analytic rings and constructs a general theory of them to prove faithfully flat descent.
+
+Definition 1.1 ( [ Sch19 , Definition 1.2] ): Let ∗ pro ​ e ´ ​ t \ast_{{\mathrm{pro\acute{e}t}}} denote the pro-étale site of the point ∗ \ast , i.e., the category of profinite sets with covers given by finite families of jointly surjective maps. A condensed set is a sheaf of sets on ∗ pro ​ e ´ ​ t \ast_{{\mathrm{pro\acute{e}t}}} . Similarly, a condensed ring, group, etc. is a sheaf of rings,
+groups, etc. on ∗ pro ​ e ´ ​ t \ast_{{\mathrm{pro\acute{e}t}}} respectively. We denote the category of condensed sets by Cond
+
+Grade A: wrong-relation — Mann defines the notion of descendable maps of analytic rings and constructs a general theory of them
+Grade B: faithful — Remark 0.6: "Mann defines the notion of descendable maps of analytic rings", attributed to [Man22].
+
+### Item 2 (paper W4390977661)
+{"subject": "PCoh(A)", "relation": "defines", "object": "category of pseudo-coherent complexes of A-modules", "modality": "stated", "locator": "Theorem 0.1"}
+
+ classical theory of faithfully flat descent in rigid geometry. Let K K be a complete non-archimedean
+field, and let A → B A\to B be a map of affinoid K K -algebras which is faithfully flat as a map of ordinary rings. Then a coherent A A -module can be described as a coherent B B -module N N with an isomorphism τ : B ⊗ A N ≅ N ⊗ A B \tau\colon B\otimes_{A}N\cong N\otimes_{A}B of B ⊗ A B B\otimes_{A}B -modules which satisfies the cocycle condition (such τ \tau is called a descent datum ); see [
+BG98 , Con03 ] for more details. This result has been generalized by Mathew in [ Mat22 ] as follows: Theorem 0.1 ( [ Mat22 , Theorem 1.4] ) . Let K K and A → B A\to B be as above. Let B n / A B^{n/A} denote the ( n + 1 ) (n+1) -fold completed tensor product of B B over A A . Then we have an equivalence of ∞ \infty -categories PCoh ⁡ ( A ) ​ ⟶ ∼ ​ lim ← [ n ] ∈ Δ ⁡ PCoh ⁡ ( B n / A ) ,
+{\mathrm{PCoh}}(A)\overset{\sim}{\longrightarrow}\varprojlim_{[n]\in\Delta}{\mathrm{PCoh}}(B^{n/A}), where PCoh ⁡ ( A ) {\mathrm{PCoh}}(A) is the category of pseudo-coherent complexes of A A -modules and Δ \Delta is the simplex category. Unlike commutative algebra, in rigid geometry we only treat objects which satisfy some
+[…]
+owing is the main theorem in this paper. Theorem 0.3 . Let K K be a complete non-archimedean field, and let A → B A\to B be a faithfully flat map of affinoid K K -algebras. Let B n / A B^{n/A} denote the ( n + 1 ) (n+1) -fold completed tensor product of B B over A A . Then we
+have an equivalence of ∞ \infty -categories 𝒟 ⁡ ( ( A , A ∘ ) ■ ) ​ ⟶ ∼ ​ lim ← [ n ] ∈ Δ ⁡ 𝒟 ⁡ ( ( B n / A , ( B n / A ) ∘ ) ■ ) . \mathcal{D}((A,A^{\circ})_{\blacksquare})\overset{\sim}{\longrightarrow}\varprojlim_{[n]\in\Delta}\mathcal{D}((B^{n/A},(B^{n/A})^{\circ})_{\blacksquare}). This theorem is a generalization of Theorem 0.1 . In the proof, we will consider formal models and prove
+faithfully flat descent for them. We explain two difficulties appearing in the proof. First, we briefly review a “descendable property” introduced by Mathew in [ Mat16 ] . Let f : A → B f\colon A\to B be a map of discrete rings. We say that the map f f is descendable if the pro-object { Tot n ( B ∙ / A ) } n \{{\mathrm{Tot}}_{n}(B^{\bullet/A})\}_{n} of 𝒟 ⁡ ( A ) \mathcal{D}(A) is a constant
+pro-object which converges to A A , where B ∙ / A B^{\bullet/A} is the Čech nerve of A → B A\to B and Tot n ( B ∙ / A ) {\mathrm{Tot}}_{n}(B^{\bulle
+[…]
+theory of them to prove faithfully flat descent. Outline of the paper This paper is organized as follows. In Section 1, we begin with the definition of analytic rings, then recall the construction of analytic rings from affinoid pairs. For
+more details, see [ Sch19 , Sch20 , And21 ] . In Section 2, we prove fppf descent for discrete rings in the context of condensed mathematics. In Section 3, we introduce the notion of adic completeness in the context of condensed mathematics, then introduce the notion of small adic rings. In Section 4, we prove Theorem 0.3 . Finally, in Section 5, we recover Theorem 0.1 from Theorem 0.3 by using
+the method used in [ And21 , Section 5] . Convention • All rings, including condensed ones, are assumed unital and commutative. • For an ∞ \infty -category 𝒞 \mathcal{C} , 0 0 -truncated objects of 𝒞 \mathcal{C} are called discrete objects in [ Lur09 ] . However, this term conflicts with the term “discrete” in the topological sense, so we use the term static object to refer to an 0 0 -truncated
+object . • In contrast to [ And21 , Man22 ] , we use the term ring to refer to an ordinary ring (not an animated ring). • All complete adic rings are assumed Hausdorff. • We u
+[…]
+by Δ s , ≤ m \Delta_{s,\leq m} . • For an f-adic ring A A , we denote the ring of power-bounded elements of A A by A ∘ A^{\circ} . • For a topological ring A A , we denote the discrete ring whose underlying ring is the underlying ring of A A by A disc A_{{\mathrm{disc}}} . Acknowledgements The author is grateful to Yoichi
+Mieda for his support during the studies of the author. In addition, the author is grateful to Ko Aoki for his answers in questions about higher algebra, and to Lucas Mann for his comments on this paper. Finally, the author would like to the referee for several corrections.
+
+Theorem 0.1 ( [ Mat22 , Theorem 1.4] ): Let K K and A → B A\to B be as above. Let B n / A B^{n/A} denote the ( n + 1 ) (n+1) -fold completed tensor product of B B over A A . Then we have an equivalence of ∞ \infty -categories PCoh ⁡ ( A ) ​ ⟶ ∼ ​ lim ← [ n ] ∈ Δ ⁡ PCoh ⁡ ( B n / A ) , {\mathrm{PCoh}}(A)\overset{\sim}{\longrightarrow}\varprojlim_{[n]\in\Delta}{\mathrm{PCoh}}(B^{n/A}), where PCoh ⁡
+( A ) {\mathrm{PCoh}}(A) is the category of pseudo-coherent complexes of A A -modules and Δ \Delta is the simplex category.
+
+Theorem 0.2 ( [ And21 , Theorem 4.1] ): Let X X be an analytic affinoid adic space and
+
+Grade A: wrong-direction — where PCoh ⁡ ( A ) is the category of pseudo-coherent complexes of A-modules and Δ is the simplex category.
+Grade B: faithful — Theorem 0.1: "where PCoh(A) is the category of pseudo-coherent complexes of A-modules" introduces the symbol.
+
+### Item 3 (paper W7168273025)
+{"subject": "Proposition 4.7", "relation": "defines", "object": "contravariant functor Spec: (tt-Cat^wcg)^op → LocSpaces", "modality": "stated", "locator": "Proposition 4.7"}
+
+) , 𝒪 T ) \mathrm{Spec}(T)=(\mathrm{Spc}(T),\mathcal{O}_{T}) is called the Balmer spectrum of a weakly compactly generated tt-category T T .
+
+Remark 4.5: If T T is a compactly generated tt-category, then our spectrum coincides with the usual Balmer spectrum of T ω T^{\omega} .
+
+Definition 4.6: Let T , T ′ T,T^{\prime} be weakly compactly generated tt-categories. A homomorphism F : T → T ′ F:T\to T^{\prime} of tt-categories is called cg-preserving if, for every a ∈ T ω a\in T^{\omega} , the localizing ideal ⟨ F ⁡ ( a ) ⟩ ⊗ \langle{F(a)}\rangle_{\otimes} is weakly finitely compactly generated.
+
+Proposition 4.7: Let F : T → T ′ F:T\to T^{\prime} be a cg-preserving homomorphism of weakly compactly generated tt-categories. Then there is a natural morphism of ringed spaces Spec ⁡ ( T ′ ) → Spec ⁡ ( T ) : Q ↦ ⟨ { a ∈ T ω ∣ F ⁡ ( a ) ∈ Q } ⟩ . \mathrm{Spec}(T^{\prime})\to\mathrm{Spec}(T):Q\mapsto\langle{\{a\in T^{\omega}\mid F(a)\in Q\}}\rangle. Moreover, this construction defines a
+contravariant functor Spec : ( tt ​ - ​ Cat wcg ) op → LocSpaces . \mathrm{Spec}:(\mathrm{tt}\text{-}\mathrm{Cat}^{\mathrm{wcg}})^{\mathrm{op}}\to\mathrm{LocSpaces}.
+
+Proposition 4.8: Let T T be a weakly compactly generated t
+
+Grade A: wrong-relation — Spec is already introduced in Definition 4.4. Proposition 4.7 proves functoriality ("Moreover, this construction defines a contravariant functor Spec: (tt-Cat^wcg)^op → LocSpaces") rather than introducing a new term, so this is proves, not defines.
+Grade B: faithful — Moreover, this construction defines a contravariant functor Spec : (tt-Cat^wcg)^op → LocSpaces.
+
+### Item 4 (paper W7213497312)
+{"subject": "Pontryagin duality", "relation": "proves", "object": "Pontryagin duality exchanges compact and discrete abelian groups", "modality": "cited", "locator": "Section 1"}
+
+lizing object. The purpose of this paper is to construct a common generalization of these two dualities in the category of condensed spectra. Let A A be a locally compact abelian group. Its Pontryagin dual is A ^ = Hom cont ⁡ ( A , 𝕋 ) , \widehat{A}=\operatorname{Hom}_{\mathrm{cont}}\left(A,\mathbb{T}\right), endowed with the compact-open topology, where 𝕋 = ℝ / ℤ
+\mathbb{T}=\mathbb{R}/\mathbb{Z} is the circle group. The Pontryagin duality theorem states that A ^ \widehat{A} is again locally compact and that the evaluation map d A : A → A ^ ^ d_{A}:A\to\widehat{\widehat{A}} is an isomorphism. Moreover, Pontryagin duality exchanges compact and discrete abelian groups. We use the formulation in [ 9 , Theorem 4.1(ii)–(iii)] . If topological abelian groups are
+regarded as condensed abelian groups, then the condensed internal Hom recovers the compact-open topology: for a compactly generated Hausdorff topological abelian group A A and a Hausdorff topological abelian group B B , there is a natural isomorphism Hom ¯ Cond ⁡ ( Ab ) ​ ( A , B ) ≅ Hom cont ⁡ ( A , B )
+\underline{\operatorname{Hom}}_{\mathrm{Cond}(\mathrm{Ab})}(A,B)\cong\operatorname{Hom}_{\mathrm{cont}}(A,B) of condensed abelian groups, where the right-hand side is the condensed abelian group associa
+
+Grade A: faithful — Section 1 states "Moreover, Pontryagin duality exchanges compact and discrete abelian groups."
+Grade B: wrong-relation — "Moreover, Pontryagin duality exchanges compact and discrete abelian groups" ascribes a property to the duality itself. It is not a result establishing a separate statement, so this is has-property, not proves.

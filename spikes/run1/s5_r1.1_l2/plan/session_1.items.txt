@@ -1,0 +1,174 @@
+### Item 1 (paper W1665497193)
+{"subject": "Proposition 1", "relation": "proves", "object": "for any sigma in Omega^3_+(M) there exist unique torsion forms tau_0 in Omega^0, tau_1 in Omega^1, tau_2 in Omega^2_14, tau_3 in Omega^3_27 with d sigma = tau_0 *_sigma sigma + 3 tau_1 wedge sigma + *_sigma tau_3 and d(*_sigma sigma) = 4 tau_1 wedge *_sigma sigma + tau_2 wedge sigma", "modality": "stated", "locator": "Proposition 1, (3.7)/(3.8)"}
+
+}}_{2})\not=0 , the pair ( a , α ) (a,\alpha) might only be defined up to sign.) Of course, some such formula was expected, since SO ⁡ ( 7 ) / G 2 ≃ ℝ ​ ℙ 7 \operatorname{SO}(7)/{{\rm G}_{2}}\simeq{\mathbb{R}}{\mathbb{P}}^{7} (a
+consequence of the result Spin ⁡ ( 7 ) / G 2 ≃ S 7 \operatorname{Spin}(7)/{{\rm G}_{2}}\simeq S^{7} discussed in Remark 3 ). What ( 3.6 ) displays is a concrete isomorphism between the bundle 𝖥 σ / G 2 \mathsf{F}_{\sigma}/{{\rm G}_{2}} and the ℝ ​ ℙ 7 {\mathbb{R}}{\mathbb{P}}^{7} -bundle ℙ ⁡ ( ℝ ⊕ T ∗ ​ M ) {\mathbb{P}}\bigl({\mathbb{R}}\oplus T^{*}M\bigr) over M M .
+
+Proposition 1 (The torsion forms): For any G 2 {\rm G}_{2} -structure σ ∈ Ω + 3 ​ ( M ) \sigma\in\Omega^{3}_{+}(M) , there exist unique differential forms τ 0 ∈ Ω 0 ​ ( M ) \tau_{0}\in\Omega^{0}(M) , τ 1 ∈ Ω 1 ​ ( M ) \tau_{1}\in\Omega^{1}(M) , τ 2 ∈ Ω 14 2 ​ ( M , σ ) \tau_{2}\in\Omega^{2}_{14}(M,\sigma) , and τ 3 ∈ Ω 27 3 ​ ( M , σ ) \tau_{3}\in\Omega^{3}_{27}(M,\sigma) so that the following
+equations hold: (3.7) d ​ σ \displaystyle\mathrm{d}\,\sigma = τ 0 ​ ∗ σ ​ σ + 3 ​ τ 1 ∧ σ + ∗ σ ​ τ 3 , \displaystyle=\tau_{0}\,\mskip 1.0mu\mathord{*\kern-0.5pt_{\sigma}}\mskip 1.0mu\sigma+3\,\tau_{1}{\mathchoice{\,{\scriptstyle\wedge}\,}{{\scriptstyle\wedge}}{{\scriptscriptstyle\wedge}}{{\scriptscriptstyle\wedge}}}\sigma+\mskip 1.0mu\mathord{*\kern-0.5pt_{\sigma}}\mskip 1.0mu\tau_{3}\,, d ​ ∗ σ
+​ σ \displaystyle\mathrm{d}\,\mskip 1.0mu\mathord{*\kern-0.5pt_{\sigma}}\mskip 1.0mu\sigma = 4 ​ τ 1 ∧ ∗ σ ​ σ + τ 2 ∧ σ . \displaystyle=\qquad 4\,\tau_{1}{\mathchoice{\,{\scriptstyle\wedge}\,}{{\scriptstyle\wedge}}{{\scr
+
+Grade A: wrong-locator — Proposition 1 asserts "there exist unique differential forms τ0 ..., τ3 ... so that the following equations hold: (3.7)", and both equations are under (3.7); (3.8) appears only in Remark 5 as "the identity (3.8)", so the compound locator's (3.8) part is wrong.
+Grade B: faithful — For any G2-structure σ∈Ω^3_+(M), there exist unique differential forms τ_0∈Ω^0(M), τ_1∈Ω^1(M), τ_2∈Ω^2_{14}(M,σ), and τ_3∈Ω^3_{27}(M,σ) so that the following equations hold...
+
+### Item 2 (paper W1665497193)
+{"subject": "Corollary 1", "relation": "depends-on", "object": "formula for scalar and Ricci curvature of a G2-structure in terms of its torsion", "modality": "stated", "locator": "Abstract"}
+
+ists of some loosely related remarks about the geometry of G_2-structures on 7-manifolds and is partly based on old unpublished joint work with two other people: F. Reese Harvey and Steven Altschuler. Much of this work has since been subsumed in the work of Hitchin \cite{MR02m:53070} and Joyce \cite{MR01k:53093}. I am making it available now mainly because of interest expressed by
+others in seeing these results written up since they do not seem to have all made it into the literature. A formula is derived for the scalar curvature and Ricci curvature of a G_2-structure in terms of its torsion. When the fundamental 3-form of the G_2-structure is closed, this formula implies, in particular, that the scalar curvature of the underlying metric is nonpositive and vanishes if and
+only if the structure is torsion-free. This version contains some new results on the pinching of Ricci curvature for metrics associated to closed G_2-structures. Some formulae are derived for closed solutions of the Laplacian flow that specify how various related quantities, such as the torsion and the metric, evolve with the flow. These may be useful in studying convergence or long-time existence
+for given initial data.
+
+1. Introduction This brief article consists of a collection of remarks on the geometry of G 2 {{\rm G}_{2}} -structures on 7 7 -manifolds, some of which are based on old unpublished joint work carried out on sepa
+
+Grade A: faithful — Abstract: "When the fundamental 3-form of the G_2-structure is closed, this formula implies, in particular, that the scalar curvature of the underlying metric is nonpositive and vanishes if and only if the structure is torsion-free."
+Grade B: not-in-paper — The Abstract does not mention "Corollary 1", so the dependency cannot be asserted for it at this locator.
+
+### Item 3 (paper W1820708574)
+{"subject": "left fibration", "relation": "specialises", "object": "cocartesian fibration", "modality": "stated", "locator": "Remark 2.3"}
+
+quence of a morphism e 1 → 𝜑 e 2 e_{1}\xrightarrow{\varphi}e_{2} in ℰ \mathcal{E} being f f
+-cartesian is that for any object e ∈ ℰ e\in\mathcal{E} , the induced diagram hom ℰ ⁡ ( e , e 1 ) {\lx@inpgf@ignorespaces\hom_{\mathcal{E}}(e,e_{1})} hom ℰ ⁡ ( e , e 2 ) {\lx@inpgf@ignorespaces\hom_{\mathcal{E}}(e,e_{2})} hom ℬ ⁡ ( f ⁡ ( e ) , f ⁡ ( e 1 ) ) {\lx@inpgf@ignorespaces\hom_{\mathcal{B}}(f(e),f(e_{1}))} hom ℬ ⁡ ( f ⁡ ( e ) , f ⁡ ( e 2 ) )
+{\lx@inpgf@ignorespaces\hom_{\mathcal{B}}(f(e),f(e_{2}))} is a pullback square in 𝒮 \mathcal{S} . (Recall 1.6 , and see [ Lur09 , Proposition 2.4.1.10] .)
+
+Remark 2.3: A cocartesian fibration ℰ → 𝑓 ℬ \mathcal{E}\xrightarrow{f}\mathcal{B} whose fibers f − 1 ​ ( b ) f^{-1}(b) are all ∞ \infty -groupoids is called a left fibration . These assemble into the full subcategory ℒ ​ ℱ ​ ib ​ ( ℬ ) ⊂ co ​ 𝒞 ​ ℱ ​ ib ​ ( ℬ ) \mathcal{LF}\textup{ib}(\mathcal{B})\subset\textup{co}\mathcal{C}\mathcal{F}\textup{ib}(\mathcal{B}) . Correspondingly, the (covariant)
+Grothendieck construction restricts to an equivalence Fun ​ ( ℬ , 𝒞 ​ at ∞ ) {\lx@inpgf@ignorespaces\textup{Fun}(\mathcal{B},{{\mathcal{C}\textup{at}}_{\infty}})} co ​ 𝒞 ​ ℱ ​ ib ​ ( ℬ ) {\lx@inpgf@ignorespaces\t
+
+Grade A: wrong-relation — Both 'left fibration' and 'cocartesian fibration' are objects, so one cannot specialise the other; this describes a sub-object or property inclusion.
+Grade B: faithful — Remark 2.3 says "A cocartesian fibration ℰ → ℬ whose fibers f^{-1}(b) are all ∞-groupoids is called a left fibration", so a left fibration is a cocartesian fibration with an added hypothesis.
+
+### Item 4 (paper W1820708574)
+{"subject": "theory of ∞-operads", "relation": "depends-on", "object": "observations of Example 1.2 and Remark 1.3", "modality": "cited", "locator": "Remark 1.4 ([Lur14, Chapter 2])"}
+
+{2\} has p p -cocartesian lifts of the form ( c 1 , c 2 ) → c 2 . (c_{1},c_{2})\rightarrow c_{2}. Then, a morphism in 𝒞 ⊗ \mathcal{C}^{\otimes} is called p p -inert (or simply inert ) if it is p p -cocartesian and lies over an inert morphism in ℱ ​ in ∗ \mathcal{F}\textup{in}_{*} . Now, we can define a lax
+symmetric monoidal functor ( 𝒞 , ⊗ ) → 𝐹 ( 𝒟 , ⊠ ) (\mathcal{C},\otimes)\xrightarrow{F}(\mathcal{D},\boxtimes) to be a commutative triangle as above which preserves inert morphisms (i.e.​ which takes p p -inert morphisms to q q -inert morphisms).
+
+Remark 1.4: The observations of 1.2 and 1.3 form the foundations of the extremely versatile theory of ∞ \infty -operads introduced and studied in [ Lur14 , Chapter 2] .
+
+Example 1.5: Consider the category 𝒱 ​ ect ​ ℬ ​ dl {\mathcal{V}\textup{ect}\mathcal{B}\textup{dl}} of vector bundles: its objects are the pairs ( M , V ) (M,V) of a manifold M M and a vector bundle V ↓ M V\downarrow M , and its morphisms are commutative squares V {\lx@inpgf@ignorespaces V} W {\lx@inpgf@ignorespaces W} M {\lx@inpgf@ignorespaces M} N {\lx@inpgf@ignorespaces N} (of a morphism of
+manifolds and a compatible morphism of (total spaces of) vector bundles). Then, the forgetful functor 𝒱 
+
+Grade A: wrong-relation — The text states these observations "form the foundations of the... theory", which is general context rather than a premise invoked as a step of a proof, failing the depends-on admissibility test.
+Grade B: wrong-modality — Remark 1.4 says "The observations of 1.2 and 1.3 form the foundations of the extremely versatile theory of ∞-operads introduced and studied in [Lur14, Chapter 2]". That the observations are foundational is this paper's own assertion; only the theory itself is attributed to Lur14.
+
+### Item 5 (paper W1820708574)
+{"subject": "JL-p-cartesian edge", "relation": "defines", "object": "edge f with E_{/f} to E_{/f(1)} times B_{/p(f(1))} B_{/p(f)} in (W cap F)_Joyal", "modality": "stated", "locator": "Definition 3.2"}
+
+ of right fibrations over ℬ \mathcal{B} , and given a right fibration ℰ → 𝑓 ℬ \mathcal{E}\xrightarrow{f}\mathcal{B} , every morphism in ℰ \mathcal{E} is f f -cartesian.
+
+Notation 3.1: We will write hom ¯ ​ ( − , − ) = hom ¯ s ​ 𝒮 ​ et ​ ( − , − ) : ( s ​ 𝒮 ​ et ) o ​ p × s ​ 𝒮 ​ et → s ​ 𝒮 ​ et \underline{\hom}(-,-)=\underline{\hom}_{s{\mathcal{S}\textup{et}}}(-,-):(s{\mathcal{S}\textup{et}})^{op}\times s{\mathcal{S}\textup{et}}\rightarrow s{\mathcal{S}\textup{et}} for the internal hom bifunctor in s ​ 𝒮 ​ et s{\mathcal{S}\textup{et}} (relative to its cartesian
+symmetric monoidal structure).
+
+Definition 3.2: Let 𝙴 → 𝚙 𝙱 {\tt E}\xrightarrow{{\tt p}}{\tt B} be an inner fibration in s ​ 𝒮 ​ et s{\mathcal{S}\textup{et}} . Following [ Lur09 , Definition 2.4.1.1] , we will say that an edge Δ 1 → 𝚏 𝙴 \Delta^{1}\xrightarrow{{\tt f}}{\tt E} is JL- 𝚙 {\tt p} -cartesian (or simply JL-cartesian ) if the induced map 𝙴 / 𝚏 → 𝙴 / 𝚏 ⁡ ( 1 ) ​ × 𝙱 / 𝚙 ⁡ ( 𝚏 ⁡ ( 1 ) ) ​ 𝙱 / 𝚙 ⁡ ( 𝚏 ) {\tt E}_{/{\tt
+f}}\rightarrow{\tt E}_{/{\tt f}(1)}\underset{{\tt B}_{/{\tt p}({\tt f}(1))}}{\times}{\tt B}_{/{\tt p}({\tt f})} lies in ( 𝐖 ∩ 𝐅 ) Joyal ⊂ s ​ 𝒮 ​ et ({\bf W}\cap{\bf F})_{\textup{Joyal}}\subset s{\mathcal{S}\textup{et}
+
+Grade A: wrong-direction — The claim lists the defined term as the subject and its meaning as the object, reversing the required 'defines' direction.
+Grade B: wrong-modality — Definition 3.2 says "Following [Lur09, Definition 2.4.1.1], we will say that an edge Δ^1 → E is JL-p-cartesian ... if the induced map E_{/f} → E_{/f(1)} ×_{B_{/p(f(1))}} B_{/p(f)} lies in (W ∩ F)_Joyal", which attributes the definition to Lurie.
+
+### Item 6 (paper W1969605686)
+{"subject": "Remark 5.4", "relation": "defines", "object": "scalar curvature functional R(a) = ∫⁻ a D^{-2} for 4-dimensional spectral triples", "modality": "cited", "locator": "Remark 5.4, Eq. (157) (citing [10, Definition 1.147])"}
+
+ by the formula K φ = π ​ s 4 ​ τ 2 ​ ( K ~ 0 ​ ( s ) ​ △ ​ ( p ) + s 2 ​ ∂ s K ~ 0 ​ ( s ) ​ ( p ​ △ ​ ( p ) ​ p + ( 1 − p ) ​ △ ​ ( p ) ​ ( 1 −
+p ) ) ) ​ e h . K_{\varphi}=\frac{\pi s}{4\tau_{2}}\left(\tilde{K}_{0}(s)\triangle(p)+\frac{s}{2}\partial_{s}\tilde{K}_{0}(s)\left(p\triangle(p)p+(1-p)\triangle(p)(1-p)\right)\right)e^{h}. (149)
+
+Lemma 5.3: For any a ∈ A θ a\in A_{\theta} one has ∫ − a D ¯ φ − 2 = 2 ​ π τ 2 φ ( a ) , ∫ − γ a D ¯ φ − 2 = 0 . {\int\!\!\!\!\!\!-}a{\bar{D}_{\varphi}}^{-2}=\frac{2\pi}{\tau_{2}}\varphi(a)\,,\ \ {\int\!\!\!\!\!\!-}\gamma a{\bar{D}_{\varphi}}^{-2}=0. (155)
+
+Remark 5.4: In [ 10 ] , Definition 1.147, the notion of scalar curvature functional was introduced for spectral triples ( A , ℋ , D ) (A,{\mathcal{H}},D) of dimension 4 4 by the equality ℛ ( a ) = ∫ − a D − 2 , ∀ a ∈ A . {\mathcal{R}}(a)\,=\,{\int\!\!\!\!\!\!-}aD^{-2}\,,\quad~\forall a\in A\,. (157) The same formula with D − ( n − 2 ) D^{-(n-2)} instead of D − 2 D^{-2} works in dimension n n when
+n ≠ 2 n\neq 2 with a suitable normalization. For n = 2 n=2 the normalization factor has a pole and the analogue of ( 157 ) becomes, ℛ ⁡ ( a ) = a 2 ​ ( a , D 2 ) = ζ D 2 ​ ( a , 0 ) + Tr ⁡ ( P ​ a ) , ∀ a ∈ A ,
+
+Grade A: faithful — Remark 5.4: "In [10], Definition 1.147, the notion of scalar curvature functional was introduced for spectral triples (A,ℋ,D) of dimension 4 by the equality ℛ(a) = ∫⁻ aD⁻² (157)", which is a definition attributed to another work, so cited.
+Grade B: wrong-relation — The paper states "In [10], Definition 1.147, the notion of scalar curvature functional was introduced", so the defining statement is the citation, not Remark 5.4 itself.
+
+### Item 7 (paper W2080238236)
+{"subject": "normalisation constant |c_N(nl)|^{-2}", "relation": "equivalent-to", "object": "integral of sin^{N-1} theta times (phi_{nl}^2 + psi_{nl}^2)", "modality": "stated", "locator": "Eq. (3.43)"}
+
+ l ′ ​ m ′ ( s ′ ) ​ ( θ , Ω ) = δ n ​ n ′ ​ δ l ​ l ′ ​ δ m ​ m ′ ​ δ s ​ s ′ , \int_{S^{N}}d\Omega_{N}\psi_{+nlm}^{(s)}(\theta,\Omega)^{\dagger}\psi_{+n^{\prime}l^{\prime}m^{\prime}}^{(s^{\prime})}(\theta,\Omega)=\delta_{nn^{\prime}}\delta_{ll^{\prime}}\delta_{mm^{\prime}}\delta_{ss^{\prime}},
+
+Eq. (3.42): ∫ S N − 1 d ​ Ω N − 1 ​ χ l ​ m ( s ) ​ ( Ω ) † ​ χ l ′ ​ m ′ ( s ′ ) ​ ( Ω ) = δ l ​ l ′ ​ δ m ​ m ′ ​ δ s ​ s ′ . \int_{S^{N-1}}d\Omega_{N-1}\chi_{lm}^{(s)}(\Omega)^{\dagger}\chi_{l^{\prime}m^{\prime}}^{(s^{\prime})}(\Omega)=\delta_{ll^{\prime}}\delta_{mm^{\prime}}\delta_{ss^{\prime}}.
+
+Eq. (3.43): | c N ​ ( n ​ l ) | − 2 = 1 2 ​ ∫ 0 π d ​ θ ​ sin N − 1 ⁡ θ ⁡ ( ϕ n ​ l ​ ( θ ) 2 + ψ n ​ l ​ ( θ ) 2 ) . |c_{N}(nl)|^{-2}=\frac{1}{2}\int_{0}^{\pi}d\theta\,\sin^{N-1}\theta\,(\phi_{nl}(\theta)^{2}+\psi_{nl}(\theta)^{2}).
+
+Eq. (3.44): | c N ​ ( n ​ l ) | − 2 \displaystyle|c_{N}(nl)|^{-2} = \displaystyle= ∫ 0 π d ​ θ ​ sin N − 1 ⁡ θ ​ ϕ n ​ l ​ ( θ ) 2 \displaystyle\int_{0}^{\pi}d\theta\sin^{N-1}\theta\,\phi_{nl}(\theta)^{2} = \displaystyle= 2 N − 2 ​ | Γ ⁡ ( N 2 + n ) | 2 ( n − l ) ! ​ ( N + n + l − 1 ) ! . \displaystyle\frac{2^{N-2}\left|\Gamma(\frac{N}{2}+n)\right|^{2}}{(n-l)!(N+n+l-1)!}.
+
+
+Grade A: not-in-paper — The text in Eq. (3.43) includes a factor of 1/2 which is missing from the extracted mathematical statement.
+Grade B: faithful — Eq. (3.43) asserts "|c_N(nl)|^{-2}=\frac{1}{2}\int_0^π dθ sin^{N-1}θ (φ_{nl}(θ)^2+ψ_{nl}(θ)^2)", which is an equal-value identity.
+
+### Item 8 (paper W2080238236)
+{"subject": "psi_{nl}(theta)", "relation": "equivalent-to", "object": "(-1)^{n-l} phi_{nl}(pi - theta)", "modality": "stated", "locator": "Eq. (3.29)"}
+
+∂ x , \displaystyle(1-x^{2})\partial_{x}^{2}+[b-a-(a+b+2)x]\partial_{x}, D x ( a , b ) ​ P n ( a , b ) ​ ( x ) \displaystyle D_{x}^{(a,b)}P_{n}^{(a,b)}(x) = \displaystyle= − n ⁡ ( n + a + b + 1 ) ​ P n ( a , b ) ​ ( x ) . \displaystyle-n(n+a+b+1)P_{n}^{(a,b)}(x). (3.26)
+
+Eq. (3.27): ϕ n ​ l ​ ( θ ) = ( cos ⁡ θ 2 ) l + 1 ​ ( sin ⁡ θ 2 ) l ​ P n − l ( N 2 + l − 1 , N 2 + l ) ​ ( cos ⁡ θ ) , \phi_{nl}(\theta)=(\cos\frac{\theta}{2})^{l+1}(\sin\frac{\theta}{2})^{l}P_{n-l}^{(\frac{N}{2}+l-1,\frac{N}{2}+l)}(\cos\theta),
+
+Eq. (3.28): λ n , N 2 = ( n + N 2 ) 2 . \lambda_{n,N}^{2}=(n+\frac{N}{2})^{2}.
+
+Eq. (3.29): ψ n ​ l ​ ( θ ) \displaystyle\psi_{nl}(\theta) = \displaystyle= ( cos ⁡ θ 2 ) l ​ ( sin ⁡ θ 2 ) l + 1 ​ P n − l ( N 2 + l , N 2 + l − 1 ) ​ ( cos ⁡ θ ) \displaystyle(\cos\frac{\theta}{2})^{l}(\sin\frac{\theta}{2})^{l+1}P_{n-l}^{(\frac{N}{2}+l,\frac{N}{2}+l-1)}(\cos\theta) = \displaystyle= ( − 1 ) n − l ​ ϕ n ​ l ​ ( π − θ ) . \displaystyle(-1)^{n-l}\phi_{nl}(\pi-\theta). (3.30)
+
+Eq. (3.31): [ d d ​ θ + N − 1 2 ​ cot ⁡ θ − l + N − 1 2 sin ⁡ θ ] ​ ϕ n ​ l ​ ( θ ) \displaystyle\left[\frac{d\ }{d\theta}+\frac{N-1}{2}\cot\theta-\frac{l+\frac{N-1}{2}}{\sin\theta}\right]\phi_{nl}(\theta) = \display
+
+Grade A: wrong-locator — The equality "= (-1)^{n-l}φ_{nl}(π-θ)" is the second line of the display and carries the label "(3.30)"; Eq. (3.29) gives ψ_{nl} as the Jacobi-polynomial expression.
+Grade B: faithful — Eq. (3.29)-(3.30) assert the equivalence "\psi_{nl}(\theta) = ... = (-1)^{n-l}\phi_{nl}(\pi-\theta)".
+
+### Item 9 (paper W2080238236)
+{"subject": "Peter-Weyl-type expansion of spinor fields on U/K", "relation": "uses-technique", "object": "sum over irreducible representations lambda of U with Fourier coefficients", "modality": "stated", "locator": "Eq. (5.3)"}
+
+Γ ​ ( N / 2 ) π N / 2 + 1 ​ ∫ 0 + ∞ ϕ λ ​ ( y ) ​ e − t ​ λ 2 ​ μ ​ ( λ ) ​ 𝑑 λ , \hat{f}_{N}(y,t)={2^{N-3}\Gamma(N/2)\over\pi^{N/2+1}}\int_{0}^{+\infty}\phi_{\lambda}(y)e^{-t\lambda^{2}}\mu(\lambda)d\lambda,
+
+Eq. (5.1): σ ⁡ ( E ​ x ​ p ​ X ) = e ​ x ​ p ​ X , X ∈ 𝒫 0 , \sigma(ExpX)=expX,\;\;\;\;\;\;\;X\in{\cal P}_{0},
+
+Eq. (5.2): ( ∇ X ∗ 𝝍 ) ​ ( x 0 ) = lim t → 0 1 t ​ [ e ​ x ​ p ​ ( − t ​ X ) ​ 𝝍 ​ ( γ X ​ ( t ) ) − 𝝍 ⁡ ( x 0 ) ] . (\nabla_{X^{\ast}}\mbox{\boldmath$\psi$})(x_{0})=\lim_{t\rightarrow 0}\frac{1}{t}[exp(-tX)\mbox{\boldmath$\psi$}(\gamma_{X}(t))-\mbox{\boldmath$\psi$}(x_{0})].
+
+Eq. (5.3): ψ a ( x ) = ∑ λ ∈ U ^ ​ ( τ ) ∑ I = 1 d λ ∑ ξ = 1 ξ λ ψ λ ​ ξ I U λ ( σ − 1 ( x ) ) I a ​ ξ , a = 1 , … , d τ . \psi^{a}(x)=\sum_{\lambda\in\hat{U}(\tau)}\sum_{I=1}^{d_{\lambda}}\sum_{\xi=1}^{\xi_{\lambda}}\psi^{I}_{\lambda\xi}\,U^{\lambda}(\sigma^{-1}(x))^{a\xi}\,_{I},\;\;\;\;\;\;a=1,\ldots,d_{\tau}.
+
+Eq. (5.4): ψ λ ​ ξ I = d λ d τ ​ ∫ U / K ∑ a = 1 d τ U λ ​ ( σ − 1 ​ ( x ) ) I a ​ ξ ¯ ​ ψ a ​ ( x ) ​ 𝑑 x , \psi^{I}_{\lambda\xi}={d_{\lambda}\over d_{\tau}}\int_{U/K}\sum_{a=1}^{d_{\tau}}\overline{U^{\lambda}(\sigma^{-1}(x))^{a\xi}\,_{I}}\,\psi^{a}(x)dx,
+
+Eq. (5.5): ∫ U / K ∑ a U λ ​ ( σ − 1
+
+Grade A: not-in-paper — The text does not mention "Peter-Weyl-type" anywhere.
+Grade B: wrong-relation — Eq. (5.3) writes the expansion "ψ^a(x)=\sum_{λ∈\hat U(τ)}\sum_I\sum_ξ ψ^I_{λξ}U^λ(σ^{-1}(x))…", but the claim's object restates the expansion itself rather than naming a method or framework that produces the subject.
+
+### Item 10 (paper W2890203879)
+{"subject": "ψ_β", "relation": "equivalent-to", "object": "fermionic second quantization associated to the complex structure I:=i sign D on H_R", "modality": "stated", "locator": "Proposition 2.3"}
+
+ce, D D a self-adjoint operator in ℋ {\mathcal{H}} with compact resolvent. Let C := Cliff ℂ ​ ( ℋ ℝ ) C:={\rm Cliff}_{\mathbb{C}}({\mathcal{H}}_{\mathbb{R}}) be the complexified Clifford algebra of the underlying real Hilbert space ℋ ℝ {\mathcal{H}}_{\mathbb{R}} and σ t ∈ Aut ⁡ ( C ) \sigma_{t}\in{\rm Aut}(C) be the one-parameter group
+of automorphisms associated to exp ⁡ ( i ​ t ​ D ) ∈ Aut ⁡ ( ℋ ℝ ) \exp(itD)\in{\rm Aut}({\mathcal{H}}_{\mathbb{R}}) . Then for any β > 0 \beta>0 there exists a unique KMS β state ψ β \psi_{\beta} on the C ∗ C^{*} -dynamical system ( C , σ t ) (C,\sigma_{t}) .
+
+Proposition 2.3: Let ℋ {\mathcal{H}} , D D , C := Cliff ℂ ​ ( ℋ ℝ ) C:={\rm Cliff}_{\mathbb{C}}({\mathcal{H}}_{\mathbb{R}}) , σ t ∈ Aut ⁡ ( C ) \sigma_{t}\in{\rm Aut}(C) and ψ β \psi_{\beta} be as in Proposition 2.2 . Then if the operator exp ⁡ ( − β ​ | D | ) \exp(-\beta|D|) is of trace class, the state ψ β \psi_{\beta} is of type I and the associated irreducible representation is given by the
+Fermionic second quantization associated to the complex structure I := i ​ sign ​ D I:=i\ {\rm sign}\,D on ℋ ℝ {\mathcal{H}}_{\mathbb{R}} .
+
+Lemma 2.4: The above representation γ I \gamma_{I} of the complexified Cliff
+
+Grade A: wrong-relation — Proposition 2.3 says "the associated irreducible representation is given by the Fermionic second quantization associated to the complex structure I:=i sign D". That describes the representation associated to the state ψ_β, not an identity of ψ_β itself.
+Grade B: not-in-paper — the state ψ_β is of type I and the associated irreducible representation is given by the Fermionic second quantization associated to the complex structure I:=i sign D on ℋ_ℝ.
+
+### Item 11 (paper W2985524293)
+{"subject": "Asymptotically conical G_2-instanton", "relation": "depends-on", "object": "Remark 4.7: connection at infinity A_infty is a nearly Kahler instanton, by [35, Proposition 3]", "modality": "cited", "locator": "Remark 4.7"}
+
+hly on 𝒜 k , μ − 1 \mathcal{A}_{k,\mu-1} via gauge transformations when k ≥ 4 k\geq 4 .
+
+Definition 4.6: Let M M be an AC G 2 G_{2} -manifold with asymptotic link Σ . \Sigma. Let P → M P\to M be a bundle asymptotically framed by Q → Σ Q\to\Sigma and let A ∞ A_{\infty} be a nearly Kähler instanton on Q . Q. The moduli space of G 2 G_{2} -instantons asymptotic to A ∞ A_{\infty} with rate μ \mu is ℳ ⁡ ( A ∞ , μ ) = { G 2 ​ instantons A on P satisfying ( 35 ) } / 𝒢 μ .
+\mathcal{M}(A_{\infty},\mu)=\{G_{2}\text{ instantons $A$ on $P$ satisfying \eqref{eq:asympconnection}}\}/\mathcal{G}_{\mu}. (37)
+
+Remark 4.7: It follows from [ 35 , Proposition 3] that an asymptotically conical G 2 G_{2} -instanton A A must have connection at infinity A ∞ A_{\infty} a nearly-Kähler instanton.
+
+Theorem 4.8: Suppose P : C c ∞ ​ ( E ) → C c ∞ ​ ( F ) P\colon C^{\infty}_{c}(E)\to C^{\infty}_{c}(F) is a smooth uniformly elliptic, asymptotically conical operator of rate γ \gamma and order l ≥ 1 . l\geq 1. Suppose that η ∈ L loc 1 ​ ( F ) \eta\in L^{1}_{\text{loc}}(F) and ξ ∈ L loc 1 ​ ( E ) \xi\in L^{1}_{\text{loc}}(E) is a weak solution of P ​ ξ = η . P\xi=\eta. If ξ ∈ L 0 , β + γ p ​ ( E )
+\xi\in L^{p}_{0,\beta+\gamma
+
+Grade A: wrong-relation — The subject is an object, not a result, so 'depends-on' does not apply; Remark 4.7 states a property of the instanton.
+Grade B: wrong-direction — Remark 4.7 says "It follows from [35, Proposition 3] that an asymptotically conical G_2-instanton A must have connection at infinity A_∞ a nearly-Kähler instanton", so the nearly Kähler property is a consequence of being an AC G_2-instanton, not a premise for it.
+
+### Item 12 (paper W2985524293)
+{"subject": "Fredholmness of AC elliptic operator", "relation": "depends-on", "object": "mu not in W_crit(P_C)", "modality": "stated", "locator": "Theorem 4.10"}
+
+A C \mathop{}\!\mathrm{d}_{A_{C}}^{*}\mathop{}\!\mathrm{d}_{A_{C}} acting on sections of E = S̸ ⁡ ( C ) ⊗ Ad ​ ( π ∗ ​ ( Q ) )
+E=\not{S}(C)\otimes\text{Ad}(\pi^{*}(Q)) and E = Ad ​ ( π ∗ ​ ( Q ) ) E=\text{Ad}(\pi^{*}(Q)) respectively. The set W crit ​ ( P C ) W_{\text{crit}}(P_{C}) of critical weights of the operator P C P_{C} is W crit ( P C ) = { λ ∈ ℝ ; ∃ a non-zero homogeneous order λ section η of E with P C ( η ) = 0 } . W_{\text{crit}}(P_{C})=\left\{\lambda\in\mathbb{R}\,;\,\exists\text{ a non-zero homogeneous order
+}\lambda\text{ section $\eta$ of $E$ with }P_{C}(\eta)=0\right\}. (41)
+
+Theorem 4.10: Let E E and P P be as above. Then the extension P : L k + l , μ p ​ ( E ) → L k , μ − ν p ​ ( F ) P\colon L^{p}_{k+l,\mu}(E)\to L^{p}_{k,\mu-\nu}(F) is Fredholm whenever μ ∈ ℝ ∖ W crit ​ ( P C ) . \mu\in\mathbb{R}\!\setminus\!W_{\text{crit}}(P_{C}). Furthermore if [ μ , μ ′ ] ∩ W crit ​ ( P C ) = ∅ [\mu,\mu^{\prime}]\cap W_{\text{crit}}(P_{C})=\emptyset , then Ker ​ P μ = Ker ​ P μ ′
+. \text{Ker}P_{\mu}=\text{Ker}P_{\mu^{\prime}}.
+
+Theorem 4.11: Let P P be an AC uniformly elliptic order l l and rate ν \nu operator and suppose that μ ∉ W crit ​ ( P C ) \mu\not\in W_{\text{crit}}(P_{C}) so tha
+
+Grade A: wrong-relation — 'mu not in W_crit(P_C)' is a hypothesis of Theorem 4.10, not a premise invoked as a step in a proof, so 'depends-on' does not apply.
+Grade B: faithful — Theorem 4.10 states "the extension P ... is Fredholm whenever μ ∈ ℝ∖W_crit(P_C)", so the hypothesis is a premise of the Fredholmness statement.
