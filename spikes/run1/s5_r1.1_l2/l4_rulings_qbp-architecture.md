@@ -33,3 +33,8 @@
 - **R-e, notion-level specialisation (item 1):** decide whether `generalises` admits object *notions* that differ by added hypotheses (left fibration vs cocartesian fibration), separately from `subobject-of` on their categories. v1 says no.
 - **R-f, near-miss grading (item 9):** give each near-miss its grade explicitly. RCA item 16's "in the correct direction" wording invites wrong-direction, but the Kinds failure makes it wrong-relation.
 - **Input quality (items 4–8):** W2085099209's grader input lacks all prose, an extraction defect, logged for the corpus. The L2 excerpt rule can't recover text the input never had.
+
+## Erratum (2026-11-28, after cartan seq 500; grade unchanged)
+- Item 5's ruling text says "The excerpt gap at (42) was an L2 input limit". **That's wrong.** Eq. (42) **is** in the item 5 L2 excerpt (`plan/session_3.items.txt`, item 2, which has Eqs. (40)–(48)). The L2 verifier's "Eq. (42) falls in the excerpt gap" was mistaken, and I repeated it without checking the excerpt.
+- **The grade stays `faithful`**, on the same derivation, which I checked in the full text.
+- The ruling as first committed (`bcc3e07`, sha256 `c0b18d12…6712`) is kept as the independence record. This erratum corrects only the reason.
