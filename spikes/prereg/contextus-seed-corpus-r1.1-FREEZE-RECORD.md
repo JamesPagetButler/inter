@@ -66,3 +66,10 @@ The Gemini unit correction (D3) was **found after the probe**. It is what makes 
 - **Doubt:** 26 of the 114 are doubted, across 14 papers (`s5_r1.1_run/verifier_doubts_r11.json`). These are the inputs to L1.
 - **Opus ledger final:** about 3,687,134 four-field (3,606,586 + 80,548), under the 3.75M line.
 - **Input-quality note** (from the P4 reports, no grade affected): W2085099209's grader input holds equations only, with no prose; W3134337821's holds the abstract only (7 claims); several inputs end mid-text. These are recorded for the 1.1 write-up.
+
+## Addendum: L1 scope, doubt deviation, C1 note (2026-11-28)
+- **L1 scope (pre-reg §5, line 56; A-R1):** *every* verifier doubt goes to L1, not only doubts on the 120. Across all verifier-graded claims: **78 of 367 doubted (21.3%)**, in all 19 papers (`s5_r1.1_run/verifier_doubts_all_r11.json`). On the 120 alone: 26 of 114.
+- **Deviation (cartan seq 400):** the doubt rate runs above the pre-reg's ~15% estimate. Per paper it is 2–6 doubts, except **W2085099209 with 14**, whose grader input holds equations only. The per-paper spread is reported in the result.
+- **L1 method (director ruling):** **fresh checker-v1 calls, one per paper, on the full grader input** (pre-reg line 196, "full paper text, batched per paper"). The checker's existing double-graded grades on non-120 claims are **not** reused, per amendment 3 C1. Only the doubted claims' L1 grades are read. 19 calls, about 0.42M three-field, inside the 1.65M Gemini line.
+- **New rater-side code:** an L1 plan builder (contextus-spike) is pinned and gate-8 checked **before** the L1 go (cartan seq 400).
+- **C1 note (cartan seq 400):** W1820708574 is a **verifier-v1 dispatch rating** (batch 1, before the read plan). Every headline figure is reported **with and without** W1820708574.
