@@ -73,3 +73,8 @@ The Gemini unit correction (D3) was **found after the probe**. It is what makes 
 - **L1 method (director ruling):** **fresh checker-v1 calls, one per paper, on the full grader input** (pre-reg line 196, "full paper text, batched per paper"). The checker's existing double-graded grades on non-120 claims are **not** reused, per amendment 3 C1. Only the doubted claims' L1 grades are read. 19 calls, about 0.42M three-field, inside the 1.65M Gemini line.
 - **New rater-side code:** an L1 plan builder (contextus-spike) is pinned and gate-8 checked **before** the L1 go (cartan seq 400).
 - **C1 note (cartan seq 400):** W1820708574 is a **verifier-v1 dispatch rating** (batch 1, before the read plan). Every headline figure is reported **with and without** W1820708574.
+
+## Addendum: L1 plan builder pinned (2026-11-28)
+- contextus-spike `09a3761`: `r1_1_l1_plan.py` `87b7846a97515450e9171bab8c72df9d7b6dee28fcb8aa6870fdf715db4a0ba5`, `r1_1_l1_plan_test.py` `387e06e35c91b136735188b4eca2dc4564a0eb27c4b9cb041ea6b85149dfbd3e`. The diff from `4448e85` adds only these two files; the checker, the driver and `execute_plan` are unchanged. `run_index` stays None (checker argparse takes an int), and `kind="l1"` plus the `s5_r1.1_l1/` out dir separate the runs.
+- Verified by the director by commit (all tests pass under boxrun). **Gate 8 signed by cartan** (spike channel seq 407).
+- **L1 run:** 19 calls (one per paper with doubts), 78 doubted claims read. Gemini before L1: 583,516 three-field; worst case +19 × 25k = 475k, about 1.06M ≤ 1.65M.
