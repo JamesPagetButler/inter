@@ -1,0 +1,181 @@
+{
+ "source": "l4_compare.json + beekeeper L5 (seq 521)",
+ "rows": [
+  {
+   "id": "A1",
+   "item": "W1820708574 n3",
+   "final": "wrong-relation",
+   "settled_at": "L4"
+  },
+  {
+   "id": "A2",
+   "item": "W1820708574 n10",
+   "final": "faithful",
+   "settled_at": "L4"
+  },
+  {
+   "id": "A3",
+   "item": "W2085099209 n5",
+   "final": "faithful",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "A4",
+   "item": "W2085099209 n10",
+   "final": "faithful",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "A5",
+   "item": "W2085099209 n11",
+   "final": "faithful",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "A6",
+   "item": "W2085099209 n13",
+   "final": "faithful",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "A7",
+   "item": "W2085099209 n15",
+   "final": "faithful",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "A8",
+   "item": "W2085099209 n19",
+   "final": "faithful",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "A9",
+   "item": "W2985524293 n2",
+   "final": "wrong-direction",
+   "settled_at": "L5",
+   "answer": "Q-D wrong-direction; add flip rule"
+  },
+  {
+   "id": "A10",
+   "item": "W2985524293 n20",
+   "final": "faithful",
+   "settled_at": "L4"
+  },
+  {
+   "id": "A11",
+   "item": "W3158550123 n2",
+   "final": "wrong-relation",
+   "settled_at": "L4"
+  },
+  {
+   "id": "A12",
+   "item": "W3158550123 n15",
+   "final": "wrong-relation",
+   "settled_at": "L4"
+  },
+  {
+   "id": "A13",
+   "item": "W4390977661 n2",
+   "final": "wrong-relation",
+   "settled_at": "L4"
+  },
+  {
+   "id": "B1",
+   "item": "W1820708574 n19",
+   "final": "wrong-modality",
+   "settled_at": "L5",
+   "answer": "Q-B both shapes admitted; add example"
+  },
+  {
+   "id": "B2",
+   "item": "W2080238236 n8",
+   "final": "wrong-relation",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "B3",
+   "item": "W2085099209 n1",
+   "final": "wrong-relation",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "B4",
+   "item": "W2085099209 n3",
+   "final": "wrong-relation",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "B5",
+   "item": "W2085099209 n6",
+   "final": "faithful",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "B6",
+   "item": "W2085099209 n7",
+   "final": "wrong-relation",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "B7",
+   "item": "W2085099209 n8",
+   "final": "wrong-relation",
+   "settled_at": "L5",
+   "answer": "Q-A judge on the equations; gloss = label"
+  },
+  {
+   "id": "B8",
+   "item": "W3162009980 n5",
+   "final": "PENDING-fix-round",
+   "settled_at": "L5",
+   "answer": "Q-C fix round against the full paper (amend-7)"
+  },
+  {
+   "id": "B9",
+   "item": "W3162009980 n20",
+   "final": "PENDING-fix-round",
+   "settled_at": "L5",
+   "answer": "Q-C fix round against the full paper (amend-7)"
+  },
+  {
+   "id": "B10",
+   "item": "W4390977661 n5",
+   "final": "faithful",
+   "settled_at": "L5",
+   "answer": "Q-B both shapes admitted; add example"
+  },
+  {
+   "id": "B11",
+   "item": "W7160385925 n10",
+   "final": "wrong-modality",
+   "settled_at": "L5",
+   "answer": "Q-B both shapes admitted; add example"
+  },
+  {
+   "id": "B12",
+   "item": "W7160385925 n11",
+   "final": "wrong-modality",
+   "settled_at": "L5",
+   "answer": "Q-B both shapes admitted; add example"
+  },
+  {
+   "id": "B13",
+   "item": "W7160385925 n19",
+   "final": "wrong-modality",
+   "settled_at": "L5",
+   "answer": "Q-E noun phrase counts; then panel fact check seq 522/524"
+  }
+ ]
+}
