@@ -9,7 +9,7 @@ ANS = {
  "Q-A judge on the equations; gloss = label": {"A3":"faithful","A4":"faithful","A5":"faithful","A6":"faithful","A7":"faithful","A8":"faithful","B5":"faithful",
                                               "B2":"wrong-relation","B3":"wrong-relation","B4":"wrong-relation","B6":"wrong-relation","B7":"wrong-relation"},
  "Q-B both shapes admitted; add example": {"B1":"wrong-modality","B11":"wrong-modality","B12":"wrong-modality","B10":"faithful"},
- "Q-C fix round against the full paper (amend-7)": {"B8":"PENDING-fix-round","B9":"PENDING-fix-round"},
+ "Q-C fix round against the full paper (amend-7; all four readers agree, fix_qc/ at 73ce6e4)": {"B8":"wrong-locator","B9":"faithful"},
  "Q-D wrong-direction; add flip rule": {"A9":"wrong-direction"},
  "Q-E noun phrase counts; then panel fact check seq 522/524": {"B13":"wrong-modality"},
 }

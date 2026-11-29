@@ -138,16 +138,16 @@
   {
    "id": "B8",
    "item": "W3162009980 n5",
-   "final": "PENDING-fix-round",
+   "final": "wrong-locator",
    "settled_at": "L5",
-   "answer": "Q-C fix round against the full paper (amend-7)"
+   "answer": "Q-C fix round against the full paper (amend-7; all four readers agree, fix_qc/ at 73ce6e4)"
   },
   {
    "id": "B9",
    "item": "W3162009980 n20",
-   "final": "PENDING-fix-round",
+   "final": "faithful",
    "settled_at": "L5",
-   "answer": "Q-C fix round against the full paper (amend-7)"
+   "answer": "Q-C fix round against the full paper (amend-7; all four readers agree, fix_qc/ at 73ce6e4)"
   },
   {
    "id": "B10",
