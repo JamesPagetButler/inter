@@ -1,0 +1,267 @@
+{
+ "rule": "settled iff panel agrees and cth-implementor agrees (seq 507)",
+ "settled": 6,
+ "to_L5": 20,
+ "rows": [
+  {
+   "id": "A1",
+   "item": "W1820708574 n3",
+   "qbp-oppenheimer": "wrong-relation",
+   "qbp-architecture": "wrong-relation",
+   "cartan": "wrong-relation",
+   "cth-implementor": "wrong-relation",
+   "panel_agrees": true,
+   "outcome": "settled:wrong-relation"
+  },
+  {
+   "id": "A2",
+   "item": "W1820708574 n10",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "faithful",
+   "panel_agrees": true,
+   "outcome": "settled:faithful"
+  },
+  {
+   "id": "A3",
+   "item": "W2085099209 n5",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "A4",
+   "item": "W2085099209 n10",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "A5",
+   "item": "W2085099209 n11",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "A6",
+   "item": "W2085099209 n13",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "A7",
+   "item": "W2085099209 n15",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "A8",
+   "item": "W2085099209 n19",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "A9",
+   "item": "W2985524293 n2",
+   "qbp-oppenheimer": "wrong-relation",
+   "qbp-architecture": "wrong-relation",
+   "cartan": "wrong-relation",
+   "cth-implementor": "wrong-direction",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "A10",
+   "item": "W2985524293 n20",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "faithful",
+   "panel_agrees": true,
+   "outcome": "settled:faithful"
+  },
+  {
+   "id": "A11",
+   "item": "W3158550123 n2",
+   "qbp-oppenheimer": "wrong-relation",
+   "qbp-architecture": "wrong-relation",
+   "cartan": "wrong-relation",
+   "cth-implementor": "wrong-relation",
+   "panel_agrees": true,
+   "outcome": "settled:wrong-relation"
+  },
+  {
+   "id": "A12",
+   "item": "W3158550123 n15",
+   "qbp-oppenheimer": "wrong-relation",
+   "qbp-architecture": "wrong-relation",
+   "cartan": "wrong-relation",
+   "cth-implementor": "wrong-relation",
+   "panel_agrees": true,
+   "outcome": "settled:wrong-relation"
+  },
+  {
+   "id": "A13",
+   "item": "W4390977661 n2",
+   "qbp-oppenheimer": "wrong-relation",
+   "qbp-architecture": "wrong-relation",
+   "cartan": "wrong-relation",
+   "cth-implementor": "wrong-relation",
+   "panel_agrees": true,
+   "outcome": "settled:wrong-relation"
+  },
+  {
+   "id": "B1",
+   "item": "W1820708574 n19",
+   "qbp-oppenheimer": "wrong-modality",
+   "qbp-architecture": "wrong-modality",
+   "cartan": "wrong-modality",
+   "cth-implementor": "wrong-direction",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B2",
+   "item": "W2080238236 n8",
+   "qbp-oppenheimer": "wrong-relation",
+   "qbp-architecture": "wrong-relation",
+   "cartan": "wrong-relation",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B3",
+   "item": "W2085099209 n1",
+   "qbp-oppenheimer": "wrong-relation",
+   "qbp-architecture": "wrong-relation",
+   "cartan": "wrong-relation",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B4",
+   "item": "W2085099209 n3",
+   "qbp-oppenheimer": "wrong-relation",
+   "qbp-architecture": "wrong-relation",
+   "cartan": "wrong-relation",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B5",
+   "item": "W2085099209 n6",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B6",
+   "item": "W2085099209 n7",
+   "qbp-oppenheimer": "wrong-relation",
+   "qbp-architecture": "wrong-relation",
+   "cartan": "wrong-relation",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B7",
+   "item": "W2085099209 n8",
+   "qbp-oppenheimer": "wrong-relation",
+   "qbp-architecture": "wrong-relation",
+   "cartan": "wrong-relation",
+   "cth-implementor": "not-in-paper",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B8",
+   "item": "W3162009980 n5",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "wrong-locator",
+   "cth-implementor": "wrong-locator",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B9",
+   "item": "W3162009980 n20",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "wrong-locator",
+   "cth-implementor": "wrong-locator",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B10",
+   "item": "W4390977661 n5",
+   "qbp-oppenheimer": "faithful",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "wrong-direction",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B11",
+   "item": "W7160385925 n10",
+   "qbp-oppenheimer": "wrong-modality",
+   "qbp-architecture": "wrong-modality",
+   "cartan": "wrong-modality",
+   "cth-implementor": "wrong-direction",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B12",
+   "item": "W7160385925 n11",
+   "qbp-oppenheimer": "wrong-modality",
+   "qbp-architecture": "wrong-modality",
+   "cartan": "wrong-modality",
+   "cth-implementor": "wrong-direction",
+   "panel_agrees": true,
+   "outcome": "L5"
+  },
+  {
+   "id": "B13",
+   "item": "W7160385925 n19",
+   "qbp-oppenheimer": "wrong-modality",
+   "qbp-architecture": "faithful",
+   "cartan": "faithful",
+   "cth-implementor": "wrong-relation",
+   "panel_agrees": false,
+   "outcome": "L5"
+  }
+ ]
+}
