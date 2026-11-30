@@ -99,10 +99,14 @@ def is_latexml(raw: bytes, final_url: str) -> bool:
     return final_url.startswith(AR5IV) and b"ltx_document" in raw
 
 
+RETRIES = {}  # url -> retries used by the last fetch of it (recorded in the manifest)
+
+
 def fetch(url: str) -> tuple[bytes, str, int]:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     backoff = 4.0
     for attempt in range(5):
+        RETRIES[url] = attempt
         try:
             with urllib.request.urlopen(req, timeout=90) as r:
                 return r.read(), r.geturl(), r.status
@@ -124,7 +128,7 @@ FETCH = fetch  # module-level hook so the self-test can stub the network
 def snapshot_one(arxiv: str, out: Path) -> dict:
     url = AR5IV + arxiv
     raw, final, status = FETCH(url)
-    rec = {"arxiv": arxiv, "url": url, "final_url": final, "http": status,
+    rec = {"arxiv": arxiv, "url": url, "final_url": final, "http": status, "retries": RETRIES.get(url, 0),
            "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     if status != 200 or not is_latexml(raw, final):
         rec["status"] = "unavailable"
@@ -161,8 +165,9 @@ def run(draw_result: Path, out: Path) -> int:
         rec = snapshot_one(r["arxiv"][0], out)
         rec.update({"set": s, "rank": r["rank"], "wid": r["wid"]})
         recs.append(rec)
-        print(f'{r["rank"]:>2} {s:<10} {rec["arxiv"]:<11} {rec["status"]:<11} http={rec["http"]} '
-              f'html={rec.get("html_bytes")} text_chars={rec.get("text_chars")} ltx_err={rec.get("ltx_error_count")}')
+        print(f'{r["rank"]:>2} {s:<10} {rec["arxiv"]:<11} {rec["status"]:<11} http={rec["http"]} retries={rec["retries"]} '
+              f'html={rec.get("html_bytes")} text_chars={rec.get("text_chars")} ltx_err={rec.get("ltx_error_count")} '
+              f'html_sha256={rec.get("html_sha256")}')
     man = {"tool": "snapshot_fetch.py", "draw_result": draw_result.name,
            "draw_result_sha256": sha256(draw_result.read_bytes()),
            "started_utc": started, "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
