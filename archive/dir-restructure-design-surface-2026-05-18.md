@@ -39,7 +39,7 @@ Proposal adds 4 new subdirs (`best-practices/`, `templates/`, `sprint-prep/`, `w
 | **Dashboards / live state** | BMA-BADASS.md (32KB; herschel-managed) | Live; updated continuously |
 | **Workspace-scale roadmap/architecture** | workspace-phase-architecture (97KB), workspace-roadmap (32KB) | Durable; revised per phase |
 
-Edge cases: `contributing-md-template.md` is a template (not a best-practice doc); `sprint-handoff-protocol.md` is the durable protocol (instances live separately). Both surface in §3 placement decisions.
+Edge cases: `contributing-md-template.md` is a template (not a best-practice doc); `sprint-prep/sprint-handoff-protocol.md` is the durable protocol (instances live separately). Both surface in §3 placement decisions.
 
 ---
 
@@ -69,11 +69,11 @@ inter/
 ├── templates/                             (NEW; downstream-repo adoptable templates)
 │   └── contributing.md
 ├── sprint-prep/                           (NEW; lifecycle-bound sprint artifacts)
-│   ├── sprint-handoff-protocol.md         (durable protocol; lives with sprint instances for adjacency)
-│   ├── sprint-1-closeout-brief-2026-05-15.md
-│   ├── meeting-prep-sprint-1-closeout-2026-05-17.md
-│   ├── meeting-prep-toddle-design-2026-05-13.md
-│   └── pre-seed-cohort-status-2026-05-18.md
+│   ├── sprint-prep/sprint-handoff-protocol.md         (durable protocol; lives with sprint instances for adjacency)
+│   ├── sprint-prep/sprint-1-closeout-brief-2026-05-15.md
+│   ├── archive/meeting-prep-sprint-1-closeout-2026-05-17.md
+│   ├── archive/meeting-prep-toddle-design-2026-05-13.md
+│   └── archive/pre-seed-cohort-status-2026-05-18.md
 ├── workspace/                             (NEW; workspace-scale, not inter-scale)
 │   ├── phase-architecture.md
 │   └── roadmap.md
@@ -84,7 +84,7 @@ inter/
 
 - **`best-practices/` (8 docs):** federation-wide standing conventions — one home, one grep path. Filenames drop the `-best-practices` suffix since the directory now carries that semantic.
 - **`templates/`:** `contributing-md-template` is a starter template for downstream repos to copy, not a rule we follow. Separating it from `best-practices/` clarifies "rules" vs "files we ship to others."
-- **`sprint-prep/`:** every artifact carries a sprint number or date in its filename and becomes historical at sprint close. Co-locating with the durable `sprint-handoff-protocol.md` lets a reader see "the protocol + recent instances" in one ls.
+- **`sprint-prep/`:** every artifact carries a sprint number or date in its filename and becomes historical at sprint close. Co-locating with the durable `sprint-prep/sprint-handoff-protocol.md` lets a reader see "the protocol + recent instances" in one ls.
 - **`workspace/`:** `workspace-phase-architecture.md` (97KB) and `workspace-roadmap.md` (32KB) cover all of `~/Documents/`, not just `inter/`. The subdir signals scope distinction.
 - **`README.md` (new):** navigation primary — what is inter/, where does what live, who reads what. ~200-line ceiling; router, not content.
 - **`BMA-BADASS.md` stays top-level:** LIVE federation dashboard, continuously herschel-updated. One click from `inter/` ls. Burying costs more than top-level noise saves.
@@ -93,7 +93,7 @@ inter/
 ### §3.2 Items that don't fit cleanly (flagged for reader-list)
 
 - **`prompt/web-bma-briefing-2026-05-17.md`** — date-stamped (sprint-shaped) but persona-scoped. **Recommendation: keep in `prompt/`** — persona-locality dominates; the date signals instance-bound within persona scope.
-- **`sprint-handoff-protocol.md`** — durable protocol living with sprint-bound instances. **Recommendation: keep in `sprint-prep/`** for adjacency; revisit Sprint 3 if protocol stabilizes independently.
+- **`sprint-prep/sprint-handoff-protocol.md`** — durable protocol living with sprint-bound instances. **Recommendation: keep in `sprint-prep/`** for adjacency; revisit Sprint 3 if protocol stabilizes independently.
 - **Future tension:** if `sprint-prep/` grows past ~15 items it should year-partition (`sprint-prep/2026/`). Not a Sprint 2 problem.
 
 ---
@@ -107,22 +107,22 @@ inter/
 
 | FROM | TO | Category |
 |---|---|---|
-| `inter/architecture-diagrams-best-practices.md` | `inter/best-practices/architecture-diagrams.md` | best-practice |
-| `inter/code-review-best-practices.md` | `inter/best-practices/code-review.md` | best-practice |
-| `inter/github-best-practices.md` | `inter/best-practices/github.md` | best-practice |
-| `inter/issue-authoring-best-practices.md` | `inter/best-practices/issue-authoring.md` | best-practice |
-| `inter/project-management-best-practices.md` | `inter/best-practices/project-management.md` | best-practice |
-| `inter/pr-review-completion-best-practices.md` | `inter/best-practices/pr-review-completion.md` | best-practice |
-| `inter/roadmap-best-practices.md` | `inter/best-practices/roadmap.md` | best-practice |
-| `inter/test-quality-best-practices.md` | `inter/best-practices/test-quality.md` | best-practice |
+| `inter/best-practices/architecture-diagrams-best-practices.md` | `inter/best-practices/architecture-diagrams.md` | best-practice |
+| `inter/best-practices/code-review-best-practices.md` | `inter/best-practices/code-review.md` | best-practice |
+| `inter/best-practices/github-best-practices.md` | `inter/best-practices/github.md` | best-practice |
+| `inter/best-practices/issue-authoring-best-practices.md` | `inter/best-practices/issue-authoring.md` | best-practice |
+| `inter/best-practices/project-management-best-practices.md` | `inter/best-practices/project-management.md` | best-practice |
+| `inter/best-practices/pr-review-completion-best-practices.md` | `inter/best-practices/pr-review-completion.md` | best-practice |
+| `inter/best-practices/roadmap-best-practices.md` | `inter/best-practices/roadmap.md` | best-practice |
+| `inter/best-practices/test-quality-best-practices.md` | `inter/best-practices/test-quality.md` | best-practice |
 | `inter/contributing-md-template.md` | `inter/templates/contributing.md` | template |
 | `inter/herschel-launch-prompt.md` | `inter/prompt/herschel-launch-prompt.md` | persona |
 | `inter/herschel-role-definition.md` | `inter/prompt/herschel-role-definition.md` | persona |
-| `inter/sprint-handoff-protocol.md` | `inter/sprint-prep/sprint-handoff-protocol.md` | sprint |
-| `inter/sprint-1-closeout-brief-2026-05-15.md` | `inter/sprint-prep/sprint-1-closeout-brief-2026-05-15.md` | sprint |
-| `inter/meeting-prep-sprint-1-closeout-2026-05-17.md` | `inter/sprint-prep/meeting-prep-sprint-1-closeout-2026-05-17.md` | sprint |
-| `inter/meeting-prep-toddle-design-2026-05-13.md` | `inter/sprint-prep/meeting-prep-toddle-design-2026-05-13.md` | sprint |
-| `inter/pre-seed-cohort-status-2026-05-18.md` | `inter/sprint-prep/pre-seed-cohort-status-2026-05-18.md` | sprint |
+| `inter/sprint-prep/sprint-handoff-protocol.md` | `inter/sprint-prep/sprint-handoff-protocol.md` | sprint |
+| `inter/sprint-prep/sprint-1-closeout-brief-2026-05-15.md` | `inter/sprint-prep/sprint-1-closeout-brief-2026-05-15.md` | sprint |
+| `inter/archive/meeting-prep-sprint-1-closeout-2026-05-17.md` | `inter/sprint-prep/meeting-prep-sprint-1-closeout-2026-05-17.md` | sprint |
+| `inter/archive/meeting-prep-toddle-design-2026-05-13.md` | `inter/sprint-prep/meeting-prep-toddle-design-2026-05-13.md` | sprint |
+| `inter/archive/pre-seed-cohort-status-2026-05-18.md` | `inter/sprint-prep/pre-seed-cohort-status-2026-05-18.md` | sprint |
 | `inter/workspace-phase-architecture.md` | `inter/workspace/phase-architecture.md` | workspace |
 | `inter/workspace-roadmap.md` | `inter/workspace/roadmap.md` | workspace |
 | `inter/BMA-BADASS.md` | `inter/BMA-BADASS.md` (unchanged) | dashboard |
@@ -145,9 +145,9 @@ Expected hot paths: `~/Documents/CLAUDE.md`, memory MEMORY.md, BMA spec consolid
 
 ### §4.3 Memory-anchor updates (preliminary inventory; follow-up PR re-greps)
 
-- `feedback_housekeeping_label` cites `inter/issue-authoring-best-practices.md`
-- `feedback_code_review_policy` cites `inter/code-review-best-practices.md`
-- `feedback_pr_merge_completeness` cites `inter/pr-review-completion-best-practices.md`
+- `feedback_housekeeping_label` cites `inter/best-practices/issue-authoring-best-practices.md`
+- `feedback_code_review_policy` cites `inter/best-practices/code-review-best-practices.md`
+- `feedback_pr_merge_completeness` cites `inter/best-practices/pr-review-completion-best-practices.md`
 - `project_systema` cites `inter/` integration hub directly
 - `project_bma_badass` cites `inter/BMA-BADASS.md` (unchanged path)
 - `CLAUDE.md` workspace integration hub table lists 5 inter/ paths — all need updates
@@ -167,10 +167,10 @@ Expected hot paths: `~/Documents/CLAUDE.md`, memory MEMORY.md, BMA spec consolid
 
 ## §6 Closes-when
 
-Per `inter/issue-authoring-best-practices.md` §2.2.2: **this PR is doc-only**, not design-surface. It proposes a structure and asks for §I4 ratification; it commits the federation to no behavior change. The FOLLOW-UP PR is design-surface (executes `git mv`, commits federation tooling to new paths).
+Per `inter/best-practices/issue-authoring-best-practices.md` §2.2.2: **this PR is doc-only**, not design-surface. It proposes a structure and asks for §I4 ratification; it commits the federation to no behavior change. The FOLLOW-UP PR is design-surface (executes `git mv`, commits federation tooling to new paths).
 
 **This PR closes when:**
-1. Document lands at `inter/dir-restructure-design-surface-2026-05-18.md`
+1. Document lands at `inter/archive/dir-restructure-design-surface-2026-05-18.md`
 2. Reader-list per §5 has acknowledged (APPROVE / APPROVE-WITH-CONCERN / DEFER)
 3. Concerns either resolved in-document or filed as sub-issues against the follow-up impl PR
 4. (Verification test) N/A for doc-only per §2.2.2.d
@@ -206,5 +206,5 @@ Per `inter/issue-authoring-best-practices.md` §2.2.2: **this PR is doc-only**, 
 
 *Inter/ Directory Restructure — Design Surface*
 *Author: @qbp-architecture | Date: 2026-05-18*
-*Companion: §I4 review per `inter/issue-authoring-best-practices.md` §2.2.2*
+*Companion: §I4 review per `inter/best-practices/issue-authoring-best-practices.md` §2.2.2*
 *Follow-up: impl PR (filed post-§I4-approval) — `git mv` operations + cross-reference fixes + memory-anchor updates*

@@ -6,7 +6,7 @@
 > Date: 2026-05-13
 > Status: v0.1 — initial
 > Scope: All architecture diagrams in workspace docs, theory docs, ADRs, and project READMEs
-> Companion: `~/Documents/inter/roadmap-best-practices.md` (roadmap conventions)
+> Companion: `~/Documents/inter/best-practices/roadmap-best-practices.md` (roadmap conventions)
 
 ---
 
@@ -520,10 +520,10 @@ Anthropic Labs offering — see https://www.anthropic.com/news/claude-design-ant
 
 | Doc | Role |
 |---|---|
-| `~/Documents/inter/roadmap-best-practices.md` | Roadmap conventions (parallel doc) |
+| `~/Documents/inter/best-practices/roadmap-best-practices.md` | Roadmap conventions (parallel doc) |
 | `~/Documents/inter/workspace-phase-architecture.md` | Per-phase architecture diagrams (uses these conventions) |
 | `~/Documents/inter/workspace-roadmap.md` | Federation roadmap |
-| `~/Documents/inter/github-best-practices.md` | Federation governance conventions |
+| `~/Documents/inter/best-practices/github-best-practices.md` | Federation governance conventions |
 | `~/Documents/CLAUDE.md` | Workspace-root config; cross-project hub pointer |
 | https://c4model.com/ | C4 Model reference |
 | https://github.com/goadesign/model | Tier 2 tooling |

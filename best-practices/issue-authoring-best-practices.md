@@ -6,7 +6,7 @@
 > Date: 2026-05-15
 > Status: v0.1 — initial
 > Scope: All workspace repos (BMA, QBP, QBP-Compute-Unit, Wyrd, CTH, Contextus, Sharp Butler, Möbius Fusion, future tenants)
-> Companion docs: `code-review-best-practices.md`, `pr-review-completion-best-practices.md`, `test-quality-best-practices.md`, `github-best-practices.md`, `project-management-best-practices.md`
+> Companion docs: `best-practices/code-review-best-practices.md`, `best-practices/pr-review-completion-best-practices.md`, `best-practices/test-quality-best-practices.md`, `best-practices/github-best-practices.md`, `best-practices/project-management-best-practices.md`
 
 ---
 
@@ -210,7 +210,7 @@ The implementation PRs gated on this design surface, in dependency order:
 **Rules for the scope-glob:**
 
 1. **HARD scope-glob means file-list, not pattern.** "Anywhere under `internal/foo/**`" is too loose; "`internal/foo/bar.go` + `internal/foo/bar_test.go`" is enforceable.
-2. **Tests in scope.** Every implementation PR's scope includes its test files; a PR that adds production code without tests is request-changes by default per `test-quality-best-practices.md` §4 phase floor.
+2. **Tests in scope.** Every implementation PR's scope includes its test files; a PR that adds production code without tests is request-changes by default per `best-practices/test-quality-best-practices.md` §4 phase floor.
 3. **Test files for new packages may be added on first scope-glob.** Subsequent PRs do not need to re-list existing test files unless they modify them.
 4. **Generated files declared explicitly.** If the implementation generates code (codegen, protobuf, etc.), the generated files are part of the scope-glob; reviewers verify the generator + the generated artifact land together.
 5. **Documentation in scope when implementation changes user-visible behavior.** A PR that ships a new API surface includes the README + relevant `doc/` sections in scope.
@@ -238,7 +238,7 @@ If the implementation work genuinely cannot be partitioned into scope-globs (e.g
 - Implementation PRs that are not gated on a design surface (open-design / iterative-development PRs)
 - Single-PR scopes where the design + implementation land together (no follow-on cycle)
 
-In these cases, normal PR-review discipline per `code-review-best-practices.md` §3-§4 governs.
+In these cases, normal PR-review discipline per `best-practices/code-review-best-practices.md` §3-§4 governs.
 
 ---
 
@@ -292,7 +292,7 @@ A bug or incident issue documents an observed deviation from the spec or an exte
 **Closes-when:**
 1. Root cause identified and recorded
 2. Remediation merged (link PR)
-3. Test added that would have caught the bug (per `test-quality-best-practices.md`)
+3. Test added that would have caught the bug (per `best-practices/test-quality-best-practices.md`)
 4. If Severity ≥ HIGH: PIVOT-class record filed
 5. If incident exposed a spec gap: design-surface issue filed for the gap
 ```

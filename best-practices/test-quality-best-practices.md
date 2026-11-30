@@ -6,7 +6,7 @@
 > Date: 2026-05-15
 > Status: v0.1 — initial
 > Scope: All workspace repos; federation-wide test conventions
-> Companion docs: `issue-authoring-best-practices.md`, `pr-review-completion-best-practices.md`, `code-review-best-practices.md`, `github-best-practices.md`
+> Companion docs: `best-practices/issue-authoring-best-practices.md`, `best-practices/pr-review-completion-best-practices.md`, `best-practices/code-review-best-practices.md`, `best-practices/github-best-practices.md`
 
 ---
 
@@ -112,7 +112,7 @@ Six universal categories. Each is language-agnostic; each has named purpose.
 - The test would have caught the original bug if it had existed at the time
 - The test stays in the suite indefinitely; removed only via explicit `NT_REGRESSION_DEPRECATED` rationale
 
-**When required:** every bug-or-incident issue (§2.4 of `issue-authoring-best-practices.md`) closes-when includes a regression test. No regression test → bug-or-incident issue does not close.
+**When required:** every bug-or-incident issue (§2.4 of `best-practices/issue-authoring-best-practices.md`) closes-when includes a regression test. No regression test → bug-or-incident issue does not close.
 
 ---
 
@@ -149,7 +149,7 @@ Every PR opened against a Loop 2-or-3 issue carries a test plan in its body. The
 
 ### Coverage of named behaviors
 
-For each load-bearing commitment in the parent issue's body (§2.2 of `issue-authoring-best-practices.md`), name which test(s) verify it:
+For each load-bearing commitment in the parent issue's body (§2.2 of `best-practices/issue-authoring-best-practices.md`), name which test(s) verify it:
 
 | Commitment (from issue) | Test(s) verifying it |
 |---|---|
@@ -179,7 +179,7 @@ If the PR is being merged without phase-floor test rigor (per §4), name the wai
 - Reason: <one-sentence>
 ```
 
-A PR without a populated test-plan is **not** ready for §I4 review. Reviewers refuse to read the diff until the test-plan is populated; see `code-review-best-practices.md` §3.1 (pre-review checklist).
+A PR without a populated test-plan is **not** ready for §I4 review. Reviewers refuse to read the diff until the test-plan is populated; see `best-practices/code-review-best-practices.md` §3.1 (pre-review checklist).
 
 ---
 
@@ -214,7 +214,7 @@ Per `feedback_antifragility` memory and Systema's seam-detection-driving-progres
 
 **Adaptive pass criterion:** Generation N+1 should reveal failure modes Generation N did not. If Generation N+1 reveals no new failure modes, either the system is genuinely complete (rare) or the stress class is not novel (more likely — invent harder stress). The CI's role is to keep evolving the stress class.
 
-**Antifragility test outputs feed back into issue authoring** — every new failure mode surfaces a new bug-or-incident issue (§2.4 of `issue-authoring-best-practices.md`). The federation gets stronger because the test suite generates issues, not the other way around.
+**Antifragility test outputs feed back into issue authoring** — every new failure mode surfaces a new bug-or-incident issue (§2.4 of `best-practices/issue-authoring-best-practices.md`). The federation gets stronger because the test suite generates issues, not the other way around.
 
 ---
 
@@ -273,7 +273,7 @@ What the overlay must specify:
 - Race detector requirement (`go test -race` is default-required for any package with goroutines)
 - Property-test framework (`gopter` or hand-rolled with `testing.Quick`)
 - Golden file conventions (when used; how to regenerate)
-- `gograph` integration per `code-review-best-practices.md` §5
+- `gograph` integration per `best-practices/code-review-best-practices.md` §5
 - Build tags for slow / integration / e2e tests
 - Mock conventions (interfaces in caller; no generated mocks unless justified)
 

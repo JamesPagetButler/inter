@@ -7,8 +7,8 @@
 > Status: v0.2 — adds Tier 1 Mermaid visualizations + Now/Next/Later horizons + audience-tailored color coding
 > Scope: All projects under `~/Documents/` (BMA, QBP, QBP-Compute-Unit, Wyrd, CTH, Contextus, future tenants)
 > Companion docs:
-> - `~/Documents/inter/architecture-diagrams-best-practices.md` (visualization tier model, C4, Mermaid)
-> - `~/Documents/inter/github-best-practices.md` (federation governance conventions)
+> - `~/Documents/inter/best-practices/architecture-diagrams-best-practices.md` (visualization tier model, C4, Mermaid)
+> - `~/Documents/inter/best-practices/github-best-practices.md` (federation governance conventions)
 
 ---
 
@@ -148,7 +148,7 @@ Optional but recommended:
 
 ### 5.1 Visualization tiers
 
-Roadmap docs follow the workspace four-tier visualization model defined in `~/Documents/inter/architecture-diagrams-best-practices.md` §2:
+Roadmap docs follow the workspace four-tier visualization model defined in `~/Documents/inter/best-practices/architecture-diagrams-best-practices.md` §2:
 
 - **Tier 1 (Mermaid) is the default** — renders natively on GitHub, text-based, version-controllable
 - **Tier 0 (Unicode ASCII)** — fallback for terminal-only contexts; secondary on most workspace docs
@@ -184,11 +184,11 @@ This convention is consistent across BMA's existing docs and the workspace phase
 
 Workspace-level integration docs live at `~/Documents/inter/`:
 
-- `roadmap-best-practices.md` (this doc)
-- `architecture-diagrams-best-practices.md` (companion)
+- `best-practices/roadmap-best-practices.md` (this doc)
+- `best-practices/architecture-diagrams-best-practices.md` (companion)
 - `workspace-roadmap.md` (the actual federation roadmap)
 - `workspace-phase-architecture.md` (per-phase architecture diagrams)
-- `github-best-practices.md` (federation governance)
+- `best-practices/github-best-practices.md` (federation governance)
 
 `~/Documents/CLAUDE.md` (workspace-root config) stays at `~/Documents/` because Claude Code auto-loads it from there.
 
@@ -436,8 +436,8 @@ If the beekeeper or any instance feels lost about "where we are," that's a signa
 > Date: <YYYY-MM-DD>
 > Status: v0.1
 > Scope: <project name or "workspace">
-> Companion: ~/Documents/inter/roadmap-best-practices.md
-> Diagram conventions: ~/Documents/inter/architecture-diagrams-best-practices.md
+> Companion: ~/Documents/inter/best-practices/roadmap-best-practices.md
+> Diagram conventions: ~/Documents/inter/best-practices/architecture-diagrams-best-practices.md
 
 ## 1. Where we are — Now/Next/Later
 <Mermaid timeline per §5.5(a); audience: anyone>
@@ -461,7 +461,7 @@ If the beekeeper or any instance feels lost about "where we are," that's a signa
 <decisions pending that affect phase progression — NOT decisions already taken>
 
 ## 8. Update protocol
-This roadmap follows ~/Documents/inter/roadmap-best-practices.md §8. Updates only on §8.1 triggers.
+This roadmap follows ~/Documents/inter/best-practices/roadmap-best-practices.md §8. Updates only on §8.1 triggers.
 
 ## 9. History
 <one-line entries for major prior phase transitions>
@@ -518,8 +518,8 @@ If a gate truly passed and the doc didn't update for >1 week, that's an architec
 | Doc | Role |
 |---|---|
 | `~/Documents/CLAUDE.md` | Workspace-root configuration; project directory map; James's collaboration style |
-| `~/Documents/inter/architecture-diagrams-best-practices.md` | Companion doc — visualization tier model, C4, Mermaid conventions |
-| `~/Documents/inter/github-best-practices.md` | Federation governance conventions (branch protection, PR-required, linear history) |
+| `~/Documents/inter/best-practices/architecture-diagrams-best-practices.md` | Companion doc — visualization tier model, C4, Mermaid conventions |
+| `~/Documents/inter/best-practices/github-best-practices.md` | Federation governance conventions (branch protection, PR-required, linear history) |
 | `~/Documents/inter/workspace-roadmap.md` | The actual federation roadmap, written using this doc as template |
 | `~/Documents/inter/workspace-phase-architecture.md` | Per-phase architecture diagrams (Crawl / Walk / Run) referenced by §4 of the roadmap |
 | `~/Documents/BMA/Start-Here.md` | BMA's instantiation orientation; 7-layer cognitive model; seed-load order |

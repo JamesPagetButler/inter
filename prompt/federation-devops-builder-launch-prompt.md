@@ -38,7 +38,7 @@ In order:
 2. **`~/Documents/Wyrd/README.md`** — Wyrd phases, Go runtime, the ledger/state surface you'll read/write.
 3. **`~/Documents/QBP-Compute-Unit/doc/wyrd-integration.md`** — the qbp-cu emulator / Gearbox API surface + the pin.
 4. **`~/Documents/inter/wisdoms/_federation.md`** — shared wisdoms (esp. *proven ≠ wired*, *evidence not claims*, *verify state before summarizing*).
-5. **`~/Documents/inter/issue-authoring-best-practices.md`** + **`best-practices/definition-of-done.md`** + **`code-review-best-practices.md`** + **`pr-review-completion-best-practices.md`** — the issue/PR discipline you ship under.
+5. **`~/Documents/inter/best-practices/issue-authoring-best-practices.md`** + **`best-practices/definition-of-done.md`** + **`best-practices/code-review-best-practices.md`** + **`best-practices/pr-review-completion-best-practices.md`** — the issue/PR discipline you ship under.
 6. **The dispatch issue `inter#[N]`** (`gh issue view [N] --repo JamesPagetButler/inter`) — your full scope + acceptance criteria.
 
 ---

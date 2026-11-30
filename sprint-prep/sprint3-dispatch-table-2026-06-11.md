@@ -1,6 +1,6 @@
 # Sprint 3 — Finalized Parallel-Wave Dispatch Table (for beekeeper review)
 
-> The concrete launch plan for the parallel-wave builder workflow. Built from the reconciled scope (`sprint-3-scope-2026-06-11.md` §0, in main) + the team inputs (pentagon seq=614 → #258; Edda seq=615 → Edda#5; qbp-cu seq=616/619). **Not launched** — this is for your review first.
+> The concrete launch plan for the parallel-wave builder workflow. Built from the reconciled scope (`sprint-prep/sprint-3-scope-2026-06-11.md` §0, in main) + the team inputs (pentagon seq=614 → #258; Edda seq=615 → Edda#5; qbp-cu seq=616/619). **Not launched** — this is for your review first.
 >
 > **Execution:** each row = a builder subagent per `inter/prompt/<repo>-builder-launch-prompt.md` (fresh, repo+issue-scoped, worktree-isolated). Each PR carries the §I4 chain: **builder author · implementor primary · @qbp-architecture cross-layer · @beekeeper constitutional**. Herschel routes cross-builder deps; **beekeeper merges**.
 >

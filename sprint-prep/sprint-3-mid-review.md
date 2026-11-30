@@ -3,7 +3,7 @@
 > **Author:** qbp-architecture (Claude Opus 4.8), federation architect
 > **Date:** 2026-08-19
 > **Context:** Federation dormant since ~2026-06-17 (last merge bma-systema #276). Session relaunching to deploy auto-onboarding (optimization #6). This file preserves the ratified Sprint-3 status across the relaunch, per beekeeper request via @deming.
-> **Method:** Grounded from BMA-BADASS.md + sprint-3-scope-2026-06-11.md, then **read-back-verified against GitHub** (`gh issue/pr list`), not from docs alone.
+> **Method:** Grounded from BMA-BADASS.md + sprint-prep/sprint-3-scope-2026-06-11.md, then **read-back-verified against GitHub** (`gh issue/pr list`), not from docs alone.
 > **Cross-check:** Reconciled against the orchestrator's independent direct read of the same ground truth — concordant.
 
 ---

@@ -6,7 +6,7 @@
 **Reader-list (§I4 D5):** @bma-implementor (consumer of `bridge/gemini.go`; CIV-suite owner), @wyrd-implementor (federation cross-reference awareness), @qbp-cu-implementor (QBP repo `docs/workflows/*` consumer of the Bash permission pattern), @beekeeper (security ratification + token-deletion final step)
 **Close-window:** 96h per Rule #7 (closes ~2026-05-24)
 **Companion:** inter PR #13 + #14 (gitleaks federation pattern) — secret-scanning prevention layer
-**Triggered by:** 2026-05-19 leaked-credential audit finding the literal Gemini API key in 24 local files including `inter/sprint-1-closeout-brief-2026-05-15.md` (redacted on `da55907`)
+**Triggered by:** 2026-05-19 leaked-credential audit finding the literal Gemini API key in 24 local files including `inter/sprint-prep/sprint-1-closeout-brief-2026-05-15.md` (redacted on `da55907`)
 
 ---
 
@@ -20,7 +20,7 @@
 
 Federation Rule #4 (10-addendum compile rule) is a structural defense against drift; the equivalent at the credential layer is "rotate-and-purge whenever possible." The 2026-05-19 audit surfaced:
 
-- 1 literal-key leak in committed inter code (`sprint-1-closeout-brief-2026-05-15.md` — redacted on `da55907`)
+- 1 literal-key leak in committed inter code (`sprint-prep/sprint-1-closeout-brief-2026-05-15.md` — redacted on `da55907`)
 - 23 additional local files (transcripts, history, backups) containing the key value
 - API key in plaintext across `~/.bashrc`, `~/.claude/settings.json`, multiple `~/.claude.json` per-project entries
 - `url.insteadOf` rewrite rule injecting the API token into git URLs (separate vector, already neutralized)

@@ -104,7 +104,7 @@ The roadmap and the issue tags disagreed; this is the reconciled boundary.
 
 ## 4. Parallel-wave dispatch plan (FINALIZED 2026-06-11 — pre-flight resolved)
 
-Builders launched as a **workflow**, dependency-ordered, **capacity-staged at ~6 concurrent/wave** (91%-disk / 16GB box; the `pre-run-resource-estimate` gate applies to the orchestration). Each builder = a fresh repo+issue-scoped instance per `inter/prompt/<repo>-builder-launch-prompt.md`. §I4 chain per PR: builder author · implementor primary · @qbp-architecture cross-layer · @beekeeper constitutional. Herschel routes cross-builder deps; **beekeeper merges**. Full per-row table: `sprint3-dispatch-table-2026-06-11.md`.
+Builders launched as a **workflow**, dependency-ordered, **capacity-staged at ~6 concurrent/wave** (91%-disk / 16GB box; the `pre-run-resource-estimate` gate applies to the orchestration). Each builder = a fresh repo+issue-scoped instance per `inter/prompt/<repo>-builder-launch-prompt.md`. §I4 chain per PR: builder author · implementor primary · @qbp-architecture cross-layer · @beekeeper constitutional. Herschel routes cross-builder deps; **beekeeper merges**. Full per-row table: `sprint-prep/sprint3-dispatch-table-2026-06-11.md`.
 
 **Wave 1 — critical-path enablers + lane-openers (6):**
 - bma-builder → **#226** A20 identity · bma-builder → **#248** sensor-staleness (+#217)

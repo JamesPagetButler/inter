@@ -6,7 +6,7 @@
 > Date: 2026-05-14
 > Status: v0.1 — initial
 > Scope: All federation-level project management; **BMA:BADASS** dashboard owner
-> Companion docs: `BMA-BADASS.md` (live dashboard), `roadmap-best-practices.md`, `code-review-best-practices.md`
+> Companion docs: `BMA-BADASS.md` (live dashboard), `best-practices/roadmap-best-practices.md`, `best-practices/code-review-best-practices.md`
 
 ---
 
@@ -86,8 +86,8 @@ Once all implementors CONFIRM, qbp-architecture sends each a **planning-trigger 
    - **Goal:** <one sentence>
    - **Dependencies:** <list — usually other implementors' deliverables or external gates>
    - **Effort estimate:** <rough — hours / cycles>
-   - **Acceptance criteria:** <bullet list, gate-criteria-style per roadmap-best-practices.md §6>
-   - **Tests to land:** <per code-review-best-practices.md §6 "effective tests in issues">
+   - **Acceptance criteria:** <bullet list, gate-criteria-style per best-practices/roadmap-best-practices.md §6>
+   - **Tests to land:** <per best-practices/code-review-best-practices.md §6 "effective tests in issues">
    - **Cart classification:** <Theory / Engineering / Art / Information>
    - **Loop tier:** <for Engineering: Loop 1 Ideation / Loop 2 Architectural / Loop 3 Real-World; for Art: Napkin / Studio / Gallery>
 
@@ -173,7 +173,7 @@ When facilitating federation sprints, qbp-architecture cites these QBP artifacts
 | `SPRINT_STATUS.md` | Reference for operational-logbook pattern; BMA:BADASS extends this to federation scope |
 | `Sprint12-Inherited-Reconciliation.md` | The federation's institutional incident-log file pattern; record cross-tenant audit findings here |
 | `docs/workflows/pivot_protocol.md` | PIVOT-S{N}-NNN canonical record format for cross-tenant incidents |
-| `docs/workflows/review_anchoring.md` (PR #413) | Anchor-type discipline for all federation review work; gograph + testo per code-review-best-practices.md feed in |
+| `docs/workflows/review_anchoring.md` (PR #413) | Anchor-type discipline for all federation review work; gograph + testo per best-practices/code-review-best-practices.md feed in |
 | `docs/methodology/qbp_scientific_workflow.md` | Phase 1 Ground Truth / Phase 4 Formal Proof patterns relevant to Theory Cart federation work |
 | `docs/REVIEW_WORKFLOW.md` | Review tier system (L0-L3) inheritance for federation-level reviews |
 
@@ -227,10 +227,10 @@ For implementors reading this for the first time: see Sprint 1 kickoff at `sprin
 | Doc | Role |
 |---|---|
 | `~/Documents/inter/BMA-BADASS.md` | LIVE federation dashboard (read at session start) |
-| `~/Documents/inter/roadmap-best-practices.md` | Roadmap doc conventions |
-| `~/Documents/inter/architecture-diagrams-best-practices.md` | Visualization tier model |
-| `~/Documents/inter/code-review-best-practices.md` | Six-category review checklist + gograph + testo |
-| `~/Documents/inter/github-best-practices.md` | Federation GitHub conventions |
+| `~/Documents/inter/best-practices/roadmap-best-practices.md` | Roadmap doc conventions |
+| `~/Documents/inter/best-practices/architecture-diagrams-best-practices.md` | Visualization tier model |
+| `~/Documents/inter/best-practices/code-review-best-practices.md` | Six-category review checklist + gograph + testo |
+| `~/Documents/inter/best-practices/github-best-practices.md` | Federation GitHub conventions |
 | `~/Documents/QBP/docs/workflows/` | QBP workflow corpus (sprint, pivot, parallel-subagent, etc.) |
 | `~/Documents/QBP/SPRINT_STATUS.md` | Within-tenant operational logbook example |
 | `~/.claude/projects/-home-prime-Documents/memory/feedback_delegation_policy.md` | Cart-model mapping policy |

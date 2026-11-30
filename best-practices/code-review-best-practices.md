@@ -6,7 +6,7 @@
 > Date: 2026-05-13 | Updated: 2026-05-29
 > Status: v0.2 — two-gate model, sub-agent patterns
 > Scope: All workspace repos (BMA, QBP, QBP-Compute-Unit, Wyrd, CTH, Contextus, future tenants)
-> Companion docs: `roadmap-best-practices.md`, `architecture-diagrams-best-practices.md`, `github-best-practices.md`
+> Companion docs: `best-practices/roadmap-best-practices.md`, `best-practices/architecture-diagrams-best-practices.md`, `best-practices/github-best-practices.md`
 
 ---
 
@@ -90,7 +90,7 @@ Gate 2 verdict:
 | 5 | **Maintainability** | Will another developer read this in 6 months without a context-dump from the author? Names, structure, comments WHERE-non-obvious-only. | yes |
 | 6 | **Architecture** | Does this respect existing boundaries (`gograph boundaries`)? Does it match the relevant ADR / design doc? Does it match the workspace phase-architecture? | yes |
 
-Per `roadmap-best-practices.md` §6, missing test coverage is **never an acceptable trade-off** for "we'll add tests later." Tests block the merge.
+Per `best-practices/roadmap-best-practices.md` §6, missing test coverage is **never an acceptable trade-off** for "we'll add tests later." Tests block the merge.
 
 ---
 
@@ -263,9 +263,9 @@ Dispatch policy (per `feedback_delegation_policy.md`):
 
 | Doc | Role |
 |---|---|
-| `~/Documents/inter/roadmap-best-practices.md` §6 | Gate-criteria conventions; tests-as-mandatory-gate principle |
-| `~/Documents/inter/architecture-diagrams-best-practices.md` | Diagram review conventions |
-| `~/Documents/inter/github-best-practices.md` | Federation governance; branch protection; PR-required; linear history |
+| `~/Documents/inter/best-practices/roadmap-best-practices.md` §6 | Gate-criteria conventions; tests-as-mandatory-gate principle |
+| `~/Documents/inter/best-practices/architecture-diagrams-best-practices.md` | Diagram review conventions |
+| `~/Documents/inter/best-practices/github-best-practices.md` | Federation governance; branch protection; PR-required; linear history |
 | `~/Documents/CLAUDE.md` "Process Hard Gates" | PR-merge-completeness hard gate; rationalization-prevention table |
 | `~/.claude/projects/-home-prime-Documents/memory/feedback_code_review_policy.md` | Memory pointer |
 | `~/.claude/projects/-home-prime-Documents/memory/feedback_delegation_policy.md` | Cart-model mapping; effort by review significance |

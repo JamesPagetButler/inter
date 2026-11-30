@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: repo owner (the beekeeper runs the `gh api` calls); every seat reads it to know what protection to expect
 applies-to: the default branch of every federation repo
-provenance: github-best-practices.md §1 (1.1, 1.2, 1.4, 1.5), §4.2, §6
+provenance: best-practices/github-best-practices.md §1 (1.1, 1.2, 1.4, 1.5), §4.2, §6
 refined: 2026-10-22 (inter#61 transcription)
 ---
 

@@ -2,7 +2,7 @@
 
 **Channel:** `sprint-1-closeout-2026-05-17`
 **Mode:** async; 48h close-window from kickoff
-**Pre-read (required):** `inter/sprint-1-closeout-brief-2026-05-15.md`
+**Pre-read (required):** `inter/sprint-prep/sprint-1-closeout-brief-2026-05-15.md`
 **Pre-read (recommended):** `inter#4` (verification-debt audit); `inter PR #5` (§2.2.2 verification-test discipline); `inter/prompt/wyrd-classical-hosting-request-2026-05-17.md`; `inter/prompt/architect-prompt-verification-tier-analysis.md`; `BMA/Archive/CLI-Handoff-Briefing-2026-04-29.md`
 
 **Attendees (federation Sprint 1):**

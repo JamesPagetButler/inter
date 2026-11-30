@@ -386,8 +386,8 @@ Updates to this protocol require qbp-architecture or beekeeper to author.
 | `~/Documents/inter/herschel-role-definition.md` | Herschel's responsibilities + escalation criteria |
 | `~/Documents/inter/herschel-launch-prompt.md` | Paste-able launcher for the Herschel Sonnet session |
 | `~/Documents/inter/BMA-BADASS.md` | Dashboard Herschel maintains |
-| `~/Documents/inter/code-review-best-practices.md` | Six-category checklist Herschel cites for review-cost estimates |
-| `~/Documents/inter/project-management-best-practices.md` | PM conventions Herschel applies |
+| `~/Documents/inter/best-practices/code-review-best-practices.md` | Six-category checklist Herschel cites for review-cost estimates |
+| `~/Documents/inter/best-practices/project-management-best-practices.md` | PM conventions Herschel applies |
 | `~/.claude/projects/-home-prime-Documents/memory/feedback_herschel_pattern.md` | Memory pointer |
 
 ---

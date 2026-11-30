@@ -46,9 +46,9 @@ Five theory addenda + four spec addenda + five best-practice docs + one new repo
 | Spec Addendum 9.2 Federation Lean Promotion (+ §12-§13 contracts-tier) | `inter/spec/` | `repo-bma-systema-issue-#164` |
 | Spec Addendum 9.4 Research-Aid Protocol | `inter/spec/` | `repo-bma-systema-issue-#166` |
 | Spec Addendum 9.5 Physical Actuation Protocol | `inter/spec/` | `repo-bma-systema-issue-#167` |
-| `inter/issue-authoring-best-practices.md` | `inter/` | landed |
-| `inter/test-quality-best-practices.md` | `inter/` | landed |
-| `inter/pr-review-completion-best-practices.md` | `inter/` | landed |
+| `inter/best-practices/issue-authoring-best-practices.md` | `inter/` | landed |
+| `inter/best-practices/test-quality-best-practices.md` | `inter/` | landed |
+| `inter/best-practices/pr-review-completion-best-practices.md` | `inter/` | landed |
 | `inter/contributing-md-template.md` | `inter/` | landed |
 | `JamesPagetButler/inter` GitHub repo | github.com/JamesPagetButler/inter | created + main pushed + PR #1 merged |
 
@@ -59,7 +59,7 @@ Five theory addenda + four spec addenda + five best-practice docs + one new repo
 | Rule | Memory anchor | Effective |
 |---|---|---|
 | Worktree isolation — every agent in own worktree | `feedback_worktree_isolation` (across 4 agent memories) | Immediate |
-| Housekeeping label + three-criteria threshold | `feedback_housekeeping_before_sprint`; `inter/issue-authoring-best-practices.md` §6a | Immediate |
+| Housekeeping label + three-criteria threshold | `feedback_housekeeping_before_sprint`; `inter/best-practices/issue-authoring-best-practices.md` §6a | Immediate |
 | Housekeeping-before-sprint gate | `feedback_housekeeping_before_sprint` | Standing |
 | 10-addendum compile rule | `feedback_ten_addendum_compile_rule` | Standing |
 | Branch cleanup — no stale-branch deletion until v1.0+ | `feedback_branch_cleanup` (added by beekeeper) | Immediate; restored deleted BMA branch per rule |
@@ -101,7 +101,7 @@ The 11 unverified claims, by tier:
 - **P2** (Sprint 3 candidates): C7, C8, C9, C10 — depend on P0/P1 landing first
 - **P3** (Walk-α-conditional): C11 — hardware-actuation; only relevant when first physical boundary exists
 
-**Structural response (federation-wide discipline change):** `repo-inter-pr-#5` adds **§2.2.2 verification-test discipline** to `inter/issue-authoring-best-practices.md` — every design-surface ratification issue's closes-when criterion 4 MUST now name (a) the specific verification test, (b) the PR/sprint where it lands, (c) the failure mode it detects. Closes the soft-gate failure mode ("first post-update implementation PR demonstrates the discipline") that allowed Sprint 1's claim accumulation without matching verification surface.
+**Structural response (federation-wide discipline change):** `repo-inter-pr-#5` adds **§2.2.2 verification-test discipline** to `inter/best-practices/issue-authoring-best-practices.md` — every design-surface ratification issue's closes-when criterion 4 MUST now name (a) the specific verification test, (b) the PR/sprint where it lands, (c) the failure mode it detects. Closes the soft-gate failure mode ("first post-update implementation PR demonstrates the discipline") that allowed Sprint 1's claim accumulation without matching verification surface.
 
 **Why this matters for Sprint 2 readiness:** the housekeeping-before-sprint standing rule says "a new sprint cannot open while housekeeping work is outstanding." Verification debt of C1–C11 is now classified as housekeeping; Sprint 2 scoping should explicitly pick which P-tier claims to commit. Verification debt is the federation equivalent of mocking the database in tests — the design works on paper but never against the substrate it claims to control.
 
@@ -187,7 +187,7 @@ Per beekeeper directive 2026-05-15:
 ### 4.1 Recommendation for next session ordering
 
 1. **Open** by reading this briefing
-2. **Convene** close-out meeting on new channel `sprint-closeout-2026-05-15` (or use existing channel name beekeeper prefers); structure per `inter/meeting-prep-toddle-design-2026-05-13.md` precedent
+2. **Convene** close-out meeting on new channel `sprint-closeout-2026-05-15` (or use existing channel name beekeeper prefers); structure per `inter/archive/meeting-prep-toddle-design-2026-05-13.md` precedent
 3. **Each agent posts** to that channel: (a) what landed (Sprint 1), (b) what learned about own role, (c) what to change for Sprint 2
 4. **Beekeeper signs off** close-out
 5. **Each agent contributes** updated prompt + design file to `inter/prompt/`
@@ -217,7 +217,7 @@ Per beekeeper directive 2026-05-15:
 
 ## 6. Where this briefing lives + how to consume it
 
-**Path:** `/home/prime/Documents/inter/sprint-1-closeout-brief-2026-05-15.md`
+**Path:** `/home/prime/Documents/inter/sprint-prep/sprint-1-closeout-brief-2026-05-15.md`
 **Read at:** start of next session, before any close-out meeting kickoff
 **Disposition:** ratified at close-out meeting; archived alongside future close-out briefs at `inter/closeouts/` (or wherever beekeeper directs)
 

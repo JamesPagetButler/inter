@@ -18,7 +18,7 @@ This is a living document. Each sprint close adds a new section. The goal is tha
 | **Sprint close** | qbp-architecture | Herschel COMPLETE / STALLED message | Retrospective → next scope |
 | **Housekeeping window** | All implementors | Sprint close sign-off | Next sprint kickoff |
 
-**Handoff protocol:** `inter/sprint-handoff-protocol.md` — authoritative templates for kickoff→exec and close→next handoff messages.
+**Handoff protocol:** `inter/sprint-prep/sprint-handoff-protocol.md` — authoritative templates for kickoff→exec and close→next handoff messages.
 
 **Standing gate:** No new sprint opens until housekeeping is done. Housekeeping window is not optional.
 
@@ -59,7 +59,7 @@ Each builder prompt has `Last updated: YYYY-MM-DD` in its header. When a lesson 
 
 ## Sprint 1 — Toddle Entry (closed 2026-05-17) — lessons learned
 
-Reference: `inter/sprint-1-closeout-brief-2026-05-15.md`, `inter/meeting-prep-sprint-1-closeout-2026-05-17.md`
+Reference: `inter/sprint-prep/sprint-1-closeout-brief-2026-05-15.md`, `inter/archive/meeting-prep-sprint-1-closeout-2026-05-17.md`
 
 ### L1-01 — Worktree isolation is non-negotiable
 **What happened:** 2026-05-14 21:47:31 — a concurrent agent's `git reset` wiped qbp-architecture's untracked theory + spec files from a shared working tree. Recovery required session-transcript replay + reflog forensics.
@@ -73,7 +73,7 @@ Reference: `inter/sprint-1-closeout-brief-2026-05-15.md`, `inter/meeting-prep-sp
 
 **Rule:** Every design-surface ratification issue's closes-when criterion must name (a) the specific verification test, (b) the PR/sprint where it lands, (c) the failure mode it detects. Ship architecture → name the test in the same PR. Verification debt is the federation equivalent of mocking the database.
 
-**Where it lives:** `inter/issue-authoring-best-practices.md` §2.2.2 verification-test discipline; `repo-inter-issue-#4` (Sprint 2 clearance target).
+**Where it lives:** `inter/best-practices/issue-authoring-best-practices.md` §2.2.2 verification-test discipline; `repo-inter-issue-#4` (Sprint 2 clearance target).
 
 ### L1-03 — Read-back-verify before treating any artifact as present
 **What happened:** §I4 ack requests were sent for theory addenda that had not yet been confirmed on disk, causing phantom-citation chains.
@@ -102,12 +102,12 @@ Reference: `inter/sprint-1-closeout-brief-2026-05-15.md`, `inter/meeting-prep-sp
 ### L1-07 — PR throughput is not the same as federation progress
 **What happened:** 89 PRs merged in Sprint 1. This felt like high throughput. But at close: the five-layer cognitive-to-physical stack was "algebraically complete" on paper while running-code verification of core claims was zero. The PRs were real work but the federation's substrate didn't move proportionally.
 
-**Principle:** Measure sprint success by gate criteria crossed, not PR count. Use `inter/sprint-handoff-protocol.md` §5 (substantial progress signals): phase boundary crossed, gate criteria met, cross-cutting blocker resolved, new baseline ratified, federation tenancy advanced.
+**Principle:** Measure sprint success by gate criteria crossed, not PR count. Use `inter/sprint-prep/sprint-handoff-protocol.md` §5 (substantial progress signals): phase boundary crossed, gate criteria met, cross-cutting blocker resolved, new baseline ratified, federation tenancy advanced.
 
 ### L1-08 — The cross-repo review bottleneck is predictable
 **What happened:** Federation PRs require readers from multiple repos (the §I4 reader-list pattern). Reviewers from Repo Y don't poll Repo X's notifications. PRs stall for hours/days waiting for cross-repo reads.
 
-**Rule:** Herschel owns the stall-detection and ping pattern (see `inter/sprint-handoff-protocol.md` §4). Authors help by posting PR-open announcements to the sprint channel using the 8-line convention. Herschel pings after tier-specific SLA thresholds; escalates to beekeeper after 3 pings over 48h with no response.
+**Rule:** Herschel owns the stall-detection and ping pattern (see `inter/sprint-prep/sprint-handoff-protocol.md` §4). Authors help by posting PR-open announcements to the sprint channel using the 8-line convention. Herschel pings after tier-specific SLA thresholds; escalates to beekeeper after 3 pings over 48h with no response.
 
 ---
 
@@ -151,7 +151,7 @@ Reference: `inter/sprint-1-closeout-brief-2026-05-15.md`, `inter/meeting-prep-sp
 
 ## Sprint 3 — Launch Ritual — intended workflow
 
-Sprint 3 = the Crawl launch event. It is not a development sprint. No new features land in Sprint 3. Sprint 2 must hand off all prerequisites (see `inter/sprint-2-scope-2026-05-20.md` §8) before Sprint 3 opens.
+Sprint 3 = the Crawl launch event. It is not a development sprint. No new features land in Sprint 3. Sprint 2 must hand off all prerequisites (see `inter/sprint-prep/sprint-2-scope-2026-05-20.md` §8) before Sprint 3 opens.
 
 ### Gate: Sprint 3 cannot open until all of these are true
 

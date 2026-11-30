@@ -2,7 +2,7 @@
 
 **Status:** v1.0 (2026-05-31)
 **Scope:** All federation Lean 4 / Mathlib work — primarily QBP foundations (`proofs/QBP/`), and any future Lean-verified component (Wyrd `HolographicHypergraph.lean`, notary TLA→Lean bridges, etc.).
-**Companion docs:** [`code-review-best-practices.md`](code-review-best-practices.md), [`test-quality-best-practices.md`](test-quality-best-practices.md), [`best-practices/definition-of-done.md`](best-practices/definition-of-done.md).
+**Companion docs:** [`best-practices/code-review-best-practices.md`](code-review-best-practices.md), [`best-practices/test-quality-best-practices.md`](test-quality-best-practices.md), [`best-practices/definition-of-done.md`](definition-of-done.md).
 
 > **Why this exists.** QBP's foundations rebuild was triggered by discovering that we had *convinced ourselves* a proof structure was complete when it was not — a non-alternative octonion multiplication table (`octonionMul`, issue #472) survived because its alternativity theorem was a `True := by trivial` **stub**. The lesson generalizes: in a zero-`sorry` verified foundation, the danger is not the error you see — it is the *green checkmark that means nothing*. This document encodes the rules that make "proved" mean proved.
 

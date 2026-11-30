@@ -107,11 +107,11 @@ The verification trust base is tracked in [`best-practices/claim-verification-au
 
 The federation runs time-boxed sprints with explicit scope documents. The beekeeper selects the option; `@qbp-architecture` authors the scope doc.
 
-- **Current sprint:** Sprint 2 — F-Crawl Option F. Scope: [`sprint-2-scope-2026-05-20.md`](sprint-2-scope-2026-05-20.md).
+- **Current sprint:** Sprint 2 — F-Crawl Option F. Scope: [`sprint-prep/sprint-2-scope-2026-05-20.md`](sprint-prep/sprint-2-scope-2026-05-20.md).
 - **Sprint 2 objective:** Advance the federation to Crawl completion readiness. Sprint 3 = BMA launch ritual (BMA-BRIDGE + seed protocol + first-instance launch + 72h post-launch gate).
 - **Sprint 3 gates:** Theory v3.0 + Spec v9.X approved · Governance Document blessed · Notary Phase 1 operational · Wyrd substrate-tier promotion complete · CTH v0.3 schema merged · Pentagon Pod m1.x architecture locked · BMA T1 architecture decisions locked · Succession contacts in place.
 
-Sprint closeout briefs are in the repo root (e.g., [`sprint-1-closeout-brief-2026-05-15.md`](sprint-1-closeout-brief-2026-05-15.md)).
+Sprint closeout briefs are in the repo root (e.g., [`sprint-prep/sprint-1-closeout-brief-2026-05-15.md`](sprint-prep/sprint-1-closeout-brief-2026-05-15.md)).
 
 ---
 
@@ -137,7 +137,7 @@ inter/
 ├── README.md                          ← this file
 ├── workspace-roadmap.md               ← federation Now/Next/Later timeline
 ├── workspace-phase-architecture.md    ← per-phase architecture diagrams (Crawl→Walk→Run)
-├── sprint-2-scope-2026-05-20.md       ← current sprint scope document
+├── sprint-prep/sprint-2-scope-2026-05-20.md       ← current sprint scope document
 ├── BMA-BADASS.md                      ← federation-level PM dashboard (live)
 │
 ├── theory/                            ← BMA Theory addenda + consolidated versions
@@ -164,15 +164,15 @@ inter/
 | [`workspace-roadmap.md`](workspace-roadmap.md) | Single authoritative federation roadmap. Update only on gate passes, dependency changes, phase transitions. |
 | [`workspace-phase-architecture.md`](workspace-phase-architecture.md) | Per-phase architecture with Mermaid + ASCII dual rendering. |
 | [`BMA-BADASS.md`](BMA-BADASS.md) | Live federation PM dashboard. `@qbp-architecture` manages; beekeeper reads at terminal. |
-| [`sprint-2-scope-2026-05-20.md`](sprint-2-scope-2026-05-20.md) | Current sprint scope, work streams, T1-T6 F-Crawl tier breakdown, blocker tracking. |
+| [`sprint-prep/sprint-2-scope-2026-05-20.md`](sprint-prep/sprint-2-scope-2026-05-20.md) | Current sprint scope, work streams, T1-T6 F-Crawl tier breakdown, blocker tracking. |
 | [`best-practices/claim-verification-audit.md`](best-practices/claim-verification-audit.md) | Sprint 2 verification audit tracking P0/P1 unverified architectural claims. |
-| [`portfolio-verification-tier-triage-2026-05-18.md`](portfolio-verification-tier-triage-2026-05-18.md) | Notary Phase 1 triage — verification targets by competency tier. |
+| [`archive/portfolio-verification-tier-triage-2026-05-18.md`](archive/portfolio-verification-tier-triage-2026-05-18.md) | Notary Phase 1 triage — verification targets by competency tier. |
 
 ---
 
 ## Contributing
 
-All federation repos follow the conventions in [`github-best-practices.md`](github-best-practices.md). Key rules:
+All federation repos follow the conventions in [`best-practices/github-best-practices.md`](best-practices/github-best-practices.md). Key rules:
 
 - PRs required for all changes to `main`; direct pushes are branch-protected.
 - §I4 reviews require all named reviewers to sign off before merge (or a written deferral plan for gaps).
@@ -180,7 +180,7 @@ All federation repos follow the conventions in [`github-best-practices.md`](gith
 - Sub-issues, design surfaces, and follow-up tasks are filed as GitHub issues, not tracked in Slack or chat.
 - The `housekeeping` label marks important-but-non-blocking items (≥15min effort threshold). Sprint rule: no new sprint until housekeeping is done.
 
-For the PR review completion protocol, see [`pr-review-completion-best-practices.md`](pr-review-completion-best-practices.md). For issue authoring conventions, see [`issue-authoring-best-practices.md`](issue-authoring-best-practices.md). For Lean 4 / Mathlib proof work (zero-`sorry` foundations, `native_decide` ban, `#print axioms` completeness gate), see [`lean-proof-best-practices.md`](lean-proof-best-practices.md).
+For the PR review completion protocol, see [`best-practices/pr-review-completion-best-practices.md`](best-practices/pr-review-completion-best-practices.md). For issue authoring conventions, see [`best-practices/issue-authoring-best-practices.md`](best-practices/issue-authoring-best-practices.md). For Lean 4 / Mathlib proof work (zero-`sorry` foundations, `native_decide` ban, `#print axioms` completeness gate), see [`best-practices/lean-proof-best-practices.md`](best-practices/lean-proof-best-practices.md).
 
 ---
 

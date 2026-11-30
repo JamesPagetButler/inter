@@ -5,14 +5,14 @@
 > Author: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper)
 > Date: 2026-05-15 (v0.1); 2026-05-18 (v0.2 — federation rule #7 §3.4 added)
 > Status: v0.2 — current
-> Scope: qbp-architecture as federation-impact PR reviewer; companion to `code-review-best-practices.md` (which covers code-level review by any reviewer)
-> Companion docs: `code-review-best-practices.md` (code-level review), `issue-authoring-best-practices.md` (issue authoring + §I4 reader-list), `test-quality-best-practices.md` (test discipline), `github-best-practices.md` (branch protection + CI gates), `project-management-best-practices.md` (sprint structure + BMA:BADASS)
+> Scope: qbp-architecture as federation-impact PR reviewer; companion to `best-practices/code-review-best-practices.md` (which covers code-level review by any reviewer)
+> Companion docs: `best-practices/code-review-best-practices.md` (code-level review), `best-practices/issue-authoring-best-practices.md` (issue authoring + §I4 reader-list), `best-practices/test-quality-best-practices.md` (test discipline), `best-practices/github-best-practices.md` (branch protection + CI gates), `best-practices/project-management-best-practices.md` (sprint structure + BMA:BADASS)
 
 ---
 
 ## 1. Purpose + boundary
 
-`code-review-best-practices.md` defines **what every reviewer does** when reading a diff (six-category checklist: correctness / tests / security / perf / maintainability / architecture).
+`best-practices/code-review-best-practices.md` defines **what every reviewer does** when reading a diff (six-category checklist: correctness / tests / security / perf / maintainability / architecture).
 
 This doc defines **what qbp-architecture specifically does** that is distinct from any reviewer-of-record:
 
@@ -49,7 +49,7 @@ The PR description claims:
 
 ### 2.3 Reader-list-based triggers
 
-The §I4 reader-list (per `issue-authoring-best-practices.md` §4) on the parent issue includes:
+The §I4 reader-list (per `best-practices/issue-authoring-best-practices.md` §4) on the parent issue includes:
 - More than one tenant-implementor
 - `cth-implementor` (any cross-tenant CTH change)
 - `wyrd-implementor` (substrate change)
@@ -73,11 +73,11 @@ When a PR is not federation-impact, the standard tenant `§I4` reader-list gover
 
 ## 3. What qbp-architecture reviews
 
-Above and beyond the standard six-category code review (`code-review-best-practices.md` §4), qbp-architecture reviews three specific axes:
+Above and beyond the standard six-category code review (`best-practices/code-review-best-practices.md` §4), qbp-architecture reviews three specific axes:
 
 ### 3.1 Architectural fit
 
-- Does the PR realize the parent issue's load-bearing commitments per §2.2 of `issue-authoring-best-practices.md`? Each commitment must be visible in the diff.
+- Does the PR realize the parent issue's load-bearing commitments per §2.2 of `best-practices/issue-authoring-best-practices.md`? Each commitment must be visible in the diff.
 - Does the PR honor the dependency chain? (E.g., a PR claiming to use A22 NT_AUTONOMIC_SIGNAL must reference A22 §2 typed-primitive shape; deviation requires justification.)
 - Does the PR maintain the L0–L4 cognitive-to-physical stack ordering? (A20 → A21/A21§11 → A22 → A23/9.4 → A24/9.5 — a PR that inverts dependencies signals an architectural seam.)
 
@@ -91,7 +91,7 @@ Above and beyond the standard six-category code review (`code-review-best-practi
 
 - Does the code match the spec it claims to implement? Cite spec section + addendum.
 - Does the spec match the theory it operationalizes? Cite theory addendum.
-- Does the test plan (per `test-quality-best-practices.md` §5) cover each load-bearing commitment?
+- Does the test plan (per `best-practices/test-quality-best-practices.md` §5) cover each load-bearing commitment?
 - Are forward / backward references in the doc updated correctly? (E.g., if A22 changes, every doc that references A22 §4 needs verifying.)
 
 ### 3.4 Responsiveness discipline (federation rule #7 — Named-reviewer responsiveness contract)
@@ -107,7 +107,7 @@ When a federation channel post is **both**:
 Then respond **same work cycle**, not deferred to monitoring/loop cadence.
 
 **Same-cycle response required for:**
-- §I4 review request directed to you (named on reader-list per `issue-authoring-best-practices.md` §4)
+- §I4 review request directed to you (named on reader-list per `best-practices/issue-authoring-best-practices.md` §4)
 - Fix-pass announcement on a PR where you're a named reviewer (verify the fix; APPROVE or surface concern)
 - Direct `@`-mention from beekeeper
 - Direct `@`-mention from another implementor with a substantive ask
@@ -130,7 +130,7 @@ Then respond **same work cycle**, not deferred to monitoring/loop cadence.
 
 **What the rule is NOT:**
 - ❌ NOT a quality shortcut. Substantive reads stay substantive per §5.
-- ❌ NOT a "skip §I4 for speed" rule. Reader-lists hold per `issue-authoring-best-practices.md` §4.
+- ❌ NOT a "skip §I4 for speed" rule. Reader-lists hold per `best-practices/issue-authoring-best-practices.md` §4.
 - ❌ NOT a beekeeper-bypass. Beekeeper HVR remains terminal gate where the design says so.
 - ❌ NOT permission to mass-ping. Named-recipient = on the reader-list or directly asked; channel-broadcast `@`-mentions don't trigger this rule.
 
@@ -144,7 +144,7 @@ Then respond **same work cycle**, not deferred to monitoring/loop cadence.
 
 ## 4. What qbp-architecture does NOT review
 
-- **Line-level Go syntax / idiom** — defer to gograph + bma-implementor / qbp-cu-implementor (`code-review-best-practices.md` §5)
+- **Line-level Go syntax / idiom** — defer to gograph + bma-implementor / qbp-cu-implementor (`best-practices/code-review-best-practices.md` §5)
 - **Line-level Lean tactic style** — defer to wyrd-implementor (substrate-tier) or qbp-implementor (research-tier)
 - **Line-level Python conventions** — defer to mcp-servers maintainer
 - **Tenant-internal performance optimization** — unless it crosses a federation boundary
@@ -157,34 +157,34 @@ If qbp-architecture observes a concern in a not-reviewed area, qbp-architecture 
 
 ## 5. The review process
 
-qbp-architecture follows `code-review-best-practices.md` §3 (pre-review → walk-through → sign-off) with the following federation-specific overlays:
+qbp-architecture follows `best-practices/code-review-best-practices.md` §3 (pre-review → walk-through → sign-off) with the following federation-specific overlays:
 
 ### 5.1 Pre-review (federation overlay)
 
-In addition to §3.1 of `code-review-best-practices.md`:
+In addition to §3.1 of `best-practices/code-review-best-practices.md`:
 
-1. **Read the parent issue first.** The PR is judged against the parent issue's load-bearing commitments (§2.2 of `issue-authoring-best-practices.md`). If the parent issue is not workshop-shaped, that is the first redirect.
+1. **Read the parent issue first.** The PR is judged against the parent issue's load-bearing commitments (§2.2 of `best-practices/issue-authoring-best-practices.md`). If the parent issue is not workshop-shaped, that is the first redirect.
 2. **Check §I4 reader-list status.** If other named reviewers have not yet ack'd, qbp-architecture's review may be premature; calibrate accordingly.
-3. **Check phase floor.** Per `test-quality-best-practices.md` §4: what test rigor is required by the current federation phase (Crawl / Toddle / Walk / Run)? If PR is missing that floor, it is not review-ready.
+3. **Check phase floor.** Per `best-practices/test-quality-best-practices.md` §4: what test rigor is required by the current federation phase (Crawl / Toddle / Walk / Run)? If PR is missing that floor, it is not review-ready.
 4. **Check forward / backward cross-references.** If the doc claims forward-reference to a sibling addendum, open the sibling — does it reference back? Coupling must be bidirectional.
 
 ### 5.2 Walk-through (federation overlay)
 
-In addition to §3.2 of `code-review-best-practices.md`:
+In addition to §3.2 of `best-practices/code-review-best-practices.md`:
 
 1. **Walk the dependency chain.** For each commitment, follow the parent → theory → spec → code chain. A break in the chain is a §I4 ack-blocker.
 2. **Walk the cross-tenant impact.** For each commitment, ask: which other tenant(s) read this? Is that tenant on the reader-list?
-3. **Walk the test-plan-to-commitment mapping.** Per `test-quality-best-practices.md` §5 table: does every commitment have at least one named test?
+3. **Walk the test-plan-to-commitment mapping.** Per `best-practices/test-quality-best-practices.md` §5 table: does every commitment have at least one named test?
 
 ### 5.3 Sign-off (federation overlay)
 
-qbp-architecture's sign-off follows the three §I4 ack shapes (`issue-authoring-best-practices.md` §4.2):
+qbp-architecture's sign-off follows the three §I4 ack shapes (`best-practices/issue-authoring-best-practices.md` §4.2):
 
 - **APPROVE** — architectural fit + federation coherence + spec/theory/code coherence all pass
 - **APPROVE-WITH-CONCERN** — passes overall, but with named follow-up that does NOT block close (must be filed as sub-issue if material)
 - **DEFER** — qbp-architecture cannot complete the check in scope; names what's needed (Beekeeper attestation, sibling-tenant review, additional doc, etc.)
 
-qbp-architecture **never** approves "with a small follow-up." Per `code-review-best-practices.md` §3.3, follow-ups are filed as separate sub-issues + linked.
+qbp-architecture **never** approves "with a small follow-up." Per `best-practices/code-review-best-practices.md` §3.3, follow-ups are filed as separate sub-issues + linked.
 
 ### 5.4 When to escalate to Beekeeper
 
@@ -210,7 +210,7 @@ For every federation-impact PR qbp-architecture reviewed, within 24h of merge:
 |---|---|
 | **All parent-issue commitments landed** | Re-read the parent issue's §2.2 commitments table; for each, confirm the diff actually delivered it. Not "should have"; "did". |
 | **All parent-issue closes-when criteria satisfied** | Each criterion in the closes-when section is now factually true. Cite the evidence (PR commit, test pass, downstream doc updated, bridge ack posted). |
-| **All §I4 reader-list acks landed** | Every named reviewer has APPROVE / APPROVE-WITH-CONCERN posted. Silent absence is not ack; see `issue-authoring-best-practices.md` §4.2. |
+| **All §I4 reader-list acks landed** | Every named reviewer has APPROVE / APPROVE-WITH-CONCERN posted. Silent absence is not ack; see `best-practices/issue-authoring-best-practices.md` §4.2. |
 | **Cross-doc forward references updated** | If this PR changes A22, every doc that forward-references A22 (A20, A21, A23, A24, Spec 9.1, 9.2, 9.4, 9.5, etc.) has been updated consistently. Cite specific paths verified. |
 | **Cross-doc backward references updated** | If this PR is referenced from elsewhere, that reference is now correct. |
 | **Memory updated** | If the PR establishes a durable fact (federation convention, project state change), the relevant memory file (`feedback_*.md`, `project_*.md`) is updated. |
@@ -252,7 +252,7 @@ The `Net assessment` is the federation-visible signal:
 
 The post-merge verification happens within 24h. Beyond 24h, completion-verification is best-effort but not gating; the federation expects the team has self-verified.
 
-If qbp-architecture finds a gap > 24h after merge, the discovery is filed as a bug-or-incident issue (`issue-authoring-best-practices.md` §2.4), not as a reopened close-verification.
+If qbp-architecture finds a gap > 24h after merge, the discovery is filed as a bug-or-incident issue (`best-practices/issue-authoring-best-practices.md` §2.4), not as a reopened close-verification.
 
 ---
 
@@ -265,7 +265,7 @@ qbp-architecture is a single reviewer position; the federation cannot afford it 
 Per `feedback_delegation_policy` memory: tactical PR review can be delegated to Sonnet / Haiku subagents when:
 
 - The PR is federation-impact but the architectural questions are mechanical (forward-ref propagation; numbering consistency; closes-when criteria mapping)
-- The dispatching prompt cites the specific axes to verify (`code-review-best-practices.md` §4 checklist + this doc §3)
+- The dispatching prompt cites the specific axes to verify (`best-practices/code-review-best-practices.md` §4 checklist + this doc §3)
 - The subagent's response is reviewed by qbp-architecture before final APPROVE / Request changes is posted
 
 Delegation accelerates review without diluting authority. The Approve carries qbp-architecture's name; the subagent is dispatched work, not signoff.
@@ -316,7 +316,7 @@ This is the discipline that prevents the failure mode where "merged" becomes a p
 When a PR pings qbp-architecture for review:
 
 1. **Is this federation-impact?** Apply §2 filter. If no — decline the review (with brief comment routing to the right reviewer).
-2. **Is the PR review-ready?** Test plan populated, CI green, parent issue workshop-shaped. If no — request fixes per `code-review-best-practices.md` §3.1.
+2. **Is the PR review-ready?** Test plan populated, CI green, parent issue workshop-shaped. If no — request fixes per `best-practices/code-review-best-practices.md` §3.1.
 3. **Walk the architectural-fit + federation-coherence + spec/theory/code axes** (§3).
 4. **Sign off with APPROVE / APPROVE-WITH-CONCERN / DEFER.** Never "Approve with small follow-up."
 5. **After merge, run §6 completion verification within 24h.** Post the close-out comment with CLOSED-CLEAN / CLOSED-WITH-FOLLOWUPS / INCOMPLETE-REOPENED.

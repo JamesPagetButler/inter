@@ -486,7 +486,7 @@ After Walk-phase, sessionbridge is superseded by BMA's NATS-fronted federation.
 
 ### 7.4 Issue-PR discipline
 
-Canonical rules live in `inter/issue-authoring-best-practices.md` §11. Summary:
+Canonical rules live in `inter/best-practices/issue-authoring-best-practices.md` §11. Summary:
 
 - **Rule 1 — Issue closes by PR.** Every issue resolves via a PR carrying `Closes #N`. No manual closes without written rationale posted to the issue.
   - **Sub-rule 1a — Multi-PR sequences.** When a feature or fix lands across more than one PR, designate the *final* PR in the sequence as the tracking-close PR before work begins. That PR carries `Closes #N`. This decision must be recorded in the parent issue at filing time, not discovered at retrospective. Intermediate PRs reference the issue by prose (`see #N`) but do not close it.
