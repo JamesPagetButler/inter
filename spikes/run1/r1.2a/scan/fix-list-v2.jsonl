@@ -1,0 +1,120 @@
+{"selection_rule": "per type: CLEAN entries ordered by vocabulary rank (1-10), then candidate number; at most one per paper; first two = slots 1-2, third = backup (cartan seq 727)"}
+{"cand": "1907.04502#1", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "1907.04502#2", "type": "enhances", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'capture the discontinuity' is qualitative; 'can'"}
+{"cand": "1907.04502#3", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "1907.04502#4", "type": "enhances", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'could' (scanner hedge field)"}
+{"cand": "1907.04502#5", "type": "enhances", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'efficient' is not a named metric"}
+{"cand": "1907.04502#6", "type": "enhances", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'may' (scanner hedge field)"}
+{"cand": "1907.04502#7", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "1907.04502#8", "type": "suppresses", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'may' (scanner hedge field)"}
+{"cand": "1907.04502#9", "type": "suppresses", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'can be alleviated'"}
+{"cand": "1907.04502#10", "type": "contradicts", "decision": "D-P1", "reason": "P1 admissibility: no incompatibility asserted ('different' or 'similar study' is not a conflict) — 'different', in different settings"}
+{"cand": "2202.11214#1", "type": "enhances", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'can' (scanner hedge field)"}
+{"cand": "2202.11214#2", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2202.11214#3", "type": "enhances", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — scanner found no conditions"}
+{"cand": "2202.11214#4", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2202.11214#5", "type": "enhances", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — 'node-hour basis' is a unit, not a condition; also FNO lineage"}
+{"cand": "2202.11214#6", "type": "suppresses", "decision": "HELD-LINEAGE", "reason": "eligible by the letter, held out on a conservative guard reading: the subject is a method built on FNO (control #10) as its backbone (PINO; FourCastNet/AFNO). Logged, not used — FourCastNet (AFNO)"}
+{"cand": "2202.11214#7", "type": "suppresses", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — scanner found no conditions"}
+{"cand": "2202.11214#8", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2202.11214#9", "type": "enhances", "decision": "D-SIGN", "reason": "G4(iii): the direction on the object as named is ambiguous — 'ACC and/or RMSE' mixes opposite up-directions; also FNO lineage"}
+{"cand": "2202.11214#10", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2202.11214#11", "type": "suppresses", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'suggested' (scanner hedge field)"}
+{"cand": "2202.11214#12", "type": "enhances", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'expect' (scanner hedge field)"}
+{"cand": "2003.02751#1", "type": "enhances", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — scanner found no conditions"}
+{"cand": "2003.02751#2", "type": "enhances", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — scanner found no conditions"}
+{"cand": "2003.02751#3", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2003.02751#4", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2003.02751#5", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — 'performs slightly better' with no comparator in the span or locator"}
+{"cand": "2003.02751#6", "type": "suppresses", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set", "v31_proposed": "S1"}
+{"cand": "2003.02751#7", "type": "suppresses", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'performance'"}
+{"cand": "2003.02751#8", "type": "suppresses", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'may' (scanner hedge field)"}
+{"cand": "2003.02751#9", "type": "suppresses", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2003.02751#10", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set", "v31_proposed": "E1"}
+{"cand": "2003.02751#11", "type": "suppresses", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'can remove'"}
+{"cand": "2003.02751#12", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2003.02751#13", "type": "enhances", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'outperform'"}
+{"cand": "2003.02751#14", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2003.02751#15", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2003.06496#1", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set", "v31_proposed": "E2"}
+{"cand": "2003.06496#2", "type": "enhances", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'suggest' (scanner hedge field)"}
+{"cand": "2003.06496#3", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2003.06496#4", "type": "enhances", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'performance'"}
+{"cand": "2003.06496#5", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2003.06496#6", "type": "enhances", "decision": "D-GUARD", "reason": "fan-out guard: an end is a control-set method or claim — dynamic weights = ref [25], Wang et al. 'Understanding and mitigating gradient pathologies' (control #3)"}
+{"cand": "2003.06496#7", "type": "enhances", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'performs slightly better'"}
+{"cand": "2003.06496#8", "type": "enhances", "decision": "D-GUARD", "reason": "fan-out guard: an end is a control-set method or claim — dynamic weights = ref [25], Wang et al. 'Understanding and mitigating gradient pathologies' (control #3)"}
+{"cand": "2003.06496#9", "type": "enhances", "decision": "D-GUARD", "reason": "fan-out guard: an end is a control-set method or claim — dynamic weights = ref [25], Wang et al. 'Understanding and mitigating gradient pathologies' (control #3)"}
+{"cand": "2003.06496#10", "type": "enhances", "decision": "D-GUARD", "reason": "fan-out guard: an end is a control-set method or claim — dynamic weights = ref [25], Wang et al. 'Understanding and mitigating gradient pathologies' (control #3)"}
+{"cand": "2003.06496#11", "type": "enhances", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'could' (scanner hedge field)"}
+{"cand": "2003.06496#12", "type": "enhances", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — scanner found no conditions"}
+{"cand": "2003.06496#13", "type": "contradicts", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'may'; also data-vs-equation-form, not two results"}
+{"cand": "2003.06496#14", "type": "enhances", "decision": "D-GUARD", "reason": "fan-out guard: an end is a control-set method or claim — dynamic weights = ref [25], Wang et al. 'Understanding and mitigating gradient pathologies' (control #3)"}
+{"cand": "2003.06496#15", "type": "enhances", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'consistent results'; 'can'"}
+{"cand": "2003.06496#16", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2003.03485#1", "type": "suppresses", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'potentially' (scanner hedge field)"}
+{"cand": "2003.03485#2", "type": "suppresses", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set", "v31_proposed": "S2"}
+{"cand": "2003.03485#3", "type": "enhances", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'performance'; 'improves' vs error sign"}
+{"cand": "2003.03485#4", "type": "suppresses", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'tend to'"}
+{"cand": "2003.03485#5", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2003.03485#6", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set", "v31_proposed": "E-backup"}
+{"cand": "2003.03485#7", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2003.03485#8", "type": "enhances", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — scanner found no conditions"}
+{"cand": "2003.03485#9", "type": "suppresses", "decision": "D-ANAPHOR", "reason": "G4(ii): the subject is given only by an anaphor outside the span and locator — subject and baseline in the preceding lines"}
+{"cand": "2003.03485#10", "type": "suppresses", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — mechanism, not a named metric"}
+{"cand": "2003.03485#11", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2003.06097#1", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2003.06097#2", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2003.06097#3", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2003.06097#4", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2003.06097#5", "type": "suppresses", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set", "v31_proposed": "S-backup"}
+{"cand": "2003.06097#6", "type": "suppresses", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2003.06097#7", "type": "enhances", "decision": "D-GUARD", "reason": "fan-out guard: an end is a control-set method or claim — the object is 'overfitting in PINNs', a claim about the control #1 method; also qualitative"}
+{"cand": "2003.06097#8", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2003.06097#9", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2003.06097#10", "type": "enhances", "decision": "D-SIGN", "reason": "G4(iii): the direction on the object as named is ambiguous — 'errors become about 17%' with no prior value or direction in the span"}
+{"cand": "1906.01170#1", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "1906.01170#2", "type": "enhances", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — scanner found no conditions"}
+{"cand": "1906.01170#3", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "1906.01170#4", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "1906.01170#5", "type": "suppresses", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "1906.01170#6", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "1906.01170#7", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "1906.01170#8", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "1906.01170#9", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "1906.01170#10", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "1906.01170#11", "type": "suppresses", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "1906.01170#12", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "1906.01170#13", "type": "suppresses", "decision": "D-NOEFFECT", "reason": "G4(iii): values only, with no effect asserted"}
+{"cand": "1906.01170#14", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "1906.01170#15", "type": "enhances", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'can' (scanner hedge field)"}
+{"cand": "2111.03794#1", "type": "enhances", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — scanner found no conditions"}
+{"cand": "2111.03794#2", "type": "suppresses", "decision": "D-ANAPHOR", "reason": "G4(ii): the subject is given only by an anaphor outside the span and locator — subject and baseline in the preceding sentence; also PINO lineage"}
+{"cand": "2111.03794#3", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2111.03794#4", "type": "enhances", "decision": "HELD-LINEAGE", "reason": "eligible by the letter, held out on a conservative guard reading: the subject is a method built on FNO (control #10) as its backbone (PINO; FourCastNet/AFNO). Logged, not used — PINO"}
+{"cand": "2111.03794#5", "type": "suppresses", "decision": "D-SIGN", "reason": "G4(iii): the direction on the object as named is ambiguous — 'improves the generalization error'"}
+{"cand": "2111.03794#6", "type": "suppresses", "decision": "HELD-LINEAGE", "reason": "eligible by the letter, held out on a conservative guard reading: the subject is a method built on FNO (control #10) as its backbone (PINO; FourCastNet/AFNO). Logged, not used — PINO"}
+{"cand": "2111.03794#7", "type": "enhances", "decision": "HELD-LINEAGE", "reason": "eligible by the letter, held out on a conservative guard reading: the subject is a method built on FNO (control #10) as its backbone (PINO; FourCastNet/AFNO). Logged, not used — PINO"}
+{"cand": "2111.03794#8", "type": "suppresses", "decision": "HELD-LINEAGE", "reason": "eligible by the letter, held out on a conservative guard reading: the subject is a method built on FNO (control #10) as its backbone (PINO; FourCastNet/AFNO). Logged, not used — PINO"}
+{"cand": "2111.03794#9", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2111.03794#10", "type": "suppresses", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'may' (scanner hedge field)"}
+{"cand": "2111.03794#11", "type": "enhances", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'worse results'"}
+{"cand": "2111.03794#12", "type": "contradicts", "decision": "D-GUARD", "reason": "fan-out guard: an end is a control-set method or claim — FNO is control #10; also 'seems' and no conflict word"}
+{"cand": "2111.03794#13", "type": "enhances", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'better performance'"}
+{"cand": "2111.03794#14", "type": "enhances", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — scanner found no conditions"}
+{"cand": "1811.08967#1", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "1811.08967#2", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "1811.08967#3", "type": "enhances", "decision": "D-OBJ", "reason": "G4(ii)/(iii): the object is not a named quantity ('performance', 'better', 'outperform', 'results', qualitative) — 'outperform'"}
+{"cand": "1811.08967#4", "type": "enhances", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'can achieve'; baseline from the preceding sentence"}
+{"cand": "1811.08967#5", "type": "enhances", "decision": "D-HEDGE", "reason": "G4(iv): a hedge or modal qualifies the effect claim itself (may/might/could/can/seems/suggest/tend to/expect/potentially) — 'may' (scanner hedge field)"}
+{"cand": "1811.08967#6", "type": "suppresses", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2001.04385#1", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2001.04385#2", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2001.04385#3", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}
+{"cand": "2001.04385#4", "type": "suppresses", "decision": "D-COND", "reason": "G4(iii): no conditions in the span or its stated locator — scanner found no conditions"}
+{"cand": "2001.04385#5", "type": "enhances", "decision": "D-ANAPHOR", "reason": "G4(ii): the subject is given only by an anaphor outside the span and locator — 'This'; also 'performance'"}
+{"cand": "2001.04385#6", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2001.04385#7", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2001.04385#8", "type": "enhances", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2001.04385#9", "type": "suppresses", "decision": "CLEAN", "reason": "passes G4 (i)-(iv) and the fan-out guard", "guard": "neither end is in the control set"}
+{"cand": "2001.04385#10", "type": "enhances", "decision": "D-BASE", "reason": "G4(iii): no baseline in the span or its stated locator — scanner found no baseline"}

@@ -1,0 +1,58 @@
+{
+ "set": "reserve ranks 11-20 (r12 \u00a72.3), triggered for contradicts only",
+ "draw_result_sha256": "542711375b877c2df26dfb168e1ba001868c9dd6c18781226f7f5de68ad77e12",
+ "snapshot_manifest": "inter be5f7f8 spikes/run1/r1.2a/snapshots-1/manifest.json sha256 dfea5b6810e824f10264400d678300e4de37619ecfaa7d1226a20ec8c506b256",
+ "papers": [
+  {
+   "arxiv_id": "2102.04626",
+   "path": "papers/2102.04626.txt",
+   "sha256": "fa511614691c8b814e5a0e247eb8072a88eaee42742ce65e43dc73f5cbc03062"
+  },
+  {
+   "arxiv_id": "2207.10289",
+   "path": "papers/2207.10289.txt",
+   "sha256": "83eb3f09779b54e8df7b16d9dada06da708618d8ee773aff75f88e389c167846"
+  },
+  {
+   "arxiv_id": "2003.05385",
+   "path": "papers/2003.05385.txt",
+   "sha256": "e41908a2d7de86acd2f458b5eb7730aa6ab69e54c7c9c7ceaf054207948305f6"
+  },
+  {
+   "arxiv_id": "2111.02801",
+   "path": "papers/2111.02801.txt",
+   "sha256": "212b4cb4bcf5e5f031ad76efa7fabde40c14c3431d5e19c15435eaaf2b554a34"
+  },
+  {
+   "arxiv_id": "2207.05209",
+   "path": "papers/2207.05209.txt",
+   "sha256": "e1c3e9a8c9c9d9b10083fde9a84ab289e2bca93af7b37563fb67f98ce5053b1d"
+  },
+  {
+   "arxiv_id": "1912.01085",
+   "path": "papers/1912.01085.txt",
+   "sha256": "dc1def006b7c76a43f25963cb181a1dde511789ddae89cfe5885e9549e2886de"
+  },
+  {
+   "arxiv_id": "2109.03697",
+   "path": "papers/2109.03697.txt",
+   "sha256": "a64025b98113f9564eba3f7311ff3db6978900b3f094c177271b8c9c89e4c5cb"
+  },
+  {
+   "arxiv_id": "2203.07404",
+   "path": "papers/2203.07404.txt",
+   "sha256": "ab6d78c7e6f15e3439f1a3ac43e98ab4ade6ac43481959a48c56c5f22035500a"
+  },
+  {
+   "arxiv_id": "2111.05512",
+   "path": "papers/2111.05512.txt",
+   "sha256": "4e428649b8975efe8f444b05d2e0ff757f780acc1d926a5d57ae6edc48ee857d"
+  },
+  {
+   "arxiv_id": "2005.03448",
+   "path": "papers/2005.03448.txt",
+   "sha256": "de8524832b6d5e899d67ab3f7fb16213c63d2992b7321a0b963c9c6edfd3f0dd"
+  }
+ ],
+ "paths_relative_to": "the scan directory named in the launch message"
+}
