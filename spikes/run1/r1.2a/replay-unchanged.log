@@ -1,0 +1,37 @@
+## selftest
+PASS  streaming == bruteforce
+PASS  control excluded
+PASS  review type excluded
+PASS  survey title excluded
+PASS  no-arxiv excluded
+PASS  non-PINN excluded
+PASS  named-in-doc excluded
+PASS  frust-cited excluded
+PASS  dedup across lists
+PASS  tie at 300 broken by sha256(seed+W-id)
+PASS  P1 accepts ids only
+PASS  P1 voids free text
+PASS  P1 voids extra keys
+PASS  expected first is W10
+PASS  R1 replay, unchanged filter == reference, no short list
+PASS  R2 amended filter: short list detected, not treated as exhausted
+PASS  R3 amended filter with top-up == reference
+PASS  R4 two-snapshot: a post-freeze paper ranks after every frozen one
+PASS  R5 certified prefix counts only ranks above the short list's last count
+rc=0
+## mutants
+M1 tie-break off (constant): KILLED by: streaming == bruteforce; tie at 300 broken by sha256(seed+W-id)
+M2 review type not excluded: KILLED by: review type excluded
+M3 control not excluded: KILLED by: control excluded; expected first is W10
+M4 P1 validator accepts anything: KILLED by: P1 voids free text; P1 voids extra keys
+M5 replay treats a short list as exhausted: KILLED by: R2 amended filter: short list detected, not treated as exhausted
+M6 two-snapshot rule off: KILLED by: R4 two-snapshot: a post-freeze paper ranks after every frozen one
+rc=0
+## replay, unchanged filter, any hash seed
+{"api_calls": 20, "decision_counts": {"admitted": 337, "control": 3, "not-pinn": 357, "review-title": 86, "named-in-doc": 8, "no-arxiv": 336}}
+decisions.json: byte-identical
+draw_result.json parsed-equal: True
+## replay, unchanged filter, PYTHONHASHSEED=1444
+{"api_calls": 20, "decision_counts": {"named-in-doc": 8, "admitted": 337, "control": 3, "not-pinn": 357, "review-title": 86, "no-arxiv": 336}}
+draw_result.json: byte-identical (sha 71542af3...)
+decisions.json: byte-identical

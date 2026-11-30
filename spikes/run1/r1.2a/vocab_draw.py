@@ -22,6 +22,8 @@ reference that the known-answer test checks this against.
 
 usage: vocab_draw.py validate FRUST_RAW_JSON FRUST_IDS_JSON   (pre-reg r11 P1)
        vocab_draw.py run SEED FRUST_IDS_JSON OUT_DIR
+       vocab_draw.py replay SEED FRUST_IDS_JSON RAW_DIR OUT_DIR [AMENDMENT_MD] [--allow-fetch]
+                     (amendment 1: no network unless --allow-fetch; exit 4 = a list fell short)
        vocab_draw.py selftest
        vocab_draw.py mutants
 """
@@ -311,6 +313,176 @@ def run(seed: str, frust_path: Path, out: Path) -> int:
     return 0 if len(top) == K else 3
 
 
+# ---------------------------------------------------------------- replay (amendment 1)
+#
+# Re-runs the decision step over the COMMITTED raw responses, in the page order the original
+# run fetched them (recovered from raw/index.jsonl), with no network by default. "Recorded
+# pages ran out while OpenAlex still had more" is recorded as a short list, never treated as
+# the end of the list (amendment 1 sec. 3.3). The frozen `run()` path above is unchanged.
+
+
+def replay_iter(cw: str, recorded: list, n: list, shorts: dict, fetch_more=None):
+    """Yield a control's recorded pages; on running out with a live cursor, record a short
+    list (or, with fetch_more, continue from that cursor as post-freeze calls)."""
+    last = None
+    for d in recorded:
+        n[0] += 1
+        res = d.get("results") or []
+        if not res:
+            return
+        yield res
+        last = d
+    cursor = ((last or {}).get("meta") or {}).get("next_cursor")
+    if not cursor:
+        return
+    shorts[cw] = {"cursor": cursor, "last_recorded_count": int(last["results"][-1]["cited_by_count"])}
+    if fetch_more is not None:
+        yield from fetch_more(cw, cursor)
+
+
+def final_rank(admitted_ids, works, post_freeze: set, seed: str, k=K) -> list:
+    """Two-snapshot rule (amendment 1 sec. 3.3): frozen-snapshot papers ranked first; a paper
+    first seen on a post-freeze page only fills slots after the last frozen paper."""
+    frozen = sorted((works[w] for w in admitted_ids if w not in post_freeze), key=lambda w: rank_key(seed, w))
+    post = sorted((works[w] for w in admitted_ids if w in post_freeze), key=lambda w: rank_key(seed, w))
+    return [w["id"] for w in (frozen + post)[:k]]
+
+
+def certified_prefix(top: list, works, shorts: dict, k=K) -> int:
+    """Leading frozen ranks no unseen paper can outrank: count strictly above the highest
+    last-recorded count among short lists. No short list -> every rank is certified."""
+    if not shorts:
+        return min(k, len(top))
+    L = max(s["last_recorded_count"] for s in shorts.values())
+    c = 0
+    for wid in top:
+        if int(works[wid]["cited_by_count"]) > L:
+            c += 1
+        else:
+            break
+    return c
+
+
+def load_recorded(raw: Path):
+    idx = [json.loads(l) for l in (raw / "index.jsonl").read_text().splitlines() if l.strip()]
+    def body(e):
+        b = (raw / f"{e['n']:05d}.json").read_bytes()
+        assert hashlib.sha256(b).hexdigest() == e["sha256"], f"raw {e['n']:05d}.json sha256 differs from index"
+        return json.loads(b)
+    ctl_log = []
+    for (num, kind, ident), e in zip(CONTROL_PINS, idx[:len(CONTROL_PINS)]):
+        doi = ident if kind == "doi" else f"10.48550/arXiv.{ident}"
+        assert urllib.parse.quote(doi) in e["url"], f"index entry {e['n']} is not control {num}"
+        w = body(e)
+        ctl_log.append({"control": num, "pin": f"{kind}:{ident}", "wid": w["id"],
+                        "title": w.get("display_name"), "year": w.get("publication_year")})
+    pages, order = {}, []
+    for e in idx[len(CONTROL_PINS):]:
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(e["url"]).query)
+        cw = API.replace("api.", "") + "/" + re.match(r"cites:(W\d+),", q["filter"][0]).group(1)
+        if cw not in pages:
+            pages[cw] = []
+            order.append(cw)
+        pages[cw].append(body(e))
+    return ctl_log, order, pages
+
+
+def amendment_review_re(path: Path) -> str:
+    text = path.read_text()
+    m = re.search(r"`REVIEW_RE` becomes:\s*```\s*\n(.+?)\n```", text, re.S)
+    assert m, "amendment has no fenced REVIEW_RE pattern"
+    return m.group(1).strip()
+
+
+def replay(seed: str, frust_path: Path, raw_src: Path, out: Path, amendment: Path | None = None,
+           allow_fetch: bool = False) -> int:
+    global REVIEW_RE
+    assert re.fullmatch(r"[0-9a-f]{16}", seed), "seed must be 16 hex chars"
+    if out.exists():
+        print(f"refusing: {out} exists", file=sys.stderr)
+        return 2
+    amend = None
+    if amendment is not None:
+        pat = amendment_review_re(amendment)
+        REVIEW_RE = re.compile(pat)
+        amend = {"file": str(amendment), "sha256": hashlib.sha256(amendment.read_bytes()).hexdigest(),
+                 "review_re": pat}
+    frust_ids = {s.lower() for s in json.loads(frust_path.read_text())["ids"]}
+    ctl_log, order, pages = load_recorded(raw_src)
+    control_wids = {c["wid"] for c in ctl_log}
+    assert set(order) == control_wids, "every control list must have >= 1 recorded call"
+    n, shorts, post_freeze, n2 = [len(ctl_log)], {}, {}, [0]
+    raw_a1 = out / "raw-a1"
+    def fetch_more(cw, cursor):
+        raw_a1.mkdir(parents=True, exist_ok=True)
+        short = cw.rsplit("/", 1)[-1]
+        while cursor:
+            q = urllib.parse.urlencode({
+                "filter": f"cites:{short},publication_year:{YEARS[0]}-{YEARS[1]},type:article|preprint",
+                "sort": "cited_by_count:desc", "per-page": "200", "cursor": cursor, "select": SELECT})
+            d = get(f"{API}/works?{q}", raw_a1, n2)
+            res = d.get("results") or []
+            if not res:
+                return
+            utc = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            for w in res:
+                post_freeze.setdefault(w["id"], utc)
+            yield res
+            cursor = (d.get("meta") or {}).get("next_cursor")
+    fetchers = {cw: replay_iter(cw, pages[cw], n, shorts, fetch_more if allow_fetch else None) for cw in order}
+    log = {}
+    streamed = select_topk_streaming(fetchers, control_wids, frust_ids, seed, K, log)
+    if shorts and not allow_fetch:
+        out.mkdir(parents=True)
+        (out / "SHORT.json").write_text(json.dumps(shorts, indent=1) + "\n")
+        print(json.dumps({"short_lists": shorts}))
+        print("SHORT: recorded pages run out for the lists above; re-run with --allow-fetch (amendment 1 sec. 3.3)")
+        return 4
+    works = {}
+    for lst in pages.values():
+        for d in lst:
+            for w in d.get("results") or []:
+                works.setdefault(w["id"], w)
+    if raw_a1.exists():
+        for p in sorted(raw_a1.glob("[0-9]*.json")):
+            for w in json.loads(p.read_text()).get("results") or []:
+                works.setdefault(w["id"], w)
+    frozen_ids = {w for lst in pages.values() for d in lst for w in (x["id"] for x in d.get("results") or [])}
+    pf = {w: t for w, t in post_freeze.items() if w not in frozen_ids}
+    admitted = [w for w, why in log["decisions"].items() if why == "admitted"]
+    top = final_rank(admitted, works, set(pf), seed, K)
+    if not pf:
+        assert top == streamed, "with no post-freeze papers the two-snapshot rank must equal the streaming rank"
+    def row(r, wid):
+        w = works[wid]
+        d = {"rank": r, "wid": wid, "doi": w.get("doi"), "arxiv": sorted(arxiv_ids(w)),
+             "title": w.get("display_name"), "year": w.get("publication_year"),
+             "cited_by_count": w["cited_by_count"], "tie_key": tie_key(seed, wid)}
+        if amend is not None:
+            d["snapshot"] = f"post-freeze {pf[wid]}" if wid in pf else "frozen"
+        return d
+    result = {
+        "rule": "pre-reg r10 sec. 2.3 items 1-5" + (" + amendment 1" if amend else ""),
+        "seed": seed, "k": K,
+        "frust_ids_file": str(frust_path), "frust_ids_sha256": hashlib.sha256(frust_path.read_bytes()).hexdigest(),
+        "control_resolution": ctl_log, "api_calls": n[0],
+        "vocabulary": [row(i + 1, w) for i, w in enumerate(top[:10])],
+        "reserve": [row(i + 11, w) for i, w in enumerate(top[10:20])],
+        "decision_counts": {r: list(log["decisions"].values()).count(r) for r in set(log["decisions"].values())},
+    }
+    if amend is not None:
+        result["decision_counts"] = dict(sorted(result["decision_counts"].items()))
+        result.update({"amendment": amend, "replayed_from_index_sha256":
+                       hashlib.sha256((raw_src / "index.jsonl").read_bytes()).hexdigest(),
+                       "short_lists": shorts, "post_freeze_calls": n2[0],
+                       "certified_prefix": certified_prefix(top, works, shorts, K)})
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "draw_result.json").write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
+    (out / "decisions.json").write_text(json.dumps(log["decisions"], indent=0, sort_keys=True) + "\n")
+    print(json.dumps({k: result[k] for k in ("api_calls", "decision_counts")}))
+    return 0 if len(top) == K else 3
+
+
 # ---------------------------------------------------------------- known-answer test
 
 def _w(i, cites, year=2022, typ="article", title="A physics-informed method", arxiv=True,
@@ -320,6 +492,51 @@ def _w(i, cites, year=2022, typ="article", title="A physics-informed method", ar
             "authorships": [{"author": {"display_name": f"Ann {surname}"}}],
             "locations": [{"landing_page_url": f"https://arxiv.org/abs/2101.{i:05d}"}] if arxiv else [],
             "abstract_inverted_index": None}
+
+
+def _replay_checks(seed: str) -> dict:
+    """Amendment 1 replay: same result as the reference under the unchanged filter; a short
+    list is detected, never treated as exhausted; the two-snapshot rule holds."""
+    global REVIEW_RE
+    ctl = {"https://openalex.org/W1", "https://openalex.org/W2"}
+    A = "https://openalex.org/W1"
+    B = "https://openalex.org/W2"
+    a1 = [_w(100, 100, title="PINNs: where we are and what’s next"), _w(101, 90), _w(102, 80)]
+    a2 = [_w(103, 70), _w(104, 60), _w(105, 50)]
+    a3 = [_w(106, 40)]
+    b1 = [_w(200, 95), _w(201, 10), _w(202, 5)]
+    rec = {A: [{"results": a1, "meta": {"next_cursor": "c2"}}], B: [{"results": b1, "meta": {"next_cursor": None}}]}
+    rest = {A: [a2, a3]}
+    def more(cw, cursor):
+        yield from rest.get(cw, [])
+    def go(fetch, k=2):
+        shorts, n = {}, [0]
+        f = {cw: replay_iter(cw, rec[cw], n, shorts, more if fetch else None) for cw in (A, B)}
+        return select_topk_streaming(f, ctl, set(), seed, k), shorts
+    frozen = REVIEW_RE
+    try:
+        r_same, s_same = go(False)
+        ref_same = select_topk_bruteforce(a1 + a2 + a3 + b1, ctl, set(), seed, 2)
+        REVIEW_RE = re.compile(r"(?i)survey|review|tutorial|perspective|where we are|what.s next|overview|state.of.the.art")
+        _, s_amend = go(False)
+        r_fetch, _ = go(True)
+        ref_amend = select_topk_bruteforce(a1 + a2 + a3 + b1, ctl, set(), seed, 2)
+    finally:
+        REVIEW_RE = frozen
+    works = {w["id"]: w for w in a1 + a2 + a3 + b1 + [_w(999, 999)]}
+    two = final_rank(["https://openalex.org/W101", "https://openalex.org/W999"], works,
+                     {"https://openalex.org/W999"}, seed, 2)
+    return {
+        "R1 replay, unchanged filter == reference, no short list": r_same == ref_same and not s_same,
+        "R2 amended filter: short list detected, not treated as exhausted": A in s_amend and B not in s_amend,
+        "R3 amended filter with top-up == reference": r_fetch == ref_amend == ["https://openalex.org/W200",
+                                                                            "https://openalex.org/W101"],
+        "R4 two-snapshot: a post-freeze paper ranks after every frozen one": two == [
+            "https://openalex.org/W101", "https://openalex.org/W999"],
+        "R5 certified prefix counts only ranks above the short list's last count":
+            certified_prefix(["https://openalex.org/W200", "https://openalex.org/W101", "https://openalex.org/W102"],
+                             works, {A: {"last_recorded_count": 80}}, 3) == 2,
+    }
 
 
 def selftest() -> int:
@@ -361,6 +578,7 @@ def selftest() -> int:
         "P1 voids extra keys": validate_frust({"entries": {k: [] for k in FRUST_KEYS}, "note": "x"}) != [],
         "expected first is W10": got[:1] == ["https://openalex.org/W10"],
     }
+    checks.update(_replay_checks(seed))
     for name, ok in checks.items():
         print(f"{'PASS' if ok else 'FAIL'}  {name}")
     return 0 if all(checks.values()) else 1
@@ -368,8 +586,16 @@ def selftest() -> int:
 
 def mutants() -> int:
     """Each mutant must make selftest() FAIL (KILLED). A mutant that still passes SURVIVED."""
-    global tie_key, admit, validate_frust
-    orig = (tie_key, admit, validate_frust)
+    global tie_key, admit, validate_frust, replay_iter, final_rank
+    orig = (tie_key, admit, validate_frust, replay_iter, final_rank)
+    def short_as_end(cw, recorded, n, shorts, fetch_more=None):
+        for d in recorded:
+            n[0] += 1
+            if not d.get("results"):
+                return
+            yield d["results"]
+    def one_snapshot(ids, works, post, seed, k=K):
+        return [w["id"] for w in sorted((works[i] for i in ids), key=lambda w: rank_key(seed, w))[:k]]
     def no_type(w, c, f):
         return orig[1]({**w, "type": "article"}, c, f)
     def no_control(w, c, f):
@@ -379,6 +605,8 @@ def mutants() -> int:
         "M2 review type not excluded": ("admit", no_type),
         "M3 control not excluded": ("admit", no_control),
         "M4 P1 validator accepts anything": ("validate_frust", lambda o: []),
+        "M5 replay treats a short list as exhausted": ("replay_iter", short_as_end),
+        "M6 two-snapshot rule off": ("final_rank", one_snapshot),
     }
     results = {}
     for name, (attr, fn) in muts.items():
@@ -387,7 +615,7 @@ def mutants() -> int:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             rc = selftest()
-        tie_key, admit, validate_frust = orig
+        tie_key, admit, validate_frust, replay_iter, final_rank = orig
         killed_by = [l[6:] for l in buf.getvalue().splitlines() if l.startswith("FAIL")]
         results[name] = ("KILLED by: " + "; ".join(killed_by)) if rc else "SURVIVED"
         print(f"{name}: {results[name]}")
@@ -403,5 +631,10 @@ if __name__ == "__main__":
         sys.exit(validate_cmd(Path(sys.argv[2]), Path(sys.argv[3])))
     if sys.argv[1:2] == ["run"] and len(sys.argv) == 5:
         sys.exit(run(sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4])))
+    if sys.argv[1:2] == ["replay"] and len(sys.argv) in (6, 7, 8):
+        a = sys.argv[2:]
+        fetch = "--allow-fetch" in a
+        a = [x for x in a if x != "--allow-fetch"]
+        sys.exit(replay(a[0], Path(a[1]), Path(a[2]), Path(a[3]), Path(a[4]) if len(a) == 5 else None, fetch))
     print(__doc__, file=sys.stderr)
     sys.exit(2)
