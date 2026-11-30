@@ -1,0 +1,44 @@
+=== RUN   TestLoaderSignSideTable
+--- PASS: TestLoaderSignSideTable (0.00s)
+=== RUN   TestL1RoundTrip
+--- PASS: TestL1RoundTrip (0.01s)
+=== RUN   TestMutantL1UnorderedExport
+    wyrdload_test.go:105: mutant L1 export in map-iteration order KILLED
+--- PASS: TestMutantL1UnorderedExport (0.00s)
+=== RUN   TestL2PlantedSharedNode
+    wyrdload_test.go:128: half=in raw_shared=0 normalised_shared=1
+    wyrdload_test.go:128: half=out raw_shared=0 normalised_shared=0
+--- PASS: TestL2PlantedSharedNode (0.00s)
+=== RUN   TestL2ZeroSharedUnreadable
+--- PASS: TestL2ZeroSharedUnreadable (0.00s)
+=== RUN   TestMutantL2BrokenMatch
+    wyrdload_test.go:155: mutant L2 normalise without whitespace fold KILLED
+    wyrdload_test.go:156: mutant L2 normalise without case fold KILLED
+    wyrdload_test.go:157: mutant L2 identity (no normalisation) KILLED
+--- PASS: TestMutantL2BrokenMatch (0.00s)
+=== RUN   TestL5EvidentialPlantedPositive
+--- PASS: TestL5EvidentialPlantedPositive (0.00s)
+=== RUN   TestL5CausalPlantedPositive
+--- PASS: TestL5CausalPlantedPositive (0.00s)
+=== RUN   TestM1MixedPathNotFlagged
+--- PASS: TestM1MixedPathNotFlagged (0.00s)
+=== RUN   TestMutantsL5
+    wyrdload_test.go:245: mutant evidential product ignores sign KILLED
+    wyrdload_test.go:251: mutant M1 evidential multiplies both channels KILLED
+    wyrdload_test.go:257: mutant M1 causal multiplies both channels KILLED
+    wyrdload_test.go:262: mutant causal ignores conditions KILLED
+    wyrdload_test.go:265: mutant causal conditions compared un-normalised KILLED
+    wyrdload_test.go:268: mutant causal ignores relation (any pair) KILLED
+--- PASS: TestMutantsL5 (0.00s)
+=== RUN   TestL4DependsOnCone
+--- PASS: TestL4DependsOnCone (0.00s)
+=== RUN   TestL3L4Report
+    wyrdload_test.go:300: 
+        L3 n=200 wall=1.949852ms peak_heap=0.91MiB heap_sys=7.75MiB export=85313B nodes=104 edges=200 | per1000: 9.74 ms, 4.53 MiB
+        L4 depends-on cone from ent:entity 0: 2 nodes in 6.035µs
+    wyrdload_test.go:305: L3 n=1000 wall=11.444424ms peak_heap=2.60MiB heap_sys=7.72MiB export=428417B nodes=498 edges=1000 | per1000: 11.44 ms, 2.60 MiB
+--- PASS: TestL3L4Report (0.02s)
+PASS
+ok  	wyrdload	0.035s
+?   	wyrdload/cmd/l3l4	[no test files]
+?   	wyrdload/wyrdmodel	[no test files]
