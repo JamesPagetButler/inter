@@ -1,0 +1,12 @@
+# qbp-architecture, architect review of gate 3 at contextus-spike/seed-corpus-s4 1d66828.
+# Run: git archive 1d66828 spikes/run1/r1.2a/wyrdload | tar -x; then gate3-srcmut.sh beside wyrdload/, under boxrun
+# (--mem-mb 1500), go1.24.2, GOTOOLCHAIN=local, GOPROXY=off, GOMAXPROCS=1. Baseline go test: PASS.
+S1 excludes signed +1: KILLED by: TestLoaderSignSideTable TestL5EvidentialPlantedPositive
+S2 evidential constant sign: KILLED by: TestL5EvidentialPlantedPositive
+S3 conditions not normalised: KILLED by: TestL5CausalPlantedPositive TestMutantsL5
+S4 conditions ignored: KILLED by: TestL5CausalPlantedPositive TestMutantsL5
+S5 baseline ignored: SURVIVED
+S6 evidential includes causal: KILLED by: TestM1MixedPathNotFlagged
+S7 unreadable reads Raw: KILLED by: TestL2ZeroSharedUnreadable
+S8 L2 counts a single paper: KILLED by: TestL2PlantedSharedNode TestL2ZeroSharedUnreadable
+S9 NormaliseV1 no case-fold: KILLED by: TestL2PlantedSharedNode TestL2ZeroSharedUnreadable TestL5CausalPlantedPositive TestMutantsL5 TestL4DependsOnCone
