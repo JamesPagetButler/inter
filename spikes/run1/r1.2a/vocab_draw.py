@@ -1,0 +1,407 @@
+"""Round 1.2a slice vocabulary/reserve draw (pre-reg r10, sec. 2.3 items 1-5).
+
+Implements the frozen rule exactly:
+  1. Fan-out: OpenAlex works citing >= 1 control paper (forward `cites:` filter).
+     Control pins resolve to OpenAlex W-ids via DOI or arXiv id; every lookup is logged.
+  2. Admission: year 2019-2025; type article or preprint; title does not match
+     (?i)survey|review|tutorial|perspective; an arXiv location exists; title or abstract
+     matches the PINN regex below.
+  3. Exclusions: the control W-ids; every paper the source doc names in sec. 6 or sec. 7
+     (first-author surname + year, copied from the doc); the frust:001-004 citation ids.
+  4. Ranking: cited_by_count descending, ties by sha256(seed + W-id) ascending.
+     Vocabulary = ranks 1-10, reserve = ranks 11-20.
+  5. Seed: the first 16 hex chars of the r10 pre-reg sha. Raw API responses are written
+     before ranking.
+
+Fetch strategy (exact, not approximate): each control's citing works are paged in
+`cited_by_count` descending order, and a list stops once its last fetched count is strictly
+below the K-th admitted candidate's count. Unfetched items in that list then have counts
+<= the last fetched one < the K-th, so none of them can reach the top K. Equal counts keep
+fetching, so ties are resolved by the frozen tie-break. `select_topk_bruteforce` is the
+reference that the known-answer test checks this against.
+
+usage: vocab_draw.py validate FRUST_RAW_JSON FRUST_IDS_JSON   (pre-reg r11 P1)
+       vocab_draw.py run SEED FRUST_IDS_JSON OUT_DIR
+       vocab_draw.py selftest
+       vocab_draw.py mutants
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+K = 20  # vocabulary = ranks 1-10, reserve = ranks 11-20
+PINN_RE = re.compile(
+    r"(?i)physics-informed|\bPINNs?\b|hamiltonian neural|lagrangian neural|neural operator"
+)
+REVIEW_RE = re.compile(r"(?i)survey|review|tutorial|perspective")
+YEARS = (2019, 2025)
+TYPES = {"article", "preprint"}
+
+# Control pins, copied from the pre-reg r10 sec. 2.3 table (identity pins).
+CONTROL_PINS = [
+    ("1", "doi", "10.1016/j.jcp.2018.10.045"),
+    ("2", "arxiv", "2109.01050"),
+    ("3", "doi", "10.1137/20m1318043"),
+    ("4", "arxiv", "2007.14527"),
+    ("5", "arxiv", "1906.01563"),
+    ("6", "arxiv", "2201.10085"),
+    ("7", "arxiv", "2003.04630"),
+    ("8", "arxiv", "2311.04293"),
+    ("9", "arxiv", "2306.15969"),
+    ("10", "arxiv", "2010.08895"),
+]
+
+# Papers the source doc names in sec. 6 or sec. 7, as (first-author surname, year), copied
+# from the doc. The control papers are excluded by W-id as well.
+NAMED_IN_DOC = {
+    ("raissi", 2019), ("krishnapriyan", 2021), ("wang", 2021), ("wang", 2022),
+    ("greydanus", 2019), ("sosanya", 2022), ("cranmer", 2020), ("akhound-sadegh", 2023),
+    ("cho", 2023), ("li", 2021), ("mcsherry", 2013), ("ma", 2024), ("topaz", 2023),
+    ("bronstein", 2021), ("chen", 2018), ("rahaman", 2019), ("tancik", 2020),
+    ("jacot", 2018), ("desai", 2021), ("baez", 2009), ("abramsky", 2011),
+    ("landauer", 1961), ("bennett", 1973), ("gomez", 2017), ("tishby", 2000),
+    ("strouse", 2017), ("barron", 1998), ("girard", 1987), ("shannon", 1959),
+    ("lin", 2024),
+}
+
+API = "https://api.openalex.org"
+UA = "qbp-architecture-spike-r12a/1.0"
+SELECT = ("id,doi,display_name,publication_year,type,cited_by_count,authorships,"
+          "locations,ids,abstract_inverted_index")
+
+
+def tie_key(seed: str, wid: str) -> str:
+    return hashlib.sha256((seed + wid).encode()).hexdigest()
+
+
+def rank_key(seed: str, w: dict) -> tuple:
+    return (-int(w["cited_by_count"]), tie_key(seed, w["id"]))
+
+
+def abstract_text(w: dict) -> str:
+    inv = w.get("abstract_inverted_index") or {}
+    pos = {}
+    for word, idxs in inv.items():
+        for i in idxs:
+            pos[i] = word
+    return " ".join(pos[i] for i in sorted(pos))
+
+
+def arxiv_ids(w: dict) -> set[str]:
+    out = set()
+    for loc in w.get("locations") or []:
+        url = (loc.get("landing_page_url") or "") + " " + (loc.get("pdf_url") or "")
+        for m in re.finditer(r"arxiv\.org/(?:abs|pdf)/([0-9]{4}\.[0-9]{4,5})", url):
+            out.add(m.group(1))
+    doi = (w.get("doi") or "").lower()
+    m = re.search(r"10\.48550/arxiv\.([0-9]{4}\.[0-9]{4,5})", doi)
+    if m:
+        out.add(m.group(1))
+    return out
+
+
+def first_author_surname(w: dict) -> str:
+    au = w.get("authorships") or []
+    if not au:
+        return ""
+    name = (au[0].get("author") or {}).get("display_name") or ""
+    return name.strip().split()[-1].lower() if name.strip() else ""
+
+
+def admit(w: dict, control_wids: set[str], frust_ids: set[str]) -> tuple[bool, str]:
+    """Return (admitted, reason). Pure function of the work record and the exclusion sets."""
+    if w["id"] in control_wids:
+        return False, "control"
+    y = w.get("publication_year")
+    if y is None or not (YEARS[0] <= y <= YEARS[1]):
+        return False, "year"
+    if w.get("type") not in TYPES:
+        return False, "type"
+    title = w.get("display_name") or ""
+    if REVIEW_RE.search(title):
+        return False, "review-title"
+    ax = arxiv_ids(w)
+    if not ax:
+        return False, "no-arxiv"
+    if not (PINN_RE.search(title) or PINN_RE.search(abstract_text(w))):
+        return False, "not-pinn"
+    if (first_author_surname(w), y) in NAMED_IN_DOC:
+        return False, "named-in-doc"
+    doi = (w.get("doi") or "").lower().removeprefix("https://doi.org/")
+    if doi and doi in frust_ids:
+        return False, "frust-cited"
+    if ax & frust_ids:
+        return False, "frust-cited"
+    return True, "admitted"
+
+
+def select_topk_bruteforce(all_works: list[dict], control_wids, frust_ids, seed, k=K):
+    seen, adm = set(), []
+    for w in all_works:
+        if w["id"] in seen:
+            continue
+        seen.add(w["id"])
+        if admit(w, control_wids, frust_ids)[0]:
+            adm.append(w)
+    adm.sort(key=lambda w: rank_key(seed, w))
+    return [w["id"] for w in adm[:k]]
+
+
+def select_topk_streaming(fetchers: dict, control_wids, frust_ids, seed, k=K, log=None):
+    """fetchers: control_wid -> iterator of pages (lists of works, cited_by_count desc)."""
+    admitted, decisions, seen = {}, {}, set()
+    active = dict(fetchers)
+    last_count = {}
+    while active:
+        for cw in list(active):
+            try:
+                page = next(active[cw])
+            except StopIteration:
+                del active[cw]
+                continue
+            for w in page:
+                last_count[cw] = int(w["cited_by_count"])
+                if w["id"] in seen:
+                    continue
+                seen.add(w["id"])
+                ok, why = admit(w, control_wids, frust_ids)
+                decisions[w["id"]] = why
+                if ok:
+                    admitted[w["id"]] = w
+            if len(admitted) >= k and cw in active and cw in last_count:
+                kth = sorted(admitted.values(), key=lambda w: rank_key(seed, w))[k - 1]
+                if last_count[cw] < int(kth["cited_by_count"]):
+                    del active[cw]
+    ranked = sorted(admitted.values(), key=lambda w: rank_key(seed, w))[:k]
+    if log is not None:
+        log["decisions"] = decisions
+    return [w["id"] for w in ranked]
+
+
+# ---------------------------------------------------------------- P1 validator (pre-reg r11)
+
+DOI_RE = re.compile(r"^10\.\d{4,9}/[^\s\"<>]+$")
+ARXIV_RE = re.compile(r"^\d{4}\.\d{4,5}(v\d+)?$")
+FRUST_KEYS = {"frust:001", "frust:002", "frust:003", "frust:004"}
+
+
+def validate_frust(obj) -> list[str]:
+    """Strict schema: {"entries": {frust:001..004: [DOI | arXiv id, ...]}} and nothing else.
+    Returns a list of violations; any violation VOIDS the sub-agent run (pre-reg r11 P1)."""
+    v = []
+    if not isinstance(obj, dict) or set(obj) != {"entries"}:
+        return ["top level must be an object with exactly one key, 'entries'"]
+    ent = obj["entries"]
+    if not isinstance(ent, dict) or set(ent) != FRUST_KEYS:
+        return [f"'entries' must have exactly the keys {sorted(FRUST_KEYS)}"]
+    for k, ids in ent.items():
+        if not isinstance(ids, list):
+            v.append(f"{k}: not a list")
+            continue
+        for s in ids:
+            if not isinstance(s, str) or not (DOI_RE.match(s) or ARXIV_RE.match(s)):
+                v.append(f"{k}: not a bare DOI or arXiv id: {s!r}"[:120])
+    return v
+
+
+def validate_cmd(src: Path, dst: Path) -> int:
+    obj = json.loads(src.read_text())
+    v = validate_frust(obj)
+    if v:
+        print("VOID: frust sub-agent output fails the P1 schema:", *v, sep="\n  ")
+        return 1
+    ids = sorted({re.sub(r"v\d+$", "", s).lower() for l in obj["entries"].values() for s in l})
+    dst.write_text(json.dumps({"source_sha256": hashlib.sha256(src.read_bytes()).hexdigest(), "ids": ids}, indent=1) + "\n")
+    print(f"VALID: {len(ids)} ids")
+    return 0
+
+
+# ---------------------------------------------------------------- network (run mode)
+
+def get(url: str, raw_dir: Path, n: list) -> dict:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                body = r.read()
+            break
+        except Exception:  # noqa: BLE001 - retried, then re-raised
+            if attempt == 4:
+                raise
+            time.sleep(2 ** attempt)
+    n[0] += 1
+    (raw_dir / f"{n[0]:05d}.json").write_bytes(body)
+    with open(raw_dir / "index.jsonl", "a") as f:
+        f.write(json.dumps({"n": n[0], "url": url, "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                            "sha256": hashlib.sha256(body).hexdigest()}) + "\n")
+    time.sleep(0.15)
+    return json.loads(body)
+
+
+def resolve_control(raw_dir: Path, n: list, log: list) -> dict:
+    out = {}
+    for num, kind, ident in CONTROL_PINS:
+        doi = ident if kind == "doi" else f"10.48550/arXiv.{ident}"
+        url = f"{API}/works/doi:{urllib.parse.quote(doi)}?select=id,doi,display_name,publication_year"
+        w = get(url, raw_dir, n)
+        out[num] = w["id"]
+        log.append({"control": num, "pin": f"{kind}:{ident}", "wid": w["id"],
+                    "title": w.get("display_name"), "year": w.get("publication_year")})
+    return out
+
+
+def page_iter(cwid: str, raw_dir: Path, n: list):
+    short = cwid.rsplit("/", 1)[-1]
+    cursor = "*"
+    while cursor:
+        q = urllib.parse.urlencode({
+            "filter": f"cites:{short},publication_year:{YEARS[0]}-{YEARS[1]},type:article|preprint",
+            "sort": "cited_by_count:desc", "per-page": "200", "cursor": cursor, "select": SELECT})
+        d = get(f"{API}/works?{q}", raw_dir, n)
+        res = d.get("results") or []
+        if not res:
+            return
+        yield res
+        cursor = (d.get("meta") or {}).get("next_cursor")
+
+
+def run(seed: str, frust_path: Path, out: Path) -> int:
+    assert re.fullmatch(r"[0-9a-f]{16}", seed), "seed must be 16 hex chars"
+    if out.exists():
+        print(f"refusing: {out} exists", file=sys.stderr)
+        return 2
+    raw = out / "raw"
+    raw.mkdir(parents=True)
+    frust_ids = {s.lower() for s in json.loads(frust_path.read_text())["ids"]}
+    n, ctl_log = [0], []
+    ctl = resolve_control(raw, n, ctl_log)
+    control_wids = set(ctl.values())
+    fetchers = {w: page_iter(w, raw, n) for w in control_wids}
+    log = {}
+    top = select_topk_streaming(fetchers, control_wids, frust_ids, seed, K, log)
+    # Re-read every fetched work from the raw responses, so the output rests on raw files.
+    works = {}
+    for p in sorted(raw.glob("[0-9]*.json")):
+        for w in json.loads(p.read_text()).get("results") or []:
+            works[w["id"]] = w
+    def row(r, wid):
+        w = works[wid]
+        return {"rank": r, "wid": wid, "doi": w.get("doi"), "arxiv": sorted(arxiv_ids(w)),
+                "title": w.get("display_name"), "year": w.get("publication_year"),
+                "cited_by_count": w["cited_by_count"], "tie_key": tie_key(seed, wid)}
+    result = {
+        "rule": "pre-reg r10 sec. 2.3 items 1-5", "seed": seed, "k": K,
+        "frust_ids_file": str(frust_path), "frust_ids_sha256": hashlib.sha256(frust_path.read_bytes()).hexdigest(),
+        "control_resolution": ctl_log, "api_calls": n[0],
+        "vocabulary": [row(i + 1, w) for i, w in enumerate(top[:10])],
+        "reserve": [row(i + 11, w) for i, w in enumerate(top[10:20])],
+        "decision_counts": {r: list(log["decisions"].values()).count(r) for r in set(log["decisions"].values())},
+    }
+    (out / "draw_result.json").write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
+    (out / "decisions.json").write_text(json.dumps(log["decisions"], indent=0, sort_keys=True) + "\n")
+    print(json.dumps({k: result[k] for k in ("api_calls", "decision_counts")}))
+    return 0 if len(top) == K else 3
+
+
+# ---------------------------------------------------------------- known-answer test
+
+def _w(i, cites, year=2022, typ="article", title="A physics-informed method", arxiv=True,
+       surname="Zed", doi=None):
+    return {"id": f"https://openalex.org/W{i}", "doi": doi, "display_name": title,
+            "publication_year": year, "type": typ, "cited_by_count": cites,
+            "authorships": [{"author": {"display_name": f"Ann {surname}"}}],
+            "locations": [{"landing_page_url": f"https://arxiv.org/abs/2101.{i:05d}"}] if arxiv else [],
+            "abstract_inverted_index": None}
+
+
+def selftest() -> int:
+    seed = "0123456789abcdef"
+    ctl = {"https://openalex.org/W1", "https://openalex.org/W2"}
+    frust = {"2101.00077"}
+    a = [_w(1, 9999), _w(10, 500), _w(11, 400, typ="review"), _w(12, 300, title="A survey of PINNs"),
+         _w(13, 300), _w(14, 300), _w(15, 200, arxiv=False), _w(16, 150, title="Graph nets"),
+         _w(17, 120, surname="Desai", year=2021), _w(77, 110), _w(18, 100), _w(19, 90)]
+    b = [_w(2, 8000), _w(13, 300), _w(20, 300), _w(21, 80), _w(22, 70), _w(23, 60)]
+    b += [_w(30 + i, 50 - i) for i in range(20)]
+    alln = a + b
+    k = 6
+    expect = select_topk_bruteforce(alln, ctl, frust, seed, k)
+    def pages(lst, size=3):
+        lst = sorted(lst, key=lambda w: -w["cited_by_count"])
+        return iter([lst[i:i + size] for i in range(0, len(lst), size)])
+    got = select_topk_streaming({"https://openalex.org/W1": pages(a), "https://openalex.org/W2": pages(b)},
+                                ctl, frust, seed, k)
+    checks = {
+        "streaming == bruteforce": got == expect,
+        "control excluded": not ({"https://openalex.org/W1", "https://openalex.org/W2"} & set(got)),
+        "review type excluded": "https://openalex.org/W11" not in got,
+        "survey title excluded": "https://openalex.org/W12" not in got,
+        "no-arxiv excluded": "https://openalex.org/W15" not in got,
+        "non-PINN excluded": "https://openalex.org/W16" not in got,
+        "named-in-doc excluded": "https://openalex.org/W17" not in got,
+        "frust-cited excluded": "https://openalex.org/W77" not in got,
+        "dedup across lists": got.count("https://openalex.org/W13") <= 1,
+        # independent hash, so a mutated tie_key cannot pass this check trivially
+        "tie at 300 broken by sha256(seed+W-id)": [w for w in got if w in {"https://openalex.org/W13",
+                                                                         "https://openalex.org/W14", "https://openalex.org/W20"}]
+            == sorted(["https://openalex.org/W13", "https://openalex.org/W14", "https://openalex.org/W20"],
+                      key=lambda x: hashlib.sha256((seed + x).encode()).hexdigest()),
+        "P1 accepts ids only": validate_frust({"entries": {k: ["10.1016/j.jcp.2018.10.045", "2109.01050v2"]
+                                                            for k in FRUST_KEYS}}) == [],
+        "P1 voids free text": validate_frust({"entries": {**{k: [] for k in FRUST_KEYS},
+                                                          "frust:001": ["PINNs fail at high convection"]}}) != [],
+        "P1 voids extra keys": validate_frust({"entries": {k: [] for k in FRUST_KEYS}, "note": "x"}) != [],
+        "expected first is W10": got[:1] == ["https://openalex.org/W10"],
+    }
+    for name, ok in checks.items():
+        print(f"{'PASS' if ok else 'FAIL'}  {name}")
+    return 0 if all(checks.values()) else 1
+
+
+def mutants() -> int:
+    """Each mutant must make selftest() FAIL (KILLED). A mutant that still passes SURVIVED."""
+    global tie_key, admit, validate_frust
+    orig = (tie_key, admit, validate_frust)
+    def no_type(w, c, f):
+        return orig[1]({**w, "type": "article"}, c, f)
+    def no_control(w, c, f):
+        return orig[1](w, set(), f)
+    muts = {
+        "M1 tie-break off (constant)": ("tie_key", lambda s, w: "0"),
+        "M2 review type not excluded": ("admit", no_type),
+        "M3 control not excluded": ("admit", no_control),
+        "M4 P1 validator accepts anything": ("validate_frust", lambda o: []),
+    }
+    results = {}
+    for name, (attr, fn) in muts.items():
+        globals()[attr] = fn
+        import io, contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = selftest()
+        tie_key, admit, validate_frust = orig
+        killed_by = [l[6:] for l in buf.getvalue().splitlines() if l.startswith("FAIL")]
+        results[name] = ("KILLED by: " + "; ".join(killed_by)) if rc else "SURVIVED"
+        print(f"{name}: {results[name]}")
+    return 0 if all(r.startswith("KILLED") for r in results.values()) else 1
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["selftest"]:
+        sys.exit(selftest())
+    if sys.argv[1:2] == ["mutants"]:
+        sys.exit(mutants())
+    if sys.argv[1:2] == ["validate"] and len(sys.argv) == 4:
+        sys.exit(validate_cmd(Path(sys.argv[2]), Path(sys.argv[3])))
+    if sys.argv[1:2] == ["run"] and len(sys.argv) == 5:
+        sys.exit(run(sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4])))
+    print(__doc__, file=sys.stderr)
+    sys.exit(2)
