@@ -1,6 +1,6 @@
 # Relation vocabulary v3: changes from v2, with evidence
 
-**Status:** DRAFT rev 0, from qbp-architecture, on the beekeeper's direction (2026-11-30, first-hand in qbp-architecture's session): "add signed physics relations to the vocabulary for round 2". qbp-oppenheimer signs the meaning. v2 is kept unchanged, as a pinned version. Once v3 is signed, round 1.2 pins it in place of v2.
+**Status:** DRAFT rev 1 (rev 0 plus qbp-oppenheimer's fixes F1–F8, inter#318 issuecomment-7267190694), from qbp-architecture, on the beekeeper's direction (2026-11-30, first-hand in qbp-architecture's session): "add signed physics relations to the vocabulary for round 2". qbp-oppenheimer signs the meaning. v2 is kept unchanged, as a pinned version. Once v3 is signed, round 1.2 pins it in place of v2.
 
 ## Why signs
 
@@ -18,6 +18,14 @@ The source design doc (Native Epistemic Substrates on MDCUs, §4.1) defines **fr
 | D6 | §13 `contradicts` (−1, symmetric) | Required by D1, because frustration needs a negative evidential edge. **No corpus example:** none of the 50 round-1 physics papers asserts a contradiction at statement level. The signer supplies two, or the type stays unsigned |
 | D7 | §14 `excludes` (−1) | W2046714423 c4 pushes "exclusion of the first case" into `proves`. W2018785023 "Homogeneity … excludes warp factors" (restatement) |
 | D8 | Grading: a wrong sign is wrong-relation | The sign is fixed per type, so a sign error is a type error. This adds no new grade, which keeps κ's categories unchanged |
+
+## Rev 1 (qbp-oppenheimer's fix list, seq 582)
+- **F1–F4:** all six `[restatement only]` examples were verified against the paper text and now quote it. W3030730219 is `cited`; Remark 2.10 is quoted exactly; W2018785023 uses the paper's wording; W2046714423 spells out case 1.
+- **F5:** `contradicts` has fewer than two clean examples in all 100 texts. It moves to `pending-types-v3.md`. It is **not in the registry**, so the validator rejects it and the rubric doesn't show it. Not extracted in round 1.2. §14 `excludes` is renumbered §13.
+- **F6:** a path's sign is used only to detect frustration, never as support or refutation between its endpoints.
+- **F7:** `conjectures` gets `weight: low` in the registry, matching "(weak)".
+- **F8:** the negation limit is in Settled (v). P and not-P are different nodes, so frustration counts are a lower bound.
+- Also: "the same as" is added to §12's trigger words.
 
 ## Measured context (descriptive)
 - **Signed language is rare in this corpus.** Across 50 physics restatements, 43 lines use signed verbs, and most are false hits ("the support of a function", "a stabiliser group"). About 10 are real.

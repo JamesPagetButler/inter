@@ -1,10 +1,10 @@
 # Relation types v3: six-part definitions (DRAFT for inter#318)
 
-Drafted by qbp-architecture, on the beekeeper's direction (2026-11-30: "add signed physics relations to the vocabulary for round 2"). qbp-oppenheimer signs the meaning (inter#300 O4). Status: **DRAFT v3, rev 0 (2026-11-30). Not signed.**
+Drafted by qbp-architecture, on the beekeeper's direction (2026-11-30: "add signed physics relations to the vocabulary for round 2"). qbp-oppenheimer signs the meaning (inter#300 O4). Status: **DRAFT v3, rev 1 (2026-11-30; rev 1 applies qbp-oppenheimer's fixes F1–F8 from inter#318). Not signed.**
 
 v3 is signed v2 rev 1 (`b8d57caf…4998`) **unchanged**, with three additions:
 - a **sign** convention;
-- four signed physics relations (§11–§14), from inter#300 Q2;
+- three signed physics relations (§11–§13), from inter#300 Q2. A fourth, `contradicts`, is pending evidence in `pending-types-v3.md`. It is not in the registry and is not extracted;
 - a sign line in Settled.
 
 Changes and evidence are in `CHANGES-v3.md`. Grade: napkin.
@@ -33,19 +33,21 @@ Changes and evidence are in `CHANGES-v3.md`. Grade: napkin.
   - **−1:** the subject refutes, contradicts or rules out the object;
   - **unsigned:** structural relations, which carry no support or opposition.
 
-  The sign of a path is the product of its signed edges. Unsigned edges join nodes, but do not change a path's sign: they are how two papers' claims come to meet at the same node. **Frustration** is two paths between the same nodes with opposite signs.
+  The sign of a path is the product of its signed edges. Unsigned edges join nodes, but do not change a path's sign: they are how two papers' claims come to meet at the same node. **Frustration** is two paths between the same nodes with opposite signs, or equally a cycle whose product is negative.
+
+  **A path's sign is used only to detect frustration. It is never read as support or refutation between the path's endpoints.** For example, if A conflicts with B and B conflicts with C, the product is +1, but that does not mean A supports C. All three can be mutually incompatible.
 
   | Sign | Types |
   |---|---|
   | +1 | `proves`, `depends-on` (support flows from tail to head), `conjectures` (weak), `predicts`, `agrees-with` |
-  | −1 | `counterexample-to`, `contradicts`, `excludes` |
+  | −1 | `counterexample-to`, `excludes` |
   | unsigned | `defines`, `equivalent-to`, `subobject-of`, `generalises`, `has-property`, `uses-technique` |
 
   A negation inside an object's text ("is not compact") is not a sign. Read it as content.
 
 **Grading conventions (all types):**
 - **Precedence:** not-in-paper > wrong-relation > wrong-direction > wrong-modality > wrong-locator. When two defects are present, report the highest-ranked one only.
-- **A claim with the wrong sign is wrong-relation.** Each type's sign is fixed, so a sign error means the wrong type was chosen: `predicts` where the paper says `contradicts`, or `agrees-with` where it says `excludes`.
+- **A claim with the wrong sign is wrong-relation.** Each type's sign is fixed, so a sign error means the wrong type was chosen: `agrees-with` where the paper says `excludes`.
 - **The flip rule.** Before grading wrong-relation on a Kinds failure, swap subject and object (for `depends-on`, swap head and tail). If the swapped claim then passes Kinds and the admissibility test, the grade is **wrong-direction**, not wrong-relation. Example: W2985524293 n2, `AC G_2-instanton depends-on {"A_∞ is a nearly-Kähler instanton"}`, Remark 4.7 [r1.1 final, A9]. This is RCA item 16. The tail is a consequence of the head. Flipped literally, the new tail is an object, which fails §5 Kinds. The flipped edge passes only when that tail is read as the hypothesis "A is an AC G_2-instanton", a premise of the head's own statement (§5 test).
 - **An object in the subject slot of `proves`.** If the subject of `proves` is an object, not a result, the claim is wrong-relation. The correct claim is `has-property`, with the asserting result as the locator. This was the largest single failure in round 1.1: 40 of 41 `proves` wrong-relation grades.
 
@@ -189,8 +191,8 @@ Changes and evidence are in `CHANGES-v3.md`. Grade: napkin.
 4. **Admissibility test:** "Does the passage say that the subject *yields*, *gives* or *predicts* the object, derived from the subject, and not observed?" Carry the passage's stated assumptions into the object, or into a `depends-on` edge. They are what a later frustration splits on.
 5. **Examples:**
    - (a) W2015765968, Abstract: `the spectral standard model (with neutrino mixing) predicts "a Higgs mass around 170 GeV at low energy, from relations at unification scale"`. Quote: "From these relations, one can extract predictions at low energy, giving in particular a Higgs mass around 170 GeV" [verified, grader-input text].
-   - (b) W3030730219: `approaches to quantum gravity predicts "spectral dimension reduction to 2 at the smallest scales"` [restatement only; verify against the paper at signing].
-   - **Near-miss:** W2015765968, Remark 2.10, as restated: "The number of generations is not predicted by the model". N = 3 is an input. A stated non-prediction is not `predicts`, and there's no edge [restatement only; verify at signing].
+   - (b) W3030730219, Introduction §I, **cited**: `approaches to quantum gravity predicts "almost universally, dimensional reduction to 2 at the smallest scales (the UV limit)"`. Quote: "The almost universal prediction is the dimensional reduction at the smallest scales (the UV limit) to the value of 2". The sentence summarises the approaches cited just before it, so the modality is `cited` [verified, paper text, qbp-oppenheimer].
+   - **Near-miss:** W2015765968, Remark 2.10. Quote: "The number of generations is not predicted by our model in its present form and has to be taken as an input datum." A stated non-prediction is not `predicts`, and there's no edge [verified, paper text, qbp-oppenheimer].
 6. **Boundary:**
    - With `proves`: a prediction is a derived outcome about the world, held up against observation. A theorem is established within mathematics.
    - With `conjectures`: a prediction comes from a stated derivation; a conjecture is expected without proof.
@@ -199,31 +201,21 @@ Changes and evidence are in `CHANGES-v3.md`. Grade: napkin.
 1. **Meaning:** the paper states that the result or value *subject* matches the result, value or observation *object*.
 2. **Kinds:** both are results, values or observations of the same quantity or statement.
 3. **Direction:** symmetric. The validator stores it in canonical order.
-4. **Admissibility test:** "Does the passage assert a match: 'agrees with', 'compatible with', 'consistent with', 'reproduces'?" A match is only to the stated precision. Carry any stated tolerance into the object.
+4. **Admissibility test:** "Does the passage assert a match: 'agrees with', 'compatible with', 'consistent with', 'the same as', 'reproduces'?" A match is only to the stated precision. Carry any stated tolerance into the object.
 5. **Examples:**
    - (a) W2015765968, Abstract: `top mass from the spectral standard model agrees-with "present experimental value"`. Quote: "a top mass compatible with present experimental value" [verified, grader-input text].
-   - (b) W1975030811: `the paper's Dirac eigenvalues agrees-with "the eigenvalues in [1]"` [restatement only; verify at signing].
-   - **Near-miss:** W1836597677, the remark after Definition 2.12, as restated: "positive" agrees with Joyce's definition. That is two definitions coinciding, which is `equivalent-to`, not a match of results [restatement only; verify at signing].
+   - (b) W1975030811, §5 Conclusions: `the paper's Dirac eigenvalues agrees-with "the eigenvalues in [1]"`. Quote: "Although its eigenvalues are the same as, e.g., those in [1]" [verified, paper text, qbp-oppenheimer].
+   - **Near-miss:** W1836597677, the remark after Definition 2.12. Quote: "Our definition of 'positive' agrees with that of Joyce [42]". The trigger word appears, but this is two definitions coinciding, so it's `equivalent-to`, not a match of results [verified, paper text, qbp-oppenheimer].
 6. **Boundary:** with `equivalent-to`, two objects or definitions being the same is `equivalent-to`. Two results or values matching is `agrees-with`.
 
-### 13. `contradicts` (sign −1; symmetric)
-1. **Meaning:** the paper states that the result, value or observation *subject* is incompatible with *object*.
-2. **Kinds:** both are results, values, predictions or observations of the same quantity or statement.
-3. **Direction:** symmetric. The validator stores it in canonical order.
-4. **Admissibility test:** "Does the passage assert incompatibility: 'contradicts', 'inconsistent with', 'in tension with', 'disfavoured by', 'excluded by the data'?" A difference the paper doesn't call a conflict is not `contradicts`.
-5. **Examples:** **none yet.** No round-1 claim or restatement in the 50 physics papers asserts a contradiction. The corpus is mathematical physics, read at statement level. The signer supplies two verified examples before signing, or the type stays in the DRAFT, unsigned.
-6. **Boundary:**
-   - With `counterexample-to`: a specific example refuting a general statement is `counterexample-to`. Two results or values in conflict is `contradicts`.
-   - With `excludes`: a condition ruling out a case is `excludes`.
-
-### 14. `excludes` (sign −1)
+### 13. `excludes` (sign −1)
 1. **Meaning:** the condition, assumption or result *subject* rules out the case, configuration or possibility *object*.
 2. **Kinds:** subject is a condition, assumption or result. Object is a case, configuration, parameter range or possibility.
 3. **Direction:** condition → excluded case.
 4. **Admissibility test:** "Does the passage say that the subject rules out, excludes or forbids the object?"
 5. **Examples:**
-   - (a) W2018785023, as restated: `homogeneity (with supersymmetric AdS_4) excludes "warp factors and internal four-form fluxes G_4"` [restatement only; verify at signing].
-   - (b) W2046714423 c4, re-typed from `proves`: `grading condition Jγ = −γJ excludes "the first case"`, Section 1 [restatement only; verify at signing].
+   - (a) W2018785023, Introduction §1: `homogeneity of M_7 excludes "warp factors, and internal fluxes of the 11D four-form G_4"`. Quote: "homogeneity of M_7 rules out warp factors, trivially, and also internal fluxes of the 11D four-form G_4". The supersymmetric-AdS_4 setting comes from the sentence before, so carry it as context [verified, paper text, qbp-oppenheimer].
+   - (b) W2046714423 c4, re-typed from `proves`: `commutation relation Jγ = −γJ excludes "case 1: integer k, ℋ = M_k(ℂ), J(x) = x*"`, Section 1. Quote: "the commutation relation Jγ = −γJ excludes the first case". The object spells out case 1, because "the first case" doesn't stand on its own [verified, paper text, qbp-oppenheimer].
    - **Near-miss:** W2018785023 c28 as extracted: `classification … depends-on "Results of [38], which agree with [36, 37]"`. The agreement between [38] and [36, 37] is a separate `agrees-with` claim folded into a premise, and it is not an exclusion [extraction record].
 6. **Boundary:**
    - With `counterexample-to`: an example violating a statement is `counterexample-to`. A condition ruling out a case is `excludes`.
@@ -236,3 +228,4 @@ Changes and evidence are in `CHANGES-v3.md`. Grade: napkin.
 - (ii) The `has-property` dumping-ground threshold stays **open by design**. Round 1.1 could not measure it: it re-graded round 1's extractions, which predate `has-property`, so the type's share was 0% in every paper. It is measured in round 2, whose extractor uses this vocabulary, and set from that data, not guessed. Until then it's a review flag only, never a gate.
 - (iii) Every example and near-miss is verified against the paper.
 - (iv) **Signs** are a registry property of each type, never a claim field (v3). Signed relations are new in v3. Round 1.2 is their first measurement, and no calibration set exists for them yet.
+- (v) **The negation limit.** A negation inside an object's text is content, so "P" and "not P" are different nodes and never meet. A direct conflict between P and not-P is visible only through an extracted −1 edge. Round 1.2's frustration counts are therefore a lower bound, not complete.
