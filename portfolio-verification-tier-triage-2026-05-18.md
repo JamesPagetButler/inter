@@ -1,0 +1,1 @@
+**Moved (inter#71):** this document now lives at [`archive/portfolio-verification-tier-triage-2026-05-18.md`](archive/portfolio-verification-tier-triage-2026-05-18.md). This stub keeps old links working.
