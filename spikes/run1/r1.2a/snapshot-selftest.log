@@ -1,0 +1,13 @@
+## selftest
+PASS  test_full_text_cached_uncut: a paper > 40,000 chars round-trips whole
+PASS  snapshot stored byte-identical to the fetched page
+PASS  test_reparse_from_snapshot_identical: reparse twice, identical bytes, no network
+PASS  math kept as LaTeX alttext
+PASS  script and head dropped, entities decoded
+PASS  non-LaTeXML page recorded unavailable, nothing stored
+rc=0
+## mutants
+MA reintroduce the 40,000-char cut: KILLED by: test_full_text_cached_uncut: a paper > 40,000 chars round-trips whole
+MB reparse re-fetches instead of reading the snapshot: KILLED by: crashed: AssertionError
+MC accept any page as the paper: KILLED by: non-LaTeXML page recorded unavailable, nothing stored
+rc=0
