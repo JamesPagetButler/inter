@@ -9,6 +9,8 @@
 - the **inputs were measured** before the ask, not estimated;
 - **per-agent and per-call overhead** comes from the last real run;
 - **re-reads are assumed**, not zero.
+- **a kill condition is set on a number the seat can see AND that is on the named measure** (deming seq 867): a harness token total that omits cache writes is neither;
+- **cache writes are sized from what the agent will read** (files and tool results), not guessed;
 - **the unit is API calls, not turns** (deming seq 834): every tool call re-reads the whole context, so a seat's cost ≈ calls × context × 0.1 + writes + outputs. A foreman above ~100k context is the dominant cost; dispatch builders from a small-context seat, and set the kill condition on something the seat can count.
 
 ## Rows
@@ -27,7 +29,7 @@ Seed rows: deming's evidence table, spike-seed-corpus-s4 seq 768.
 | contextus-seed-corpus r1.2a | contextus-spike boot + coordination (no line) | weighted (deming seq 810) | none: never sized | none (no line) | 704k weighted at 39 turns | — | boot brief said to read the channel in full from seq 768 (~180k context); fix: brief from a packet (deming seq 813) | seq 811 → 813 |
 | contextus-seed-corpus r1.2a | gate 3 Wyrd-load harness build (one builder + foreman) | weighted | ≈393k point, cap 490k; kill at 15 builder turns | deming, under the 500k rule (seq 813) | ≈1.06M (builder 172k over 6 calls; foreman 887k over 38 calls) | 2.7× point / 2.2× cap | estimated in turns, but the cost driver is API calls × context: "5 foreman turns" became 38 calls at ~230–250k context; the kill condition couldn't fire, since the seat can't see its own call count. Accepted as spent (beekeeper, relayed by deming seq 849) | seq 811 → 849 |
 | contextus-seed-corpus r1.2a | contextus-spike after the gate 3 build, incl. the amendment 2 replay (no line) | weighted | none: never sized | none (no line) | 215,365 weighted over 8 calls | — | ran after the build and before deming's stop, with no line; its waiter delivered the stop late (~3 min) | seq 834 → 843 |
-| contextus-seed-corpus r1.2a | T-G3FIX: gate 3 fix round (one builder + foreman) | weighted | point ≈280k (corrected by deming from the transcript: post-compact context ~91–98k), cap 350k; kill at 12 foreman calls, builder 20 calls / 150k | deming, under the 500k rule (seq 855) | pending | — | — | seq 852 → 855 |
+| contextus-seed-corpus r1.2a | T-G3FIX: gate 3 fix round (one builder + foreman) | weighted | point ≈280k (corrected by deming from the transcript: post-compact context ~91–98k), cap 350k; kill at 12 foreman calls, builder 20 calls / 150k | deming, under the 500k rule (seq 855) | 476,213 (foreman 98,393 over 8 calls; builder 377,820 over 17 calls, of which 250,127 cache writes) | 1.36× cap / 1.7× point | builder cache writes sized at ~50k, actually 250k (its context grew as it read files); the builder kill was set on the harness token count, which leaves out cache writes, so it isn't the named measure and couldn't fire. Goes to the beekeeper | seq 852 → 867 |
 
 ## How to add a row
 
