@@ -13,5 +13,6 @@ def _rid(registry, registry_text):
     assert s.startswith("RUBRIC-ID: relation-types-v1 ")
     return s.replace("relation-types-v1", "relation-types-v3.1", 1)
 g.rubric_id = _rid
-rc = g.cmd_generate(None) or g.cmd_check(None)
+# --check (cartan's review): validate only, writing nothing, so a stale projection FAILS here.
+rc = g.cmd_check(None) if "--check" in sys.argv[3:] else (g.cmd_generate(None) or g.cmd_check(None))
 sys.exit(rc)

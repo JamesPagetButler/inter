@@ -1,0 +1,272 @@
+{
+ "reachable": [
+  {
+   "label": "Bronstein 2021",
+   "doc_line": "Bronstein et al. (2021 Geometric Deep Learning)",
+   "search_title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+   "candidates": [
+    {
+     "wid": "https://openalex.org/W3157286395",
+     "doi": "https://doi.org/10.48550/arxiv.2104.13478",
+     "arxiv": [
+      "2104.13478"
+     ],
+     "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+     "year": 2021,
+     "first_author": "Michael M. Bronstein"
+    },
+    {
+     "wid": "https://openalex.org/W4313366953",
+     "doi": "https://doi.org/10.1038/s42256-022-00588-z",
+     "arxiv": [
+      "2303.12096"
+     ],
+     "title": "Reply to: Inability of a graph neural network heuristic to outperform greedy algorithms in solving combinatorial optimization problems",
+     "year": 2022,
+     "first_author": "Martin J. A. Schuetz"
+    },
+    {
+     "wid": "https://openalex.org/W4313366864",
+     "doi": "https://doi.org/10.1038/s42256-022-00590-5",
+     "arxiv": [
+      "2302.03602"
+     ],
+     "title": "Reply to: Modern graph neural networks do worse than classical greedy algorithms in solving combinatorial optimization problems like maximum independent set",
+     "year": 2022,
+     "first_author": "Martin J. A. Schuetz"
+    }
+   ]
+  },
+  {
+   "label": "Rahaman 2019",
+   "doc_line": "Rahaman et al. (2019 Spectral Bias)",
+   "search_title": "On the Spectral Bias of Neural Networks",
+   "candidates": [
+    {
+     "wid": "https://openalex.org/W2897097528",
+     "doi": "https://doi.org/10.48550/arxiv.1806.08734",
+     "arxiv": [
+      "1806.08734"
+     ],
+     "title": "On the Spectral Bias of Neural Networks",
+     "year": 2018,
+     "first_author": "Nasim Rahaman"
+    },
+    {
+     "wid": "https://openalex.org/W2963790895",
+     "doi": "https://doi.org/10.48550/arxiv.1907.10599",
+     "arxiv": [
+      "1907.10599"
+     ],
+     "title": "A Fine-Grained Spectral Perspective on Neural Networks",
+     "year": 2019,
+     "first_author": "Greg Yang"
+    },
+    {
+     "wid": "https://openalex.org/W3011817850",
+     "doi": "https://doi.org/10.48550/arxiv.2003.04560",
+     "arxiv": [
+      "2003.04560"
+     ],
+     "title": "Frequency Bias in Neural Networks for Input of Non-Uniform Density",
+     "year": 2020,
+     "first_author": "Ronen Basri"
+    }
+   ]
+  },
+  {
+   "label": "Tancik 2020",
+   "doc_line": "Tancik et al. (2020 Fourier Features)",
+   "search_title": "Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains",
+   "candidates": [
+    {
+     "wid": "https://openalex.org/W3103242287",
+     "doi": "https://doi.org/10.48550/arxiv.2006.10739",
+     "arxiv": [
+      "2006.10739"
+     ],
+     "title": "Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains",
+     "year": 2020,
+     "first_author": "Matthew Tancik"
+    },
+    {
+     "wid": "https://openalex.org/W2890055393",
+     "doi": "https://doi.org/10.3929/ethz-b-000309658",
+     "arxiv": [],
+     "title": "Efficient high dimensional Bayesian optimization with additivity and quadrature Fourier features",
+     "year": 2019,
+     "first_author": "Mojmír Mutný"
+    },
+    {
+     "wid": "https://openalex.org/W3116268267",
+     "doi": "https://doi.org/10.1016/j.cma.2021.113938",
+     "arxiv": [
+      "2012.10047"
+     ],
+     "title": "On the eigenvector bias of Fourier feature networks: From regression to solving multi-scale PDEs with physics-informed neural networks",
+     "year": 2021,
+     "first_author": "Sifan Wang"
+    }
+   ]
+  },
+  {
+   "label": "Desai 2021",
+   "doc_line": "Desai et al. (2021 Port-Hamiltonian NNs)",
+   "search_title": "Port-Hamiltonian neural networks for learning explicit time-dependent dynamical systems",
+   "candidates": [
+    {
+     "wid": "https://openalex.org/W3183256646",
+     "doi": "https://doi.org/10.1103/physreve.104.034312",
+     "arxiv": [
+      "2107.08024"
+     ],
+     "title": "Port-Hamiltonian neural networks for learning explicit time-dependent dynamical systems",
+     "year": 2021,
+     "first_author": "Shaan A. Desai"
+    },
+    {
+     "wid": "https://openalex.org/W3200388227",
+     "doi": "https://doi.org/10.1103/physreve.105.065305",
+     "arxiv": [
+      "2001.11107"
+     ],
+     "title": "Hamiltonian neural networks for solving equations of motion",
+     "year": 2022,
+     "first_author": "Marios Mattheakis"
+    },
+    {
+     "wid": "https://openalex.org/W4314946873",
+     "doi": "https://doi.org/10.1109/cdc51059.2022.9992733",
+     "arxiv": [
+      "2305.09017"
+     ],
+     "title": "Gaussian Process Port-Hamiltonian Systems: Bayesian Learning with Physics Prior",
+     "year": 2022,
+     "first_author": "Thomas L. Beckers"
+    }
+   ]
+  },
+  {
+   "label": "Topaz 2023",
+   "doc_line": "Topaz, A., et al. (2023). Formalization of Cohomology Theories in Lean.",
+   "search_title": "Formalization of Cohomology Theories in Lean",
+   "candidates": [
+    {
+     "wid": "https://openalex.org/W4296118675",
+     "doi": "https://doi.org/10.1007/978-3-031-16681-5_8",
+     "arxiv": [],
+     "title": "Graded Rings in Lean’s Dependent Type Theory",
+     "year": 2022,
+     "first_author": "Eric Wieser"
+    },
+    {
+     "wid": "https://openalex.org/W4310999741",
+     "doi": "https://doi.org/10.1145/3573105.3575677",
+     "arxiv": [
+      "2212.04182"
+     ],
+     "title": "Computing Cohomology Rings in Cubical Agda",
+     "year": 2023,
+     "first_author": "Thomas Lamiaux"
+    },
+    {
+     "wid": "https://openalex.org/W4387356136",
+     "doi": "https://doi.org/10.1145/3636501.3636942",
+     "arxiv": [
+      "2310.01998"
+     ],
+     "title": "A Formalization of Complete Discrete Valuation Rings and Local Fields",
+     "year": 2024,
+     "first_author": "María Inés de Frutos-Fernández"
+    }
+   ]
+  },
+  {
+   "label": "Ma 2024",
+   "doc_line": "Ma, S., Wang, H., Wei, L., et al. (2024). The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits. arXiv:2402.17764.",
+   "search_title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits",
+   "candidates": [
+    {
+     "wid": "https://openalex.org/W4392271821",
+     "doi": "https://doi.org/10.48550/arxiv.2402.17764",
+     "arxiv": [
+      "2402.17764"
+     ],
+     "title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits",
+     "year": 2024,
+     "first_author": "Ma, Shuming"
+    },
+    {
+     "wid": "https://openalex.org/W4409362928",
+     "doi": "https://doi.org/10.1609/aaai.v39i21.34385",
+     "arxiv": [
+      "2408.08554"
+     ],
+     "title": "ABQ-LLM: Arbitrary-Bit Quantized Inference Acceleration for Large Language Models",
+     "year": 2025,
+     "first_author": "Chao Zeng"
+    },
+    {
+     "wid": "https://openalex.org/W4404362311",
+     "doi": "https://doi.org/10.48550/arxiv.2411.04965",
+     "arxiv": [
+      "2411.04965"
+     ],
+     "title": "BitNet a4.8: 4-bit Activations for 1-bit LLMs",
+     "year": 2024,
+     "first_author": "Hongyu Wang"
+    }
+   ]
+  },
+  {
+   "label": "Lin 2024",
+   "doc_line": "Lin et al. (2024 AWQ)",
+   "search_title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+   "candidates": [
+    {
+     "wid": "https://openalex.org/W4379260375",
+     "doi": "https://doi.org/10.48550/arxiv.2306.00978",
+     "arxiv": [
+      "2306.00978"
+     ],
+     "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+     "year": 2023,
+     "first_author": "Ji Lin"
+    },
+    {
+     "wid": "https://openalex.org/W4406650295",
+     "doi": "https://doi.org/10.1145/3714983.3714987",
+     "arxiv": [],
+     "title": "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration",
+     "year": 2025,
+     "first_author": "Ji Lin"
+    },
+    {
+     "wid": "https://openalex.org/W4379548477",
+     "doi": "https://doi.org/10.48550/arxiv.2306.03078",
+     "arxiv": [
+      "2306.03078"
+     ],
+     "title": "SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression",
+     "year": 2024,
+     "first_author": "Tim Dettmers"
+    }
+   ]
+  }
+ ],
+ "unreachable_pre_2019": [
+  "Jacot et al. (2018 NTK)",
+  "Chen et al. (2018 Neural ODEs)",
+  "Baez and Stay (2009 Rosetta Stone)",
+  "Abramsky and Brandenburger (2011 Sheaf Contextuality)",
+  "Landauer (1961)",
+  "Bennett (1973)",
+  "Gomez et al. (2017 RevNet)",
+  "Tishby et al. (2000)",
+  "Strouse and Schwab (2017 DIB)",
+  "Barron, Rissanen, and Yu (1998 MDL)",
+  "Girard (1987 Linear Logic)",
+  "Shannon (1959)",
+  "McSherry, F., Murray, D. G., Isaacs, R., & Isard, M. (2013). Differential Dataflow."
+ ]
+}
