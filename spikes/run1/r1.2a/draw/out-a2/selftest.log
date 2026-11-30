@@ -1,0 +1,29 @@
+boxrun: queued as q1829 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q1829: starting after 0s in the queue
+PASS  streaming == bruteforce
+PASS  control excluded
+PASS  review type excluded
+PASS  survey title excluded
+PASS  no-arxiv excluded
+PASS  non-PINN excluded
+PASS  named-in-doc excluded
+PASS  frust-cited excluded
+PASS  dedup across lists
+PASS  tie at 300 broken by sha256(seed+W-id)
+PASS  P1 accepts ids only
+PASS  P1 voids free text
+PASS  P1 voids extra keys
+PASS  expected first is W10
+PASS  R1 replay, unchanged filter == reference, no short list
+PASS  R2 amended filter: short list detected, not treated as exhausted
+PASS  R3 amended filter with top-up == reference
+PASS  R4 two-snapshot: a post-freeze paper ranks after every frozen one
+PASS  R5 certified prefix counts only ranks above the short list's last count
+PASS  B1 named paper excluded by its W-id pin
+PASS  B1 same surname+year, not named, is ADMITTED
+PASS  B1 named paper excluded by arXiv pin under a different W-id
+PASS  B1 legacy rule still reproduces r10 (same surname+year excluded)
+PASS  B2 P1 voids a prose-shaped DOI
+PASS  B2 P1 voids an id with a trailing newline
+PASS  B2 P1 voids duplicate keys
+PASS  B2 P1 still accepts real ids

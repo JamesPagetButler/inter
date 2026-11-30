@@ -1,0 +1,377 @@
+{
+ "rule": "pre-reg r10 sec. 2.3 items 1-5 + amendment 1",
+ "seed": "7553adf79b678a7a",
+ "k": 20,
+ "frust_ids_file": "draw/frust_ids.json",
+ "frust_ids_sha256": "10bac170741c2a22188ee6cb91111555656b689427433a99a7ea12f509387ae4",
+ "control_resolution": [
+  {
+   "control": "1",
+   "pin": "doi:10.1016/j.jcp.2018.10.045",
+   "wid": "https://openalex.org/W2899283552",
+   "title": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
+   "year": 2018
+  },
+  {
+   "control": "2",
+   "pin": "arxiv:2109.01050",
+   "wid": "https://openalex.org/W3197732874",
+   "title": "Characterizing possible failure modes in physics-informed neural networks",
+   "year": 2021
+  },
+  {
+   "control": "3",
+   "pin": "doi:10.1137/20m1318043",
+   "wid": "https://openalex.org/W3200673624",
+   "title": "Understanding and Mitigating Gradient Flow Pathologies in Physics-Informed Neural Networks",
+   "year": 2021
+  },
+  {
+   "control": "4",
+   "pin": "arxiv:2007.14527",
+   "wid": "https://openalex.org/W3205073660",
+   "title": "When and why PINNs fail to train: A neural tangent kernel perspective",
+   "year": 2021
+  },
+  {
+   "control": "5",
+   "pin": "arxiv:1906.01563",
+   "wid": "https://openalex.org/W2948680363",
+   "title": "Hamiltonian Neural Networks",
+   "year": 2019
+  },
+  {
+   "control": "6",
+   "pin": "arxiv:2201.10085",
+   "wid": "https://openalex.org/W4226377981",
+   "title": "Dissipative Hamiltonian Neural Networks: Learning Dissipative and Conservative Dynamics Separately",
+   "year": 2022
+  },
+  {
+   "control": "7",
+   "pin": "arxiv:2003.04630",
+   "wid": "https://openalex.org/W3012294986",
+   "title": "Lagrangian Neural Networks",
+   "year": 2020
+  },
+  {
+   "control": "8",
+   "pin": "arxiv:2311.04293",
+   "wid": "https://openalex.org/W7133225438",
+   "title": "Lie Point Symmetry and Physics-Informed Networks",
+   "year": 2023
+  },
+  {
+   "control": "9",
+   "pin": "arxiv:2306.15969",
+   "wid": "https://openalex.org/W7133223635",
+   "title": "Separable Physics-Informed Neural Networks",
+   "year": 2023
+  },
+  {
+   "control": "10",
+   "pin": "arxiv:2010.08895",
+   "wid": "https://openalex.org/W3118310857",
+   "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+   "year": 2021
+  }
+ ],
+ "api_calls": 20,
+ "vocabulary": [
+  {
+   "rank": 1,
+   "wid": "https://openalex.org/W2957969499",
+   "doi": "https://doi.org/10.1137/19m1274067",
+   "arxiv": [
+    "1907.04502"
+   ],
+   "title": "DeepXDE: A Deep Learning Library for Solving Differential Equations",
+   "year": 2021,
+   "cited_by_count": 3514,
+   "tie_key": "d61d078a1d199d520656e987f06cbbc916293d946302e3f20c78be5eb16dbf65",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 2,
+   "wid": "https://openalex.org/W4225906496",
+   "doi": "https://doi.org/10.48550/arxiv.2202.11214",
+   "arxiv": [
+    "2202.11214"
+   ],
+   "title": "FourCastNet: A Global Data-driven High-resolution Weather Model using Adaptive Fourier Neural Operators",
+   "year": 2022,
+   "cited_by_count": 1960,
+   "tie_key": "ab39aa02534a5e2482f3728b2da0c447fd27f5b5b91e96a4ef86843407e8a899",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 3,
+   "wid": "https://openalex.org/W3137392741",
+   "doi": "https://doi.org/10.1016/j.cma.2021.113741",
+   "arxiv": [
+    "2003.02751"
+   ],
+   "title": "A physics-informed deep learning framework for inversion and surrogate modeling in solid mechanics",
+   "year": 2021,
+   "cited_by_count": 1827,
+   "tie_key": "bd6d7c4f5b121c9802d3df2c5ef3f3a31630646f14f443f34138c11b13f0e5a5",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 4,
+   "wid": "https://openalex.org/W3010839048",
+   "doi": "https://doi.org/10.1016/j.jcp.2020.109951",
+   "arxiv": [
+    "2003.06496"
+   ],
+   "title": "NSFnets (Navier-Stokes flow nets): Physics-informed neural networks for the incompressible Navier-Stokes equations",
+   "year": 2020,
+   "cited_by_count": 1656,
+   "tie_key": "dc2198638f11ba5d3495df3e0752d18112db765fd921f4d75cfb3f9b6757cb00",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 5,
+   "wid": "https://openalex.org/W3010501116",
+   "doi": "https://doi.org/10.48550/arxiv.2003.03485",
+   "arxiv": [
+    "2003.03485"
+   ],
+   "title": "Neural Operator: Graph Kernel Network for Partial Differential Equations",
+   "year": 2020,
+   "cited_by_count": 1578,
+   "tie_key": "1b0efa41b4fe8f885a806e4735b39afe8721f488c8a4bf16202ad5bc666ad812",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 6,
+   "wid": "https://openalex.org/W3010849941",
+   "doi": "https://doi.org/10.1016/j.jcp.2020.109913",
+   "arxiv": [
+    "2003.06097"
+   ],
+   "title": "B-PINNs: Bayesian physics-informed neural networks for forward and inverse PDE problems with noisy data",
+   "year": 2020,
+   "cited_by_count": 1576,
+   "tie_key": "1c367d41e383478b52cf9b3250c05a6a677408a29cd1d2bc45619ba6968c842f",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 7,
+   "wid": "https://openalex.org/W3137898953",
+   "doi": "https://doi.org/10.1126/sciadv.abi8605",
+   "arxiv": [
+    "2103.10974"
+   ],
+   "title": "Learning the solution operator of parametric partial differential equations with physics-informed DeepONets",
+   "year": 2021,
+   "cited_by_count": 1505,
+   "tie_key": "d51adbe55459691dadc0a98622c3204df5128100c6bdb5df1fea9e78f6187435",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 8,
+   "wid": "https://openalex.org/W2948551291",
+   "doi": "https://doi.org/10.1016/j.jcp.2019.109136",
+   "arxiv": [
+    "1906.01170"
+   ],
+   "title": "Adaptive activation functions accelerate convergence in deep and physics-informed neural networks",
+   "year": 2019,
+   "cited_by_count": 1463,
+   "tie_key": "cffd1c788d229c06c39a56699c3854f1cb81b11e724a258338c1a1ef69788baf",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 9,
+   "wid": "https://openalex.org/W4392004327",
+   "doi": "https://doi.org/10.1145/3648506",
+   "arxiv": [
+    "2111.03794"
+   ],
+   "title": "Physics-Informed Neural Operator for Learning Partial Differential Equations",
+   "year": 2024,
+   "cited_by_count": 1446,
+   "tie_key": "7f270201c4f2b521cdcd089eeeb3b17eff9bdff127f19f5e506c0dd80357fbfd",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 10,
+   "wid": "https://openalex.org/W2900501930",
+   "doi": "https://doi.org/10.1137/18m1229845",
+   "arxiv": [
+    "1811.08967"
+   ],
+   "title": "fPINNs: Fractional Physics-Informed Neural Networks",
+   "year": 2019,
+   "cited_by_count": 1407,
+   "tie_key": "f6917c4ed6d98ee3fd33b9b637e7b4990e7a3db4306048c0388e16c0603b046e",
+   "snapshot": "frozen"
+  }
+ ],
+ "reserve": [
+  {
+   "rank": 11,
+   "wid": "https://openalex.org/W2999026783",
+   "doi": "https://doi.org/10.21203/rs.3.rs-55125/v1",
+   "arxiv": [
+    "2001.04385"
+   ],
+   "title": "Universal Differential Equations for Scientific Machine Learning",
+   "year": 2020,
+   "cited_by_count": 1277,
+   "tie_key": "446467f54bc56f37b70b40c5dc4a824f7276eaf85fb3eed16d1b3d22259d2752",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 12,
+   "wid": "https://openalex.org/W3128157635",
+   "doi": "https://doi.org/10.1137/21m1397908",
+   "arxiv": [
+    "2102.04626"
+   ],
+   "title": "Physics-Informed Neural Networks with Hard Constraints for Inverse Design",
+   "year": 2021,
+   "cited_by_count": 1210,
+   "tie_key": "48aac72867eaecebb79d14279086a61095f6dd9a93806ccd39c37f2067da3bc8",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 13,
+   "wid": "https://openalex.org/W4307154444",
+   "doi": "https://doi.org/10.1016/j.cma.2022.115671",
+   "arxiv": [
+    "2207.10289"
+   ],
+   "title": "A comprehensive study of non-adaptive and residual-based adaptive sampling for physics-informed neural networks",
+   "year": 2022,
+   "cited_by_count": 1197,
+   "tie_key": "99f780e80d99ee92c2fc17744417da8882a243c691505b4fddc4d9ad611c4dd2",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 14,
+   "wid": "https://openalex.org/W3011806874",
+   "doi": "https://doi.org/10.1016/j.cma.2020.113547",
+   "arxiv": [
+    "2003.05385"
+   ],
+   "title": "hp-VPINNs: Variational physics-informed neural networks with domain decomposition",
+   "year": 2020,
+   "cited_by_count": 1168,
+   "tie_key": "0037b908f2b0468cb89f9443bdcc81aca3fbfe9d028397d2f78136c9404dc682",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 15,
+   "wid": "https://openalex.org/W3116268267",
+   "doi": "https://doi.org/10.1016/j.cma.2021.113938",
+   "arxiv": [
+    "2012.10047"
+   ],
+   "title": "On the eigenvector bias of Fourier feature networks: From regression to solving multi-scale PDEs with physics-informed neural networks",
+   "year": 2021,
+   "cited_by_count": 1101,
+   "tie_key": "a0bb9978520955d91c47445766294ecedd67c55f96535ebb0dacf327f30545b3",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 16,
+   "wid": "https://openalex.org/W3209909540",
+   "doi": "https://doi.org/10.1016/j.cma.2022.114823",
+   "arxiv": [
+    "2111.02801"
+   ],
+   "title": "Gradient-enhanced physics-informed neural networks for forward and inverse PDE problems",
+   "year": 2022,
+   "cited_by_count": 1088,
+   "tie_key": "63b8492a24ce617c174afe4038947bb9e8d57ac1cc1f5193f8d60d56713d4ffa",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 17,
+   "wid": "https://openalex.org/W4285429067",
+   "doi": "https://doi.org/10.48550/arxiv.2207.05209",
+   "arxiv": [
+    "2207.05209"
+   ],
+   "title": "Fourier Neural Operator with Learned Deformations for PDEs on General Geometries",
+   "year": 2022,
+   "cited_by_count": 972,
+   "tie_key": "a60ff1741b21aa264aaa516d3f8a40fce9c3fa7df95c39c32a0c557fa5cde9dd",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 18,
+   "wid": "https://openalex.org/W2993158195",
+   "doi": "https://doi.org/10.1364/oe.384875",
+   "arxiv": [
+    "1912.01085"
+   ],
+   "title": "Physics-informed neural networks for inverse problems in nano-optics and metamaterials",
+   "year": 2020,
+   "cited_by_count": 949,
+   "tie_key": "8b89ab6ac2f01c48884fc805197cb9a9b922437efd62f83ef765395ff9878c4b",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 19,
+   "wid": "https://openalex.org/W3197308578",
+   "doi": "https://doi.org/10.1016/j.advwatres.2022.104180",
+   "arxiv": [
+    "2109.03697"
+   ],
+   "title": "U-FNO—An enhanced Fourier neural operator-based deep-learning model for multiphase flow",
+   "year": 2022,
+   "cited_by_count": 943,
+   "tie_key": "26db599d0ffdfde08fcac11d3dbf2ab6fedc8e1d5da2464c3e0c60f07209a9f2",
+   "snapshot": "frozen"
+  },
+  {
+   "rank": 20,
+   "wid": "https://openalex.org/W4391629689",
+   "doi": "https://doi.org/10.1016/j.cma.2024.116813",
+   "arxiv": [
+    "2203.07404"
+   ],
+   "title": "Respecting causality for training physics-informed neural networks",
+   "year": 2024,
+   "cited_by_count": 914,
+   "tie_key": "883d0811d03fe4fcf49697242564223ed12dfd3d22e98ce0de312635b762a15a",
+   "snapshot": "frozen"
+  }
+ ],
+ "decision_counts": {
+  "admitted": 341,
+  "control": 3,
+  "named-in-doc": 1,
+  "no-arxiv": 332,
+  "not-pinn": 355,
+  "review-title": 95
+ },
+ "named_rule": {
+  "rule": "pinned",
+  "pins": [
+   "Bronstein et al. (2021 Geometric Deep Learning)",
+   "Rahaman et al. (2019 Spectral Bias)",
+   "Tancik et al. (2020 Fourier Features)",
+   "Desai et al. (2021 Port-Hamiltonian NNs)",
+   "Ma, S., Wang, H., Wei, L., et al. (2024). The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits. arXiv:2402.17764.",
+   "Lin et al. (2024 AWQ)"
+  ],
+  "checked_inputs": {
+   "amendment": "5bf44ef79ac71898b19788d90552743dcf5d1cad68a39b2785924b88b18be892",
+   "raw-index": "188ce8d0e9b700de5e12bcddae3ce2406be165a5b3b6faf8aec7be658554f09c",
+   "frust": "10bac170741c2a22188ee6cb91111555656b689427433a99a7ea12f509387ae4"
+  }
+ },
+ "amendment": {
+  "file": "amendment-1-review-filter.md",
+  "sha256": "5bf44ef79ac71898b19788d90552743dcf5d1cad68a39b2785924b88b18be892",
+  "review_re": "(?i)survey|review|tutorial|perspective|where we are|what.s next|overview|state.of.the.art"
+ },
+ "replayed_from_index_sha256": "188ce8d0e9b700de5e12bcddae3ce2406be165a5b3b6faf8aec7be658554f09c",
+ "short_lists": {},
+ "post_freeze_calls": 0,
+ "certified_prefix": 20
+}

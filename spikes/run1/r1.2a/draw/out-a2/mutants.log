@@ -1,0 +1,14 @@
+boxrun: queued as q1831 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q1831: head of queue — box lease held by another run
+boxrun: queue q1831: starting after 20s in the queue
+M1 tie-break off (constant): KILLED by: streaming == bruteforce; tie at 300 broken by sha256(seed+W-id)
+M2 review type not excluded: KILLED by: review type excluded
+M3 control not excluded: KILLED by: control excluded; expected first is W10
+M4 P1 validator accepts anything: KILLED by: P1 voids free text; P1 voids extra keys; B2 P1 voids a prose-shaped DOI; B2 P1 voids an id with a trailing newline
+M5 replay treats a short list as exhausted: KILLED by: R2 amended filter: short list detected, not treated as exhausted
+M6 two-snapshot rule off: KILLED by: R4 two-snapshot: a post-freeze paper ranks after every frozen one
+M7 named pins ignore arXiv ids: KILLED by: B1 named paper excluded by arXiv pin under a different W-id; B1 legacy rule still reproduces r10 (same surname+year excluded)
+M8 legacy surname+year rule used in pinned mode: KILLED by: B1 same surname+year, not named, is ADMITTED; B1 named paper excluded by arXiv pin under a different W-id
+M9 DOI suffix digit requirement off: KILLED by: B2 P1 voids a prose-shaped DOI
+M10 $ anchor (matches before a trailing newline): KILLED by: B2 P1 voids an id with a trailing newline
+M11 duplicate-key check off: KILLED by: B2 P1 voids duplicate keys

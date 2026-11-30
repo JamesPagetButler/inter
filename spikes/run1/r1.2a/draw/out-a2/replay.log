@@ -1,0 +1,3 @@
+boxrun: queued as q1832 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q1832: starting after 0s in the queue
+{"api_calls": 20, "decision_counts": {"admitted": 341, "control": 3, "named-in-doc": 1, "no-arxiv": 332, "not-pinn": 355, "review-title": 95}}
