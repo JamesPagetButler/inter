@@ -108,11 +108,16 @@ Headline claims are graded by one verifier, with no audit coverage beyond the 20
 
 ## 6. Consequence and next step
 - **§8 row: "G1 fail, point κ ≥ 0.6".** The required action is: "Inconclusive (underpowered). Not claimed validated. 1.2's double-graded set is sized from 1.1's measured variance." Owners: qbp-architecture; deming.
-- **Napkin sizing, for deming to check (not a gate):**
-  - The interval's half-width is about 0.16 at 18 papers.
-  - Clearing the bar with a point estimate of about 0.70 needs a half-width of 0.10 or less.
-  - The bootstrap resamples papers, so the width scales roughly as 1/√papers. That points to about 45–50 papers in the double-graded set, with about 6 claims per paper as now.
-  - This is a planning figure, to be fixed in the round 1.2 / round 2 pre-reg.
+- **Sizing (deming, seq 548, correcting the director's first napkin):**
+  - **The base:** the interval's half-width is 0.162 at 18 papers, and the width scales roughly as 1/√papers.
+  - **The first napkin was too small:** a half-width of 0.10 needs about 47 papers. At a true κ of 0.70, that puts the *expected* lower bound exactly on 0.6, so it clears the bar only about half the time.
+  - **For ~80% power** (one-sided α 0.025), the half-width must be ≤ 0.07, which needs **about 95–100 papers**.
+  - **If the true κ is 0.65,** the same power needs about 4× that. So lean toward the upper end, or pre-register an interim look at about 50 papers, with a stop rule.
+  - **Assumptions to state in the pre-reg:**
+    - the per-paper variance seen at 18 papers carries over;
+    - size on papers, not claims, because claims within a paper correlate;
+    - n = 18 is a small base for the variance itself, so ±20% on n is noise.
+  - **Cost is about 5× round 1.1's grading spend.** The pre-reg needs a ledger line priced from 1.1's measured per-paper cost before freeze, which deming checks at gate 7.
 - **G2 for the next round:** labeller headers carry the full 64-character sha, checked at L0 time, not at analysis (inter#326). The Gemini labeller's format failures need the H7-style repair rule, or a different labeller, before the audit can reach 20.
 - **Rubric v2 (inter#318):** the five L5 answers (gloss = label; term↔definition both admitted, with an example; the flip rule; noun-phrase assertions admitted; evidence sized to the claim), plus the L3/L4 proposed rules.
 - **Tooling:** inter#327 (the text cut and source snapshots). inter#326 is the learnings register, and includes the beekeeper's antifragile claim-fix-round proposal.
