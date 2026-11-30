@@ -12,6 +12,10 @@ Paper text is never committed (inter is public; same rule as the round-1 text ca
 snapshots live in a local OUT_DIR; only `manifest.json` (ids, sizes, shas, times: no text)
 is committed. This tool never prints paper text.
 
+The manifest is rewritten after every paper with `complete: false`, and set `complete: true`
+only at the end. A run that stops early (e.g. boxrun's timeout) therefore leaves a defined,
+incomplete record; it is VOID, and the whole fetch is re-run into a fresh OUT_DIR, logged.
+
 usage: snapshot_fetch.py run DRAW_RESULT_JSON OUT_DIR
        snapshot_fetch.py reparse OUT_DIR          (re-derive every fulltext from its snapshot, no network)
        snapshot_fetch.py selftest
@@ -23,6 +27,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -99,6 +104,14 @@ def is_latexml(raw: bytes, final_url: str) -> bool:
     return final_url.startswith(AR5IV) and b"ltx_document" in raw
 
 
+def arxiv_version(arxiv: str, raw: bytes, final_url: str):
+    """The arXiv version the render corresponds to (cartan seq 685): from the final URL if it
+    names one, else the first `<id>vN` in the page, else None."""
+    pat = re.compile(re.escape(arxiv) + r"v(\d+)")
+    m = pat.search(final_url) or pat.search(raw.decode("utf-8", errors="replace"))
+    return f"v{m.group(1)}" if m else None
+
+
 RETRIES = {}  # url -> retries used by the last fetch of it (recorded in the manifest)
 
 
@@ -139,7 +152,8 @@ def snapshot_one(arxiv: str, out: Path) -> dict:
     (d / "source.html").write_bytes(raw)
     text = extract_text(raw).encode()
     (d / "fulltext.txt").write_bytes(text)
-    rec.update({"status": "ok", "html_sha256": sha256(raw), "html_bytes": len(raw),
+    rec.update({"status": "ok", "arxiv_version": arxiv_version(arxiv, raw, final),
+                "html_sha256": sha256(raw), "html_bytes": len(raw),
                 "text_sha256": sha256(text), "text_chars": len(text.decode()),
                 "ltx_error_count": raw.count(b"ltx_ERROR")})
     return rec
@@ -159,20 +173,23 @@ def run(draw_result: Path, out: Path) -> int:
     rows = [("vocabulary", r) for r in dr["vocabulary"]] + [("reserve", r) for r in dr["reserve"]]
     started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     recs = []
+    def write_manifest(complete: bool):
+        man = {"tool": "snapshot_fetch.py", "draw_result": draw_result.name,
+               "draw_result_sha256": sha256(draw_result.read_bytes()), "complete": complete,
+               "started_utc": started, "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) if complete else None,
+               "papers": recs}
+        (out / "manifest.json").write_text(json.dumps(man, indent=1) + "\n")
     for i, (s, r) in enumerate(rows):
         if i:
             time.sleep(MIN_INTERVAL)
         rec = snapshot_one(r["arxiv"][0], out)
         rec.update({"set": s, "rank": r["rank"], "wid": r["wid"]})
         recs.append(rec)
+        write_manifest(False)  # per paper: a timeout leaves a defined, incomplete (void) record
         print(f'{r["rank"]:>2} {s:<10} {rec["arxiv"]:<11} {rec["status"]:<11} http={rec["http"]} retries={rec["retries"]} '
-              f'html={rec.get("html_bytes")} text_chars={rec.get("text_chars")} ltx_err={rec.get("ltx_error_count")} '
+              f'html={rec.get("html_bytes")} text_chars={rec.get("text_chars")} ltx_err={rec.get("ltx_error_count")} ver={rec.get("arxiv_version")} '
               f'html_sha256={rec.get("html_sha256")}')
-    man = {"tool": "snapshot_fetch.py", "draw_result": draw_result.name,
-           "draw_result_sha256": sha256(draw_result.read_bytes()),
-           "started_utc": started, "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "papers": recs}
-    (out / "manifest.json").write_text(json.dumps(man, indent=1) + "\n")
+    write_manifest(True)
     bad = [r["arxiv"] for r in recs if r["status"] != "ok"]
     print(json.dumps({"ok": len(recs) - len(bad), "unavailable": bad}))
     return 0 if not bad else 3
@@ -229,6 +246,10 @@ def selftest() -> int:
                 == (out / "2101.00001" / "fulltext.txt").read_bytes())
             checks["math kept as LaTeX alttext"] = "$\\alpha+1$" in text and "α" not in text.split("FINAL")[0][:200]
             checks["script and head dropped, entities decoded"] = "SCRIPT" not in text and "A & B" in text
+            checks["arXiv version recorded from the page, None when absent"] = (
+                arxiv_version("2101.00001", b"see arXiv:2101.00001v3 here", AR5IV + "2101.00001") == "v3"
+                and arxiv_version("2101.00001", b"no version", AR5IV + "2101.00001") is None
+                and arxiv_version("2101.00001", b"2101.00001v9", AR5IV + "2101.00001v2") == "v2")
             FETCH = stub_redirect
             rec2 = snapshot_one("2101.00002", out)
             checks["non-LaTeXML page recorded unavailable, nothing stored"] = (

@@ -4,6 +4,7 @@ PASS  snapshot stored byte-identical to the fetched page
 PASS  test_reparse_from_snapshot_identical: reparse twice, identical bytes, no network
 PASS  math kept as LaTeX alttext
 PASS  script and head dropped, entities decoded
+PASS  arXiv version recorded from the page, None when absent
 PASS  non-LaTeXML page recorded unavailable, nothing stored
 rc=0
 ## mutants
