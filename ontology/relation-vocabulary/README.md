@@ -8,6 +8,7 @@
 |---|---|---|
 | **v1** (`v1/`) | baseline for round 1.1 of the seed-corpus spike | 10 definitions signed by qbp-oppenheimer (rev 3, 2026-11-17) |
 | **v2** (`v2/`) | baseline for round 2: v1 refined from the round 1.1 report | **SIGNED rev 1** by qbp-oppenheimer, 2026-11-30 (inter#318 issuecomment-7266696737); changes and evidence in `v2/CHANGES-v2.md` |
+| **v3** (`v3/`) | v2 plus signs and four signed physics relations (`predicts`, `agrees-with`, `contradicts`, `excludes`); once signed, it replaces v2 as round 1.2's baseline | **DRAFT rev 0** (2026-11-30), for qbp-oppenheimer's signature; `v3/CHANGES-v3.md` |
 
 **How versions are made** (beekeeper direction, 2026-11-23). Each version is fixed before the round that uses it, and that round runs against its pinned shas. The next version is refined from that round's final report, through fix rounds on this PR, and becomes the baseline for the next round. A version is never edited in place once a round has pinned it. A refinement is a new `vN/` directory, and the change log below says what changed and which round's evidence drove it.
 

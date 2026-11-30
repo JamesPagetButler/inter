@@ -1,0 +1,238 @@
+# Relation types v3: six-part definitions (DRAFT for inter#318)
+
+Drafted by qbp-architecture, on the beekeeper's direction (2026-11-30: "add signed physics relations to the vocabulary for round 2"). qbp-oppenheimer signs the meaning (inter#300 O4). Status: **DRAFT v3, rev 0 (2026-11-30). Not signed.**
+
+v3 is signed v2 rev 1 (`b8d57caf…4998`) **unchanged**, with three additions:
+- a **sign** convention;
+- four signed physics relations (§11–§14), from inter#300 Q2;
+- a sign line in Settled.
+
+Changes and evidence are in `CHANGES-v3.md`. Grade: napkin.
+
+**How to read the examples:**
+- v1's examples are kept unchanged: two real examples and one near-miss per type, from round-1 claims (`spikes/run1/s4_output/` at inter dddb43f, and the RCA v2 items at d13cd9c).
+- v2 adds examples only from round 1.1 items with a **final** grade at L4, L5 or the Q-C fix round. Every one of them was read against the paper by four readers (`spikes/run1/s5_r1.1_l2/l5_result.json`, `05eb1302…313e`). Nothing is invented.
+- **[verified]** means checked against the paper text. **[r1.1 final, id]** means the round 1.1 L4/L5 record, under item `id`. At signing, the signer re-checks each new example against the paper text.
+
+**Field conventions (all types):**
+- A claim has `subject`, `relation_type`, `object`, `modality ∈ {stated, cited}`, `locator` and **`quote`** (a verbatim span, checked mechanically against the source).
+- **Modality is never a relation.** `cites` is rejected by the validator.
+- "Result" means a theorem, proposition, lemma, corollary, remark or claim, or the paper itself.
+- "Statement" means a mathematical assertion. "Object" means a mathematical object, structure, space, category or quantity. "Predicate" means a property phrase that can be asserted of an object.
+- **A noun phrase can be a statement.** It is one when it carries the whole assertion: the property and the objects it holds of. Example: "fully faithful embedding C ↪ Ani(C)" [r1.1 final, B9]. A phrase that only names a *kind* of result is not a statement, whether it says "explicit formula for D²" or "a generalisation of Theorem 8.3". Example: W3158550123 n2, `Proposition 4.7 proves "explicit formula for D_gauge^2"`, graded wrong-relation [r1.1 final, A11].
+- **Labels are labels.** An extractor's descriptive label or gloss ("anomaly cancellation condition", "linear profile") is never on its own grounds for `not-in-paper`. Judge the relation on the content the paper shows. `not-in-paper` applies when the paper does not assert the relation or its content. One exception: for `defines`, the term itself must be introduced in the text.
+- **Equations-only passages.** When the passage has no prose, the displayed equations are the quote. Consecutive displayed equations inside the locator count as the quoted invocation [r1.1 final, A3–A8, B2–B7].
+- **Locator.** The locator names the passage that holds the asserting words.
+  - A **cross-reference** ("cf. Prop. N") is the locator only if Prop. N's own body asserts the claim. A "cf." tag on its own is not enough, so check the cited body. Example: W3162009980 n5 [r1.1 final, B8]. The "(cf. Prop. 2.1.2)" tag sits on the Introduction's definition, and Prop. 2.1.2's body states a different equivalence, so the grade is wrong-locator.
+  - A **range** locator ("Eq. (a)–(b)") is satisfied by any asserting equation inside the range.
+  - A **compound** locator (parts joined by "/" or ",") is correct only if every part is.
+- **Evidence sized to the claim.** A rater grades only from evidence that contains the claim's located passage. If that passage is not in the input (cut off, or the body is missing), do not grade the locator or the relation from a pointer. Set `doubt: true` with a `doubt_reason` starting `evidence-missing:`, and the item goes to a full-text fix round. A thesis-level claim may need the whole paper, while a claim about one subsection needs only that subsection.
+
+- **Sign.** Each relation type has a fixed sign, set in the registry and never in the claim:
+  - **+1:** the subject supports, establishes or predicts the object;
+  - **−1:** the subject refutes, contradicts or rules out the object;
+  - **unsigned:** structural relations, which carry no support or opposition.
+
+  The sign of a path is the product of its signed edges. Unsigned edges join nodes, but do not change a path's sign: they are how two papers' claims come to meet at the same node. **Frustration** is two paths between the same nodes with opposite signs.
+
+  | Sign | Types |
+  |---|---|
+  | +1 | `proves`, `depends-on` (support flows from tail to head), `conjectures` (weak), `predicts`, `agrees-with` |
+  | −1 | `counterexample-to`, `contradicts`, `excludes` |
+  | unsigned | `defines`, `equivalent-to`, `subobject-of`, `generalises`, `has-property`, `uses-technique` |
+
+  A negation inside an object's text ("is not compact") is not a sign. Read it as content.
+
+**Grading conventions (all types):**
+- **Precedence:** not-in-paper > wrong-relation > wrong-direction > wrong-modality > wrong-locator. When two defects are present, report the highest-ranked one only.
+- **A claim with the wrong sign is wrong-relation.** Each type's sign is fixed, so a sign error means the wrong type was chosen: `predicts` where the paper says `contradicts`, or `agrees-with` where it says `excludes`.
+- **The flip rule.** Before grading wrong-relation on a Kinds failure, swap subject and object (for `depends-on`, swap head and tail). If the swapped claim then passes Kinds and the admissibility test, the grade is **wrong-direction**, not wrong-relation. Example: W2985524293 n2, `AC G_2-instanton depends-on {"A_∞ is a nearly-Kähler instanton"}`, Remark 4.7 [r1.1 final, A9]. This is RCA item 16. The tail is a consequence of the head. Flipped literally, the new tail is an object, which fails §5 Kinds. The flipped edge passes only when that tail is read as the hypothesis "A is an AC G_2-instanton", a premise of the head's own statement (§5 test).
+- **An object in the subject slot of `proves`.** If the subject of `proves` is an object, not a result, the claim is wrong-relation. The correct claim is `has-property`, with the asserting result as the locator. This was the largest single failure in round 1.1: 40 of 41 `proves` wrong-relation grades.
+
+---
+
+### 1. `proves`
+1. **Meaning:** the result *subject* establishes the statement *object*.
+2. **Kinds:** subject is a result; object is a statement. A noun phrase counts as a statement when it carries the whole assertion (field conventions).
+3. **Direction:** result → statement.
+4. **Admissibility test:** "Is the subject a result, and does the quoted passage say that this result establishes the object?" If the subject is an object rather than a result, use `has-property`.
+5. **Examples:**
+   - (a) W2015765968 c12: `Proposition 2.24 proves "moduli space C_3 ≅ (U(3)×U(3))\(GL_3(C)×GL_3(C))/U(3) has real dimension 10"`, Prop. 2.24, Eq. (2.40) [verified, RCA item 1 context].
+   - (b) W7160385925 c12 rewritten: `Proposition 0.2.1 proves "Z[S] ≅ ⋃_n lim_i Z[S_i]_{≤n}"` [verified, RCA item 6].
+   - (c) W3162009980 n20: `Proposition 4.2.7 proves "fully faithful embedding C ↪ Ani(C)"`, Prop. 4.2.7. Quote: "There is a fully faithful embedding 𝒞 ↪ 𝒜ni(𝒞) that identifies 𝒞 with the full subcategory of 0-truncated objects". A noun-phrase object that carries the assertion [r1.1 final, B9; full text].
+   - **Near-miss:** RCA item 10: `Z[S] proves "quasiseparated…"`. The subject is an object, so this is `has-property` [verified].
+   - **Near-miss (form only):** W3158550123 n2: `Proposition 4.7 proves "explicit formula for D_gauge^2 of a finite Yang-Mills geometry"`. The object names a kind of result and omits the formula. Fix: put Prop. 4.7's displayed equation itself in the object [r1.1 final, A11].
+6. **Boundary:** with `has-property`, check whether the subject is a result or an object. With `conjectures`, check whether the passage claims a proof.
+
+### 2. `has-property`
+1. **Meaning:** the paper asserts that the object *subject* has the property *object*.
+2. **Kinds:** subject is an object; object is a **predicate phrase**, never a full statement and never another object.
+3. **Direction:** object → predicate.
+4. **Admissibility test:** "Can the object field be read as 'is/has ___' about the subject, and does the passage assert it at the locator?" The locator names the asserting result or sentence.
+5. **Examples:**
+   - (a) RCA item 10: `Z[S] has-property "quasiseparated; comes from a compactly generated weak Hausdorff space"`, Remark 0.2.2 [verified].
+   - (b) RCA item 9: `condensed abelian groups has-property "form an abelian category"`, §0.1 [verified].
+   - **Near-miss:** `Z[S] has-property "Z[S] ≅ ⋃_n …"`. An isomorphism to a named object is `equivalent-to`, not a property.
+6. **Boundary:** with `proves`, see above. With `equivalent-to`, if the object is another object, it isn't a property. **Guard:** if `has-property` exceeds ~30% of a paper's claims, flag the paper for review, because this type is the natural dumping ground.
+
+### 3. `defines`
+1. **Meaning:** the paper introduces the term *object* at the locator.
+2. **Kinds:** subject is the defining statement (e.g. "Definition 1.6") or the defined term; object is the term or its defining content.
+3. **Direction:** two shapes, both admitted: (i) definition → term; (ii) term → defining content. Shape (ii) is not wrong-direction. A subject that only repeats the object term ("Mann's X" defines "X") is degenerate, and is wrong-relation.
+4. **Admissibility test:** "Is this where the term is *introduced*: a Definition, a `:=` on a symbol not used before, a symbol's first introduction by `=` in a display, or 'we call'/'where X is'?" A formula or identification for a quantity already named is not `defines`.
+5. **Examples:**
+   - (a) RCA item 4: `Definition 1.6 defines "uncompleted analytic ring (A,M)"`, cited [Sch19] [verified].
+   - (b) RCA item 3, rewritten with a non-degenerate subject: `[Man22] defines "descendable maps of analytic rings"`, cited, Remark 0.6 [verified].
+   - (c) shape (ii), term → defining content: W4390977661 n5: `PCoh(A) defines "category of pseudo-coherent complexes of A-modules"`, Theorem 0.1. Quote: "where PCoh(A) is the category of pseudo-coherent complexes" [r1.1 final, B10].
+   - **Near-misses** [verified]:
+     - RCA item 14: `c_l(λ) defines "…Eq. (3.76)"`. c_l(λ) is introduced in Eq. (3.74), and Eq. (3.76) evaluates it, so this is `equivalent-to` (sense: equal-value).
+     - RCA item 15: G_N, Newton's constant, has a prior meaning.
+6. **Boundary:** with `equivalent-to`, ask whether the symbol is new here. A `:=` on an already-defined symbol (RCA item 18) is `equivalent-to` with sense `equivalent-category` or `isomorphic`.
+
+### 4. `equivalent-to` (+ `sense`)
+1. **Meaning:** the paper asserts that subject and object are the same, in the stated sense.
+2. **Kinds:** both are objects, or both are statements, of the same kind. `sense ∈ {iff, isomorphic, equal-value, equivalent-category}`. `sense` is required whenever it can be read from the passage, and otherwise left out.
+3. **Direction:** symmetric. The validator stores it in canonical order.
+4. **Admissibility test:** "Does the passage assert identity, isomorphism, equality or logical equivalence, and does the sense match the symbol or wording (⟺, ≅, =, ≃)?"
+5. **Examples:**
+   - (a) W1641073798 c17: `Ω̂ for self-dual Ω, represented by A, equivalent-to √det A · A⁻¹` (sense: equal-value), Prop. 12. Quote: "If A ∈ Sym²S* represents a self-dual 3-form Ω then Ω̂ = √det A A⁻¹ ∈ Sym²S" [verified].
+   - (b) W1630303706 c2: `restriction of the Pin(h) and Pin(−h) extensions to Spin(h) equivalent-to "the extension given by (5)"` (sense: isomorphic), Prop. 1. Quote: "By restriction to Spin(h) each of these extensions reduces to the one given by (5)." [verified]
+   - **Near-miss:** RCA item 2: `C⊕H⊕M_3(C) …` "⊂" C⊕H⊕H⊕M_3(C). That's inclusion, not equivalence, so `subobject-of` [verified].
+6. **Boundary:** with `defines`, see above. With `subobject-of`, ⊂ is not ≅.
+
+### 5. `depends-on` (n-ary: head + premise set)
+1. **Meaning:** the statement or proof of the *head* result **uses all of the tail premises together**, along one proof route.
+2. **Kinds:** the head is a result, statement or construction. The tail is a **set of ≥ 1** premises, each a result, statement, construction, hypothesis, equation label or external citation. Each tail member is typed `internal` (a label in this paper) or `external` (a `\cite` or a named result).
+3. **Direction:** head ← tail.
+   - **AND** inside one edge: all tail members are needed jointly.
+   - **OR** across edges with the same head: alternative proofs. Each edge carries a `route` id.
+   - A binary claim is a tail of size 1.
+4. **Admissibility test, per tail member:** "Is this member invoked *as a step* of this proof, or stated as a hypothesis of the head's own statement?" Example of a hypothesis premise: W2985524293 n20, `Fredholmness of AC elliptic operator ← {μ ∉ W_crit(P_C)}`, Theorem 4.10 [r1.1 final, A10]. In an equations-only passage, a member is invoked if the head equation follows from it by a substitution or combination visible in the displayed chain inside the locator.
+   - Not a premise: a comparison ("cf."), a technique reuse ("as in the proof of …", which is `uses-technique`), or context ("this generalises …", which is `generalises`).
+   - A consequence of the head is never a premise.
+   - The edge must quote the sentence(s) that invoke each premise.
+5. **Examples:**
+   - (a) W4412210893 c3: `theory of solid abelian groups ← {Nöbeling's theorem}`, Abstract. Quote: "Nöbeling's theorem … is a crucial ingredient in the theory of solid abelian groups; without it one cannot give any nonzero examples of solid abelian groups." [verified]
+   - (b) RCA item 16, in the correct direction: `"A_∞ is a nearly-Kähler instanton" (Remark 4.7) ← {[35, Proposition 3]}` [verified].
+   - **Near-miss:** RCA item 16 as extracted: `AC G_2-instanton ← {"A_∞ is NK instanton"}`. That's a consequence, not a premise [verified]. Grade: **wrong-direction (flip rule)** [r1.1 final, A9].
+   - Joint/alternative cues:
+     - "by Lemmas 2 and 3", "combining", "together with" → **joint**;
+     - "alternatively", "another proof", "can also be deduced from" → a **new route**;
+     - several refs in one `proof` environment with no cue → joint by default.
+6. **Boundary:**
+   - With `uses-technique`, the object is a method, not a result.
+   - With citation, a reference is a premise only if it's invoked as a step.
+   - **Closure:** an extracted premise set is complete only over *cited* premises, because unstated background is never captured. Any traversal must label it `closed-over-cited`, never `closed`.
+   - Tail recall is measured against all in-proof refs (D11a seed), which are classified premise / comparison / technique / context.
+
+### 6. `generalises` (stored direction; `specialises` is rewritten)
+1. **Meaning:** *subject* is the more general one, and *object* is a special case of it.
+2. **Kinds:** both are results, theories or constructions.
+3. **Direction:** general → special. The validator rewrites `specialises(A,B)` as `generalises(B,A)`.
+4. **Admissibility test:** "Is the object obtained from the subject by fixing parameters or adding hypotheses, and does the passage say so?" Inclusion of a sub-object is not specialisation. **A defined notion is an object**, even when it is a broader notion plus a hypothesis ("left fibration" is a cocartesian fibration with ∞-groupoid fibres), so type the inclusion of their categories as `subobject-of`. Near-miss: W1820708574 n3, `left fibration specialises cocartesian fibration`, Remark 2.3, which is wrong-relation [r1.1 final, A1]. In round 1.1, 5 of the 6 `specialises` wrong-relation grades had this shape.
+5. **Examples:**
+   - (a) RCA item 5: `Theorem 0.3 generalises Theorem 0.1 (Mathew)`, abstract: "we generalize the result of Mathew" [verified].
+   - (b) W1778604937 c3, rewritten: `Theorem 0.1 generalises Corollary 0.2`. Quote: "Taking k=2 and E₀=Ar(C) we obtain the following." [verified]
+   - **Near-miss:** RCA item 2: `C⊕H⊕M_3(C) specialises C⊕H⊕H⊕M_3(C)`. That's a subalgebra inclusion, so `subobject-of` [verified].
+6. **Boundary:** with `subobject-of`, see above. With `depends-on`, a special case doesn't *use* the general result; it is an instance of it.
+
+### 7. `subobject-of`
+1. **Meaning:** *subject* is a sub-object (subalgebra, subgroup, subspace, subcategory, …) of *object*, as the paper states.
+2. **Kinds:** both are objects of the same kind.
+3. **Direction:** part → whole.
+4. **Admissibility test:** "Does the passage assert an inclusion (⊂, 'subalgebra of', 'full subcategory of')?"
+5. **Examples:**
+   - (a) RCA item 2, re-typed: `C⊕H⊕M_3(C) subobject-of C⊕H⊕H⊕M_3(C)`, Eq. (1.2) [verified].
+   - (b) W7160385925, Theorem 0.2.5: `Solid subobject-of Cond(Ab)` (full subcategory, "as a subcategory of the category Cond(Ab)") [verified, packet text].
+   - **Near-miss:** an equivalence of categories is `equivalent-to`, not inclusion.
+6. **Boundary:** with `generalises` and `equivalent-to`, see above.
+
+### 8. `counterexample-to`
+1. **Meaning:** *subject* (an example or object) violates the statement *object*, as the paper shows.
+2. **Kinds:** subject is an object or example; object is a statement or claim.
+3. **Direction:** example → statement it refutes.
+4. **Admissibility test:** "Is the subject the *example*, and does the passage show the object fails for it?"
+5. **Examples:**
+   - (a) W2074702261, re-typed from c26: `example (43) counterexample-to "commutativity of [D,h] with h and self-adjointness of D suffice for the conclusion of Lemma 5.1"`. Quote: the example shows they "do not suffice to entail the conclusion of Lemma 5.1" [verified]. (The claim as extracted, `Remark 5.5 counterexample-to "regularity of …"`, is garbled. What Remark 5.5 asserts is a property of example (43), "regularity fails", which is `has-property`.)
+   - (b) W1936971149 c39: `Ḟ(n) ∖ dⁱF(n−1) (0<i<n) counterexample-to "every subobject weakly equivalent to F(n) is a cover"`, Remark 10.2. Quote: "…is weakly equivalent to F(n) in the Segal space model category structure, but is not a cover." [verified]
+   - **Near-miss:** W1501965422 c25 as extracted: `naive descent for derived categories counterexample-to BG_m`. The direction is reversed. Quote, §0.2: naive descent "does not hold anymore, since otherwise the classifying stack BG_m over an algebraically closed field would have finite cohomological dimension, which is false." So BG_m is the example and naive descent is the statement that fails [verified].
+6. **Boundary:** with `proves` of a negation, a general impossibility theorem is `proves`, not `counterexample-to`.
+
+### 9. `conjectures`
+1. **Meaning:** the paper (or the named source) asserts *object* without proof, as expected to hold.
+2. **Kinds:** subject is the paper, a remark, or a named conjecture; object is a statement.
+3. **Direction:** source → conjectured statement.
+4. **Admissibility test:** "Does the passage present the object as expected, conjectured or 'should hold', and **not** prove it?"
+5. **Examples:**
+   - (a) W1936971149 c33: `Remark 8.13 conjectures "Theorem 8.11 and Corollary 8.12 hold for any reasonable model category M"`. Quote: "It seems that … the statements of (8.11) and (8.12) should hold for any 'reasonable' model category" [verified; the extractor called 8.12 a theorem, but it is a corollary].
+   - (b) W2964288547 c15, subject re-typed: `Remark 5.10 conjectures "L(r²t;1,1+rt,1+2rt,1+4rt) and L(r²t;1,1−rt,1−2rt,1−4rt) are Dirac isospectral, r odd, t ≥ 1"`. Quote: "The computations … hint at Theorem 5.6 being generalizable to the pairs …" [verified; the remark doesn't restate Theorem 5.6's r ≥ 7].
+   - **Near-miss (form only):** W1936971149 c27 as extracted: `Remark 8.4 conjectures "generalisation of Theorem 8.3 to arbitrary closed model categories"`. The content is right ("This result (8.3) presumably generalizes to an arbitrary closed model category"), but the object names a *kind* of result, not the statement. Fix: "Theorem 8.3 holds for any closed model category, with map_V the Dwyer–Kan function complexes" [verified].
+6. **Boundary:** with `proves`, a proof sketch is still `conjectures` unless the paper claims a proof.
+
+### 10. `uses-technique` (low weight)
+1. **Meaning:** the result or construction *subject* is obtained by the named method *object*.
+2. **Kinds:** subject is a result or construction; object is a **named method or framework**, not a specific result.
+3. **Direction:** user → method.
+4. **Admissibility test:** "Is the object a method or framework (Dold–Kan, ∞-categorical descent, Schrödinger transform), and does the passage say the subject is obtained with it?"
+5. **Examples:**
+   - (a) W1501965422 c24: `enhancement of derived categories uses-technique stable ∞-categories (Lurie)`. Quote: "Instead of the usual unbounded derived category, we work with its enhancement, which is a stable ∞-category in the sense of Lurie" [verified].
+   - (b) W1501965422 c23: `six operations construction uses-technique ∞-categorical (co)homological descent`. Quote, Abstract: "We enhance derived categories … to the level of ∞-categories and introduce ∞-categorical (co)homological descent." [verified]
+   - **Near-miss:** W1663788542 c19 as extracted: `Proposition 2.14 uses-technique Dold–Kan correspondence (Theorem 2.8)`. Prop. 2.14's statement is phrased through the cited Theorem 2.8 ("The tower associated (via the Dold-Kan correspondence) …"), a specific result, so it's `depends-on` [verified]. **Rule:** a named method or framework is `uses-technique`; a specific cited result, even one named after a method, is `depends-on`.
+6. **Boundary:** with `depends-on`, see above. **Excluded from §6 proof-candidate ranking.**
+
+---
+
+### 11. `predicts` (sign +1)
+1. **Meaning:** the model, theory or result *subject* yields the outcome *object*: a value, a behaviour or a regime. The paper states the outcome as derived, not as measured.
+2. **Kinds:** subject is a model, theory or result. Object is a statement of an outcome, with its value or behaviour, and its stated conditions where the passage gives them.
+3. **Direction:** model → predicted outcome.
+4. **Admissibility test:** "Does the passage say that the subject *yields*, *gives* or *predicts* the object, derived from the subject, and not observed?" Carry the passage's stated assumptions into the object, or into a `depends-on` edge. They are what a later frustration splits on.
+5. **Examples:**
+   - (a) W2015765968, Abstract: `the spectral standard model (with neutrino mixing) predicts "a Higgs mass around 170 GeV at low energy, from relations at unification scale"`. Quote: "From these relations, one can extract predictions at low energy, giving in particular a Higgs mass around 170 GeV" [verified, grader-input text].
+   - (b) W3030730219: `approaches to quantum gravity predicts "spectral dimension reduction to 2 at the smallest scales"` [restatement only; verify against the paper at signing].
+   - **Near-miss:** W2015765968, Remark 2.10, as restated: "The number of generations is not predicted by the model". N = 3 is an input. A stated non-prediction is not `predicts`, and there's no edge [restatement only; verify at signing].
+6. **Boundary:**
+   - With `proves`: a prediction is a derived outcome about the world, held up against observation. A theorem is established within mathematics.
+   - With `conjectures`: a prediction comes from a stated derivation; a conjecture is expected without proof.
+
+### 12. `agrees-with` (sign +1; symmetric)
+1. **Meaning:** the paper states that the result or value *subject* matches the result, value or observation *object*.
+2. **Kinds:** both are results, values or observations of the same quantity or statement.
+3. **Direction:** symmetric. The validator stores it in canonical order.
+4. **Admissibility test:** "Does the passage assert a match: 'agrees with', 'compatible with', 'consistent with', 'reproduces'?" A match is only to the stated precision. Carry any stated tolerance into the object.
+5. **Examples:**
+   - (a) W2015765968, Abstract: `top mass from the spectral standard model agrees-with "present experimental value"`. Quote: "a top mass compatible with present experimental value" [verified, grader-input text].
+   - (b) W1975030811: `the paper's Dirac eigenvalues agrees-with "the eigenvalues in [1]"` [restatement only; verify at signing].
+   - **Near-miss:** W1836597677, the remark after Definition 2.12, as restated: "positive" agrees with Joyce's definition. That is two definitions coinciding, which is `equivalent-to`, not a match of results [restatement only; verify at signing].
+6. **Boundary:** with `equivalent-to`, two objects or definitions being the same is `equivalent-to`. Two results or values matching is `agrees-with`.
+
+### 13. `contradicts` (sign −1; symmetric)
+1. **Meaning:** the paper states that the result, value or observation *subject* is incompatible with *object*.
+2. **Kinds:** both are results, values, predictions or observations of the same quantity or statement.
+3. **Direction:** symmetric. The validator stores it in canonical order.
+4. **Admissibility test:** "Does the passage assert incompatibility: 'contradicts', 'inconsistent with', 'in tension with', 'disfavoured by', 'excluded by the data'?" A difference the paper doesn't call a conflict is not `contradicts`.
+5. **Examples:** **none yet.** No round-1 claim or restatement in the 50 physics papers asserts a contradiction. The corpus is mathematical physics, read at statement level. The signer supplies two verified examples before signing, or the type stays in the DRAFT, unsigned.
+6. **Boundary:**
+   - With `counterexample-to`: a specific example refuting a general statement is `counterexample-to`. Two results or values in conflict is `contradicts`.
+   - With `excludes`: a condition ruling out a case is `excludes`.
+
+### 14. `excludes` (sign −1)
+1. **Meaning:** the condition, assumption or result *subject* rules out the case, configuration or possibility *object*.
+2. **Kinds:** subject is a condition, assumption or result. Object is a case, configuration, parameter range or possibility.
+3. **Direction:** condition → excluded case.
+4. **Admissibility test:** "Does the passage say that the subject rules out, excludes or forbids the object?"
+5. **Examples:**
+   - (a) W2018785023, as restated: `homogeneity (with supersymmetric AdS_4) excludes "warp factors and internal four-form fluxes G_4"` [restatement only; verify at signing].
+   - (b) W2046714423 c4, re-typed from `proves`: `grading condition Jγ = −γJ excludes "the first case"`, Section 1 [restatement only; verify at signing].
+   - **Near-miss:** W2018785023 c28 as extracted: `classification … depends-on "Results of [38], which agree with [36, 37]"`. The agreement between [38] and [36, 37] is a separate `agrees-with` claim folded into a premise, and it is not an exclusion [extraction record].
+6. **Boundary:**
+   - With `counterexample-to`: an example violating a statement is `counterexample-to`. A condition ruling out a case is `excludes`.
+   - With `has-property`: a negated property of one object ("is not simply connected") is `has-property` with the negation in the object.
+
+---
+
+**Settled at signing:**
+- (i) A **remark** counts as a result for `proves` when it proves something (papers do prove things in remarks). A remark that only *hints* is `conjectures`, as Remark 5.10 and Remark 8.13 show.
+- (ii) The `has-property` dumping-ground threshold stays **open by design**. Round 1.1 could not measure it: it re-graded round 1's extractions, which predate `has-property`, so the type's share was 0% in every paper. It is measured in round 2, whose extractor uses this vocabulary, and set from that data, not guessed. Until then it's a review flag only, never a gate.
+- (iii) Every example and near-miss is verified against the paper.
+- (iv) **Signs** are a registry property of each type, never a claim field (v3). Signed relations are new in v3. Round 1.2 is their first measurement, and no calibration set exists for them yet.
