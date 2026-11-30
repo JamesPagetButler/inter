@@ -1,18 +1,6 @@
-# Relation types v3: six-part definitions (DRAFT for inter#318)
+RUBRIC-ID: relation-types-v3 source_sha256=9d2ba3f8917eabb9777dd3a2fbcf08e5426a237b62f6dac941dab0f5a3295ad6 registry_sha256=f56300ff3d6c761dd94db27276d904c6591ece9892362090f0f6eb2d41202f07
 
-Drafted by qbp-architecture, on the beekeeper's direction (2026-11-30: "add signed physics relations to the vocabulary for round 2"). qbp-oppenheimer signs the meaning (inter#300 O4). Status: **DRAFT v3, rev 1 (2026-11-30; rev 1 applies qbp-oppenheimer's fixes F1–F8 from inter#318). Not signed.**
-
-v3 is signed v2 rev 1 (`b8d57caf…4998`) **unchanged**, with three additions:
-- a **sign** convention;
-- three signed physics relations (§11–§13), from inter#300 Q2. A fourth, `contradicts`, is pending evidence in `pending-types-v3.md`. It is not in the registry and is not extracted;
-- a sign line in Settled.
-
-Changes and evidence are in `CHANGES-v3.md`. Grade: napkin.
-
-**How to read the examples:**
-- v1's examples are kept unchanged: two real examples and one near-miss per type, from round-1 claims (`spikes/run1/s4_output/` at inter dddb43f, and the RCA v2 items at d13cd9c).
-- v2 adds examples only from round 1.1 items with a **final** grade at L4, L5 or the Q-C fix round. Every one of them was read against the paper by four readers (`spikes/run1/s5_r1.1_l2/l5_result.json`, `05eb1302…313e`). Nothing is invented.
-- **[verified]** means checked against the paper text. **[r1.1 final, id]** means the round 1.1 L4/L5 record, under item `id`. At signing, the signer re-checks each new example against the paper text.
+Rejected: `cites` is not a relation type -- modality, never a relation type (field conventions, all types)
 
 **Field conventions (all types):**
 - A claim has `subject`, `relation_type`, `object`, `modality ∈ {stated, cited}`, `locator` and **`quote`** (a verbatim span, checked mechanically against the source).
@@ -50,8 +38,6 @@ Changes and evidence are in `CHANGES-v3.md`. Grade: napkin.
 - **A claim with the wrong sign is wrong-relation.** Each type's sign is fixed, so a sign error means the wrong type was chosen: `agrees-with` where the paper says `excludes`.
 - **The flip rule.** Before grading wrong-relation on a Kinds failure, swap subject and object (for `depends-on`, swap head and tail). If the swapped claim then passes Kinds and the admissibility test, the grade is **wrong-direction**, not wrong-relation. Example: W2985524293 n2, `AC G_2-instanton depends-on {"A_∞ is a nearly-Kähler instanton"}`, Remark 4.7 [r1.1 final, A9]. This is RCA item 16. The tail is a consequence of the head. Flipped literally, the new tail is an object, which fails §5 Kinds. The flipped edge passes only when that tail is read as the hypothesis "A is an AC G_2-instanton", a premise of the head's own statement (§5 test).
 - **An object in the subject slot of `proves`.** If the subject of `proves` is an object, not a result, the claim is wrong-relation. The correct claim is `has-property`, with the asserting result as the locator. This was the largest single failure in round 1.1: 40 of 41 `proves` wrong-relation grades.
-
----
 
 ### 1. `proves`
 1. **Meaning:** the result *subject* establishes the statement *object*.
@@ -182,8 +168,6 @@ Changes and evidence are in `CHANGES-v3.md`. Grade: napkin.
    - **Near-miss:** W1663788542 c19 as extracted: `Proposition 2.14 uses-technique Dold–Kan correspondence (Theorem 2.8)`. Prop. 2.14's statement is phrased through the cited Theorem 2.8 ("The tower associated (via the Dold-Kan correspondence) …"), a specific result, so it's `depends-on` [verified]. **Rule:** a named method or framework is `uses-technique`; a specific cited result, even one named after a method, is `depends-on`.
 6. **Boundary:** with `depends-on`, see above. **Excluded from §6 proof-candidate ranking.**
 
----
-
 ### 11. `predicts` (sign +1)
 1. **Meaning:** the model, theory or result *subject* yields the outcome *object*: a value, a behaviour or a regime. The paper states the outcome as derived, not as measured.
 2. **Kinds:** subject is a model, theory or result. Object is a statement of an outcome, with its value or behaviour, and its stated conditions where the passage gives them.
@@ -220,8 +204,6 @@ Changes and evidence are in `CHANGES-v3.md`. Grade: napkin.
 6. **Boundary:**
    - With `counterexample-to`: an example violating a statement is `counterexample-to`. A condition ruling out a case is `excludes`.
    - With `has-property`: a negated property of one object ("is not simply connected") is `has-property` with the negation in the object.
-
----
 
 **Settled at signing:**
 - (i) A **remark** counts as a result for `proves` when it proves something (papers do prove things in remarks). A remark that only *hints* is `conjectures`, as Remark 5.10 and Remark 8.13 show.

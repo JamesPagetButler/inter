@@ -22,10 +22,10 @@
 # parse_signed_doc()) and slicing out each type's full "### N. `id`"
 # section byte-for-byte -- verbatim by construction, not by a check that a
 # truncation can still pass.
-source_sha256: e288fe3ec8ec5d06dcb9e0aacecfe004ca887d5f290c189edd78ef922b58313d
-source_file: ontology/relation-vocabulary/v3/relation-definitions-v3-DRAFT.md
+source_sha256: 9d2ba3f8917eabb9777dd3a2fbcf08e5426a237b62f6dac941dab0f5a3295ad6
+source_file: ontology/relation-vocabulary/v3/relation-definitions-v3-SIGNED.md
 signed_by: qbp-oppenheimer
-signed_rev: 0  # DRAFT, unsigned
+signed_rev: 1
 rejected_relations:
   - id: cites
     reason: "modality, never a relation type (field conventions, all types)"

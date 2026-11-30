@@ -8,7 +8,7 @@
 |---|---|---|
 | **v1** (`v1/`) | baseline for round 1.1 of the seed-corpus spike | 10 definitions signed by qbp-oppenheimer (rev 3, 2026-11-17) |
 | **v2** (`v2/`) | baseline for round 2: v1 refined from the round 1.1 report | **SIGNED rev 1** by qbp-oppenheimer, 2026-11-30 (inter#318 issuecomment-7266696737); changes and evidence in `v2/CHANGES-v2.md` |
-| **v3** (`v3/`) | v2 plus signs and four signed physics relations (`predicts`, `agrees-with`, `contradicts`, `excludes`); once signed, it replaces v2 as round 1.2's baseline | **DRAFT rev 0** (2026-11-30), for qbp-oppenheimer's signature; `v3/CHANGES-v3.md` |
+| **v3** (`v3/`) | **Round 1.2's baseline.** v2 plus signs and three signed physics relations (`predicts`, `agrees-with`, `excludes`). `contradicts` is pending (`v3/pending-types-v3.md`) | **SIGNED rev 1** by qbp-oppenheimer, 2026-11-30 (inter#318 issuecomment-7267230521); `v3/CHANGES-v3.md` |
 
 **How versions are made** (beekeeper direction, 2026-11-23). Each version is fixed before the round that uses it, and that round runs against its pinned shas. The next version is refined from that round's final report, through fix rounds on this PR, and becomes the baseline for the next round. A version is never edited in place once a round has pinned it. A refinement is a new `vN/` directory, and the change log below says what changed and which round's evidence drove it.
 
@@ -38,6 +38,19 @@ The YAML's `source_file` names the spike-branch path, because that is where the 
 | `CHANGES-v2.md` | The 12 changes, each with its evidence, plus the rev 1 fixes | `15d45553d6247ea4ff101494a35937dc4321e50a8a5c313a9f746511e90c5fe5` |
 
 **How the v2 files were generated.** The spike-branch generator was run unchanged, through a wrapper, `r1.1/relation_registry_gen_v2.py`, on the spike branch. The wrapper points the generator's paths at `v2/`, and relabels its fixed `relation-types-v1` rubric ID as `-v2`. The generator's own `check` passes: the source sha matches, all 10 sections are present and the projections are current.
+
+## v3 files (round 1.2 pins)
+
+| File | sha256 |
+|---|---|
+| `relation-definitions-v3-SIGNED.md` | `9d2ba3f8917eabb9777dd3a2fbcf08e5426a237b62f6dac941dab0f5a3295ad6` |
+| `relation-types-v3.yaml` | `f56300ff3d6c761dd94db27276d904c6591ece9892362090f0f6eb2d41202f07` |
+| `relation-types-v3.json` | `ccaa5f2a1d7d9255fc75936d4bb72538370e4c1a30645a2f62d0caaa47253144` |
+| `relation-rubric-v3.txt` | `8f9f25b6da7af4c02c268c7844ceaedebc40313a25c387c8a38866ded6a293cd` |
+| `pending-types-v3.md` | `bb632a0388690245c6be99cc17ff8129b70846740c9ebafeffe61cf94af6dd0e` |
+| `CHANGES-v3.md` | `ca1273b2a1e307f2c5256aa0c728da277a3c6042b2c487b6d239b5a6f4c9df0a` |
+
+Generated the same way as v2. The wrapper is `r1.1/relation_registry_gen_v3.py` on the spike branch.
 
 ## Known open items (to be decided by round 1.1 data, not guessed)
 - The has-property "dumping ground" threshold (~30%) is a review flag only, never a gate (settled-at-signing ii).
