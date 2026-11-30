@@ -1,0 +1,11 @@
+Round 1.2a slice vocabulary scan. The scan directory is <SCAN>. Your instructions are in <SCAN>/scan-prompt-v1.md (sha256 ac8cb06fa0900c426600124e4dd3b9d75b633a609e5299655458b25c0382e8f5). Read it first and follow it exactly.
+
+The files it names are:
+- <SCAN>/def-P1-pending-types-v3.md
+- <SCAN>/def-P2P3-addendum-1.md
+- <SCAN>/manifest.json (sha256 7133fc378ad0a2b4703fb6f3d037abde872418560794fbe4224fe23d11b6814d)
+- the 10 paper texts listed inside manifest.json. Their paths are relative to <SCAN>.
+
+Open them in three turns: (1) the prompt; (2) both definition files and manifest.json together, in one turn; (3) all 10 paper texts together, in one turn. You have no hashing tool. The launcher checks every sha just before launch and again after the run, so treat the sha check in the prompt's section 1 as done. Do not output a void for it.
+
+You may open only these files and the prompt itself. Include the prompt in files_opened. Your final reply is the JSON Lines output, with nothing before or after it.
