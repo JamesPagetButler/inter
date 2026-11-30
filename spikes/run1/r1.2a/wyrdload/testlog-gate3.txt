@@ -1,3 +1,6 @@
+NOTE: the real resource bound will use process peak RSS, not sampled HeapAlloc (cartan condition 4); not built in this round.
+gofmt -l (empty = clean): []
+go vet exit=0
 === RUN   TestLoaderSignSideTable
 --- PASS: TestLoaderSignSideTable (0.00s)
 === RUN   TestL1RoundTrip
@@ -30,15 +33,47 @@
     wyrdload_test.go:265: mutant causal conditions compared un-normalised KILLED
     wyrdload_test.go:268: mutant causal ignores relation (any pair) KILLED
 --- PASS: TestMutantsL5 (0.00s)
+=== RUN   TestL5CausalBaselineOnly
+--- PASS: TestL5CausalBaselineOnly (0.00s)
+=== RUN   TestMutantS5BaselineOnly
+    wyrdload_test.go:316: mutant S5 comparable ignores Baseline (conditions only) KILLED
+    wyrdload_test.go:319: mutant S5 comparable Baseline un-normalised KILLED
+    wyrdload_test.go:322: mutant S5 comparable requires non-empty Conditions KILLED
+--- PASS: TestMutantS5BaselineOnly (0.00s)
+=== RUN   TestLoadHalfValidation
+--- PASS: TestLoadHalfValidation (0.00s)
+=== RUN   TestMutantHalfValidationRemoved
+    wyrdload_test.go:349: mutant Half validation removed KILLED
+--- PASS: TestMutantHalfValidationRemoved (0.00s)
 === RUN   TestL4DependsOnCone
 --- PASS: TestL4DependsOnCone (0.00s)
 === RUN   TestL3L4Report
-    wyrdload_test.go:300: 
-        L3 n=200 wall=1.949852ms peak_heap=0.91MiB heap_sys=7.75MiB export=85313B nodes=104 edges=200 | per1000: 9.74 ms, 4.53 MiB
-        L4 depends-on cone from ent:entity 0: 2 nodes in 6.035µs
-    wyrdload_test.go:305: L3 n=1000 wall=11.444424ms peak_heap=2.60MiB heap_sys=7.72MiB export=428417B nodes=498 edges=1000 | per1000: 11.44 ms, 2.60 MiB
+    wyrdload_test.go:376: 
+        L3 n=200 wall=1.962356ms peak_heap=0.91MiB heap_sys=7.75MiB export=85313B nodes=104 edges=200 | per1000: 9.81 ms, 4.54 MiB
+        L4 depends-on cone from ent:entity 0: 2 nodes in 6.362µs
+    wyrdload_test.go:381: L3 n=1000 wall=11.020553ms peak_heap=2.60MiB heap_sys=7.72MiB export=428417B nodes=498 edges=1000 | per1000: 11.02 ms, 2.60 MiB
 --- PASS: TestL3L4Report (0.02s)
 PASS
-ok  	wyrdload	0.035s
+ok  	wyrdload	0.036s
 ?   	wyrdload/cmd/l3l4	[no test files]
 ?   	wyrdload/wyrdmodel	[no test files]
+
+=== MUTANT TABLE (test-injected) === name | result | killing test (test function in which the mutant was evaluated)
+L1 export in map-iteration order | KILLED | TestMutantL1UnorderedExport
+L2 normalise without whitespace fold | KILLED | TestMutantL2BrokenMatch
+L2 normalise without case fold | KILLED | TestMutantL2BrokenMatch
+L2 identity (no normalisation) | KILLED | TestMutantL2BrokenMatch
+evidential product ignores sign | KILLED | TestMutantsL5
+M1 evidential multiplies both channels | KILLED | TestMutantsL5
+M1 causal multiplies both channels | KILLED | TestMutantsL5
+causal ignores conditions | KILLED | TestMutantsL5
+causal conditions compared un-normalised | KILLED | TestMutantsL5
+causal ignores relation (any pair) | KILLED | TestMutantsL5
+S5 comparable ignores Baseline (conditions only) | KILLED | TestMutantS5BaselineOnly
+S5 comparable Baseline un-normalised | KILLED | TestMutantS5BaselineOnly
+S5 comparable requires non-empty Conditions | KILLED | TestMutantS5BaselineOnly
+Half validation removed | KILLED | TestMutantHalfValidationRemoved
+
+=== MUTANT TABLE (source mutants, applied to a temp copy of the package) ===
+cartan-A realPair != to == | KILLED | TestL5CausalPlantedPositive TestMutantsL5 TestL5CausalBaselineOnly TestMutantS5BaselineOnly 
+cartan-B DependsOnCone follows Nodes[0] (all uses) | KILLED | TestL4DependsOnCone 

@@ -273,6 +273,82 @@ func TestMutantsL5(t *testing.T) {
 	}
 }
 
+// ---- Baseline-only causal case (S5 fix round)
+
+func clb(paper, id, half, sub, rel, obj, base, cond string) Claim {
+	c := cl(paper, id, half, sub, rel, obj, cond)
+	c.Baseline = base
+	return c
+}
+
+// Pairs that differ (or match) on Baseline alone; Conditions are empty throughout.
+func baselineOnlyPositive() []Claim {
+	return []Claim{
+		clb("P1", "c1", "in", "X", "enhances", "Y", "Vehicle Control", ""),
+		clb("P2", "c2", "in", "X", "suppresses", "Y", "  vehicle   control ", ""),
+	}
+}
+
+func baselineOnlyNegative() []Claim {
+	return []Claim{
+		clb("P1", "c1", "in", "X", "enhances", "Y", "vehicle", ""),
+		clb("P2", "c2", "in", "X", "suppresses", "Y", "saline", ""),
+	}
+}
+
+func TestL5CausalBaselineOnly(t *testing.T) {
+	if got := DetectCausal(mustLoad(t, baselineOnlyPositive())); len(got) != 1 {
+		t.Fatalf("baseline-only equal-after-normalise pair: conflicts=%v want 1", got)
+	}
+	if got := DetectCausal(mustLoad(t, baselineOnlyNegative())); len(got) != 0 {
+		t.Fatalf("baseline-only differing pair flagged %v", got)
+	}
+}
+
+func TestMutantS5BaselineOnly(t *testing.T) {
+	ok := func(cmp func(a, b EdgeMeta) bool) bool {
+		f := func(cs []Claim) int { return len(detectCausal(mustLoad(t, cs), causalInclude, realPair, cmp)) }
+		return f(baselineOnlyPositive()) == 1 && f(baselineOnlyNegative()) == 0
+	}
+	if !ok(realComparable) {
+		t.Fatal("real comparable fails baseline-only fixtures")
+	}
+	killed(t, "S5 comparable ignores Baseline (conditions only)", ok(func(a, b EdgeMeta) bool {
+		return NormaliseV1(a.Conditions) == NormaliseV1(b.Conditions)
+	}))
+	killed(t, "S5 comparable Baseline un-normalised", ok(func(a, b EdgeMeta) bool {
+		return a.Baseline == b.Baseline && NormaliseV1(a.Conditions) == NormaliseV1(b.Conditions)
+	}))
+	killed(t, "S5 comparable requires non-empty Conditions", ok(func(a, b EdgeMeta) bool {
+		return a.Conditions != "" && realComparable(a, b)
+	}))
+}
+
+// ---- Half validation
+
+func TestLoadHalfValidation(t *testing.T) {
+	for _, h := range []string{"", "IN", "Out", "other", " in", "out "} {
+		if _, err := Load([]Claim{cl("P1", "a", h, "A", "predicts", "B", "")}, NormaliseV1); err == nil {
+			t.Errorf("Half %q accepted, want error", h)
+		}
+	}
+	for _, h := range []string{"in", "out"} {
+		if _, err := Load([]Claim{cl("P1", "a", h, "A", "predicts", "B", "")}, NormaliseV1); err != nil {
+			t.Errorf("Half %q rejected: %v", h, err)
+		}
+	}
+}
+
+func TestMutantHalfValidationRemoved(t *testing.T) {
+	rejectsAll := true
+	for _, h := range []string{"", "IN", "other"} {
+		if _, err := load([]Claim{cl("P1", "a", h, "A", "predicts", "B", "")}, NormaliseV1, false); err == nil {
+			rejectsAll = false
+		}
+	}
+	killed(t, "Half validation removed", rejectsAll)
+}
+
 // ---- L3 / L4
 
 func TestL4DependsOnCone(t *testing.T) {

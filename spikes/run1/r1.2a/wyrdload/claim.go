@@ -92,11 +92,21 @@ func (s *Store) ensureNode(key string) (model.NodeID, error) {
 }
 
 // Load mints nodes (identity decided by key) and hyperedges for claims.
+// It fails the whole load if any claim has a Half other than exactly "in" or "out".
 func Load(claims []Claim, key func(string) string) (*Store, error) {
+	return load(claims, key, true)
+}
+
+// load is Load with the Half check switchable (the switch exists only so the
+// test suite can inject the "Half validation removed" mutant).
+func load(claims []Claim, key func(string) string, checkHalf bool) (*Store, error) {
 	s := NewStore()
 	for _, c := range claims {
 		if c.Paper == "" || c.ID == "" || c.Subject == "" || c.Object == "" || c.Relation == "" {
 			return nil, fmt.Errorf("wyrdload: incomplete claim %+v", c)
+		}
+		if checkHalf && c.Half != "in" && c.Half != "out" {
+			return nil, fmt.Errorf("wyrdload: claim %s:%s has invalid Half %q (want \"in\" or \"out\")", c.Paper, c.ID, c.Half)
 		}
 		sid, err := s.ensureNode(key(c.Subject))
 		if err != nil {
