@@ -7,7 +7,7 @@
 | Version | Role | Status |
 |---|---|---|
 | **v1** (`v1/`) | baseline for round 1.1 of the seed-corpus spike | 10 definitions signed by qbp-oppenheimer (rev 3, 2026-11-17) |
-| **v2** (`v2/`) | baseline for round 2: v1 refined from the round 1.1 report | **DRAFT rev 0** (2026-11-29), for qbp-oppenheimer's signature; changes and evidence in `v2/CHANGES-v2.md` |
+| **v2** (`v2/`) | baseline for round 2: v1 refined from the round 1.1 report | **SIGNED rev 1** by qbp-oppenheimer, 2026-11-30 (inter#318 issuecomment-7266696737); changes and evidence in `v2/CHANGES-v2.md` |
 
 **How versions are made** (beekeeper direction, 2026-11-23). Each version is fixed before the round that uses it, and that round runs against its pinned shas. The next version is refined from that round's final report, through fix rounds on this PR, and becomes the baseline for the next round. A version is never edited in place once a round has pinned it. A refinement is a new `vN/` directory, and the change log below says what changed and which round's evidence drove it.
 
@@ -25,6 +25,18 @@ The YAML's `source_file` names the spike-branch path, because that is where the 
 **The 10 types:** `proves`, `has-property`, `defines`, `depends-on` (n-ary), `generalises` (`specialises` is rewritten to it), `equivalent-to`, `subobject-of`, `counterexample-to`, `conjectures`, `uses-technique`. **Modality is never a relation:** `cites` is rejected.
 
 **What stays on the spike branch** (spike rule 1): the generator, the validator and their tests. They are spike code. These files are their output, plus the signed source. The §I4 on gate 2 is inter#300 issuecomment-7108287804.
+
+## v2 files
+
+| File | What it is | sha256 |
+|---|---|---|
+| `relation-definitions-v2-SIGNED.md` | **The source of truth for round 2.** Signed rev 1 | `b8d57caf3ae219714f1eb285c03a17542414ea5180e65322646ff6558add4998` |
+| `relation-types-v2.yaml` | The v1 mechanical facts, unchanged; only the source pin moves | `a78cfc45b6908587d864c8daff40f741a84e659b3c145ab7f33599685f1f1ad0` |
+| `relation-types-v2.json` | Generated | `6ee50fcd4adb6b93b6b2a486b8cd0e83fb1dbef98ea48be4716c6e54a91c8b30` |
+| `relation-rubric-v2.txt` | Generated rubric for every rater (`RUBRIC-ID: relation-types-v2`) | `ec4e40b2bd86015eca66f685916308092e013349b1ff9c03def073e99eb1ce0f` |
+| `CHANGES-v2.md` | The 12 changes, each with its evidence, plus the rev 1 fixes | `15d45553d6247ea4ff101494a35937dc4321e50a8a5c313a9f746511e90c5fe5` |
+
+**How the v2 files were generated.** The spike-branch generator was run unchanged, through a wrapper, `r1.1/relation_registry_gen_v2.py`, on the spike branch. The wrapper points the generator's paths at `v2/`, and relabels its fixed `relation-types-v1` rubric ID as `-v2`. The generator's own `check` passes: the source sha matches, all 10 sections are present and the projections are current.
 
 ## Known open items (to be decided by round 1.1 data, not guessed)
 - The has-property "dumping ground" threshold (~30%) is a review flag only, never a gate (settled-at-signing ii).
