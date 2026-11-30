@@ -1,0 +1,16 @@
+# test_analysis_r11_a8.py at f2c81ee, 2026-11-30T00:16:33Z, under boxrun
+c4b16ebb43f276640ede2399865009026eef26b5b22728c3b67443ab1bc85dd4  analysis_r11_a8.py
+09b4883b2613fa269527472277a7acb3b3bcd2c52267b3e04a4f2ada36d6526a  test_analysis_r11_a8.py
+b86fe1db7e0067be747091e09493605391c53b4a02fee05e7f18d742fffaf06e  analysis_r11.py
+PASS test_a_full_coverage_equals_frozen
+PASS test_b_unnamed_missing_claim_aborts
+PASS test_c2_named_exclusion_works_when_absent
+PASS test_c_named_exclusion_present_aborts
+PASS test_d_short_sha_voids_g2
+PASS test_e_partial_labeller_b_reads_inconclusive
+# mutants (mutants_analysis_r11_a8.py)
+KILLED | a: kappa on all dg incl. missing
+KILLED | b: verifier gap check removed
+KILLED | c: named-exclusion presence ignored
+KILLED | d: void not propagated
+KILLED | e: partial audit counted as gate

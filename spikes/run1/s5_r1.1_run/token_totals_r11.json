@@ -1,0 +1,22 @@
+{
+ "gemini": {
+  "guard": {
+   "four_field": 1267920,
+   "three_field": 1225446
+  },
+  "line": 2100000,
+  "parse_failed_addendum_three_field": 128477,
+  "three_field_total": 1353923
+ },
+ "opus_four_field": {
+  "checkpoint_over": true,
+  "dispatch": "OK",
+  "k": 1,
+  "metas": 45,
+  "opus_four_field": 4059507,
+  "probe": 1373127,
+  "run": 2686380
+ },
+ "opus_line": 4650000,
+ "ref": "7d29d4e"
+}
