@@ -1,0 +1,23 @@
+named-in-doc legacy: [('https://openalex.org/W3116268267', 'wang', 2021), ('https://openalex.org/W3137898953', 'wang', 2021), ('https://openalex.org/W3161229200', 'li', 2021), ('https://openalex.org/W3170733857', 'wang', 2022), ('https://openalex.org/W3183256646', 'desai', 2021), ('https://openalex.org/W3184961026', 'desai', 2021), ('https://openalex.org/W3205262385', 'desai', 2021), ('https://openalex.org/W3209852456', 'wang', 2021)]
+named-in-doc pinned: [('https://openalex.org/W3183256646', 'desai', 2021)]
+1	1	1907.04502	3514	W2957969499	DeepXDE: A Deep Learning Library for Solving Differential Equations
+2	2	2202.11214	1960	W4225906496	FourCastNet: A Global Data-driven High-resolution Weather Model using 
+3	3	2003.02751	1827	W3137392741	A physics-informed deep learning framework for inversion and surrogate
+4	4	2003.06496	1656	W3010839048	NSFnets (Navier-Stokes flow nets): Physics-informed neural networks fo
+5	5	2003.03485	1578	W3010501116	Neural Operator: Graph Kernel Network for Partial Differential Equatio
+6	6	2003.06097	1576	W3010849941	B-PINNs: Bayesian physics-informed neural networks for forward and inv
+7	-	2103.10974	1505	W3137898953	Learning the solution operator of parametric partial differential equa
+8	7	1906.01170	1463	W2948551291	Adaptive activation functions accelerate convergence in deep and physi
+9	8	2111.03794	1446	W4392004327	Physics-Informed Neural Operator for Learning Partial Differential Equ
+10	9	1811.08967	1407	W2900501930	fPINNs: Fractional Physics-Informed Neural Networks
+11	10	2001.04385	1277	W2999026783	Universal Differential Equations for Scientific Machine Learning
+12	11	2102.04626	1210	W3128157635	Physics-Informed Neural Networks with Hard Constraints for Inverse Des
+13	12	2207.10289	1197	W4307154444	A comprehensive study of non-adaptive and residual-based adaptive samp
+14	13	2003.05385	1168	W3011806874	hp-VPINNs: Variational physics-informed neural networks with domain de
+15	-	2012.10047	1101	W3116268267	On the eigenvector bias of Fourier feature networks: From regression t
+16	14	2111.02801	1088	W3209909540	Gradient-enhanced physics-informed neural networks for forward and inv
+17	15	2207.05209	972	W4285429067	Fourier Neural Operator with Learned Deformations for PDEs on General 
+18	16	1912.01085	949	W2993158195	Physics-informed neural networks for inverse problems in nano-optics a
+19	17	2109.03697	943	W3197308578	U-FNO—An enhanced Fourier neural operator-based deep-learning model fo
+20	18	2203.07404	914	W4391629689	Respecting causality for training physics-informed neural networks
+leaving top 20: [(19, 'W3213691922'), (20, 'W3118260203')]
