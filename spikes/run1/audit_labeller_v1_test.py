@@ -18,15 +18,19 @@ Checks:
 
 Run twice (idempotent) and exits non-zero on any mismatch.
 """
+import argparse
 import hashlib
 import inspect
+import json
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
+import checker_v1  # noqa: E402
 import audit_labeller_v1 as labeller  # noqa: E402
 
 FORBIDDEN_IN_DRY_RUN = ("_get_client", "generate_content", "google.genai", "GenerateContentConfig")
@@ -174,6 +178,121 @@ def check_override_cannot_replace_the_pin() -> None:
     print("PASS (override cannot replace pin): planted-prompt probe rejected by name (qbp-architecture seq 329).")
 
 
+class _FakeUsageMetadata:
+    def __init__(self, prompt=100, cached=None, thoughts=20, candidates=5):
+        self.prompt_token_count = prompt
+        self.cached_content_token_count = cached
+        self.thoughts_token_count = thoughts
+        self.candidates_token_count = candidates
+
+
+class _FakeCandidate:
+    def __init__(self, finish_reason="FinishReason.STOP", content=None):
+        self.finish_reason = finish_reason
+        self.content = content
+
+
+class _FakeResponse:
+    def __init__(self, finish_reason="FinishReason.STOP", content=None, usage=None):
+        self.candidates = [_FakeCandidate(finish_reason, content)]
+        self.usage_metadata = usage or _FakeUsageMetadata()
+
+    def model_dump_json(self):
+        return "{}"
+
+
+def _label_with_fake_client(tmp_path: Path, response, label: str) -> argparse.Namespace:
+    prompt_text, rubric_text, input_text = "a synthetic labeller prompt", "RUBRIC-ID: x\nbody\n", "some input"
+    prompt_path, rubric_path, input_path = tmp_path / "prompt.txt", tmp_path / "rubric.txt", tmp_path / "input.txt"
+    prompt_path.write_text(prompt_text)
+    rubric_path.write_text(rubric_text)
+    input_path.write_text(input_text)
+
+    orig_prompt_pin, orig_rubric_pin = labeller.CANONICAL_PROMPT_SHA, labeller.CANONICAL_RUBRIC_SHA
+    orig_get_client = checker_v1._get_client
+    labeller.CANONICAL_PROMPT_SHA = hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()
+    labeller.CANONICAL_RUBRIC_SHA = hashlib.sha256(rubric_text.encode("utf-8")).hexdigest()
+    fake_client = SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kw: response))
+    checker_v1._get_client = lambda: fake_client
+
+    out_dir = tmp_path / "out"
+    args = argparse.Namespace(
+        prompt=str(prompt_path), prompt_sha=None, rubric=str(rubric_path), rubric_sha=None,
+        input=str(input_path), input_sha=None, claims="1", paper="W0000000000",
+        label=label, out_dir=str(out_dir),
+    )
+    try:
+        labeller.cmd_label(args)
+    finally:
+        labeller.CANONICAL_PROMPT_SHA, labeller.CANONICAL_RUBRIC_SHA = orig_prompt_pin, orig_rubric_pin
+        checker_v1._get_client = orig_get_client
+    return args
+
+
+def check_parts_extraction_failure_writes_meta_mutant_killed() -> None:
+    """deming RCA R5 (spike-seed-corpus-s4 seq 562): this is the ORIGINAL
+    flagged instance of the blind spot (contextus-spike seq 428), carried
+    by a hand-maintained addendum file (1217d86) rather than a code fix
+    until now. A parts-extraction failure used to write only
+    {stem}.PARSE_FAILED.txt, never a meta.json."""
+    broken_response = _FakeResponse(content=None, usage=_FakeUsageMetadata(100, None, 20, 5))
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        args = _label_with_fake_client(tmp_path, broken_response, "parts_fail_test")
+        out_dir = Path(args.out_dir)
+        meta_path = out_dir / "parts_fail_test.meta.json"
+        if not (out_dir / "parts_fail_test.PARSE_FAILED.txt").is_file():
+            raise AssertionError("PARSE_FAILED.txt was not written on a parts-extraction failure")
+        if not meta_path.is_file():
+            raise AssertionError("meta.json was NOT written on a parts-extraction failure -- R5 not closed here")
+        meta = json.loads(meta_path.read_text())
+        if meta["usage_sums"] != {"four_field": 125, "three_field": 125}:
+            raise AssertionError(f"wrong usage_sums on parts-extraction failure: {meta['usage_sums']}")
+        if meta["parse_outcome"] != "PARTS_EXTRACTION_FAILED":
+            raise AssertionError(f"wrong parse_outcome: {meta['parse_outcome']!r}")
+    print(
+        "PASS (R5 mutant killed, audit_labeller parts-extraction): meta.json is now written "
+        "(usage_sums counted, parse_outcome=PARTS_EXTRACTION_FAILED) alongside PARSE_FAILED.txt."
+    )
+
+
+def check_grade_line_parse_failure_writes_meta_mutant_killed() -> None:
+    """The SECOND, distinct failure point in this file's cmd_label: parts
+    extraction succeeds (answer text is produced) but
+    checker_v1.parse_grade_lines() then rejects it (e.g. wrong n-set).
+    This also wrote no meta.json before the fix, a second instance of the
+    same R5 gap this file has uniquely (checker_v1.py and l2_checker_v1.py
+    never call parse_grade_lines at call time, so they only have the one
+    failure point)."""
+    # claims="1" requested, but the answer only grades n=2 -- an n-set
+    # mismatch, which parse_grade_lines rejects by name.
+    bad_ns_text = '{"n": 2, "grade": "faithful", "reason": "quote"}\nGRADES-END'
+    ok_response = _FakeResponse(
+        content=SimpleNamespace(parts=[SimpleNamespace(text=bad_ns_text, thought=False)]),
+        usage=_FakeUsageMetadata(200, None, 30, 10),
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        args = _label_with_fake_client(tmp_path, ok_response, "grade_parse_fail_test")
+        out_dir = Path(args.out_dir)
+        meta_path = out_dir / "grade_parse_fail_test.meta.json"
+        if not (out_dir / "grade_parse_fail_test.PARSE_FAILED.txt").is_file():
+            raise AssertionError("PARSE_FAILED.txt was not written on a grade-line parse failure")
+        if not meta_path.is_file():
+            raise AssertionError("meta.json was NOT written on a grade-line parse failure -- R5 not closed here")
+        meta = json.loads(meta_path.read_text())
+        if meta["usage_sums"] != {"four_field": 240, "three_field": 240}:
+            raise AssertionError(f"wrong usage_sums on grade-line parse failure: {meta['usage_sums']}")
+        if meta["parse_outcome"] != "GRADE_LINE_PARSE_FAILED":
+            raise AssertionError(f"wrong parse_outcome: {meta['parse_outcome']!r}")
+        if (out_dir / "grade_parse_fail_test.grades.json").exists():
+            raise AssertionError("grades.json should not exist when parse_grade_lines itself rejected the answer")
+    print(
+        "PASS (R5 mutant killed, audit_labeller grade-line parse): meta.json is now written "
+        "(usage_sums counted, parse_outcome=GRADE_LINE_PARSE_FAILED) on this second failure point too."
+    )
+
+
 def main() -> int:
     check_structural()
     check_functional()
@@ -181,6 +300,8 @@ def main() -> int:
     check_claims_block_guards()
     check_production_prompt_contains_shared_block()
     check_override_cannot_replace_the_pin()
+    check_parts_extraction_failure_writes_meta_mutant_killed()
+    check_grade_line_parse_failure_writes_meta_mutant_killed()
     print("ALL PASS")
     return 0
 

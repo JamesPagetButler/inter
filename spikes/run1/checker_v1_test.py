@@ -26,12 +26,14 @@ Run twice (idempotent: this test only reads files and writes to a fresh
 temp dir each run, review_ledger_writers convention) and exits non-zero on
 any mismatch.
 """
+import argparse
 import hashlib
 import inspect
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
@@ -399,6 +401,154 @@ def check_override_cannot_replace_the_pin() -> None:
     print("PASS (override cannot replace pin): planted-prompt probe rejected by name (qbp-architecture seq 329).")
 
 
+class _FakeUsageMetadata:
+    def __init__(self, prompt=13_950, cached=None, thoughts=5_446, candidates=674):
+        self.prompt_token_count = prompt
+        self.cached_content_token_count = cached
+        self.thoughts_token_count = thoughts
+        self.candidates_token_count = candidates
+
+
+class _FakeCandidate:
+    def __init__(self, finish_reason="FinishReason.STOP", content=None):
+        self.finish_reason = finish_reason
+        self.content = content
+
+
+class _FakeResponse:
+    def __init__(self, finish_reason="FinishReason.STOP", content=None, usage=None):
+        self.candidates = [_FakeCandidate(finish_reason, content)]
+        self.usage_metadata = usage or _FakeUsageMetadata()
+
+    def model_dump_json(self):
+        return "{}"
+
+
+def check_usage_snapshot_of() -> None:
+    """usage_snapshot_of (deming RCA R5, seq 562) must read finish_reason
+    and usage straight off `response`/`response.usage_metadata`, with no
+    dependence on `candidates[0].content` -- demonstrated by passing
+    content=None (what a parts-extraction failure sees) and getting a full,
+    correct snapshot back anyway."""
+    response = _FakeResponse(content=None, usage=_FakeUsageMetadata(100, None, 20, 5))
+    snapshot = checker_v1.usage_snapshot_of(response)
+    expected = {
+        "finish_reason": "FinishReason.STOP",
+        "thought_tokens": 20,
+        "usage": {
+            "prompt_token_count": 100,
+            "cached_content_token_count": None,
+            "thoughts_token_count": 20,
+            "candidates_token_count": 5,
+        },
+        "usage_sums": {"four_field": 125, "three_field": 125},
+    }
+    if snapshot != expected:
+        raise AssertionError(f"usage_snapshot_of(content=None) = {snapshot}, expected {expected}")
+    print("PASS (usage_snapshot_of): correct snapshot computed with content=None (no parts touched).")
+
+
+def _grade_with_fake_client(tmp_path: Path, response, label: str) -> argparse.Namespace:
+    """Runs checker_v1.cmd_grade end-to-end against a fake Gemini client,
+    with CANONICAL_PROMPT_SHA/CANONICAL_RUBRIC_SHA patched to match a
+    synthetic prompt/rubric (same patch pattern as check_canonical_pins),
+    so validate_and_prepare's canonical-pin check passes without touching
+    the real production pins. Restores both pins and _get_client in a
+    `finally` regardless of outcome."""
+    prompt_text, rubric_text, input_text = "a synthetic checker prompt", "RUBRIC-ID: x\nbody\n", "some input"
+    prompt_path, rubric_path, input_path = tmp_path / "prompt.txt", tmp_path / "rubric.txt", tmp_path / "input.txt"
+    prompt_path.write_text(prompt_text)
+    rubric_path.write_text(rubric_text)
+    input_path.write_text(input_text)
+
+    orig_prompt_pin, orig_rubric_pin = checker_v1.CANONICAL_PROMPT_SHA, checker_v1.CANONICAL_RUBRIC_SHA
+    orig_get_client = checker_v1._get_client
+    checker_v1.CANONICAL_PROMPT_SHA = hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()
+    checker_v1.CANONICAL_RUBRIC_SHA = hashlib.sha256(rubric_text.encode("utf-8")).hexdigest()
+    fake_client = SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kw: response))
+    checker_v1._get_client = lambda: fake_client
+
+    out_dir = tmp_path / "out"
+    args = argparse.Namespace(
+        prompt=str(prompt_path), prompt_sha=None, rubric=str(rubric_path), rubric_sha=None,
+        input=str(input_path), input_sha=None, label=label, run_index=None, out_dir=str(out_dir),
+    )
+    try:
+        checker_v1.cmd_grade(args)
+    finally:
+        checker_v1.CANONICAL_PROMPT_SHA, checker_v1.CANONICAL_RUBRIC_SHA = orig_prompt_pin, orig_rubric_pin
+        checker_v1._get_client = orig_get_client
+    return args
+
+
+def check_parse_failed_writes_meta_mutant_killed() -> None:
+    """deming RCA R5 (spike-seed-corpus-s4 seq 562, "partial guard
+    coverage, the PARSE_FAILED blind spot"): a parts-extraction failure
+    used to write only {stem}.PARSE_FAILED.txt, never a meta.json, so
+    cumulative_gemini_spend() (which scans *.meta.json) never saw that
+    call's tokens. Fixed by computing the usage snapshot before the
+    parts-extraction try and writing a meta.json in BOTH branches.
+
+    Demonstrates the fix is load-bearing: a mutant that reverts to the old
+    behaviour (no meta.json on this branch) is caught by checking the file
+    exists at all, not just by checking its contents."""
+    broken_response = _FakeResponse(content=None, usage=_FakeUsageMetadata(100, None, 20, 5))
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        args = _grade_with_fake_client(tmp_path, broken_response, "mut_test")
+        out_dir = Path(args.out_dir)
+        meta_path = out_dir / "mut_test.meta.json"
+        parse_failed_path = out_dir / "mut_test.PARSE_FAILED.txt"
+
+        if not parse_failed_path.is_file():
+            raise AssertionError("PARSE_FAILED.txt was not written on a parts-extraction failure")
+        if not meta_path.is_file():
+            raise AssertionError(
+                "meta.json was NOT written on a parts-extraction failure -- this is exactly the "
+                "R5 blind spot the fix closes; a mutant reverting to the old behaviour must be caught here"
+            )
+        meta = __import__("json").loads(meta_path.read_text())
+        if meta["usage_sums"] != {"four_field": 125, "three_field": 125}:
+            raise AssertionError(f"meta.json on PARSE_FAILED has wrong usage_sums: {meta['usage_sums']}")
+        if meta["parse_outcome"] != "PARTS_EXTRACTION_FAILED":
+            raise AssertionError(f"meta.json on PARSE_FAILED has wrong parse_outcome: {meta['parse_outcome']!r}")
+        if (out_dir / "mut_test.answer_RAW.txt").exists():
+            raise AssertionError("answer_RAW.txt should not exist on a parts-extraction failure")
+    print(
+        "PASS (R5 mutant killed): a parts-extraction failure now writes a correctly-populated "
+        "meta.json (usage_sums counted, parse_outcome=PARTS_EXTRACTION_FAILED) alongside PARSE_FAILED.txt."
+    )
+
+
+def check_success_meta_unchanged_shape() -> None:
+    """Regression: the success path's meta.json must still carry every
+    field it carried before this fix (same values), plus the new
+    parse_outcome field -- no existing field was dropped or renamed."""
+    ok_response = _FakeResponse(
+        content=SimpleNamespace(parts=[SimpleNamespace(text="line one", thought=False)]),
+        usage=_FakeUsageMetadata(200, None, 30, 10),
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        args = _grade_with_fake_client(tmp_path, ok_response, "ok_test")
+        out_dir = Path(args.out_dir)
+        meta = __import__("json").loads((out_dir / "ok_test.meta.json").read_text())
+        for key in (
+            "label", "run_index", "model", "thinking_budget", "prompt_sha", "rubric_sha",
+            "input_sha", "request_sha", "rubric_id_line", "finish_reason", "thought_tokens",
+            "usage", "usage_sums", "rater",
+        ):
+            if key not in meta:
+                raise AssertionError(f"success meta.json is missing pre-existing field {key!r}: {meta}")
+        if meta["parse_outcome"] != "OK":
+            raise AssertionError(f"success meta.json has wrong parse_outcome: {meta['parse_outcome']!r}")
+        if meta["usage_sums"] != {"four_field": 240, "three_field": 240}:
+            raise AssertionError(f"success meta.json has wrong usage_sums: {meta['usage_sums']}")
+        if not (out_dir / "ok_test.answer_RAW.txt").is_file():
+            raise AssertionError("answer_RAW.txt missing on the success path")
+    print("PASS (success path unchanged): every pre-existing meta.json field is present, plus parse_outcome=OK.")
+
+
 def main() -> int:
     check_structural()
     check_functional()
@@ -409,6 +559,9 @@ def main() -> int:
     check_fence_both_ends_mutant_killed()
     check_real_fenced_probe_answers()
     check_override_cannot_replace_the_pin()
+    check_usage_snapshot_of()
+    check_parse_failed_writes_meta_mutant_killed()
+    check_success_meta_unchanged_shape()
     print("ALL PASS")
     return 0
 

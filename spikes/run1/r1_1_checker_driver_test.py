@@ -408,6 +408,38 @@ def check_real_probe_counted_in_cumulative_spend() -> None:
     )
 
 
+def check_parse_failed_meta_counted_same_as_ok() -> None:
+    """deming RCA R5 (spike-seed-corpus-s4 seq 562): confirms the OTHER
+    half of the fix lands correctly here, at the guard itself -- a meta.json
+    with parse_outcome="PARTS_EXTRACTION_FAILED" (what checker_v1.py,
+    l2_checker_v1.py and audit_labeller_v1.py now all write on a
+    parts-extraction failure, instead of writing no meta.json at all) is
+    counted by cumulative_gemini_spend() exactly like any other
+    gemini-rated meta -- no special-casing needed in the guard, since it
+    already only looks at `rater` and `usage_sums`, never at
+    `parse_outcome`."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        out_dir = root / "s5_r1.1_l2"
+        out_dir.mkdir(parents=True)
+        (out_dir / "session_1.checker.meta.json").write_text(
+            json.dumps({
+                "usage_sums": {"three_field": 20_000, "four_field": 20_000},
+                "rater": "gemini-l2-checker-v1",
+                "parse_outcome": "PARTS_EXTRACTION_FAILED",
+            })
+        )
+        spend = driver.cumulative_gemini_spend(root)
+        if spend["three_field"] != 20_000:
+            raise AssertionError(
+                f"a PARTS_EXTRACTION_FAILED meta was not counted the same as an OK one: {spend}"
+            )
+    print(
+        "PASS (R5, guard side): a parse_outcome=PARTS_EXTRACTION_FAILED meta.json is counted "
+        "by cumulative_gemini_spend() exactly like a successful one -- no addendum needed now."
+    )
+
+
 def check_single_dir_scope_mutant_killed() -> None:
     """Mutation check: a mutant that scopes the guard back to just the one
     out_dir passed in (the pre-seq-355 per-directory behavior) must be
@@ -543,6 +575,7 @@ def main() -> int:
     check_out_dir_outside_root_refused()
     check_cross_component_spend_is_shared()
     check_real_probe_counted_in_cumulative_spend()
+    check_parse_failed_meta_counted_same_as_ok()
     check_single_dir_scope_mutant_killed()
     check_opus_rated_meta_ignored()
     check_untagged_meta_with_no_usage_still_refused()

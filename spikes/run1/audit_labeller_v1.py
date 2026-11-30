@@ -196,7 +196,30 @@ def cmd_label(args) -> int:
         raw_dump = f"<model_dump_json failed: {type(e).__name__}: {e}>"
     (out_dir / f"{stem}.response_RAW.json").write_text(raw_dump)
 
-    finish_reason = str(getattr(response.candidates[0], "finish_reason", None))
+    snapshot = checker_v1.usage_snapshot_of(response)
+    finish_reason = snapshot["finish_reason"]
+
+    def meta_dict(parse_outcome: str, defenced=None) -> dict:
+        return {
+            "label": args.label,
+            "paper": args.paper,
+            "claim_numbers": claim_numbers,
+            "blind": True,
+            "model": MODEL,
+            "thinking_budget": 10000,
+            "prompt_sha": prepared["prompt_sha"],
+            "rubric_sha": prepared["rubric_sha"],
+            "input_sha": prepared["input_sha"],
+            "request_sha": request_sha,
+            "rubric_id_line": prepared["rubric_id_line"],
+            "finish_reason": snapshot["finish_reason"],
+            "thought_tokens": snapshot["thought_tokens"],
+            "usage": snapshot["usage"],
+            "usage_sums": snapshot["usage_sums"],
+            "defenced": defenced,
+            "rater": RATER,
+            "parse_outcome": parse_outcome,
+        }
 
     try:
         answer_parts, thought_parts = [], []
@@ -205,12 +228,17 @@ def cmd_label(args) -> int:
             (thought_parts if getattr(part, "thought", False) else answer_parts).append(text)
         answer_text = "\n".join(answer_parts)
         thought_text = "\n".join(thought_parts)
-        thought_tokens = getattr(response.usage_metadata, "thoughts_token_count", 0)
-        usage_fields = checker_v1.usage_fields_of(response)
-        usage_sums = checker_v1.usage_sums_of(usage_fields)
     except Exception as e:
         (out_dir / f"{stem}.PARSE_FAILED.txt").write_text(
             f"{type(e).__name__}: {e} -- see {stem}.response_RAW.json"
+        )
+        # R5 fix (deming RCA, seq 562, the original flagged instance of
+        # this gap, seq 428): a meta.json is now written on this failure
+        # too, from the usage snapshot taken above, so these tokens are
+        # visible to cumulative_gemini_spend() without the hand-maintained
+        # addendum (1217d86) this was previously covered by.
+        (out_dir / f"{stem}.meta.json").write_text(
+            json.dumps(meta_dict("PARTS_EXTRACTION_FAILED"), indent=2)
         )
         return 0
 
@@ -221,33 +249,13 @@ def cmd_label(args) -> int:
         grades, defenced = checker_v1.parse_grade_lines(answer_text, claim_numbers)
     except SystemExit as e:
         (out_dir / f"{stem}.PARSE_FAILED.txt").write_text(f"{e} -- see {stem}.answer_RAW.txt")
+        (out_dir / f"{stem}.meta.json").write_text(
+            json.dumps(meta_dict("GRADE_LINE_PARSE_FAILED"), indent=2)
+        )
         return 0
     (out_dir / f"{stem}.grades.json").write_text(json.dumps(grades, indent=2, sort_keys=True))
 
-    (out_dir / f"{stem}.meta.json").write_text(
-        json.dumps(
-            {
-                "label": args.label,
-                "paper": args.paper,
-                "claim_numbers": claim_numbers,
-                "blind": True,
-                "model": MODEL,
-                "thinking_budget": 10000,
-                "prompt_sha": prepared["prompt_sha"],
-                "rubric_sha": prepared["rubric_sha"],
-                "input_sha": prepared["input_sha"],
-                "request_sha": request_sha,
-                "rubric_id_line": prepared["rubric_id_line"],
-                "finish_reason": finish_reason,
-                "thought_tokens": thought_tokens,
-                "usage": usage_fields,
-                "usage_sums": usage_sums,
-                "defenced": defenced,
-                "rater": RATER,
-            },
-            indent=2,
-        )
-    )
+    (out_dir / f"{stem}.meta.json").write_text(json.dumps(meta_dict("OK", defenced), indent=2))
     print(f"OK: {stem} finish_reason={finish_reason} defenced={defenced} grades={grades}")
     return 0
 

@@ -19,10 +19,13 @@ Checks:
 
 Run twice (idempotent: read-only + a fresh temp dir per run).
 """
+import argparse
 import hashlib
+import json
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
@@ -67,8 +70,10 @@ def check_build_request_reused_by_identity() -> None:
         raise AssertionError("l2_checker_v1 does not reuse checker_v1.usage_sums_of by identity")
     if l2_checker_v1.checker._get_client is not checker_v1._get_client:
         raise AssertionError("l2_checker_v1 does not reuse checker_v1._get_client by identity")
-    print("PASS (reuse by identity): build_request, sha256_of, usage_fields_of, usage_sums_of, _get_client "
-          "are the same function objects as checker_v1's, never redefined.")
+    if l2_checker_v1.checker.usage_snapshot_of is not checker_v1.usage_snapshot_of:
+        raise AssertionError("l2_checker_v1 does not reuse checker_v1.usage_snapshot_of by identity")
+    print("PASS (reuse by identity): build_request, sha256_of, usage_fields_of, usage_sums_of, usage_snapshot_of, "
+          "_get_client are the same function objects as checker_v1's, never redefined.")
 
 
 def check_rater_distinct() -> None:
@@ -167,6 +172,89 @@ def check_stem_matches_l2_ingest_layout() -> None:
           "stems l2_ingest.py's L2_FILES pattern expects, for k=1..5.")
 
 
+class _FakeUsageMetadata:
+    def __init__(self, prompt=100, cached=None, thoughts=20, candidates=5):
+        self.prompt_token_count = prompt
+        self.cached_content_token_count = cached
+        self.thoughts_token_count = thoughts
+        self.candidates_token_count = candidates
+
+
+class _FakeCandidate:
+    def __init__(self, finish_reason="FinishReason.STOP", content=None):
+        self.finish_reason = finish_reason
+        self.content = content
+
+
+class _FakeResponse:
+    def __init__(self, finish_reason="FinishReason.STOP", content=None, usage=None):
+        self.candidates = [_FakeCandidate(finish_reason, content)]
+        self.usage_metadata = usage or _FakeUsageMetadata()
+
+    def model_dump_json(self):
+        return "{}"
+
+
+def check_parse_failed_writes_meta_mutant_killed() -> None:
+    """deming RCA R5 (spike-seed-corpus-s4 seq 562, "partial guard
+    coverage, the PARSE_FAILED blind spot") applies to this script's own
+    cmd_grade exactly as disclosed at contextus-spike gate-8 (seq 479/482):
+    a parts-extraction failure used to write only {stem}.PARSE_FAILED.txt,
+    never a meta.json, so these tokens were invisible to
+    cumulative_gemini_spend(). Fixed by reusing checker.usage_snapshot_of
+    (checked for identity above) before the parts-extraction try, and
+    writing a meta.json in both branches."""
+    broken_response = _FakeResponse(content=None, usage=_FakeUsageMetadata(100, None, 20, 5))
+    prompt_text, rubric_text, input_text = "a synthetic L2 checker prompt", "RUBRIC-ID: x\nbody\n", "some input"
+
+    orig_l2_prompt_pin, orig_rubric_pin = l2_checker_v1.CANONICAL_L2_CHECKER_PROMPT_SHA, checker_v1.CANONICAL_RUBRIC_SHA
+    orig_get_client = checker_v1._get_client
+    l2_checker_v1.CANONICAL_L2_CHECKER_PROMPT_SHA = hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()
+    checker_v1.CANONICAL_RUBRIC_SHA = hashlib.sha256(rubric_text.encode("utf-8")).hexdigest()
+    fake_client = SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kw: broken_response))
+    checker_v1._get_client = lambda: fake_client
+
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            prompt_path, rubric_path, input_path = tmp_path / "prompt.txt", tmp_path / "rubric.txt", tmp_path / "input.txt"
+            prompt_path.write_text(prompt_text)
+            rubric_path.write_text(rubric_text)
+            input_path.write_text(input_text)
+            out_dir = tmp_path / "out"
+            args = argparse.Namespace(
+                prompt=str(prompt_path), prompt_sha=None, rubric=str(rubric_path), rubric_sha=None,
+                input=str(input_path), input_sha=None, label="session_1.checker", run_index=None,
+                out_dir=str(out_dir),
+            )
+            l2_checker_v1.cmd_grade(args)
+
+            meta_path = out_dir / "session_1.checker.meta.json"
+            parse_failed_path = out_dir / "session_1.checker.PARSE_FAILED.txt"
+            if not parse_failed_path.is_file():
+                raise AssertionError("PARSE_FAILED.txt was not written on a parts-extraction failure")
+            if not meta_path.is_file():
+                raise AssertionError(
+                    "meta.json was NOT written on a parts-extraction failure -- the R5 blind spot "
+                    "is not closed for l2_checker_v1.py's own cmd_grade"
+                )
+            meta = json.loads(meta_path.read_text())
+            if meta["usage_sums"] != {"four_field": 125, "three_field": 125}:
+                raise AssertionError(f"meta.json on PARSE_FAILED has wrong usage_sums: {meta['usage_sums']}")
+            if meta["parse_outcome"] != "PARTS_EXTRACTION_FAILED":
+                raise AssertionError(f"meta.json on PARSE_FAILED has wrong parse_outcome: {meta['parse_outcome']!r}")
+            if meta["rater"] != l2_checker_v1.RATER:
+                raise AssertionError(f"meta.json on PARSE_FAILED has wrong rater: {meta['rater']!r}")
+    finally:
+        l2_checker_v1.CANONICAL_L2_CHECKER_PROMPT_SHA, checker_v1.CANONICAL_RUBRIC_SHA = orig_l2_prompt_pin, orig_rubric_pin
+        checker_v1._get_client = orig_get_client
+    print(
+        "PASS (R5 mutant killed, l2_checker_v1): a parts-extraction failure now writes a "
+        "correctly-populated meta.json (usage_sums counted, rater=gemini-l2-checker-v1, "
+        "parse_outcome=PARTS_EXTRACTION_FAILED) alongside PARSE_FAILED.txt."
+    )
+
+
 def main() -> int:
     check_composed_prompt_pin()
     check_build_request_reused_by_identity()
@@ -174,6 +262,7 @@ def main() -> int:
     check_canonical_pins()
     check_override_cannot_replace_the_l2_pin()
     check_stem_matches_l2_ingest_layout()
+    check_parse_failed_writes_meta_mutant_killed()
     print("ALL PASS")
     return 0
 

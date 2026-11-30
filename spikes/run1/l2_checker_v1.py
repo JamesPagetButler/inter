@@ -20,10 +20,12 @@ cmd_grade: parse_grade_lines is never called at call time. H7's repair
 (fence + backslash) and the frozen parser run later, offline, inside
 l2_ingest.py (amendment 6 H8, director's frozen component) directly
 against the answer_RAW.txt this script writes. This mirrors checker_v1.py's
-own call/parse separation, so there is no meta-write-before-parse gap here
--- unlike audit_labeller_v1.py's cmd_label (flagged contextus-spike seq
-428): meta.json is written whenever parts-extraction succeeds, regardless
-of what l2_ingest later makes of the answer text.
+own call/parse separation, so meta.json is written whenever this script's
+OWN call outcome is known, regardless of what l2_ingest later makes of the
+answer text -- including a parts-extraction failure (deming RCA R5, seq
+562: fixed by reusing checker.usage_snapshot_of, which never touches
+candidates[0].content.parts, so a meta.json is written on every outcome,
+not only on success).
 
 Output naming: --label must be exactly "session_<k>.checker" so the
 written session_<k>.checker.answer_RAW.txt matches l2_ingest.py's L2_FILES
@@ -155,7 +157,27 @@ def cmd_grade(args) -> int:
         raw_dump = f"<model_dump_json failed: {type(e).__name__}: {e}>"
     (out_dir / f"{stem}.response_RAW.json").write_text(raw_dump)
 
-    finish_reason = str(getattr(response.candidates[0], "finish_reason", None))
+    snapshot = checker.usage_snapshot_of(response)
+    finish_reason = snapshot["finish_reason"]
+
+    def meta_dict(parse_outcome: str) -> dict:
+        return {
+            "label": args.label,
+            "run_index": args.run_index,
+            "model": checker.MODEL,
+            "thinking_budget": 10000,
+            "prompt_sha": prompt_sha,
+            "rubric_sha": rubric_sha,
+            "input_sha": input_sha,
+            "request_sha": request_sha,
+            "rubric_id_line": rubric_id_line,
+            "finish_reason": snapshot["finish_reason"],
+            "thought_tokens": snapshot["thought_tokens"],
+            "usage": snapshot["usage"],
+            "usage_sums": snapshot["usage_sums"],
+            "rater": RATER,
+            "parse_outcome": parse_outcome,
+        }
 
     try:
         answer_parts, thought_parts = [], []
@@ -164,38 +186,21 @@ def cmd_grade(args) -> int:
             (thought_parts if getattr(part, "thought", False) else answer_parts).append(text)
         answer_text = "\n".join(answer_parts)
         thought_text = "\n".join(thought_parts)
-        thought_tokens = getattr(response.usage_metadata, "thoughts_token_count", 0)
-        usage_fields = checker.usage_fields_of(response)
-        usage_sums = checker.usage_sums_of(usage_fields)
     except Exception as e:
         (out_dir / f"{stem}.PARSE_FAILED.txt").write_text(
             f"{type(e).__name__}: {e} -- see {stem}.response_RAW.json"
+        )
+        # R5 fix (deming RCA, seq 562): still write a meta.json, from the
+        # usage snapshot taken above, so these tokens are visible to
+        # cumulative_gemini_spend() without a hand-maintained addendum.
+        (out_dir / f"{stem}.meta.json").write_text(
+            json.dumps(meta_dict("PARTS_EXTRACTION_FAILED"), indent=2)
         )
         return 0
 
     (out_dir / f"{stem}.answer_RAW.txt").write_text(answer_text)
     (out_dir / f"{stem}.thoughts_RAW.txt").write_text(thought_text)
-    (out_dir / f"{stem}.meta.json").write_text(
-        json.dumps(
-            {
-                "label": args.label,
-                "run_index": args.run_index,
-                "model": checker.MODEL,
-                "thinking_budget": 10000,
-                "prompt_sha": prompt_sha,
-                "rubric_sha": rubric_sha,
-                "input_sha": input_sha,
-                "request_sha": request_sha,
-                "rubric_id_line": rubric_id_line,
-                "finish_reason": finish_reason,
-                "thought_tokens": thought_tokens,
-                "usage": usage_fields,
-                "usage_sums": usage_sums,
-                "rater": RATER,
-            },
-            indent=2,
-        )
-    )
+    (out_dir / f"{stem}.meta.json").write_text(json.dumps(meta_dict("OK"), indent=2))
     print(f"OK: {stem} finish_reason={finish_reason}")
     return 0
 
