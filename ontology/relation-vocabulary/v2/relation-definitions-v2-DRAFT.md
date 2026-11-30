@@ -1,6 +1,6 @@
 # Relation types v2: six-part definitions (DRAFT for inter#318)
 
-Drafted by qbp-architecture from the round 1.1 report (inter#224) and its L3–L5 record; v1's author qbp-oppenheimer signs the meaning (inter#300 O4). Status: **DRAFT v2, rev 0 (2026-11-29). Not signed.** It starts from signed v1 rev 3 (`ea3f245e…f2d4`). Each change is listed with its evidence in `CHANGES-v2.md`. Grade: napkin.
+Drafted by qbp-architecture from the round 1.1 report (inter#224) and its L3–L5 record; v1's author qbp-oppenheimer signs the meaning (inter#300 O4). Status: **DRAFT v2, rev 1 (2026-11-30; rev 1 applies qbp-oppenheimer's fixes F1–F3 from inter#318). Not signed.** It starts from signed v1 rev 3 (`ea3f245e…f2d4`). Each change is listed with its evidence in `CHANGES-v2.md`. Grade: napkin.
 
 **How to read the examples:**
 - v1's examples are kept unchanged: two real examples and one near-miss per type, from round-1 claims (`spikes/run1/s4_output/` at inter dddb43f, and the RCA v2 items at d13cd9c).
@@ -23,7 +23,7 @@ Drafted by qbp-architecture from the round 1.1 report (inter#224) and its L3–L
 
 **Grading conventions (all types):**
 - **Precedence:** not-in-paper > wrong-relation > wrong-direction > wrong-modality > wrong-locator. When two defects are present, report the highest-ranked one only.
-- **The flip rule.** Before grading wrong-relation on a Kinds failure, swap subject and object (for `depends-on`, swap head and tail). If the swapped claim then passes Kinds and the admissibility test, the grade is **wrong-direction**, not wrong-relation. Example: W2985524293 n2, `AC G_2-instanton depends-on {"A_∞ is a nearly-Kähler instanton"}`, Remark 4.7 [r1.1 final, A9]. This is RCA item 16. The tail is a consequence of the head, and once flipped, the edge passes.
+- **The flip rule.** Before grading wrong-relation on a Kinds failure, swap subject and object (for `depends-on`, swap head and tail). If the swapped claim then passes Kinds and the admissibility test, the grade is **wrong-direction**, not wrong-relation. Example: W2985524293 n2, `AC G_2-instanton depends-on {"A_∞ is a nearly-Kähler instanton"}`, Remark 4.7 [r1.1 final, A9]. This is RCA item 16. The tail is a consequence of the head. Flipped literally, the new tail is an object, which fails §5 Kinds. The flipped edge passes only when that tail is read as the hypothesis "A is an AC G_2-instanton", a premise of the head's own statement (§5 test).
 - **An object in the subject slot of `proves`.** If the subject of `proves` is an object, not a result, the claim is wrong-relation. The correct claim is `has-property`, with the asserting result as the locator. This was the largest single failure in round 1.1: 40 of 41 `proves` wrong-relation grades.
 
 ---
@@ -38,7 +38,7 @@ Drafted by qbp-architecture from the round 1.1 report (inter#224) and its L3–L
    - (b) W7160385925 c12 rewritten: `Proposition 0.2.1 proves "Z[S] ≅ ⋃_n lim_i Z[S_i]_{≤n}"` [verified, RCA item 6].
    - (c) W3162009980 n20: `Proposition 4.2.7 proves "fully faithful embedding C ↪ Ani(C)"`, Prop. 4.2.7. Quote: "There is a fully faithful embedding 𝒞 ↪ 𝒜ni(𝒞) that identifies 𝒞 with the full subcategory of 0-truncated objects". A noun-phrase object that carries the assertion [r1.1 final, B9; full text].
    - **Near-miss:** RCA item 10: `Z[S] proves "quasiseparated…"`. The subject is an object, so this is `has-property` [verified].
-   - **Near-miss (form only):** W3158550123 n2: `Proposition 4.7 proves "explicit formula for D_gauge^2 of a finite Yang-Mills geometry"`. The object names a kind of result and omits the formula. Fix: put the equation (4.20) itself in the object [r1.1 final, A11].
+   - **Near-miss (form only):** W3158550123 n2: `Proposition 4.7 proves "explicit formula for D_gauge^2 of a finite Yang-Mills geometry"`. The object names a kind of result and omits the formula. Fix: put Prop. 4.7's displayed equation itself in the object [r1.1 final, A11].
 6. **Boundary:** with `has-property`, check whether the subject is a result or an object. With `conjectures`, check whether the passage claims a proof.
 
 ### 2. `has-property`
@@ -55,7 +55,7 @@ Drafted by qbp-architecture from the round 1.1 report (inter#224) and its L3–L
 ### 3. `defines`
 1. **Meaning:** the paper introduces the term *object* at the locator.
 2. **Kinds:** subject is the defining statement (e.g. "Definition 1.6") or the defined term; object is the term or its defining content.
-3. **Direction:** definition → term. **Both shapes are admitted:** (i) the subject is the defining statement and the object is the term; (ii) the subject is the defined term and the object is its defining content. Shape (ii) is not wrong-direction. A subject that only repeats the object term ("Mann's X" defines "X") is degenerate, and is wrong-relation.
+3. **Direction:** two shapes, both admitted: (i) definition → term; (ii) term → defining content. Shape (ii) is not wrong-direction. A subject that only repeats the object term ("Mann's X" defines "X") is degenerate, and is wrong-relation.
 4. **Admissibility test:** "Is this where the term is *introduced*: a Definition, a `:=` on a symbol not used before, a symbol's first introduction by `=` in a display, or 'we call'/'where X is'?" A formula or identification for a quantity already named is not `defines`.
 5. **Examples:**
    - (a) RCA item 4: `Definition 1.6 defines "uncompleted analytic ring (A,M)"`, cited [Sch19] [verified].
@@ -91,7 +91,7 @@ Drafted by qbp-architecture from the round 1.1 report (inter#224) and its L3–L
 5. **Examples:**
    - (a) W4412210893 c3: `theory of solid abelian groups ← {Nöbeling's theorem}`, Abstract. Quote: "Nöbeling's theorem … is a crucial ingredient in the theory of solid abelian groups; without it one cannot give any nonzero examples of solid abelian groups." [verified]
    - (b) RCA item 16, in the correct direction: `"A_∞ is a nearly-Kähler instanton" (Remark 4.7) ← {[35, Proposition 3]}` [verified].
-   - **Near-miss:** RCA item 16 as extracted: `AC G_2-instanton ← {"A_∞ is NK instanton"}`. That's a consequence, not a premise [verified].
+   - **Near-miss:** RCA item 16 as extracted: `AC G_2-instanton ← {"A_∞ is NK instanton"}`. That's a consequence, not a premise [verified]. Grade: **wrong-direction (flip rule)** [r1.1 final, A9].
    - Joint/alternative cues:
      - "by Lemmas 2 and 3", "combining", "together with" → **joint**;
      - "alternatively", "another proof", "can also be deduced from" → a **new route**;

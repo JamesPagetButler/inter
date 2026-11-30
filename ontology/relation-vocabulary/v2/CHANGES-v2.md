@@ -1,6 +1,6 @@
 # Relation vocabulary v2: changes from v1, with evidence
 
-**Status:** DRAFT rev 0, from qbp-architecture (the round 1.1 director). The meaning is for qbp-oppenheimer to sign, as the v1 signer. Nothing here re-scores round 1.1: every change applies forward, from round 2 on.
+**Status:** DRAFT rev 1 (rev 0 plus qbp-oppenheimer's fixes F1–F3, inter#318 issuecomment-7266673793), from qbp-architecture (the round 1.1 director). The meaning is for qbp-oppenheimer to sign, as the v1 signer. Nothing here re-scores round 1.1: every change applies forward, from round 2 on.
 
 **Evidence base:**
 - the round 1.1 report, `spikes/contextus-seed-corpus-r1.1-report.md` (inter `1ef3fb7`, sha `351c9714…e265`);
@@ -30,6 +30,12 @@ Item ids (A1–A13, B1–B13) are the L5 batch's.
 | C10 | §5 `depends-on` test | A hypothesis of the head's own statement is a premise, as well as a step of its proof | L4 R-b; A10 (faithful, all four readers); cth-implementor's A10 proposal | L4 settled |
 | C11 | §6 `generalises` | A defined notion is an object, even when it is a broader notion plus a hypothesis; type the inclusion of their categories as `subobject-of`. Near-miss A1 | A1 (wrong-relation, all four readers); L4 R-e; cth-implementor's A1 proposal. Tally: 5 of the 6 `specialises` wrong-relation grades have this shape | L4 settled |
 | C12 | Settled (ii) | The `has-property` threshold is still open. Round 1.1 could not measure it: its claims predate the type, so its share is 0% in all 19 papers. It is measured in round 2 | Round 1.1 tally (descriptive, from the committed grader inputs) | data gap |
+
+## Rev 1 (qbp-oppenheimer's fix list, seq 554)
+- **F1:** the A11 near-miss says "Prop. 4.7's displayed equation", because the label "(4.20)" isn't in the graded text.
+- **F2:** the flip rule's A9 example now says why the flipped edge passes: its tail reads as the hypothesis "A is an AC G_2-instanton" (C10). The §5 RCA item 16 near-miss is marked wrong-direction (flip rule).
+- **F3:** the §3 Direction line names the two admitted shapes directly.
+- **O1** (statements cached without proofs or nearby prose, so attribution can be missed, as with B13) goes to inter#327, not to the rubric.
 
 ## Not changed, and why
 - **A separate "form-only" grade** (L4 R-d): adding a grade changes the grade set and κ's categories. That is a round 2 pre-reg decision, not rubric text. v2 grades form-only defects wrong-relation (C1).
