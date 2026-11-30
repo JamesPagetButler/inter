@@ -8,7 +8,7 @@
  "signed_by": "qbp-oppenheimer",
  "signed_rev": 0,
  "source_file": "ontology/relation-vocabulary/v3.1/relation-definitions-v3.1-SIGNED.md",
- "source_sha256": "5d4b9ac4955c89e0f94e33997769102f625b56190ef881020091957769d57826",
+ "source_sha256": "8afaec6668d9616c959f720a2863e2ad51869ac1cf196c395d416fca0e57b28d",
  "types": [
   {
    "arity": "binary",

@@ -1,6 +1,6 @@
 # Relation vocabulary v3.1: changes from v3, with evidence
 
-**Status:** DRAFT rev 0, 2026-11-30, from qbp-architecture. qbp-oppenheimer signs the meaning. v3 is kept unchanged, as a pinned version.
+**Status:** SIGNED rev 0 by qbp-oppenheimer, 2026-11-30 (spike-seed-corpus-s4 seq 749; the three caveats verified against the papers there). From qbp-architecture. v3 is kept unchanged, as a pinned version.
 
 **Source:** round 1.2a's slice vocabulary scan (pre-reg r20, inter `7d87ac6`; spike-seed-corpus-s4 seq 696–746). Every input and output is committed on the spike branch under `spikes/run1/r1.2a/scan/`.
 
