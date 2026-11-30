@@ -2,7 +2,7 @@
 # Source-level mutants for gate 3: each one-line edit must make `go test` FAIL.
 cd "$(dirname "$0")/wyrdload" || exit 1
 export GOMAXPROCS=1 GOFLAGS=-mod=mod GOTOOLCHAIN=local GOPROXY=off OPENBLAS_NUM_THREADS=1
-run() { timeout --foreground -k 10 300 go test -count=1 ./... 2>&1; }
+run() { timeout --foreground -k 10 300 go test -timeout 60s -count=1 ./... 2>&1; }
 echo "== baseline"; out=$(run); rc=$?; echo "$out" | tail -2; [ $rc -eq 0 ] || { echo "BASELINE FAILS"; exit 1; }
 mut() {  # name file old new
   local name="$1" f="$2" old="$3" new="$4"
@@ -23,3 +23,5 @@ mut "S6 evidential includes causal"    l5.go 'func evidentialInclude(m EdgeMeta)
 mut "S7 unreadable reads Raw"          l2.go 'func (h L2Half) Unreadable() bool { return h.Norm == 0 }' 'func (h L2Half) Unreadable() bool { return h.Raw == 0 }'
 mut "S8 L2 counts a single paper"      l2.go 'if len(ps) >= 2 {' 'if len(ps) >= 1 {'
 mut "S9 NormaliseV1 no case-fold"      claim.go 'strings.Fields(strings.ToLower(s))' 'strings.Fields(s)'
+mut "S10 Load skips the Half check"     claim.go 'return load(claims, key, true)' 'return load(claims, key, false)'
+mut "S11 Half check only rejects empty" claim.go 'checkHalf && c.Half != "in" && c.Half != "out"' 'checkHalf && c.Half == ""'
