@@ -9,6 +9,7 @@
 - the **inputs were measured** before the ask, not estimated;
 - **per-agent and per-call overhead** comes from the last real run;
 - **re-reads are assumed**, not zero.
+- **the unit is API calls, not turns** (deming seq 834): every tool call re-reads the whole context, so a seat's cost ≈ calls × context × 0.1 + writes + outputs. A foreman above ~100k context is the dominant cost; dispatch builders from a small-context seat, and set the kill condition on something the seat can count.
 
 ## Rows
 
@@ -24,7 +25,7 @@ Seed rows: deming's evidence table, spike-seed-corpus-s4 seq 768.
 | contextus-seed-corpus r1.2a | vocabulary scan | API usage (larger of two, after the fact) | ≈0.5M | 403,705 API / 312,338 harness | 0.8× / 0.6× | two counters, neither named before the run | seq 703 → 722 |
 | contextus-seed-corpus r1.2a | reserve scan (VOID) | API usage, named before the run | ≈0.4M (budget 596,295) | 732,020 API / 404,696 harness | 1.8× vs the estimate | 26 Reads against 3 planned: long papers re-read in pages | seq 729 → 738 |
 | contextus-seed-corpus r1.2a | contextus-spike boot + coordination (no line) | weighted (deming seq 810) | none: never sized | 704k weighted at 39 turns | — | boot brief said to read the channel in full from seq 768 (~180k context); fix: brief from a packet (deming seq 813) | seq 811 → 813 |
-| contextus-seed-corpus r1.2a | gate 3 Wyrd-load harness build (one builder + foreman) | weighted | ≈393k point, cap 490k; kill at 15 builder turns | pending (deming reads both transcripts at hand-back) | — | — | seq 811 → 813 |
+| contextus-seed-corpus r1.2a | gate 3 Wyrd-load harness build (one builder + foreman) | weighted | ≈393k point, cap 490k; kill at 15 builder turns | ≈1.06M (builder 172k over 6 calls; foreman 887k over 38 calls) | 2.7× point / 2.2× cap | estimated in turns, but the cost driver is API calls × context: "5 foreman turns" became 38 calls at ~230–250k context; the kill condition couldn't fire, since the seat can't see its own call count | seq 811 → 834 |
 
 ## How to add a row
 
