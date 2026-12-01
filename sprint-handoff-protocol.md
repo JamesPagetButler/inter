@@ -206,7 +206,7 @@ No blockers. Sprint can:
 
 ### Sprints and Lean releases: two clocks
 
-*(Beekeeper-ratified 2026-12-01, relayed first-hand by cartan on the bus.)* A sprint and a Lean release run on **separate clocks**. A sprint is never stretched or cut to land on a Lean release date. The two meet only at housekeeping:
+*(Beekeeper-ratified 2026-12-01, relayed first-hand by cartan on the bus.)* A sprint and a Lean release run on **separate clocks**. The two meet only at housekeeping:
 - **At each sprint close**, the standing housekeeping item above bumps to the latest stable Lean with a matching Mathlib, if one exists.
 - **Inside a sprint**, a Lean-bound repo may carry a Lean release as a repo-level phase of its own work. That phase belongs to the repo, not to the sprint's boundary.
 - **Campaigns** (e.g. Gleipnir's) may contain sprint rounds as their phases. Gleipnir's `campaign/node0.md` already anchors on the release in this way.
