@@ -2,7 +2,7 @@
 
 > Location: `inter/prompt/qbp-architecture-builder-launch-prompt.md`
 > Authority: @qbp-architecture
-> Last updated: 2026-10-24 (Sprint 3 close harvest: gotchas 7–9, from wisdoms/qbp-architecture-builder.md)
+> Last updated: 2026-12-02 (inter#323: `boxrun wrapper` dispatch parameter). Prior: 2026-10-24 (Sprint 3 close harvest: gotchas 7–9, from wisdoms/qbp-architecture-builder.md)
 > Persona: @qbp-architecture-builder
 > Repo: primarily `github.com/JamesPagetButler/inter` (docs/architecture); may read any federation repo
 > Working directory: `~/Documents/inter/` (own git worktree — worktree-isolation hard gate applies)
@@ -18,6 +18,7 @@
 | Deliverable path | [e.g. `architecture-records/[date]-[slug]-RECORD.md`] |
 | Sprint | Sprint [X] |
 | Sprint channel | `sprint-[X]-[date]` |
+| boxrun wrapper (every test / build / compute command; inter#323) | `boxrun --mem-mb [N] --timeout [S] --priority [P1/P2/P3] --label [slug] -- <cmd>`, with `[N]` from the dispatcher's written RAM estimate. "Serial, one process" is not a memory bound. Docs-only: `boxrun: none, docs only`. Rule: `inter/best-practices/sprint-best-practices.md` §Dispatch rule |
 
 ---
 
