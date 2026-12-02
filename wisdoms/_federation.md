@@ -30,6 +30,10 @@ provenance: hoisted from the qbp-architecture pilot + existing best-practice doc
   silently — isolate or serialize.
 - <a id="w-estimate-resources"></a>**Estimate resources before a long job; bound it before launch.** Correctness bounds and
   resource bounds are separate calculations. → gate: `pre-run-resource-estimate`.
+- <a id="w-briefs-carry-boxrun"></a>**The box-safety rule travels in the brief, not only in the seat.** A sub-agent brief that
+  runs tests, builds or compute carries the exact `boxrun --mem-mb … --timeout … --priority …` line;
+  "serial, one process" is not a memory bound. → `best-practices/sprint-best-practices.md`
+  §Dispatch rule (inter#323).
 - <a id="w-proven-not-wired"></a>**Proven ≠ wired — correct-by-construction, not correct-by-coincidence.** A proof, spec, or
   ruling existing near an artifact does not mean it *gates* what ships. The artifact must be
   CI-tied to its proof (drift/round-trip test), or the "proven" claim is decoration. Confirmed

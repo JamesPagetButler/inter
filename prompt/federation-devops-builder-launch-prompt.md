@@ -15,6 +15,7 @@
 | Branch | `feat/[N]-[slug]` |
 | Target repo(s) | inter / wyrd / qbp-compute-unit (ecosystem — often more than one) |
 | §I4 channel | live-test |
+| boxrun wrapper (every test / build / compute command; inter#323) | `boxrun --mem-mb [N] --timeout [S] --priority [P1/P2/P3] --label [slug] -- <cmd>`, with `[N]` from the dispatcher's written RAM estimate. "Serial, one process" is not a memory bound. Docs-only: `boxrun: none, docs only`. Rule: `inter/best-practices/sprint-best-practices.md` §Dispatch rule |
 
 ---
 
