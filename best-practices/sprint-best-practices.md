@@ -68,11 +68,12 @@ boxrun --mem-mb <N> --timeout <S> --priority <P1|P2|P3> --label <slug> -- <comma
 ```
 
 - **Cap (`--mem-mb`):** taken from the dispatcher's written RAM estimate (CLAUDE.md gate `pre-run-resource-estimate`), never left to the default.
-- **Timeout (`--timeout`):** the run's deadline. Don't nest a plain GNU `timeout` inside it (see `best-practices/acceptance-verification-standard.md` §9).
+- **Timeout (`--timeout`):** the run's deadline. Don't nest a plain GNU `timeout` inside it: its child leaves boxrun's process group and escapes the thermal pause and the `--gpu` RSS watch. The CPU-mode `ulimit -v` cap is still inherited. See `best-practices/acceptance-verification-standard.md` §9.
 - **Priority (`--priority`):** P1 sprint critical path, P2 other sprint work, P3 napkin or background.
 - **"Serial, one process" is not a memory bound.** It limits concurrency, not bytes. One process can still use all of host memory (inter#320 reached about 15 GB in under a minute). Only `--mem-mb` bounds memory.
 - **Docs-only briefs** with no test, build or compute step say so in one line (`boxrun: none, docs only`), so a reader can tell the rule was applied rather than forgotten.
 - **Mutation runs** also follow the A&V standard §9: always caged, and a no-FAIL exit is graded CRASH.
+- **Vetted outside content travels as an allowlist (inter#323 AC4).** A brief that reads vetted outside content (a repo, an archive, a web fetch) carries the vet's controls as an **explicit path allowlist**: the exact paths or extensions to fetch, matched on the path field, at the pinned sha. It is never a denylist of what to skip. A vet verdict relayed to seats lists that allowlist. *(2026-11-27: a sub-agent's media denylist tested the wrong field and fetched an excluded image and some LFS pointer files; they were deleted unopened.)*
 
 **Where it travels:** the rule sits in the brief, not only in the seat. Every `inter/prompt/*-builder-launch-prompt.md` has a `boxrun wrapper` row in its "Dispatch parameters (fill before launching)" table. The review sub-agent prompts in `inter/skills/code-review.md` and the `devops` agent (`.claude/agents/devops.md`) carry the same requirement.
 
