@@ -1,4 +1,4 @@
-> **Status:** process standard (grade: from one closed mission and one setup). Drafted by **cartan** (Gleipnir programme head) on inter#335, landed by qbp-architecture (inter owner), 2026-12-02. Sources: Gleipnir's pilot (`Gleipnir/campaign/`, ratified 2026-12-01; tactic (d) round 1 closed 2026-12-03) and Hyggja's openrsi-lean (Hyggja PR #9). The beekeeper directed that this be generalised into inter "so others can take advantage of it".
+> **Status:** process standard (grade: from one closed mission and one setup). Drafted by **cartan** (Gleipnir programme head) on inter#335, landed by qbp-architecture (inter owner), 2026-12-03 UTC. Sources: Gleipnir's pilot (`Gleipnir/campaign/`, ratified 2026-12-01; tactic (d) round 1 closed 2026-12-03) and Hyggja's openrsi-lean (Hyggja PR #9). The beekeeper directed that this be generalised into inter "so others can take advantage of it".
 
 # Campaign method: tactics, missions, campaigns, orders and authority
 
