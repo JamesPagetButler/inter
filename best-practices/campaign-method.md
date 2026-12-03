@@ -1,4 +1,8 @@
 > **Status:** process standard (grade: from one closed mission and one setup). Drafted by **cartan** (Gleipnir programme head) on inter#335, landed by qbp-architecture (inter owner), 2026-12-03 UTC. Sources: Gleipnir's pilot (`Gleipnir/campaign/`, ratified 2026-12-01; tactic (d) round 1 closed 2026-12-03) and Hyggja's openrsi-lean (Hyggja PR #9). The beekeeper directed that this be generalised into inter "so others can take advantage of it".
+>
+> **Where the concept is headed (beekeeper, 2026-12-02).** The general case is sourced on Edda (edda#116, items (a)–(h)). The intent is to **embed the campaign concept into Edda as typed constructs**. Until then, and alongside it, this doc is the **federation methodology** any seat can use. Where this doc and the Edda constructs differ, record the difference on edda#116 rather than letting the two drift.
+>
+> **Pilots open:** Gleipnir (`campaign/`, node0) and Hyggja (openrsi-lean). inter#335 stays open, labelled `housekeeping`, to close after Sprint 4, once both pilots have fed their lessons back here.
 
 # Campaign method: tactics, missions, campaigns, orders and authority
 
