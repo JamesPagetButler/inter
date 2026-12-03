@@ -5,15 +5,17 @@
 > Nidavellir (`charters/seat-charter.md`), and deming operates it. The active charter always
 > traces as `reference + operational-deltas-pending-ratification`.
 >
-> **Status:** v1.2 · 2026-10-22 (v1.1 · 2026-10-16) · reference established from the active v1
+> **Status:** v1.3 · 2026-12-02 (v1.2 · 2026-10-22; v1.1 · 2026-10-16) · reference established from the active v1
 > (`JamesPagetButler/Nidavellir` `charters/seat-charter.md` @ `1d1d0d7`, deming, 2026-10-07)
-> per inter#158, plus two amendments:
+> per inter#158, plus these amendments:
 > - **(A1) D3 review-escalation path** — beekeeper-defined 2026-10-16, relayed by herschel
 >   (live-test seq 2824), confirmed by the beekeeper in session.
 > - **(A2) R1 one-warp-per-seat** — the weave orientation ratified 2026-10-08 (inter#161 r2,
 >   forging doc §1b).
 > - **(A3) D5 interrupt protocol** — R6, beekeeper-ratified 2026-10-22 (inter#153; process
 >   notes C11). *v1.2, 2026-10-22.*
+> - **(A4) D6 bring work to completion** — beekeeper rule, first-hand 2026-12-02 (recorded on
+>   QBP#714 issuecomment-7363400476). *v1.3, 2026-12-02.*
 >
 > Mechanism-agnostic: chat now, structured APIs later.
 
@@ -84,6 +86,28 @@ three parameters vary — **bus name**, **home repo**, **domain**.
     before acting. The receiving seat acks before resuming. This is for a real stop-work only.
   - **Beekeeper interrupts outrank in-flight work.** Finish the current atomic step, then re-read
     before continuing.
+
+- **D6 — Bring work to completion; don't splinter it.** *(A4, beekeeper 2026-12-02)*
+  > "Do the fix rounds and get the work completed inside the PR, not the easy out of generating
+  > a sub-issue and pushing it off. Sub-issues are allowed, but they have to be attached to that
+  > PR and resolved." — the beekeeper
+  - **A finding is fixed in the PR it was found in.** A review finding gets a fix round on the
+    same PR. "File a follow-up" is not a disposition.
+  - **A sub-issue stays attached.** A sub-issue spun out of a PR goes in that PR's body as
+    `Closes #N` and is resolved in its commits **before** anyone calls the PR ready.
+  - **Leaving the PR takes two things.** Work moves out of a PR only when it is genuinely out of
+    scope, **and** the PR says so explicitly, **and** the beekeeper has okayed it. "It was already
+    like this on main" or "it's only defence in depth" doesn't exempt it by itself.
+  - **Every role holds the line.**
+    - Authors don't open spin-offs to get a PR through.
+    - Reviewers don't approve-with-follow-up: a surviving mutant or a gap on the PR's own change
+      is a fix round.
+    - Mergers don't merge with an open, unattached spin-off.
+    - A seat that dispatches a builder puts this rule in the brief.
+  - **Why it matters.** The federation's work is interdependent. A splintered item on one warp
+    stalls everything downstream of it, and the backlog grows even while items close. (On
+    2026-12-02 more housekeeping was open at the end of the day than at the start, despite many
+    closes.) Progress is measured by work brought to a completion state, not by items touched.
 
 ## The interlock (the safety)
 
