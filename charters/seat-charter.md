@@ -95,7 +95,7 @@ three parameters vary — **bus name**, **home repo**, **domain**.
     same PR. "File a follow-up" is not a disposition.
   - **A sub-issue stays attached.** A sub-issue spun out of a PR goes in that PR's body as
     `Closes #N` and is resolved in its commits **before** anyone calls the PR ready.
-  - **Leaving the PR takes two things.** Work moves out of a PR only when it is genuinely out of
+  - **Leaving the PR takes three things.** Work moves out of a PR only when it is genuinely out of
     scope, **and** the PR says so explicitly, **and** the beekeeper has okayed it. "It was already
     like this on main" or "it's only defence in depth" doesn't exempt it by itself.
   - **Every role holds the line.**

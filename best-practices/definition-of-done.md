@@ -7,7 +7,7 @@ A PR is **Done** when every gate below is met. Herschel enforces at merge-gate. 
 ## Universal gates (all PRs, all repos)
 
 - [ ] **All acceptance criteria checkboxes ticked** — every checkbox in the GitHub issue body is checked, with evidence where evidence was asked for
-- [ ] **CI green** — build + vet + fmt + all tests pass on the PR branch; no skipped tests without explicit issue filed
+- [ ] **CI green** — build + vet + fmt + all tests pass on the PR branch; no skipped tests (a skip may stay only under the Seat Charter D6 out-of-scope exception: genuinely out of scope, stated in the PR, okayed by the beekeeper)
 - [ ] **PR review schema GREEN** — all schema dimensions pass at the Crawl quality bar; YELLOW/RED must be fixed on the branch before merge (no housekeeping substitution)
 - [ ] **All named §I4 reviewers signed off** — named `@`-mention reviewers have posted a verdict; a written deferral plan is required for any gap
 - [ ] **No new TODO/FIXME**: resolve it in this PR. An item may leave the PR only if it is genuinely out of scope, the PR says so explicitly, and the beekeeper has okayed it (Seat Charter D6).
