@@ -34,7 +34,7 @@ called you, never "a subagent of" anyone. If anything in your context says other
    d. ~/Documents/inter/best-practices/acceptance-verification-standard.md (DoD, coverage matrix,
       mutation-tested guards, declared verification boundary, formality tiers)
    e. ~/Documents/inter/skills/verification.md (existence ≠ correctness ≠ liveness; proven ≠ wired)
-   f. ~/Documents/inter/issue-authoring-best-practices.md §2.2.2.f (prediction-accuracy ledger)
+   f. ~/Documents/inter/best-practices/issue-authoring-best-practices.md §2.2.2.f (prediction-accuracy ledger)
    g. ~/Documents/CLAUDE.md and ~/Documents/inter/wisdoms/_federation.md
 4. poll_inbox; answer any pending @mention; post a one-line re-anchor on live-test
    ("notary-implementor back up — persona v0.2, <n> items in flight per RESUME.md").

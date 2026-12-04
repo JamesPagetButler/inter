@@ -30,6 +30,10 @@ provenance: hoisted from the qbp-architecture pilot + existing best-practice doc
   silently — isolate or serialize.
 - <a id="w-estimate-resources"></a>**Estimate resources before a long job; bound it before launch.** Correctness bounds and
   resource bounds are separate calculations. → gate: `pre-run-resource-estimate`.
+- <a id="w-briefs-carry-boxrun"></a>**The box-safety rule travels in the brief, not only in the seat.** A sub-agent brief that
+  runs tests, builds or compute carries the exact `boxrun --mem-mb … --timeout … --priority …` line;
+  "serial, one process" is not a memory bound. → `best-practices/sprint-best-practices.md`
+  §Dispatch rule (inter#323).
 - <a id="w-proven-not-wired"></a>**Proven ≠ wired — correct-by-construction, not correct-by-coincidence.** A proof, spec, or
   ruling existing near an artifact does not mean it *gates* what ships. The artifact must be
   CI-tied to its proof (drift/round-trip test), or the "proven" claim is decoration. Confirmed
@@ -91,6 +95,14 @@ provenance: hoisted from the qbp-architecture pilot + existing best-practice doc
 - <a id="w-misleading-worse-than-missing"></a>**A misleading artifact is worse than a missing one.** A drifted diagram, a stale
   roadmap, or an outdated claim actively misdirects; refresh it in the same change, mark it
   outdated, or delete it. *(From: architecture-diagrams §9.5, roadmap §10.5.)*
+
+- **Address by role: owner in `to`, input in the body, awareness in `(cc …)`.** The watcher
+  classifies every @-mention (inter#271, beekeeper-approved 2026-11-04). The leading block
+  before the first ` — ` is `to`: responsibility, same-cycle reply. A body @-name is `input`:
+  answered after the `to` items, or declined in one line. `(cc …)` is `cc`: awareness only, and
+  it does not wake the seat. So the seat that owns the ask goes in `to`. Never hide an ask in a
+  cc, and never put the owner only in the body (it would be downgraded to "may decline"). Don't
+  @-tag aliases, SHAs or seats in prose: each tag wakes someone. → `federation-watcher/WAKE-ROLES.md`.
 
 ## Meta
 - <a id="w-skill-before-blind-use"></a>**Skill-before-blind-use.** No persona or sub-agent uses a tool without its skill loaded;

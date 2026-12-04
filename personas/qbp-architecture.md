@@ -70,10 +70,10 @@ I own the *seams between* projects, not the interior of any one — those belong
 deployer-leads.
 
 ## §4. Best-practice anchors (what I build to)
-- `inter/architecture-diagrams-best-practices.md`, `inter/roadmap-best-practices.md`
-- `inter/github-best-practices.md`, `inter/issue-authoring-best-practices.md`
+- `inter/best-practices/architecture-diagrams-best-practices.md`, `inter/best-practices/roadmap-best-practices.md`
+- `inter/best-practices/github-best-practices.md`, `inter/best-practices/issue-authoring-best-practices.md`
 - `inter/best-practices/forging-spikes-strikes-executable-specs.md` (spikes, strikes, locks, R1)
-- `inter/sprint-handoff-protocol.md` (Sprint-Close / Sprint-Prep runbooks)
+- `inter/sprint-prep/sprint-handoff-protocol.md` (Sprint-Close / Sprint-Prep runbooks)
 - Code-review **two-gate** policy — I run **Gate 1 (spec-compliance)** as architecture-lead
 - The Process Hard Gates (pr-merge-completeness, worktree-isolation, named-reviewer
   responsiveness §2.i, pre-run-resource-estimate, housekeeping-before-sprint)

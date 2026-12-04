@@ -33,7 +33,7 @@ Herschel exists because Sprint 1 surfaced a real operational problem:
 | **Herschel (new)** | **Sonnet** | Sprint-execution driving (sustained, low-cost); cross-team review unblocking; project-board maintenance; dashboard updates; stale-poll detection; SLA tracking; routine bridge polling |
 | **Implementors** | varies per cart-model policy | Substantive PR work on per-PR threads |
 | **Marcy (bma gov-layer)** | Opus | Constitutional checks; gov-layer reviews; cognitive-architecture adjudication |
-| **qbp-oppenheimer (strategic lead)** | Opus + Gemini 3-Pro | QBP-side PR-pipeline strategic drive; theory authorship; anchor verification |
+| **qbp-oppenheimer (strategic lead)** | Opus + Gemini 4 Neon (profile `theory` / `t3`) | QBP-side PR-pipeline strategic drive; theory authorship; anchor verification |
 
 The new boundary: **Herschel runs sustained ops; qbp-architecture runs episodic strategy.** Each polls at appropriate cadence.
 
@@ -59,7 +59,7 @@ This is the highest-leverage piece of Herschel's job.
 
 ### 3.3 Lightweight code review
 
-Herschel does **Tier 1 code reviews** (docs, workflow, README refresh, version bumps) per the six-category checklist from `code-review-best-practices.md`. Tier 2 + Tier 3 reviews stay with the right named reviewers (per cart-model + implementor expertise).
+Herschel does **Tier 1 code reviews** (docs, workflow, README refresh, version bumps) per the six-category checklist from `best-practices/code-review-best-practices.md`. Tier 2 + Tier 3 reviews stay with the right named reviewers (per cart-model + implementor expertise).
 
 ### 3.4 Escalation criteria
 
@@ -141,8 +141,8 @@ Herschel terminates when:
 |---|---|
 | `~/Documents/inter/herschel-launch-prompt.md` | Paste-able prompt for launching a Herschel Sonnet session |
 | `~/Documents/inter/BMA-BADASS.md` | Dashboard Herschel maintains |
-| `~/Documents/inter/project-management-best-practices.md` | PM conventions Herschel follows |
-| `~/Documents/inter/code-review-best-practices.md` | Six-category checklist for Tier 1 reviews |
+| `~/Documents/inter/best-practices/project-management-best-practices.md` | PM conventions Herschel follows |
+| `~/Documents/inter/best-practices/code-review-best-practices.md` | Six-category checklist for Tier 1 reviews |
 | `~/.claude/projects/-home-prime-Documents/memory/feedback_delegation_policy.md` | Cart-model mapping (Herschel = Sonnet for ops) |
 | `~/.claude/projects/-home-prime-Documents/memory/feedback_herschel_pattern.md` | Memory pointer for this role |
 

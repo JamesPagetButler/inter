@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat named as a reviewer; dispatchers of review sub-agents
 applies-to: PR review across all workspace repos — the two-gate model (spec-compliance → code-quality), sign-off, sub-agent prompts, dispatch policy
-provenance: code-review-best-practices.md v0.2 §1–§6, §7.3, §9–§11 (gograph §7.1 → `skills/gograph.md`; testo §7.2 → `skills/go-testing.md`; issue-test §8 → `skills/issue-authoring.md`)
+provenance: best-practices/code-review-best-practices.md v0.2 §1–§6, §7.3, §9–§11 (gograph §7.1 → `skills/gograph.md`; testo §7.2 → `skills/go-testing.md`; issue-test §8 → `skills/issue-authoring.md`)
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
@@ -55,6 +55,7 @@ Sign-off is the §I4 comment (github-best-practices §7.2.1), not a GitHub Appro
 - **APPROVE** = Gate 1 PASS + Gate 2 APPROVE. Reviewer asserts this on the record.
 - **CHANGES REQUESTED** = at least one gate has a blocking failure. Comment names the gate, the specific item, and what would resolve it.
 - **Comment** = open questions that don't block. Use sparingly.
+- **Compute results need their wrapper (inter#323).** When a hand-back or PR reports test, build, mutation or other compute results, ask whether they ran under `boxrun`, and with which wrapper line. Until that is answered, treat the results as unverified.
 
 **Never** Approve "with a small follow-up" unless the follow-up is filed as a separate issue and linked in the PR.
 
@@ -121,6 +122,7 @@ Record what tools were run, e.g.: "Gate 1 PASS — spec fully covered. Gate 2 AP
 - Architectural-significance reviews: Opus + HIGH effort, Gate 1 + Gate 2 in sequence.
 - Routine tactical reviews: Sonnet, Gate 2 only (if spec is unambiguous and Gate 1 is trivially PASS).
 - When dispatching sub-agents: Gate 1 sub-agent runs first; Gate 2 sub-agent dispatched only on PASS. Each gate is independent — dispatch in series, not in parallel.
+- A reviewer sub-agent that builds, runs tests or re-mutates gets the exact `boxrun` wrapper line in its brief, filled from your RAM estimate (`best-practices/sprint-best-practices.md` §Dispatch rule, inter#323). Mutation re-runs also follow `best-practices/acceptance-verification-standard.md` §9.
 
 ## Sub-agent prompt — Gate 1 (spec-compliance reviewer)
 
@@ -157,6 +159,9 @@ Steps:
 2. Read every changed file. Apply the §5 checklist (Correctness, Tests, Security, Performance, Maintainability, Architecture).
 3. For Go repos: run gograph boundaries; flag any layering violations.
 4. For Lean repos (Wyrd proof corpus): verify lake build passes, zero sorry, zero new axioms.
+   Run every build, test or mutation command under exactly this wrapper, and quote it in your verdict:
+   boxrun --mem-mb {mem_mb} --timeout {timeout_s} --priority {P1|P2|P3} --label {slug} -- <cmd>
+   ("Serial, one process" is not a memory bound. A mutant ending with no failing-test line is CRASH, not KILLED.)
 5. Return Gate 2 verdict:
    - APPROVE: all six categories pass. Include: "Reviewed with [tools run]" for the provenance trail.
    - APPROVE-WITH-CONCERN: minor issues; list each with a suggested follow-up issue title.

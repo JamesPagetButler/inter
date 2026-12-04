@@ -108,8 +108,8 @@ Everything else in the launch prompt holds:
 - Polling cadence: 120s active / 600s quiet
 - Escalation criteria: herschel-role-definition.md §3.4 (unchanged)
 - Cross-repo review SLA: T1 >4h / T2 >12h / T3 >24h (unchanged)
-- Condition A/B/C detection: sprint-handoff-protocol.md §3 (unchanged)
-- Substantial-progress criteria: sprint-handoff-protocol.md §5 (unchanged)
+- Condition A/B/C detection: sprint-prep/sprint-handoff-protocol.md §3 (unchanged)
+- Substantial-progress criteria: sprint-prep/sprint-handoff-protocol.md §5 (unchanged)
 - Token discipline: brief tally updates only; dashboard is SOT (unchanged)
 - Tier 1 reviews: docs/workflow/README PRs only; T2+T3 stay with named reviewers (unchanged)
 

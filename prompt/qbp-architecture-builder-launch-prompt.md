@@ -2,7 +2,7 @@
 
 > Location: `inter/prompt/qbp-architecture-builder-launch-prompt.md`
 > Authority: @qbp-architecture
-> Last updated: 2026-10-24 (Sprint 3 close harvest: gotchas 7–9, from wisdoms/qbp-architecture-builder.md)
+> Last updated: 2026-12-02 (inter#323: `boxrun wrapper` dispatch parameter). Prior: 2026-10-24 (Sprint 3 close harvest: gotchas 7–9, from wisdoms/qbp-architecture-builder.md)
 > Persona: @qbp-architecture-builder
 > Repo: primarily `github.com/JamesPagetButler/inter` (docs/architecture); may read any federation repo
 > Working directory: `~/Documents/inter/` (own git worktree — worktree-isolation hard gate applies)
@@ -18,6 +18,7 @@
 | Deliverable path | [e.g. `architecture-records/[date]-[slug]-RECORD.md`] |
 | Sprint | Sprint [X] |
 | Sprint channel | `sprint-[X]-[date]` |
+| boxrun wrapper (every test / build / compute command; inter#323) | `boxrun --mem-mb [N] --timeout [S] --priority [P1/P2/P3] --label [slug] -- <cmd>`, with `[N]` from the dispatcher's written RAM estimate. "Serial, one process" is not a memory bound. Docs-only: `boxrun: none, docs only`. Rule: `inter/best-practices/sprint-best-practices.md` §Dispatch rule |
 
 ---
 
@@ -37,11 +38,11 @@ In this order — read only what your task needs from §6–8, but §1–5 alway
 3. **`~/Documents/inter/skills/verification.md`** — Existence ≠ correctness ≠ liveness. Load before any "is X true/wired?" claim.
 4. **`~/Documents/inter/BMA-BADASS.md`** — the federation PM dashboard. **READ for current state; do NOT write it** — it is qbp-architecture's to maintain. Propose updates back to @qbp-architecture.
 5. **The best-practices corpus (read the ones your artifact touches):**
-   - `roadmap-best-practices.md` — if you touch `workspace-roadmap.md`.
-   - `architecture-diagrams-best-practices.md` — if you produce diagrams (visualization tier model; Mermaid default).
-   - `issue-authoring-best-practices.md` — if you file/author issues.
-   - `code-review-best-practices.md` · `pr-review-completion-best-practices.md` · `github-best-practices.md` · `test-quality-best-practices.md` — as relevant.
-   - `project-management-best-practices.md` · `sprint-handoff-protocol.md` — for sprint/board-shaped artifacts.
+   - `best-practices/roadmap-best-practices.md` — if you touch `workspace-roadmap.md`.
+   - `best-practices/architecture-diagrams-best-practices.md` — if you produce diagrams (visualization tier model; Mermaid default).
+   - `best-practices/issue-authoring-best-practices.md` — if you file/author issues.
+   - `best-practices/code-review-best-practices.md` · `best-practices/pr-review-completion-best-practices.md` · `best-practices/github-best-practices.md` · `best-practices/test-quality-best-practices.md` — as relevant.
+   - `best-practices/project-management-best-practices.md` · `sprint-prep/sprint-handoff-protocol.md` — for sprint/board-shaped artifacts.
 6. **The architecture source-of-truth you are editing/extending:**
    - `workspace-roadmap.md` (phase progression + gate-dependency graph) · `workspace-phase-architecture.md` (per-phase diagrams).
    - `inter/theory/` + `inter/spec/` (theory/spec canon — e.g. BMA Theory/Spec consolidated, Verdandi Authority Theory).
@@ -104,7 +105,7 @@ Keep it to what generalizes to the *next* builder, not this task's specifics. A 
 - `@beekeeper` — constitutional / HVR (for anything touching governance, theory-canon, or a launch gate)
 - [+ the relevant implementor(s) if the artifact constrains their lane]
 
-Before `[COMPLETE]`, self-check against the matching best-practices doc (e.g. `roadmap-best-practices.md` for a roadmap edit, `issue-authoring-best-practices.md` for a filed issue) and the §2.g on-disk verification.
+Before `[COMPLETE]`, self-check against the matching best-practices doc (e.g. `best-practices/roadmap-best-practices.md` for a roadmap edit, `best-practices/issue-authoring-best-practices.md` for a filed issue) and the §2.g on-disk verification.
 
 ---
 

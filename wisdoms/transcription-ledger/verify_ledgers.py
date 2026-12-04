@@ -28,11 +28,11 @@ DOCS = os.path.expanduser("~/Documents")
 CLAUDE_MD = os.path.join(DOCS, "CLAUDE.md")
 
 SOURCES = {
-    "github-best-practices.md": os.path.join(REPO, "github-best-practices.md"),
-    "issue-authoring-best-practices.md": os.path.join(REPO, "issue-authoring-best-practices.md"),
-    "code-review-best-practices.md": os.path.join(REPO, "code-review-best-practices.md"),
-    "architecture-diagrams-best-practices.md": os.path.join(REPO, "architecture-diagrams-best-practices.md"),
-    "roadmap-best-practices.md": os.path.join(REPO, "roadmap-best-practices.md"),
+    "github-best-practices.md": os.path.join(REPO, "best-practices", "github-best-practices.md"),
+    "issue-authoring-best-practices.md": os.path.join(REPO, "best-practices", "issue-authoring-best-practices.md"),
+    "code-review-best-practices.md": os.path.join(REPO, "best-practices", "code-review-best-practices.md"),
+    "architecture-diagrams-best-practices.md": os.path.join(REPO, "best-practices", "architecture-diagrams-best-practices.md"),
+    "roadmap-best-practices.md": os.path.join(REPO, "best-practices", "roadmap-best-practices.md"),
     "go-coding-guide.md": os.path.join(DOCS, "go-coding-guide.md"),
     "python-coding-guide.md": os.path.join(DOCS, "python-coding-guide.md"),
     "lean-coding-guide.md": os.path.join(DOCS, "lean-coding-guide.md"),

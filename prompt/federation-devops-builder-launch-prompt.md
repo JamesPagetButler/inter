@@ -15,6 +15,7 @@
 | Branch | `feat/[N]-[slug]` |
 | Target repo(s) | inter / wyrd / qbp-compute-unit (ecosystem — often more than one) |
 | §I4 channel | live-test |
+| boxrun wrapper (every test / build / compute command; inter#323) | `boxrun --mem-mb [N] --timeout [S] --priority [P1/P2/P3] --label [slug] -- <cmd>`, with `[N]` from the dispatcher's written RAM estimate. "Serial, one process" is not a memory bound. Docs-only: `boxrun: none, docs only`. Rule: `inter/best-practices/sprint-best-practices.md` §Dispatch rule |
 
 ---
 
@@ -38,7 +39,7 @@ In order:
 2. **`~/Documents/Wyrd/README.md`** — Wyrd phases, Go runtime, the ledger/state surface you'll read/write.
 3. **`~/Documents/QBP-Compute-Unit/doc/wyrd-integration.md`** — the qbp-cu emulator / Gearbox API surface + the pin.
 4. **`~/Documents/inter/wisdoms/_federation.md`** — shared wisdoms (esp. *proven ≠ wired*, *evidence not claims*, *verify state before summarizing*).
-5. **`~/Documents/inter/issue-authoring-best-practices.md`** + **`best-practices/definition-of-done.md`** + **`code-review-best-practices.md`** + **`pr-review-completion-best-practices.md`** — the issue/PR discipline you ship under.
+5. **`~/Documents/inter/best-practices/issue-authoring-best-practices.md`** + **`best-practices/definition-of-done.md`** + **`best-practices/code-review-best-practices.md`** + **`best-practices/pr-review-completion-best-practices.md`** — the issue/PR discipline you ship under.
 6. **The dispatch issue `inter#[N]`** (`gh issue view [N] --repo JamesPagetButler/inter`) — your full scope + acceptance criteria.
 
 ---

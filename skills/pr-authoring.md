@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every implementing seat opening a PR
 applies-to: PR titles, bodies, commit messages, branch names, PR size, design-doc PRs, constitutional-document PRs, git hygiene on the way to a PR
-provenance: github-best-practices.md §2.1–§2.5, §5.1–§5.3, §5.6
+provenance: best-practices/github-best-practices.md §2.1–§2.5, §5.1–§5.3, §5.6
 refined: 2026-10-22 (inter#61 transcription)
 ---
 

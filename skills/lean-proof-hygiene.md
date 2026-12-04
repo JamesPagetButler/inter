@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat writing or reviewing Lean 4 (wyrd-implementor, cth-implementor, qbp-oppenheimer, qbp-implementor, edda-implementor, …)
 applies-to: Lean 4 code and proofs in any federation repo
-provenance: ~/Documents/lean-coding-guide.md (outside the repo; whole doc); code-review-best-practices.md §7.3 Lean bullet. Wyrd / CTH / HamiltonProduct workspace notes routed persona-local — see ledger. Companion (not transcribed in this PR): `inter/lean-proof-best-practices.md`.
+provenance: ~/Documents/lean-coding-guide.md (outside the repo; whole doc); best-practices/code-review-best-practices.md §7.3 Lean bullet. Wyrd / CTH / HamiltonProduct workspace notes routed persona-local — see ledger. Companion (not transcribed in this PR): `inter/best-practices/lean-proof-best-practices.md`.
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
