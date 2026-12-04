@@ -7,11 +7,11 @@
 > Status: v0.5 — Sprint 3 scope reconciled (Crawl close). Folds in: pentagon-pod hot-swap **scaffold** pulled into Crawl (cognition stays Toddle); the #248 autonomic-sensor split-brain lane; a new **Edda Stage-1 + qbp-cu/wyrd native-build** lane; QBP foundations re-derivation sequencing (Phase A refound → B re-derive → C fork-select); succession two-phase (Crawl provisional / Walk ratified). Section-1 diagram rebuilt as a vertical flowchart (was a timeline) for readability.
 > Scope: Workspace federation (BMA + QBP + QBP-Compute-Unit + Wyrd + CTH + Contextus; future tenants tracked once they enter)
 > Companions:
-> - `~/Documents/inter/roadmap-best-practices.md` (conventions)
-> - `~/Documents/inter/architecture-diagrams-best-practices.md` (visualization tier model)
+> - `~/Documents/inter/best-practices/roadmap-best-practices.md` (conventions)
+> - `~/Documents/inter/best-practices/architecture-diagrams-best-practices.md` (visualization tier model)
 > - `~/Documents/inter/workspace-phase-architecture.md` (per-phase diagrams)
 
-This document follows `~/Documents/inter/roadmap-best-practices.md` §9 template. It is updated only on the §8.1 triggers (gate passes, gate-criterion changes, dependency resolves/adds, phase transition, new project joins). It is **not** updated when PRs merge or reviews complete.
+This document follows `~/Documents/inter/best-practices/roadmap-best-practices.md` §9 template. It is updated only on the §8.1 triggers (gate passes, gate-criterion changes, dependency resolves/adds, phase transition, new project joins). It is **not** updated when PRs merge or reviews complete.
 
 ---
 
@@ -327,7 +327,7 @@ Workspace participants should read those diagrams before reasoning about cross-p
 
 ## 4. Cross-project dependencies
 
-Per `roadmap-best-practices.md` §7, these are **gate-on-gate** dependencies, not PR queues. Each row represents one project's gate blocked by another's gate. Rows mutate only when the blocking gate passes or the blocked gate's criteria change.
+Per `best-practices/roadmap-best-practices.md` §7, these are **gate-on-gate** dependencies, not PR queues. Each row represents one project's gate blocked by another's gate. Rows mutate only when the blocking gate passes or the blocked gate's criteria change.
 
 ### 4.1 Gate-dependency graph
 
@@ -505,7 +505,7 @@ Decisions to ratify in next architect-side session: OD-2 (hardware), OD-4 (M1 AD
 
 ## 7. Update protocol
 
-This roadmap follows `~/Documents/inter/roadmap-best-practices.md` §8.
+This roadmap follows `~/Documents/inter/best-practices/roadmap-best-practices.md` §8.
 
 **Updated when:**
 - A gate passes (move project to next phase; archive gate to §8)
@@ -553,10 +553,10 @@ Future expected entries:
 
 | Doc | Role |
 |---|---|
-| `~/Documents/inter/roadmap-best-practices.md` | Conventions for this doc + all roadmap docs |
+| `~/Documents/inter/best-practices/roadmap-best-practices.md` | Conventions for this doc + all roadmap docs |
 | `~/Documents/inter/workspace-phase-architecture.md` | Per-phase architecture diagrams (Crawl / Walk / Run) |
 | `~/Documents/CLAUDE.md` | Workspace-root configuration; BMA Crawl 9-step ladder; QBP parallel track |
-| `~/Documents/inter/github-best-practices.md` | Federation governance conventions |
+| `~/Documents/inter/best-practices/github-best-practices.md` | Federation governance conventions |
 | `~/Documents/BMA/Start-Here.md` | BMA instantiation orientation |
 | `~/Documents/BMA/infrastructure/BMA-Cognitive-Foundation.md` | 7-layer cognitive model |
 | `~/Documents/BMA/spec/BMA-Spec-Consolidated-v9_0.md` | Autonomic state machine + sleep cycle |

@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat authoring or reviewing a diagram in a workspace doc, theory doc, ADR or README
 applies-to: architecture diagrams — tier choice, C4 altitude, diagrams-as-code, notation, clarity, type selection, tooling
-provenance: architecture-diagrams-best-practices.md v0.1 §1–§10, §12 (§11 inventory: see ledger RETIRE R4)
+provenance: best-practices/architecture-diagrams-best-practices.md v0.1 §1–§10, §12 (§11 inventory: see ledger RETIRE R4)
 refined: 2026-10-22 (inter#61 transcription). Example blocks copied verbatim from the source by line range.
 ---
 

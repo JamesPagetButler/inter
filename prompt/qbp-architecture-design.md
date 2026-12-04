@@ -172,7 +172,7 @@ For modified files (tracked, modified), include them in the companion inventory 
 
 ### §2.11 — Security artifact-auditing discipline
 
-**Sprint 1 incident:** Leaked OAuth token discovered in `inter/sprint-1-closeout-brief-2026-05-15.md` (a doc I had reviewed + helped publish). The brief warned about the unrotated token while embedding the literal value verbatim. Plus `~/.gitconfig` had a `url.insteadOf` rewrite rule injecting the token into every github.com URL at runtime — a leak vector not previously audited.
+**Sprint 1 incident:** Leaked OAuth token discovered in `inter/sprint-prep/sprint-1-closeout-brief-2026-05-15.md` (a doc I had reviewed + helped publish). The brief warned about the unrotated token while embedding the literal value verbatim. Plus `~/.gitconfig` had a `url.insteadOf` rewrite rule injecting the token into every github.com URL at runtime — a leak vector not previously audited.
 
 **Sprint 2 change:** When authoring or integrating any federation-canonical artifact that touches credentials / configuration / secrets, run a structured audit BEFORE promoting:
 
@@ -238,9 +238,9 @@ As §5.e harmonisation owner, I consolidate across the per-implementor design do
 
 2. **Gopls modernization clause in federation Sonnet-dispatch template** — cth-impl §2.3 + cross-repo review experience both flag this. Should be a standing prefix block in all Opus-orchestrated Sonnet dispatch prompts federation-wide (Go-side: bma / wyrd / qbp-cu / cth / contextus).
 
-3. **Tier-cost-estimate guidance for §I4 reads** — cth-impl §4.2 + bma-impl §4.2 both flag this. Recommend: T1 = <30min (ack-adjacent, role-proximate); T2 = 30-90min (substantive cross-cutting); T3 = >90min (full theory-level read). Codify in `pr-review-completion-best-practices.md` §2.i amendment.
+3. **Tier-cost-estimate guidance for §I4 reads** — cth-impl §4.2 + bma-impl §4.2 both flag this. Recommend: T1 = <30min (ack-adjacent, role-proximate); T2 = 30-90min (substantive cross-cutting); T3 = >90min (full theory-level read). Codify in `best-practices/pr-review-completion-best-practices.md` §2.i amendment.
 
-4. **Closing-evidence comment template uniformity** — cth-impl §4.3 + bma-impl §4.3 both flag this. 3-section pattern: ACs-table → cross-references → forward-implications. Codify as §2.3 in `issue-authoring-best-practices.md`.
+4. **Closing-evidence comment template uniformity** — cth-impl §4.3 + bma-impl §4.3 both flag this. 3-section pattern: ACs-table → cross-references → forward-implications. Codify as §2.3 in `best-practices/issue-authoring-best-practices.md`.
 
 5. **Cart-model decision matrix** — cth-impl §4.5 + bma-impl §4.5 both flag this. Sonnet vs Opus per task type; token-budget-per-cycle guidance. Codify as `best-practices/cart-model-delegation.md`.
 
@@ -262,7 +262,7 @@ As §5.e harmonisation owner, I consolidate across the per-implementor design do
 
 ### §4.3 — Federation rule #7 harmoniser meta-deliverable
 
-Per Sprint 1 close-out §6.a ratification: `inter/pr-review-completion-best-practices.md` §3 expansion (Rule #7 details) landed at inter PR #20. Federation-wide rule count is now 7; operational documentation is canonical at that path.
+Per Sprint 1 close-out §6.a ratification: `inter/best-practices/pr-review-completion-best-practices.md` §3 expansion (Rule #7 details) landed at inter PR #20. Federation-wide rule count is now 7; operational documentation is canonical at that path.
 
 ---
 

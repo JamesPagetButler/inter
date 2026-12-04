@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: tenant implementors self-labeling; qbp-architecture auditing (persona-local audit duties: see ledger)
 applies-to: the `housekeeping` label on federation repos
-provenance: issue-authoring-best-practices.md §6a (effective 2026-05-15 per beekeeper standing ruling)
+provenance: best-practices/issue-authoring-best-practices.md §6a (effective 2026-05-15 per beekeeper standing ruling)
 refined: 2026-10-22 (inter#61 transcription)
 ---
 

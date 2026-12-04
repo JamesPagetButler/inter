@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat filing a GitHub issue on a `JamesPagetButler/*` repo
 applies-to: issue shapes and templates, §I4 reader-lists, closes-when criteria, linking, anti-patterns, the naked→workshop transition, tenant CONTRIBUTING overlays
-provenance: issue-authoring-best-practices.md §1, §2 (2.1, 2.2, 2.3, 2.4), §4, §5, §6, §7, §8, §9, §10; code-review-best-practices.md §8
+provenance: best-practices/issue-authoring-best-practices.md §1, §2 (2.1, 2.2, 2.3, 2.4), §4, §5, §6, §7, §8, §9, §10; best-practices/code-review-best-practices.md §8
 refined: 2026-10-22 (inter#61 transcription). Companion skills: `closes-when-verification-test.md` (§2.2.2), `scope-globs.md` (§2.2.1), `housekeeping-label.md` (§6a), `closing-keywords.md` (§11), `repo-qualified-references.md` (§3, §6.3).
 ---
 
@@ -147,7 +147,7 @@ A bug or incident issue documents an observed deviation from the spec or an exte
 **Closes-when:**
 1. Root cause identified and recorded
 2. Remediation merged (link PR)
-3. Test added that would have caught the bug (per `test-quality-best-practices.md`)
+3. Test added that would have caught the bug (per `best-practices/test-quality-best-practices.md`)
 4. If Severity ≥ HIGH: PIVOT-class record filed
 5. If incident exposed a spec gap: design-surface issue filed for the gap
 ```

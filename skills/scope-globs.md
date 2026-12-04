@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: authors of design-surface PRs that commit to follow-on implementation PRs; reviewers of those implementation PRs
 applies-to: the `## Implementation sequence` table and its enforcement at implementation-PR review
-provenance: issue-authoring-best-practices.md §2.2.1
+provenance: best-practices/issue-authoring-best-practices.md §2.2.1
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
@@ -34,7 +34,7 @@ The implementation PRs gated on this design surface, in dependency order:
 
 ## Rules for the scope-glob
 1. **HARD scope-glob means file-list, not pattern.** "Anywhere under `internal/foo/**`" is too loose; "`internal/foo/bar.go` + `internal/foo/bar_test.go`" is enforceable.
-2. **Tests in scope.** Every implementation PR's scope includes its test files; a PR that adds production code without tests is request-changes by default per `test-quality-best-practices.md` §4 phase floor.
+2. **Tests in scope.** Every implementation PR's scope includes its test files; a PR that adds production code without tests is request-changes by default per `best-practices/test-quality-best-practices.md` §4 phase floor.
 3. **Test files for new packages may be added on first scope-glob.** Subsequent PRs do not need to re-list existing test files unless they modify them.
 4. **Generated files declared explicitly.** If the implementation generates code (codegen, protobuf, etc.), the generated files are part of the scope-glob; reviewers verify the generator + the generated artifact land together.
 5. **Documentation in scope when implementation changes user-visible behavior.** A PR that ships a new API surface includes the README + relevant `doc/` sections in scope.

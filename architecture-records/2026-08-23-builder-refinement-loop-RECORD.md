@@ -4,7 +4,7 @@
 > Author: qbp-architecture (Claude Opus 4.8)
 > Beekeeper: James Paget Butler
 > Status: RATIFIED (beekeeper-directed 2026-08-23)
-> Related: `sprint-handoff-protocol.md` §Sprint-Close · `~/Documents/CLAUDE.md` §Sprint-Lifecycle Triggers · `inter/prompt/*-builder-launch-prompt.md` · `inter/wisdoms/`
+> Related: `sprint-prep/sprint-handoff-protocol.md` §Sprint-Close · `~/Documents/CLAUDE.md` §Sprint-Lifecycle Triggers · `inter/prompt/*-builder-launch-prompt.md` · `inter/wisdoms/`
 
 ---
 
@@ -57,4 +57,4 @@ The federation's learning curve and BMA's memory consolidation are the **same me
 
 - New builders: include the Learnings-loop stanza from creation.
 - Existing builders: add it on next deployment (lazy back-fill), owner harvests at that sprint's close.
-- Enforcement point: Sprint-Close runbook step 3 (`sprint-handoff-protocol.md`).
+- Enforcement point: Sprint-Close runbook step 3 (`sprint-prep/sprint-handoff-protocol.md`).
