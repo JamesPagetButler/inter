@@ -13,7 +13,7 @@ Gitleaks scans for credential patterns: GitHub OAuth tokens (`gho_*`), classic P
 
 The federation needed this because:
 
-- 2026-05-18 leaked-credential audit found an OAuth token committed in `inter/sprint-1-closeout-brief-2026-05-15.md` (redacted at `da55907`)
+- 2026-05-18 leaked-credential audit found an OAuth token committed in `inter/sprint-prep/sprint-1-closeout-brief-2026-05-15.md` (redacted at `da55907`)
 - GitHub-native secret-scanning returns 422 "Secret scanning is not available for this repository" on private repos at the Free/Pro/Team plan tier
 - Manual discipline catches some leaks but not all; structural enforcement is required
 
@@ -101,10 +101,10 @@ To adopt this pattern in a new federation repo:
 
 ## 7 — Cross-references
 
-- inter PR #12 (`da55907`) — the leak that triggered this pattern; sprint-1-closeout-brief-2026-05-15.md redacted
+- inter PR #12 (`da55907`) — the leak that triggered this pattern; sprint-prep/sprint-1-closeout-brief-2026-05-15.md redacted
 - CLAUDE.md memory `feedback_status_doc_readback` — read-back-verify discipline; this pattern is the structural mechanism for the same lesson
 - BMA Theory v3.0 §3.4 "cross-formalism drift" failure mode — gitleaks defends against credential-drift across config-file boundaries
-- Federation rule #7 (`inter/pr-review-completion-best-practices.md` §3.4) — same-cycle response on gitleaks-detected PRs
+- Federation rule #7 (`inter/best-practices/pr-review-completion-best-practices.md` §3.4) — same-cycle response on gitleaks-detected PRs
 - Federation rule #5 branch-cleanup — feature branches that contained pre-detection leaks stay as forensic audit trail
 - [gitleaks upstream](https://github.com/gitleaks/gitleaks) — the underlying tool
 

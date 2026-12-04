@@ -56,7 +56,7 @@ Kept as roadmap reference. Specifically:
 
 ### (b) Five items I'd PULL FORWARD to near-term (Sprint 2 / late Toddle)
 
-- **N1: Cognitive Integration Validation suite** (your 20 baseline probes + cognitive probe set) — directly maps to the new `inter/issue-authoring-best-practices.md` §2.2.2 verification-test discipline we just authored. Worth lifting your spec to federation pattern.
+- **N1: Cognitive Integration Validation suite** (your 20 baseline probes + cognitive probe set) — directly maps to the new `inter/best-practices/issue-authoring-best-practices.md` §2.2.2 verification-test discipline we just authored. Worth lifting your spec to federation pattern.
 - **N2: Privacy_tier as first-class hypergraph field** — schema decision NOW (cheaper than retrofit). Ties into Wyrd PR #58 Compute Manifest design currently in §I4 review.
 - **N3: Five-persona judge panel concrete naming** (your Cajal, Hassabis, Pike, Furey, Fitzpatrick TOMLs in Archive/personas/) — provides concrete naming for A14 Topological Git's Judge Collective abstraction.
 - **N4: Test-pod architecture (`test-pod` reins primitive)** — Step 1 state-snapshot + reins handler is small Sprint 2 scope; aligns with project_bma_pod_helper memory.
@@ -68,7 +68,7 @@ Kept as roadmap reference. Specifically:
 
 - **R1:** Wisdoms-as-quaternion-rotations (your briefing) vs A12 Prestige Bridge (Sprint 1) — not cross-referenced
 - **R2:** "Ducks on a Pond" dual-layer napkin (yours) vs A20 §0.2 Conscious-singular / Subconscious-concurrent split — substantively convergent, citation chain broken
-- **R3:** "Change Itself as defense" / sleep-cycle-as-immune-function → already absorbed federation-wide as `feedback_antifragility` memory + `inter/test-quality-best-practices.md` §3.4
+- **R3:** "Change Itself as defense" / sleep-cycle-as-immune-function → already absorbed federation-wide as `feedback_antifragility` memory + `inter/best-practices/test-quality-best-practices.md` §3.4
 
 ### Structural finding
 
@@ -156,7 +156,7 @@ Your napkin call: does this grouping land, or does the cognitive-foundation coho
 
 Items (a)-(c) feed Theory v3.0 compile (Sprint 2 work per F-Crawl T2.1 — beekeeper-ruled as one doc). Items (d)-(e) feed Sprint 2 scope directly.
 
-**Update 2026-05-18:** Sprint 1 closed; Sprint 2 ruled Option F (Verification-debt + Notary bootstrap + Federation-integration in parallel) with F-Crawl as stretch target enabling Sprint 3 Crawl completion. Theory v3.0 compile is Sprint 2 work item T2.1 per `inter/pre-seed-cohort-status-2026-05-18.md`. Pre-Sprint-2 housekeeping window is active (~96h before Sprint 2 kickoff); your input on (a) grouping is most useful within that window.
+**Update 2026-05-18:** Sprint 1 closed; Sprint 2 ruled Option F (Verification-debt + Notary bootstrap + Federation-integration in parallel) with F-Crawl as stretch target enabling Sprint 3 Crawl completion. Theory v3.0 compile is Sprint 2 work item T2.1 per `inter/archive/pre-seed-cohort-status-2026-05-18.md`. Pre-Sprint-2 housekeeping window is active (~96h before Sprint 2 kickoff); your input on (a) grouping is most useful within that window.
 
 ---
 
@@ -176,11 +176,11 @@ I will receive via Beekeeper. Federation issues + bridge channels are where the 
 
 If you want to read what landed since your handoff (in priority order):
 
-- `inter/sprint-1-closeout-brief-2026-05-15.md` (199 lines) — full Sprint 1 state; start here
+- `inter/sprint-prep/sprint-1-closeout-brief-2026-05-15.md` (199 lines) — full Sprint 1 state; start here
 - `inter/theory/BMA-Theory-Addendum-2{0,1,2,3,4}_0-*.md` — new federation theory addenda (A20-A24)
 - `inter/spec/BMA-Spec-Addendum-9_{1,2,4,5}-*.md` — new federation spec addenda
-- `inter/issue-authoring-best-practices.md` §2.2.2 — verification-test discipline (in §I4 review on inter PR #5)
-- `inter/test-quality-best-practices.md` — federation test discipline
+- `inter/best-practices/issue-authoring-best-practices.md` §2.2.2 — verification-test discipline (in §I4 review on inter PR #5)
+- `inter/best-practices/test-quality-best-practices.md` — federation test discipline
 - `repo-inter-issue-#4` — verification-debt inventory (11 unverified claims; your concern articulated as federation artifact)
 
 ---

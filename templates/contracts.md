@@ -76,9 +76,9 @@ not done (`best-practices/definition-of-done.md`).>
 
 ## Conventions
 
-- **References are repo-qualified** (`bma-systema#169`, never a bare `#169`), per `github-best-practices.md` §7.5.
+- **References are repo-qualified** (`bma-systema#169`, never a bare `#169`), per `best-practices/github-best-practices.md` §7.5.
 - **§I4 folds are attributed** in the Revision history row ("per @seat `<repo>#N` §I4 Concern k"), because attribution is part of the record.
-- **Tests are named, not described.** The test-suite table is the coverage matrix for the contract (`issue-authoring-best-practices.md`).
+- **Tests are named, not described.** The test-suite table is the coverage matrix for the contract (`best-practices/issue-authoring-best-practices.md`).
 - **A contract change is a version bump** (v0.1 → v0.2) with a Revision history row, and never a silent edit.
 
 ## Maintenance

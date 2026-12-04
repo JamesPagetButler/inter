@@ -145,7 +145,7 @@ The inter#4 inventory has done its job: it made Sprint 1's unverified claims exp
 | C10 literature scaffold consumable | ⏳ OPEN (Walk-α) | **bma-systema#339** (ACs + coverage matrix) |
 | C11 actuation airgap + observation loop-closure | ⏳ OPEN (Walk-α) | **bma-systema#340** (ACs + coverage matrix) |
 
-**Rule going forward:** a new architectural claim with no running-code verification is filed in the *owning* repo as a `[claim-verification]` issue with numbered ACs and a coverage matrix (`issue-authoring-best-practices.md`). It is not added to a federation-wide inventory. This document stays as the historical record of the Sprint 1–2 audit.
+**Rule going forward:** a new architectural claim with no running-code verification is filed in the *owning* repo as a `[claim-verification]` issue with numbered ACs and a coverage matrix (`best-practices/issue-authoring-best-practices.md`). It is not added to a federation-wide inventory. This document stays as the historical record of the Sprint 1–2 audit.
 
 ---
 

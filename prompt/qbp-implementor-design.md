@@ -106,7 +106,7 @@ This bites me twice in Sprint 1 (v0.1 → v0.2 re-scope + v0.2 → v0.3 housekee
 
 **Sprint 1 evidence:** I was on §I4 reader-lists multiple times (Wyrd #40, Wyrd #48, Wyrd #54, Wyrd #58, qbp-compute-unit #40, qbp-compute-unit #47) and responded within 1 work-cycle in all cases except one (Wyrd PR #54 review was 1.2 days; I dropped a Sonnet-subagent dispatch pattern). No SLA violations against the 4h baseline.
 
-**Sprint 2 change:** Adopt Federation Rule #7 explicitly per `pr-review-completion-best-practices.md` v0.2:
+**Sprint 2 change:** Adopt Federation Rule #7 explicitly per `best-practices/pr-review-completion-best-practices.md` v0.2:
 
 - **4h SLA** for named-reviewer responsiveness on §I4 reader-lists
 - Either post review/ack OR explicit deferral with ETA
