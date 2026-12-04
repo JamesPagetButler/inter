@@ -34,10 +34,10 @@ antigravity, Gemini driven through a local session, is an **artifact of token ac
 
 Either way:
 - **deming clears capacity and box safety** on the frozen plan before any run. The plan states: the `boxrun` command line (threads, `--timeout`, `--mem-mb`, `--gpu` if any); BLAS/OMP threads pinned (boxrun does this; a bare numpy/torch call saturates every core); a written upper bound for RAM **and** disk; and a kill condition whenever a bound is over 50% of free headroom (the pre-run-resource-estimate hard gate). Inside a beekeeper-approved round, deming may confirm up to 500k lines; above that goes to the beekeeper. For antigravity, also check that its waker is alive (the waker's pidfile or `systemctl --user is-active`, not `pgrep -af waker`). If it isn't, the beekeeper has to give Gemini a turn.
-- **Napkin-lane capacity envelope** (settled with deming, live-test seq 4056 → 4096): ≤ 15 min wall · one core · `nice 19` · thread vars = 1 · < 1 GB RAM · < 100 MB disk · pause file honoured. Napkin runs go through the `boxrun` wrapper too (`boxrun --mem-mb …`).
+- **Napkin-lane capacity envelope** (settled with deming, live-test seq 4056 → 4096): ≤ 15 min wall · one core · `nice 19` · thread vars = 1 · < 1 GB RAM · < 100 MB disk · pause file honoured. Napkin runs go through the `boxrun` wrapper too (`boxrun --mem-mb …`). The full napkin capacity rule is in §8.3.
 - **Box hygiene.** Every run, test and build goes through **`boxrun`** (the `boxrun` skill). Use `--wait` so it queues behind other seats' jobs; the box lease enforces the one-heavy-process rule across seats. Never `pgrep -f` for other seats' work: it can hang the caller on a stuck host. Read the lease with `boxrun queue`. Any harness pre-step (tests, builds) runs **before** the quiet-load wait, not between the wait and the measurement (mdcu-kz probe load artefact, seq 246/248).
 - A sub-agent works **in its own worktree** (the worktree-isolation hard gate), with named paths and `|| exit 1` per step. It never shares a checkout.
-- **External contact** (literature, web, datasets not already pinned) routes through **Belle** once she's live (inter#244). Until then it needs a beekeeper ruling. Gemini `deep_research` is external contact too.
+- **External contact** (literature, web, datasets not already pinned) needs a **beekeeper ruling**. Gemini `deep_research` is external contact too.
 
 ## 3. The lifecycle, step by step
 
@@ -80,12 +80,12 @@ Either way:
 12. **Runners never escape the harness.** No `setsid`, `nohup … &`, `disown` or other detaching to get a long run out of reach of the session's timeouts, auto-mode classifier or kill path, even when the intent is good and the effects turn out fine. Detaching removes the controls the session runs under. Long runs go in **tracked** tasks (a background task the session sees exit, plus a done marker), each under the wrapper's own caps. They run under `boxrun --timeout`, whose thermal guard, RSS cap and deadline are the kill path. From boxrun 3.5 (Nidavellir#176, pending install) the job runs in its own cgroup scope, so even a `setsid` inside the job stays paused, capped and killed. That catches the escape mechanically; the rule above still holds. If a bypass happens or the harness flags one, the director **stops further launches, reviews the effects, rules, and discloses it** on the spike thread and in the results file. *Origin: qbp-kz-g2 round 3, points 1–2 (mdcu-spike seq 401), where the director's own disclosure was the right handling.*
 
 ### 3.4 After the run
-12. **The raw sha256 comes before any analysis.** Reproduce it yourself on the file. If the runner saw a headline first (the driver printed it), that's a disclosure for the report, not a breach.
-13. **Read against the frozen rules only.**
+13. **The raw sha256 comes before any analysis.** For an oppenheimer-spike, that is the §7.1 raw-sha manifest. Reproduce it yourself on the file. If the runner saw a headline first (the driver printed it), that's a disclosure for the report, not a breach.
+14. **Read against the frozen rules only.**
     - **A post-hoc diagnostic can explain a verdict, but never change it** (mdcu-r3 Q2: the frozen "YES (tiebreak)" stays, explained post-hoc, so the claim stays unconfronted rather than falsified).
     - **A blind instrument is INCONCLUSIVE, never a null** (bma-hg1 A-provenance).
     - Check what the code *actually ran* against the frozen parameters before accepting a verdict. mdcu-kz's "τ_Q = 200" on the bus was a slip, and the code said 1600.
-14. **The report** lives in the spike's home repo, one report per round, landing through a PR. It carries:
+15. **The report** lives in the spike's home repo, one report per round, landing through a PR. It carries:
     - the frozen ids and shas;
     - the raw sha;
     - the verdict;
@@ -95,9 +95,9 @@ Either way:
     - **the theory write-back table** (rule 7): claim · where it is stated · E before → after · F · write-back PR/issue.
 
     Prediction misses that were knowable pre-data get **their own row** (mdcu-kz P5). **When an early gate stops the run, list every arm, control and check that was never exercised** (mdcu-kz round 1: the S³ arm, option B, the tilt), so a clean negative isn't read as a validated instrument. The report merges through **the home repo's lane**: QBP-homed goes to the beekeeper, qbp-compute-unit-homed is AC9.
-15. **Notary verifies every E move.** It checks provenance, not truth: `validated` needs a pre-registered confrontation that predates the result, and `falsified` needs the failed one on record.
-16. **The write-back** goes into the theory or spec text and the ledger anchor that state the claim. For a beekeeper-lane document (QBP theory and the paper), that means an issue carrying the drafted text (QBP#791 → PR #792 is the model). The spike isn't closed until every row is merged or filed with one owner.
-17. **Return the result to the originator.** If the idea came from studybuddy, write `re-<slug>.md` to `~/Documents/studybuddy/inbox/`. It carries the verdict, the E move, the lesson and the open threads, in the agreed formats in that inbox (`note-format-for-qbp-oppenheimer.md` / `note-format-for-qbp-architecture.md`: asks first, claims tagged CITED/COMPUTED/RECALLED/SPECULATIVE, one disposition per ask).
+16. **Notary verifies every E move.** It checks provenance, not truth: `validated` needs a pre-registered confrontation that predates the result, and `falsified` needs the failed one on record.
+17. **The write-back** goes into the theory or spec text and the ledger anchor that state the claim. For a beekeeper-lane document (QBP theory and the paper), that means an issue carrying the drafted text (QBP#791 → PR #792 is the model). The spike isn't closed until every row is merged or filed with one owner.
+18. **Return the result to the originator.** If the idea came from studybuddy, write `re-<slug>.md` to `~/Documents/studybuddy/inbox/`. It carries the verdict, the E move, the lesson and the open threads, in the agreed formats in that inbox (`note-format-for-qbp-oppenheimer.md` / `note-format-for-qbp-architecture.md`: asks first, claims tagged CITED/COMPUTED/RECALLED/SPECULATIVE, one disposition per ask).
 
 ## 4. Grading what comes out
 
@@ -123,12 +123,45 @@ Either way:
 [ ] harness tests-first, mutations recorded  [ ] amendments signed by sha (if any)
 [ ] no dead alternate paths; tags for exploration
 [ ] raw record stores the arrays behind each verdict scalar
-[ ] box hygiene: no other heavy process; pre-steps before the quiet-load wait
+[ ] box hygiene: every run via boxrun --wait (lease); pre-steps before the quiet-load wait
 [ ] run commit on origin, verified           [ ] run go citing the 3 conditions + commit
 [ ] mechanical mid-run decisions recomputed  [ ] raw sha before analysis, reproduced
+[ ] raw/MANIFEST.sha256 written at last-process exit; sha posted before analysis (§7.1; machine-owned box `raw-manifest posted`)
+[ ] oppenheimer-spike: anchor id named in the pre-reg write-back section before the run (§8.2)
 [ ] runs in tracked tasks only (no detaching)
 [ ] verdict against frozen rules only        [ ] report PR with write-back table
 [ ] unexercised arms/controls listed (if an early gate stopped the run)
 [ ] notary on every E move                   [ ] write-back merged/filed (one owner per row)
 [ ] originator's re- note sent               [ ] burndown row updated
 ```
+
+## 7. Oppenheimer-spike record forms
+
+*Added 2026-12-04 from qbp-oppenheimer's runbook addendum request 3 (2026-10-31; from inter#268 T3 finding L3, raw-sha atomicity).*
+
+**§7.1 Raw-sha manifest.** When the last run process exits, the runner writes `raw/MANIFEST.sha256`: one line per raw file (`<sha256>  <name>`) in the frozen run order, then a trailer `count=<N> prereg=<frozen sha> run_commit=<sha> binary=<sha>`. The manifest's own sha256 is the **completion marker**. The §7.1 post carries that sha and the manifest body (or the committed path). The analyzer takes `-manifest <path>` and refuses unless every listed file exists with the listed sha, `count` equals the frozen N, and the prereg / run-commit / binary lines match the frozen values; it echoes the manifest sha in its report header. The notary's E-verify checks **posted sha = committed sha = echoed sha** (three shas, not clock order). Under the inter CI contract this is a machine-owned, non-nil-able box (`raw-manifest posted`).
+
+Rationale: until now "all N shas posted together before analysis" was evidenced by two comment timestamps plus the analyzer's N-file refusal; the manifest makes completeness and ordering a single verifiable artefact. Applies from the next pre-registration; rounds already run keep their timestamp evidence (recorded as such).
+
+## 8. Two spike kinds, hypothesis anchors and the napkin lane (beekeeper rulings, 2026-10-30)
+
+*Added 2026-12-04 from qbp-oppenheimer's addendum request (beekeeper rulings in session 2026-10-30) and its 2026-10-31 follow-up.*
+
+### 8.1 Two spike kinds
+| | architect-spike | oppenheimer-spike |
+|---|---|---|
+| Question | does the tool/design work (MDCU validation, CU speed, harness) | is a physics claim true |
+| Discharges | an engineering AC on a design issue | a **ledger anchor's kill condition** |
+| Result grade | engineering evidence | E move on the anchor; F capped at *research* while the harness is spike code (qbp-compute-unit#94 qualifier) |
+| Director | qbp-architecture | qbp-oppenheimer |
+
+### 8.2 Hypothesis anchors and the evidence bar
+- An oppenheimer-spike names, in its pre-registration write-back section and **before the run**, the anchor id it discharges. If none exists, minting it (hypothesis / open, kill_condition = the frozen rule) is the spike's first AC. A spike never mints and discharges the same hypothesis in one round.
+- **Evidence bar to mint:** at least one of — a derivation sketch from an existing anchor/axiom; a confrontation already on record (prior spike, computation, cited measurement); a published result it extends. (Same bar as research-mode promotion conditions 1–2: stated precisely, confronted once at research level.)
+- **Derived vs new:** *derived* = carries a `derived_from` edge to an existing anchor/axiom/derived principle → the director mints via the writer lane under the approved-list rule. *Completely new* = no such edge → **beekeeper approval first, for now**, recorded on the spike-list issue (inter#224).
+
+First application: QBP#797 (kz-g2 round 3) names its anchor before the run.
+
+### 8.3 The napkin lane and its capacity rule
+- **Napkin lane (beekeeper, same session):** bare "what if" work is allowed at **napkin level** — scratchpad + research-queue note (F = napkin, E = unconfronted), never `spikes/`, never a ledger anchor; promotion goes through the evidence bar.
+- **Capacity rule, settled with deming** (live-test seq 4056 → 4096, accepted as amended): envelope ≤ 15 min wall · one core · `nice 19` · GOMAXPROCS=1 and OMP/OPENBLAS/MKL threads = 1 (boxrun's default sets the core pin, `nice 19` and the thread variables) · < 1 GB RAM · < 100 MB disk · pause file honoured · every run via `boxrun` (its run record is the ledger) · one napkin process at a time; **no middle lane** (above the envelope = a spike); napkin work lives in scratchpad + a research-queue note (F = napkin, E = unconfronted), never `spikes/` or an anchor; **daily cap 120 napkin-minutes federation-wide** (first-come, reset 00:00 local; over cap = wait or promote); napkin runs skip the quiet-load wait but never start while a spike process is live (read the lease with `boxrun queue`, never `pgrep -f`) or a box-pause file exists, and a spike starting mid-napkin kills the napkin run (logged); a weekly usage line from the seat.
