@@ -65,7 +65,7 @@ Forging says *how* an increment is made and hardened. **Weaving** says *which di
 
 ## 1c. The sprint weave issue (beekeeper-ruled 2026-10-22, inter#153)
 
-Every sprint has **one weave issue on inter** (title `Sprint N weave`), filed at Sprint-Prep (`sprint-handoff-protocol.md`). It is the sprint's map of the fabric:
+Every sprint has **one weave issue on inter** (title `Sprint N weave`), filed at Sprint-Prep (`sprint-prep/sprint-handoff-protocol.md`). It is the sprint's map of the fabric:
 - **every warp** in play (one per seat/repo) and **every weft thread** crossing them, each linked to its issues;
 - **every lock** (executable specification) the sprint must open, linked. Each lock is tracked by a **GitHub milestone** on its home repo. @herschel sets up the milestones after the weave issue is filed, and keeps the issue current as threads convert to strikes;
 - the **strike-retro reports** (R7), posted as comments as each strike closes, and the key-loop round records (§7a) when a lock stays red.
@@ -213,7 +213,7 @@ A coarse "file an issue per failure" would have created **2 phantom issues** (B-
 
 §7 triages the individual *failures* of a lock. This section is for the case one level up: **the in-scope work has landed and the sprint's lock still won't open.** The sprint does not end by declaring the lock "close enough", and it does not end by quietly carrying the miss forward. It ends by **finding the key**: going back to the theory and the spec, and asking what is missing.
 
-**Trigger.** Sprint close is intended (or a Condition C status check is posted, see `sprint-handoff-protocol.md` §3), and the sprint's lock is red after its in-scope strikes have merged.
+**Trigger.** Sprint close is intended (or a Condition C status check is posted, see `sprint-prep/sprint-handoff-protocol.md` §3), and the sprint's lock is red after its in-scope strikes have merged.
 
 ### A round (one full turn of the loop)
 

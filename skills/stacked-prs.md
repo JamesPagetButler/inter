@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: any implementing seat whose PR B depends on its PR A; anyone preparing a merge-readiness summary
 applies-to: stacked / dependent PRs and their merge order
-provenance: github-best-practices.md §5.4 (codified per inter#46)
+provenance: best-practices/github-best-practices.md §5.4 (codified per inter#46)
 refined: 2026-10-22 (inter#61 transcription)
 ---
 

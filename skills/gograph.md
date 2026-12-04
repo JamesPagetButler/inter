@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every reviewer of a Go PR; Go implementers checking blast radius
 applies-to: https://github.com/ozgurcd/gograph — AST/type-aware graph of Go codebases
-provenance: code-review-best-practices.md §7.1 (and §3.1 step 4, §6.2 step 1/3)
+provenance: best-practices/code-review-best-practices.md §7.1 (and §3.1 step 4, §6.2 step 1/3)
 refined: 2026-10-22 (inter#61 transcription)
 ---
 

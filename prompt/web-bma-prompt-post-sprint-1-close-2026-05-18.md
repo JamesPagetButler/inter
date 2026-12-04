@@ -48,7 +48,7 @@ Two memory anchors saved: `feedback_status_doc_readback` (the inverse-case rule)
 
 Big news: **most of the Step 9 pre-seed cohort docs ALREADY EXIST on disk.** Sprint 2's T2 tier is NOT "author from scratch." It's "port + integrate + review."
 
-Verification artifact: `inter/pre-seed-cohort-status-2026-05-18.md` (authored 2026-05-18; full status table).
+Verification artifact: `inter/archive/pre-seed-cohort-status-2026-05-18.md` (authored 2026-05-18; full status table).
 
 | Pre-seed doc | Status | Sprint 2 action |
 |---|---|---|
@@ -113,7 +113,7 @@ Sprint 1 federation-architecture (A20-A24) BUILDS on your cognitive-foundation w
 
 - **R1:** Wisdoms-as-quaternion-rotations (your work) vs A12 Prestige Bridge (Sprint 1) — not cross-referenced
 - **R2:** "Ducks on a Pond" dual-layer napkin (your work) vs A20 §0.2 Conscious-singular / Subconscious-concurrent split — substantively convergent, citation chain broken
-- **R3:** "Change Itself as defense" / sleep-cycle-as-immune-function → already absorbed federation-wide as `feedback_antifragility` memory + `inter/test-quality-best-practices.md` §3.4
+- **R3:** "Change Itself as defense" / sleep-cycle-as-immune-function → already absorbed federation-wide as `feedback_antifragility` memory + `inter/best-practices/test-quality-best-practices.md` §3.4
 
 **Your napkin task:** send me the citation chain you'd want for R1 + R2 in v3.0. Your cognitive-foundation work is the parent that A20-A24 build on, and v3.0 compile is the right place to make that ancestry visible. R3 already absorbed; no work owed.
 
@@ -213,8 +213,8 @@ I'm authoring four parallel deliverables in the next 96h:
 
 | Deliverable | Path | Deadline |
 |---|---|---|
-| Pre-seed cohort verification | `inter/pre-seed-cohort-status-2026-05-18.md` ✅ DONE | — |
-| Federation rule #7 ratification artifacts | memory + `inter/pr-review-completion-best-practices.md` §3.4 ✅ DONE | — |
+| Pre-seed cohort verification | `inter/archive/pre-seed-cohort-status-2026-05-18.md` ✅ DONE | — |
+| Federation rule #7 ratification artifacts | memory + `inter/best-practices/pr-review-completion-best-practices.md` §3.4 ✅ DONE | — |
 | Dir-restructure design surface | `inter/` TBD | 48h |
 | F-Crawl capacity audit + Sprint 2 scope doc | `inter/sprint-2-scope-2026-05-XX.md` | 72h |
 | Portfolio verification-tier triage | `inter/portfolio-verification-tier-triage-2026-05-XX.md` | 96h |
@@ -230,15 +230,15 @@ You don't need to track these; just FYI so when you see them referenced in futur
 
 Priority order, post-Sprint-1-close:
 
-- `inter/meeting-prep-sprint-1-closeout-2026-05-17.md` — close-out meeting agenda + structure
+- `inter/archive/meeting-prep-sprint-1-closeout-2026-05-17.md` — close-out meeting agenda + structure
 - **`sprint-1-closeout-2026-05-17` bridge channel** — actual meeting transcript via sessionbridge (your beekeeper curates)
-- `inter/pre-seed-cohort-status-2026-05-18.md` — pre-seed cohort verification (NEW)
-- `inter/pr-review-completion-best-practices.md` §3.4 — Federation rule #7 in full (NEW)
+- `inter/archive/pre-seed-cohort-status-2026-05-18.md` — pre-seed cohort verification (NEW)
+- `inter/best-practices/pr-review-completion-best-practices.md` §3.4 — Federation rule #7 in full (NEW)
 - `inter/theory/BMA-Theory-Addendum-2{0,1,2,3,4}_0-*.md` — federation theory addenda A20-A24
 - `inter/theory/BMA-Theory-Addendum-1{1,2,3,4,5,6,7}_0-*.md` — cognitive-foundation addenda A11-A17
 - `BMA/theory/hypergraph-inference/BMA-Theory-Addendum-18_0-Hypergraph-Access-Pattern.md` — A18
 - `inter/spec/BMA-Spec-Addendum-9_{1,2,4,5}-*.md` — federation spec addenda
-- `inter/issue-authoring-best-practices.md` §2.2.2 — verification-test discipline (Sprint 1 work)
+- `inter/best-practices/issue-authoring-best-practices.md` §2.2.2 — verification-test discipline (Sprint 1 work)
 - `repo-inter-issue-#4` — verification-debt inventory (the 11 claims feeding Sprint 2 E-track)
 
 ---

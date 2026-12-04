@@ -6,7 +6,7 @@
 > Date: 2026-05-15
 > Status: v0.1 — initial
 > Scope: Template for every federation tenant repo's `CONTRIBUTING.md`
-> Companion docs: `issue-authoring-best-practices.md`, `test-quality-best-practices.md`, `pr-review-completion-best-practices.md`, `code-review-best-practices.md`, `github-best-practices.md`
+> Companion docs: `best-practices/issue-authoring-best-practices.md`, `best-practices/test-quality-best-practices.md`, `best-practices/pr-review-completion-best-practices.md`, `best-practices/code-review-best-practices.md`, `best-practices/github-best-practices.md`
 
 ---
 
@@ -40,12 +40,12 @@ This repo participates in the Helpful Engineering federation. Federation-wide co
 
 Before contributing, read or skim these (in `~/Documents/inter/` and on the federation file index):
 
-- `inter/issue-authoring-best-practices.md` — issue shapes (design-surface / ratification / sub-issue / bug-or-incident); §I4 reader-list; closes-when discipline; repo-prefix referencing; **§2.2.1 scope-glob discipline for design-surface → implementation-PR cycles**
-- `inter/test-quality-best-practices.md` — test categories; naked-vs-workshop levels; test-plan-in-PR template; per-language overlay shape (this doc fills in the overlay)
-- `inter/pr-review-completion-best-practices.md` — qbp-architecture review filter; completion verification
-- `inter/code-review-best-practices.md` — six-category code review checklist; gograph + testo tooling guidance
-- `inter/github-best-practices.md` — branch protection; CI gates; linear history
-- `inter/project-management-best-practices.md` — federation sprint structure; BMA:BADASS dashboard
+- `inter/best-practices/issue-authoring-best-practices.md` — issue shapes (design-surface / ratification / sub-issue / bug-or-incident); §I4 reader-list; closes-when discipline; repo-prefix referencing; **§2.2.1 scope-glob discipline for design-surface → implementation-PR cycles**
+- `inter/best-practices/test-quality-best-practices.md` — test categories; naked-vs-workshop levels; test-plan-in-PR template; per-language overlay shape (this doc fills in the overlay)
+- `inter/best-practices/pr-review-completion-best-practices.md` — qbp-architecture review filter; completion verification
+- `inter/best-practices/code-review-best-practices.md` — six-category code review checklist; gograph + testo tooling guidance
+- `inter/best-practices/github-best-practices.md` — branch protection; CI gates; linear history
+- `inter/best-practices/project-management-best-practices.md` — federation sprint structure; BMA:BADASS dashboard
 
 All conventions in these docs apply to <TENANT_NAME> unless this doc explicitly documents a tenant-scoped exception with rationale.
 
@@ -65,11 +65,11 @@ All conventions in these docs apply to <TENANT_NAME> unless this doc explicitly 
 | Persona | Domain | When always included |
 |---|---|---|
 | @<TENANT>-implementor | Tenant code owner | All <TENANT_NAME> PRs |
-| @qbp-architecture | Federation-impact architect | Per `pr-review-completion-best-practices.md` §2 filter |
+| @qbp-architecture | Federation-impact architect | Per `best-practices/pr-review-completion-best-practices.md` §2 filter |
 | @beekeeper | Final HVR | All ratification issues; all SAFETY_CRITICAL hardware boundaries; first-of-class events |
 | <ADD_TENANT_SPECIFIC_PERSONAS_HERE> | <e.g., subject-matter sub-leads> | <when> |
 
-Cross-tenant reviewers added on a per-issue basis when federation-impact triggers fire (per `pr-review-completion-best-practices.md` §2).
+Cross-tenant reviewers added on a per-issue basis when federation-impact triggers fire (per `best-practices/pr-review-completion-best-practices.md` §2).
 
 ---
 
@@ -85,7 +85,7 @@ Federation-uniform labels (apply to all repos):
 
 | Label | Use |
 |---|---|
-| `shape:design-surface` | Per `issue-authoring-best-practices.md` §2.1 |
+| `shape:design-surface` | Per `best-practices/issue-authoring-best-practices.md` §2.1 |
 | `shape:ratification` | Per §2.2 |
 | `shape:sub-issue` | Per §2.3 |
 | `shape:bug-incident` | Per §2.4 |
@@ -111,7 +111,7 @@ Pick the section(s) matching this tenant's primary language(s). Sections not use
 - **Pre-commit hooks:** <list, e.g., ruff check, mypy, pytest --collect-only>
 - **Test naming:** <test_<behavior> | <behavior>_test>
 - **Fixture vs factory:** <preference + when each applies>
-- **Coverage tool (secondary signal only, never a gate per `test-quality-best-practices.md` §6):** <pytest-cov | coverage.py>
+- **Coverage tool (secondary signal only, never a gate per `best-practices/test-quality-best-practices.md` §6):** <pytest-cov | coverage.py>
 
 ### 5.B Go overlay (use if applicable)
 
@@ -121,7 +121,7 @@ Pick the section(s) matching this tenant's primary language(s). Sections not use
 - **Race detector:** `go test -race` default-required for any package with goroutines
 - **Property-test framework:** <gopter | hand-rolled with testing.Quick>
 - **Golden file conventions:** <when used; how to regenerate (typically `go test -update`)>
-- **gograph integration:** Per `code-review-best-practices.md` §5; reviewers run `gograph impact --since <base>` pre-review
+- **gograph integration:** Per `best-practices/code-review-best-practices.md` §5; reviewers run `gograph impact --since <base>` pre-review
 - **Build tags:**
   - `//go:build integration` — integration tests
   - `//go:build e2e` — end-to-end tests
@@ -153,7 +153,7 @@ When this tenant adds a fourth language (Rust, C, Verilog, etc.), follow the sam
 
 ## 6. Tenant-specific closes-when extensions
 
-In addition to the universal closes-when criteria in `issue-authoring-best-practices.md` §5, every <TENANT_NAME> ratification issue's closes-when **also** includes:
+In addition to the universal closes-when criteria in `best-practices/issue-authoring-best-practices.md` §5, every <TENANT_NAME> ratification issue's closes-when **also** includes:
 
 - <TENANT_SPECIFIC_EXTENSION_1> — <e.g., "For QBP substrate-Lean PRs: Compute Manifest mode (b) extraction-and-execute log attached">
 - <TENANT_SPECIFIC_EXTENSION_2> — <e.g., "For BMA Layer-4 hardware boundary PRs: dry-run halt protocol exercised per Spec 9.5 §6.3">
@@ -165,7 +165,7 @@ Tenant-specific extensions are **additive** to federation closes-when; they do n
 
 ## 7. Tenant-specific shape preferences
 
-Document any deviations from `issue-authoring-best-practices.md` §2 issue shapes. Common pattern:
+Document any deviations from `best-practices/issue-authoring-best-practices.md` §2 issue shapes. Common pattern:
 
 - <e.g., "Wyrd never uses bug-or-incident — substrate failures are PIVOT-class incidents handled in `repo-wyrd:doc/pivots/`">
 - <e.g., "QBP uses sub-issues aggressively under master-track issues; see `QBP/docs/workflows/sprint_mode_workflow.md` for the master-track pattern">
@@ -204,11 +204,11 @@ cd <repo-dir>
 
 ## 9. Pull request workflow
 
-Federation-wide workflow per `github-best-practices.md` + `code-review-best-practices.md` + `pr-review-completion-best-practices.md` + `test-quality-best-practices.md`.
+Federation-wide workflow per `best-practices/github-best-practices.md` + `best-practices/code-review-best-practices.md` + `best-practices/pr-review-completion-best-practices.md` + `best-practices/test-quality-best-practices.md`.
 
 <TENANT_NAME>-specific addendum:
 
-- <e.g., "All PRs touching `internal/bma/sleep/` require an antifragility test trend update per `test-quality-best-practices.md` §7 — BMA sleep cycle is Walk-phase-critical infra">
+- <e.g., "All PRs touching `internal/bma/sleep/` require an antifragility test trend update per `best-practices/test-quality-best-practices.md` §7 — BMA sleep cycle is Walk-phase-critical infra">
 - <ADD_AS_NEEDED>
 
 ---
@@ -240,7 +240,7 @@ The federation tenants currently in scope, with recommended overlay sections:
 | `SharpButler` | Future tenant | Go primary | 5.B Go (full) when active |
 | `MoebiusFusion` | Future tenant | TBD | overlays as adopted |
 
-Each tenant authors its CONTRIBUTING.md following the template; tenant-implementor owns the file once landed. qbp-architecture reviews on federation-impact axes only (§3 of `pr-review-completion-best-practices.md`).
+Each tenant authors its CONTRIBUTING.md following the template; tenant-implementor owns the file once landed. qbp-architecture reviews on federation-impact axes only (§3 of `best-practices/pr-review-completion-best-practices.md`).
 
 ---
 

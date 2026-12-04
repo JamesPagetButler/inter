@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat whose work spans repos or who posts a §I4 verdict
 applies-to: cross-repo PR sets, §I4 review surfaces, the shared-GitHub-identity review constraint, sessionbridge coordination
-provenance: github-best-practices.md §7.1, §7.2, §7.2.1 (codified per inter#48), §7.3
+provenance: best-practices/github-best-practices.md §7.1, §7.2, §7.2.1 (codified per inter#48), §7.3
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
