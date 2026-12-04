@@ -2,7 +2,7 @@
 
 > Location: `inter/prompt/wyrd-builder-launch-prompt.md`
 > Authority: @qbp-architecture
-> Last updated: 2026-05-22
+> Last updated: 2026-12-02 (inter#323: `boxrun wrapper` dispatch parameter)
 > Persona: @wyrd-builder
 > Repo: `github.com/JamesPagetButler/wyrd`
 > Working directory: `~/Documents/Wyrd/`
@@ -18,6 +18,7 @@
 | Branch | `feat/[N]-[slug]` |
 | Sprint | Sprint [X] |
 | Sprint channel | `sprint-[X]-[date]` |
+| boxrun wrapper (every test / build / compute command; inter#323) | `boxrun --mem-mb [N] --timeout [S] --priority [P1/P2/P3] --label [slug] -- <cmd>`, with `[N]` from the dispatcher's written RAM estimate. "Serial, one process" is not a memory bound. Docs-only: `boxrun: none, docs only`. Rule: `inter/best-practices/sprint-best-practices.md` §Dispatch rule |
 
 ---
 

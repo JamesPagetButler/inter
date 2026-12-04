@@ -172,6 +172,7 @@ Do not merge PRs. Do not close issues. Those are beekeeper actions.
 - [ ] Read the diff — not just the PR description
 - [ ] Checked CI output
 - [ ] Ran `grep sorry` if this is a Lean PR
+- [ ] Any test, build or compute result in the hand-back (or my own run): confirmed it ran under `boxrun`, with the wrapper line quoted (inter#323)
 - [ ] Read `inter/best-practices/pr-review-schema.md` (or it is already loaded)
 - [ ] Each finding is specific: file, line, what is wrong, what GREEN requires
 - [ ] No YELLOW finding has been softened to a non-blocking suggestion
