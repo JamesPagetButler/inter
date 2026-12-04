@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every implementing seat that owns a repo's `.github/workflows/`
 applies-to: per-language CI minimums, status-check naming, workflow concurrency and guards, pre-commit hooks
-provenance: github-best-practices.md §4.1, §4.2, §4.2.1 (codified per inter#35), §4.3
+provenance: best-practices/github-best-practices.md §4.1, §4.2, §4.2.1 (codified per inter#35), §4.3
 refined: 2026-10-22 (inter#61 transcription)
 ---
 

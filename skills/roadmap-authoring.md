@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: qbp-architecture (workspace roadmap — persona-local ownership, see ledger); each project implementor (per-project roadmaps)
 applies-to: roadmap, phase and "where we are / where we're going" documents
-provenance: roadmap-best-practices.md v0.2 §1–§10 (§11 cross-reference index folded into References)
+provenance: best-practices/roadmap-best-practices.md v0.2 §1–§10 (§11 cross-reference index folded into References)
 refined: 2026-10-22 (inter#61 transcription). Example blocks copied verbatim from the source by line range.
 ---
 
@@ -139,8 +139,8 @@ Optional but recommended:
 > Date: <YYYY-MM-DD>
 > Status: v0.1
 > Scope: <project name or "workspace">
-> Companion: ~/Documents/inter/roadmap-best-practices.md
-> Diagram conventions: ~/Documents/inter/architecture-diagrams-best-practices.md
+> Companion: ~/Documents/inter/best-practices/roadmap-best-practices.md
+> Diagram conventions: ~/Documents/inter/best-practices/architecture-diagrams-best-practices.md
 
 ## 1. Where we are — Now/Next/Later
 <Mermaid timeline per §5.5(a); audience: anyone>
@@ -164,7 +164,7 @@ Optional but recommended:
 <decisions pending that affect phase progression — NOT decisions already taken>
 
 ## 8. Update protocol
-This roadmap follows ~/Documents/inter/roadmap-best-practices.md §8. Updates only on §8.1 triggers.
+This roadmap follows ~/Documents/inter/best-practices/roadmap-best-practices.md §8. Updates only on §8.1 triggers.
 
 ## 9. History
 <one-line entries for major prior phase transitions>
@@ -202,7 +202,7 @@ Wyrd v0.2 native DB with Mímir engram layer [WALK: SPECIFIED per Wyrd README + 
 This is consistent across BMA's existing docs and the workspace phase architecture doc (marker vocabulary: `skills/architecture-diagrams.md` § phase markers).
 
 ### File location
-Workspace-level integration docs live at `~/Documents/inter/`: `roadmap-best-practices.md`, `architecture-diagrams-best-practices.md`, `workspace-roadmap.md` (the actual federation roadmap), `workspace-phase-architecture.md` (per-phase architecture diagrams), `github-best-practices.md` (federation governance). `~/Documents/CLAUDE.md` (workspace-root config) stays at `~/Documents/` because Claude Code auto-loads it from there.
+Workspace-level integration docs live at `~/Documents/inter/`: `best-practices/roadmap-best-practices.md`, `best-practices/architecture-diagrams-best-practices.md`, `workspace-roadmap.md` (the actual federation roadmap), `workspace-phase-architecture.md` (per-phase architecture diagrams), `best-practices/github-best-practices.md` (federation governance). `~/Documents/CLAUDE.md` (workspace-root config) stays at `~/Documents/` because Claude Code auto-loads it from there.
 
 Per-project roadmap-style docs live in the project repo, typically at `doc/roadmap.md` or in the README's Status section. They are **not** required to mirror the workspace doc — they can focus on the project's internal scheme — but they must cite the workspace doc as the canonical altitude reference.
 

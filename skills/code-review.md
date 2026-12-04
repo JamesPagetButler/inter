@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat named as a reviewer; dispatchers of review sub-agents
 applies-to: PR review across all workspace repos — the two-gate model (spec-compliance → code-quality), sign-off, sub-agent prompts, dispatch policy
-provenance: code-review-best-practices.md v0.2 §1–§6, §7.3, §9–§11 (gograph §7.1 → `skills/gograph.md`; testo §7.2 → `skills/go-testing.md`; issue-test §8 → `skills/issue-authoring.md`)
+provenance: best-practices/code-review-best-practices.md v0.2 §1–§6, §7.3, §9–§11 (gograph §7.1 → `skills/gograph.md`; testo §7.2 → `skills/go-testing.md`; issue-test §8 → `skills/issue-authoring.md`)
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
