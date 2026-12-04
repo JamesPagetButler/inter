@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: the seat cutting a release in its own repo (deleting remote branches is a push — own-repo only)
 applies-to: merged-branch retention and release-time deletion
-provenance: github-best-practices.md §5.5, §6 (auto-delete paragraph + verify loop)
+provenance: best-practices/github-best-practices.md §5.5, §6 (auto-delete paragraph + verify loop)
 refined: 2026-10-22 (inter#61 transcription)
 ---
 

@@ -572,7 +572,7 @@ notary_metadata:
     budget.
   files_read:
     - "inter/prompt/notary-implementor-launch-prompt.md"
-    - "inter/issue-authoring-best-practices.md"
+    - "inter/best-practices/issue-authoring-best-practices.md"
     - "Documents/CLAUDE.md"
     - "Wyrd/lean/Wyrd/Capability.lean"
     - "Wyrd/lean/Wyrd/Foundations.lean"

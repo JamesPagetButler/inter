@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat opening a PR or filing an issue that a PR will resolve
 applies-to: issue ↔ PR linkage, `Closes #N`, multi-PR sequences, design-question issues, cross-repo closes
-provenance: issue-authoring-best-practices.md §11 (canonical); github-best-practices.md §7.4 (summary), §2.6 (cross-repo Closes)
+provenance: best-practices/issue-authoring-best-practices.md §11 (canonical); best-practices/github-best-practices.md §7.4 (summary), §2.6 (cross-repo Closes)
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
