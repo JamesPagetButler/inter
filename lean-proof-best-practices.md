@@ -136,14 +136,14 @@ The post's warning applies to us too. A green build only means the kernel accept
 | Q1 | Does the Lean statement match the informal statement? | Reading by eye, plus a proof wherever one is feasible (§13.1). |
 | Q2 | Does the code compile? | Built sandboxed: `boxrun` locally, and the gating `lake build` in CI. Never run untrusted Lean code bare on the box. |
 | Q3 | Does the code prove the theorem *as stated*? | A trusted statements file, checked by `lake comparator` against the proof with the standard-axiom allowlist (§13.2). |
-| Q4 | Does the code exploit a bug in Lean's kernel? | `lake comparator --paranoid`, which re-checks with several independently written kernels. Run it nightly and before any anchor or toolchain upgrade, not on every PR (§13.4). |
+| Q4 | Does the code exploit a bug in Lean's official kernel? | `lake comparator --paranoid`, which re-checks with several independently written kernels. Run it nightly and before any anchor or toolchain upgrade, not on every PR (§13.4). |
 
 ### 13.1 Q1: the statement says the thing
 
 The post's example: `∀ a b c n : ℕ, n ≥ 3 → a^n + b^n ≠ c^n` is *false*, because Lean's `ℕ` contains 0, so a = b = c = 0 is a counterexample. Reading by eye misses this kind of error. In one week Gleipnir caught two statement-level errors, both by trying to prove the claim. It also caught one reviewer misreading of the machine model, by checking it against the library's definition.
 
 - **Non-vacuity is a theorem, not a review note.** Where a statement could be vacuous, prove the side conditions are satisfiable. Gleipnir's LOCK-0 leg L0 is the model: it proves that P is nonempty, that P ⊆ NP, that some decidable language is not in P, and that a non-trivial NP verifier exists.
-- **Strongest form: prove equivalence with someone else's statement.** Where an independently written statement exists (another library, another formalisation, another machine model), prove the two equivalent. Gleipnir L3 does this against a vendored lean-dojo statement. The vendored copy is kept byte-identical by a drift test, whose trust anchor is constants written in the test. Each repo lists which anchors qualify; the list may start empty.
+- **Strongest form: prove equivalence with someone else's statement.** Where an independently written statement exists (another library, another formalisation, another machine model), prove the two equivalent. Gleipnir L3 does this against a vendored lean-dojo statement. Since Lean v4.36 (Gleipnir#224) the vendored copy is not byte-identical to upstream: upstream has no v4.36 revision, and Mathlib's encoding refactor forced edits. The drift test checks that the copy is the pinned upstream file (sha256-pinned) with an exact, listed set of `PORT_EDITS` applied, each the stated number of times. So it is byte-identical up to a reviewed, enumerated edit list, which is how to vendor across a toolchain bump without losing the anchor. The trust anchor is the constants hardcoded in the test, so a coordinated edit of the copy and its sidecar still fails. Each repo lists which anchors qualify; the list may start empty.
 
 ### 13.2 Q3: the trusted statements file
 
@@ -160,7 +160,7 @@ The reference page's guarantee: `lake comparator` checks that "the theorem state
 - **Reference implementation:** the Gleipnir gate.
   - `lean/.gleipnir-gate.json` holds `allowed_axioms` and `required_theorems`. Each required theorem must exist as a *theorem* whose axioms are within the allowlist.
   - Mutation tests are in `scripts/tests/`.
-  - `lean/Gleipnir/Pins.lean` restates the key statements, bans `namespace`/`open`, and is a Tier 3 file.
+  - The pins are `lean/Gleipnir/Pins.lean` plus the `lean/Gleipnir/Pins/` directory (Gleipnir#200 split them by area). They restate the key statements. The ban on `namespace`/`open`/`section`/`export` covers all of them, and `tier3_files` lists both.
   - Gleipnir's Pins file still imports the proof files. Comparator's minimal-imports separation is the step beyond it.
 
 ### 13.3 Native-computation exceptions
@@ -173,7 +173,7 @@ Comparator **cannot check** proofs that use native evaluation, because it has no
 - **Transitive:** the gate fails on any formal-tier theorem whose axiom closure contains **any axiom outside {`propext`, `Classical.choice`, `Quot.sound`}**, except the named exception itself. The allowlist covers the one name, not its dependents. This is Cartan's rule.
   - Key the rule on the allowlist, never on a native-axiom name. Native-axiom names change across toolchains:
     - before Lean 4.29: `Lean.ofReduceBool` / `Lean.trustCompiler`;
-    - from 4.29 on: each native computation adds its own named axiom (§1, RFC #12216);
+    - from 4.29 on: each native computation introduces one dedicated axiom (§1, RFC #12216);
     - the reference page says `Lean.trustCompiler` is removed in 4.35.0.
   - The exception's entry records the exact axiom names the pinned toolchain's `#print axioms` emits for it. A bump that renames them therefore makes the entry stale, which fails the gate and forces a re-check (§12).
 - **Never formal grade** while the exception stands.
@@ -244,4 +244,4 @@ Beekeeper direction 2026-11-21, QBP#830 AC8. The aim is to split at natural seam
 
 ## Sources
 
-Lean release/version model: [lean4 releases](https://github.com/leanprover/lean4/releases) · [Release Notes](https://lean-lang.org/doc/reference/latest/releases/). Pinning & Lake: [Using mathlib4 as a dependency](https://github.com/leanprover-community/mathlib4/wiki/Using-mathlib4-as-a-dependency) · [Lake reference](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/). `decide`/`native_decide` soundness: [decide & native_decide](https://lean4.dev/tactics/automation/decide) · [RFC #12216](https://github.com/leanprover/lean4/issues/12216) · [lean-pitfalls](https://github.com/nielsvoss/lean-pitfalls). Four-question validation (§13): Xena Project, ["…and the proof is checked in Lean"](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/) (2026-11-12); reference gate: Gleipnir `lean/.gleipnir-gate.json`, `lean/Gleipnir/Pins.lean`, `scripts/tests/`. Completeness check and comparator: [Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) · [did_you_prove_it](https://leanprover-community.github.io/did_you_prove_it.html). Style/naming: [naming](https://leanprover-community.github.io/contribute/naming.html) · [style](https://leanprover-community.github.io/contribute/style.html) · [aesop](https://github.com/leanprover-community/aesop).
+Lean release/version model: [lean4 releases](https://github.com/leanprover/lean4/releases) · [Release Notes](https://lean-lang.org/doc/reference/latest/releases/). Pinning & Lake: [Using mathlib4 as a dependency](https://github.com/leanprover-community/mathlib4/wiki/Using-mathlib4-as-a-dependency) · [Lake reference](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/). `decide`/`native_decide` soundness: [decide & native_decide](https://lean4.dev/tactics/automation/decide) · [RFC #12216](https://github.com/leanprover/lean4/issues/12216) · [lean-pitfalls](https://github.com/nielsvoss/lean-pitfalls). Four-question validation (§13): Xena Project, ["…and the proof is checked in Lean"](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/) (2026-11-12); reference gate: Gleipnir `lean/.gleipnir-gate.json`, `lean/Gleipnir/Pins.lean` + `lean/Gleipnir/Pins/`, `scripts/tests/`. Completeness check and comparator: [Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) · [did_you_prove_it](https://leanprover-community.github.io/did_you_prove_it.html). Style/naming: [naming](https://leanprover-community.github.io/contribute/naming.html) · [style](https://leanprover-community.github.io/contribute/style.html) · [aesop](https://github.com/leanprover-community/aesop).
