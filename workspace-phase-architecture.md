@@ -7,8 +7,8 @@
 > **Amendment v0.7 (2026-11-18, inter#301 — federation resource scheduler design surface; reading A per beekeeper ruling "a for now"):** adds the **Nidavellir control-plane layer** between L2 (Wyrd) and L3 (services), the **Wyrd/Nidavellir line rule** + tie-breaker, **Edda** as the shared policy vocabulary, and the **boot floor** (§0.12); adds **RISC-V** as an instruction target and `(host_id, kind)` dispatch targets (§0.12, §0.14); adds **Wyrd graph durability** to the Toddle→Walk exit (§2.7, §5.0); adds a **Run success test** without changing Run's no-exit stance (§4.6); adds a control-plane row to the §4 comparison table. Reading B (Wyrd gains an execution model) stays open. Additive only — no other section rewritten.
 > Status (pre-amendment): v0.6 — Sprint 3 scope reconciled (Crawl close). Folds in: the **pentagon-pod split** — hot-swap *scaffold* pulled into Crawl (§1.6), bilateral *cognition* + L5/L6 gates stay Toddle (§2.x); the **#248 autonomic sensor-staleness** fix (single source of truth across disk/RAM/VRAM/thermal); the **Edda Stage-1 + qbp-cu/wyrd native-build** lane; QBP foundations Phase A→B→C sequencing; succession two-phase (Crawl provisional / Walk ratified; cockpit-render + activation-portal at Walk). Per-phase Mermaid diagrams not yet re-rendered for these deltas — criteria + roadmap updated; diagram nodes are a follow-up.
 > Convention sources:
-> - `~/Documents/inter/architecture-diagrams-best-practices.md` (visualization tier model, C4, Mermaid)
-> - `~/Documents/inter/roadmap-best-practices.md` §5 (roadmap house style)
+> - `~/Documents/inter/best-practices/architecture-diagrams-best-practices.md` (visualization tier model, C4, Mermaid)
+> - `~/Documents/inter/best-practices/roadmap-best-practices.md` §5 (roadmap house style)
 > Companion doc: `~/Documents/inter/workspace-roadmap.md` (the phase-progression roadmap that references these diagrams)
 
 This document contains one architecture diagram per phase, plus the entry/exit criteria, storage tier, data flow, and beekeeper role for each. Each phase has **two renderings of the same architecture**:
@@ -1610,7 +1610,7 @@ stateDiagram-v2
 
 ## 6. What These Diagrams Are NOT
 
-Per `roadmap-best-practices.md` §10:
+Per `best-practices/roadmap-best-practices.md` §10:
 
 - They are **not** PR-state tracking. The diagrams show steady-state per phase; they do not move when PRs land.
 - They are **not** implementation plans. The work to get from Crawl to Walk is in per-project Walk-prep issue chains.
@@ -1629,7 +1629,7 @@ If you find yourself updating these diagrams weekly, you're conflating phase arc
 
 | Doc | Role |
 |---|---|
-| `~/Documents/inter/roadmap-best-practices.md` | The conventions these diagrams follow (§5 house style) |
+| `~/Documents/inter/best-practices/roadmap-best-practices.md` | The conventions these diagrams follow (§5 house style) |
 | `~/Documents/inter/workspace-roadmap.md` | The phase-progression roadmap that references these diagrams |
 | `~/Documents/CLAUDE.md` | Workspace-root configuration; BMA Crawl 9-step ladder |
 | `~/Documents/BMA/Start-Here.md` | BMA-specific 7-layer cognitive foundation |
