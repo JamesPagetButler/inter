@@ -57,6 +57,30 @@ Each builder prompt has `Last updated: YYYY-MM-DD` in its header. When a lesson 
 
 ---
 
+## Dispatch rule: compute briefs carry the `boxrun` wrapper (inter#323)
+
+**What happened:** the box-safety rule (all compute through `boxrun`, after a written RAM estimate) lived in seat skills and memory, not in the briefs seats wrote for their sub-agents. Twice in November 2026 a dispatched worker ran heavy work without `boxrun`: the 2026-11-16 builder fork storm, and the 2026-11-26 mutation run that exhausted host memory (inter#320). The second brief said "serial, one process" and gave no memory cap.
+
+**Rule:** any sub-agent brief whose work runs tests, builds or other compute must include the **exact `boxrun` wrapper line** the worker will use, with all three values filled in:
+
+```
+boxrun --mem-mb <N> --timeout <S> --priority <P1|P2|P3> --label <slug> -- <command>
+```
+
+- **Cap (`--mem-mb`):** taken from the dispatcher's written RAM estimate (CLAUDE.md gate `pre-run-resource-estimate`), never left to the default.
+- **Timeout (`--timeout`):** the run's deadline. Don't nest a plain GNU `timeout` inside it: its child leaves boxrun's process group and escapes the thermal pause and the `--gpu` RSS watch. The CPU-mode `ulimit -v` cap is still inherited. See `best-practices/acceptance-verification-standard.md` §9.
+- **Priority (`--priority`):** P1 sprint critical path, P2 other sprint work, P3 napkin or background.
+- **"Serial, one process" is not a memory bound.** It limits concurrency, not bytes. One process can still use all of host memory (inter#320 reached about 15 GB in under a minute). Only `--mem-mb` bounds memory.
+- **Docs-only briefs** with no test, build or compute step say so in one line (`boxrun: none, docs only`), so a reader can tell the rule was applied rather than forgotten.
+- **Mutation runs** also follow the A&V standard §9: always caged, and a no-FAIL exit is graded CRASH.
+- **Vetted outside content travels as an allowlist (inter#323 AC4).** A brief that reads vetted outside content (a repo, an archive, a web fetch) carries the vet's controls as an **explicit path allowlist**: the exact paths or extensions to fetch, matched on the path field, at the pinned sha. It is never a denylist of what to skip. A vet verdict relayed to seats lists that allowlist. *(2026-11-27: a sub-agent's media denylist tested the wrong field and fetched an excluded image and some LFS pointer files; they were deleted unopened.)*
+
+**Where it travels:** the rule sits in the brief, not only in the seat. Every `inter/prompt/*-builder-launch-prompt.md` has a `boxrun wrapper` row in its "Dispatch parameters (fill before launching)" table. The review sub-agent prompts in `inter/skills/code-review.md` and the `devops` agent (`.claude/agents/devops.md`) carry the same requirement.
+
+**Reviewer check (one line):** when a hand-back reports test or compute results, ask *"did this run under `boxrun`, and with which wrapper line?"*. Results without that answer are unverified. The check is in `inter/skills/code-review.md` (Sign-off conventions) and `inter/prompt/implementor-review-prompt.md` (Quick checklist).
+
+---
+
 ## Sprint 1 — Toddle Entry (closed 2026-05-17) — lessons learned
 
 Reference: `inter/sprint-1-closeout-brief-2026-05-15.md`, `inter/meeting-prep-sprint-1-closeout-2026-05-17.md`
@@ -326,6 +350,7 @@ These rules are established and should not need re-learning:
 | Builder stuck-state three-tier protocol | Sprint 2 | All builder prompts |
 | Dispatch context → GitHub issue comment | Sprint 2 | This document L2-04 |
 | Federation-uniform WYRD_PAT | Sprint 2 | This document L2-06 |
+| Compute briefs carry the `boxrun` wrapper line | 2026-11-26 OOM (inter#320, inter#323) | This document §Dispatch rule; all builder prompts |
 | Branch cleanup (no deletion <v1.0+) | Sprint 1 | `feedback_branch_cleanup` |
 
 ---
