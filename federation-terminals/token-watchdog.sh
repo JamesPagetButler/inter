@@ -38,7 +38,7 @@ while true; do
   tmux has-session -t "$SESSION" 2>/dev/null || { log "no '$SESSION' tmux session — idle"; continue; }
 
   hits=""
-  for p in $(tmux list-panes -t "$SESSION" -F '#{pane_id}' 2>/dev/null); do
+  for p in $(tmux list-panes -s -t "$SESSION" -F '#{pane_id}' 2>/dev/null); do
     # current screen only (not scrollback) so a RESUMED pane's new output no
     # longer matches the old limit banner.
     if tmux capture-pane -p -t "$p" 2>/dev/null | grep -qiE "$SIG"; then
