@@ -155,7 +155,7 @@ resolve_persona_file() {
 # (mirrors onboard-federation.sh's helper of the same name)
 pane_for_cwd() {
   local want="$1" p path
-  for p in $(tmux list-panes -t "$SESSION" -F '#{pane_id}' 2>/dev/null); do
+  for p in $(tmux list-panes -s -t "$SESSION" -F '#{pane_id}' 2>/dev/null); do
     path="$(tmux display -p -t "$p" '#{pane_current_path}' 2>/dev/null)"
     [ "$path" = "$want" ] && { printf '%s' "$p"; return; }
   done
