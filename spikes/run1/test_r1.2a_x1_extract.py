@@ -1,6 +1,7 @@
 """Known-answer tests for r1.2a_x1_extract.py (L1), synthetic fixtures + fake claude only.
 
-No test may exec the real claude (<local claude path>): every run passes
+No test may exec the real claude (resolved only at run time, `shutil.which("claude")` on
+the caller's PATH; no host path is written in this file): every run passes
 --claude-bin <fake_claude_x1.py> AND puts a dir whose `claude` is the fake first on PATH;
 test_fake_is_the_binary_invoked asserts the fake's own log marker and path.
 
@@ -41,7 +42,7 @@ REPO = HERE.parents[1]
 MODULE = os.environ.get("X1_MODULE", str(HERE / "r1.2a_x1_extract.py"))
 FAKE = str(HERE / "fake_claude_x1.py")
 FIX = HERE / "r1.2a" / "fixtures" / "x1"
-REAL_CLAUDE = "<local claude path>"
+REAL_CLAUDE = shutil.which("claude")  # run time, before any test prepends the fake dir
 
 PAPER_SHA256 = "f6f6b1416d46c3be3ab03ecd792bb8134485aa058a4b7e389bb2242d9bd0ecaf"
 PAPER_CHARS = 623
@@ -144,8 +145,9 @@ def test_normal_telemetry_and_checks(ns):
     assert (t["input_tokens"], t["cache_creation_input_tokens"], t["cache_read_input_tokens"],
             t["output_tokens"]) == (1000, 20000, 50000, 3000)
     assert t["weighted"] == 29000.0
-    assert (t["declined"], t["over_window"], t["capped"], t["over_cap"], t["chunked"]) == \
-        (False, False, False, False, False)
+    assert (t["outcome"], t["capped"], t["over_cap"], t["chunked"]) == ("ok", False, False, False)
+    assert "declined" not in t and "over_window" not in t
+    assert t["error_text_sha256"] is None and not (ns.tmp / "out" / "error.txt").exists()
     assert t["window_tokens"] == 1000000 and t["window_source"] == "test fixture"
     assert t["exit_status"] == 0
     assert k == {"n_claims": 4, "json_parse_failures": 0, "validator_failing_claims": 0,
@@ -223,7 +225,7 @@ def test_over_window_refused_before_call(ns):
     assert r.stderr == ("REFUSED: over-window: estimate 42482 tokens exceeds 0.9 x W "
                         "(W=47202, source: test fixture).\n")
     assert calls(ns) == []
-    assert meta(ns)["over_window"] is True
+    assert meta(ns)["outcome"] == "over-window"
 
 
 def test_estimate_at_boundary_is_sent(ns):
@@ -248,16 +250,18 @@ def test_unknown_window_with_test_flag_is_logged(ns):
     assert t["window_tokens"] is None and t["allow_unknown_window"] is True
 
 
-@pytest.mark.parametrize("mode,declined,exit_status", [
-    ("decline", True, 1), ("refusal", True, 0), ("nonzero", False, 1)])
-def test_failure_recorded_without_retry(ns, mode, declined, exit_status):
+# outcome oracle, by hand from fake_claude_x1.py: decline mode = is_error true, text
+# "Fake decline: synthetic error text." (neither word) -> error; refusal mode = stop_reason
+# refusal -> declined; nonzero mode = empty stdout -> unparseable.
+@pytest.mark.parametrize("mode,outcome,exit_status", [
+    ("decline", "error", 1), ("refusal", "declined", 0), ("nonzero", "unparseable", 1)])
+def test_failure_recorded_without_retry(ns, mode, outcome, exit_status):
     r = run(ns, cli(ns), X1_FAKE_MODE=mode)
     assert r.returncode == 3
     assert len(calls(ns)) == 1
     m = meta(ns)
-    assert m["telemetry"]["declined"] is declined
+    assert m["telemetry"]["outcome"] == outcome
     assert m["telemetry"]["exit_status"] == exit_status
-    assert m["telemetry"]["over_window"] is False
     assert m["checks"] is None
     assert not (ns.tmp / "out" / "claims.jsonl").exists()
     assert len((ns.tmp / "out" / "calls.jsonl").read_text().splitlines()) == 1
@@ -268,9 +272,64 @@ def test_context_length_error_logged_over_window(ns):
     assert r.returncode == 3
     assert len(calls(ns)) == 1
     t = meta(ns)["telemetry"]
-    assert t["over_window"] is True
-    assert t["error_text"] == CTXLEN_TEXT
-    assert t["declined"] is True
+    assert t["outcome"] == "over-window"
+    assert (ns.tmp / "out" / "error.txt").read_text(encoding="utf-8") == CTXLEN_TEXT
+    assert t["error_text_sha256"] == hashlib.sha256(CTXLEN_TEXT.encode()).hexdigest()
+
+
+# One fixture per label (oracle: the fixture words, read by hand). err-refusal carries
+# is_error true AND stop_reason refusal, so the decline rule must run first.
+@pytest.mark.parametrize("fixture,stop,outcome", [
+    ("err-refusal.txt", "refusal", "declined"),
+    ("err-context.txt", "end_turn", "over-window"),
+    ("err-plain.txt", "end_turn", "error")])
+def test_outcome_one_fixture_per_label(ns, fixture, stop, outcome):
+    r = run(ns, cli(ns), X1_FAKE_MODE="errtext", X1_FAKE_STOP=stop,
+            X1_FAKE_RESULT=str(FIX / fixture))
+    assert r.returncode == 3
+    assert len(calls(ns)) == 1
+    t = meta(ns)["telemetry"]
+    assert t["outcome"] == outcome
+    assert "declined" not in t and "over_window" not in t
+    out = ns.tmp / "out"
+    assert (out / "error.txt").read_bytes() == (FIX / fixture).read_bytes()
+    assert not (out / "claims.jsonl").exists()
+
+
+def test_error_text_over_2000_chars_kept_whole(ns):
+    # err-long.txt: 2,570 bytes (wc -c), ASCII; "Too Long" only in its last line, past char 2000.
+    blob = (FIX / "err-long.txt").read_bytes()
+    assert len(blob) == 2570
+    r = run(ns, cli(ns), X1_FAKE_MODE="errtext", X1_FAKE_RESULT=str(FIX / "err-long.txt"))
+    assert r.returncode == 3
+    t = meta(ns)["telemetry"]
+    assert (ns.tmp / "out" / "error.txt").read_bytes() == blob
+    assert t["error_text_sha256"] == hashlib.sha256(blob).hexdigest()
+    assert t["error_text_chars"] == 2570
+    assert t["outcome"] == "over-window"
+    line = json.loads((ns.tmp / "out" / "calls.jsonl").read_text())
+    assert line["error_text_sha256"] == hashlib.sha256(blob).hexdigest()
+    assert "synthetic long error" not in json.dumps(line)
+
+
+def test_lock_file_is_required(ns):
+    argv = cli(ns)
+    i = argv.index("--lock-file")
+    r = run(ns, argv[:i] + argv[i + 2:])
+    assert r.returncode == 2 and "--lock-file" in r.stderr
+    assert calls(ns) == []
+
+
+def test_no_host_path_in_files():
+    needles = ("/" + "home/", "spike" + "-data")
+    files = [Path(MODULE), Path(__file__), HERE / "mutate-x1.sh", HERE / "testlog-x1.txt",
+             HERE / "fake_claude_x1.py", *sorted(p for p in FIX.rglob("*") if p.is_file())]
+    qn = Path(MODULE).parent / "r1.2a_quote_norm.py"
+    if qn.exists():
+        files.append(qn)
+    hits = [(f.name, n) for f in files for n in needles
+            if n in f.read_text(encoding="utf-8", errors="replace")]
+    assert hits == []
 
 
 def test_text_sha_mismatch_refused(ns):

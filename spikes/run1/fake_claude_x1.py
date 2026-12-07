@@ -14,6 +14,8 @@ Behaviour, selected by $X1_FAKE_MODE:
   nonzero -> no stdout, a stderr line, exit 1
   sleep   -> sleeps $X1_FAKE_SLEEP seconds (default 2), then as normal
   ctxlen  -> is_error: true, a context-length error text, exit 1
+  errtext -> is_error: true, `result` = the bytes of $X1_FAKE_RESULT,
+             stop_reason = $X1_FAKE_STOP (default end_turn), exit 1
 """
 import hashlib
 import json
@@ -74,6 +76,11 @@ def main():
         return 0
     if mode == "ctxlen":
         print(json.dumps(envelope(CTXLEN_TEXT, True, "end_turn", "error_during_execution")))
+        return 1
+    if mode == "errtext":
+        with open(os.environ["X1_FAKE_RESULT"], encoding="utf-8") as f:
+            print(json.dumps(envelope(f.read(), True, os.environ.get("X1_FAKE_STOP", "end_turn"),
+                                      "error_during_execution")))
         return 1
     sys.stderr.write(f"fake_claude_x1: unknown mode {mode}\n")
     return 2

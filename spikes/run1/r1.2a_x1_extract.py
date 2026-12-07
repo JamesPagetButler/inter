@@ -31,12 +31,15 @@ Contract (packet #9 items 1-8, #9a items 1-9):
     manual, logged act by a human/foreman, never automatic.
   * Estimate = 12,028 + ceil(0.454 x characters) + 30,000 output reserve
     (integer arithmetic); refused before any call if it exceeds 0.9 x W.
-  * No retry after a call that may have spent tokens: a non-zero exit, a
-    timeout, an unparseable envelope or a decline is recorded and the
-    run stops. A decline is EXACTLY `is_error: true` or
-    `stop_reason == "refusal"` (#9a item 3); it is never rerouted.
-    A context-length error is logged `over-window` with its error text
-    (it would trigger the chunker line; no chunker is built here).
+  * ONE `outcome` per call (packet #13 G1): ok | declined | over-window |
+    error | timeout | unparseable. A decline is `stop_reason == "refusal"`
+    ONLY; it is never rerouted. Any other `is_error: true` is
+    `over-window` if its text contains "context" or "too long" (case-
+    insensitive), else `error`. Every non-ok outcome stops the run: no
+    retry, no truncation (an over-window would trigger the chunker line;
+    no chunker is built here). The whole error text goes to error.txt
+    (never cut) and its sha256 into the telemetry line.
+  * --lock-file is REQUIRED (no default, no host path in this file).
   * Quote rule (#9a item 2), for `quote`, `source_span` and
     `statement_quote`: exact substring of the text after collapsing runs
     of ASCII whitespace [ \\t\\n\\r\\f\\v] to one space in BOTH span and
@@ -44,10 +47,10 @@ Contract (packet #9 items 1-8, #9a items 1-9):
     folding).
   * Outputs under --out-dir: result.txt (raw `.result`), claims.jsonl
     (claim lines only, never truncated), calls.jsonl (one telemetry line
-    per call), meta.json (telemetry + checks). Telemetry never carries
-    paper text or claim text.
-Exit codes: 0 call completed (checks are recorded, not gates);
-2 refused before any call; 3 call failed / declined / over-window.
+    per call), meta.json (telemetry + checks), error.txt (non-ok outcome
+    only). Telemetry never carries paper text, claim text or error text.
+Exit codes: 0 outcome ok (checks are recorded, not gates);
+2 refused before any call; 3 any other outcome.
 """
 import argparse
 import hashlib
@@ -82,8 +85,7 @@ EST_MILLI_PER_CHAR = 454
 OUTPUT_RESERVE = 30000
 CAP = 40
 WS_RE = re.compile(r"[ \t\n\r\f\v]+")
-CTX_RE = re.compile(r"prompt is too long|context length|context window|maximum context|"
-                    r"input is too long|too many (input )?tokens", re.I)
+OVER_WINDOW_WORDS = ("context", "too long")  # matched case-insensitively, nothing broader
 
 
 class Refusal(Exception):
@@ -265,13 +267,32 @@ def parse_envelope(stdout):
     return env if isinstance(env, dict) else None
 
 
-def is_decline(env):
-    return env is not None and (env.get("is_error") is True or env.get("stop_reason") == "refusal")
+def _declined(env, text):
+    return "declined" if env.get("stop_reason") == "refusal" else None
 
 
-def call_failed(proc):
-    env = parse_envelope(proc["stdout"])
-    return proc["timeout"] or proc["returncode"] != 0 or env is None or is_decline(env)
+def _errored(env, text):
+    if env.get("is_error") is not True:
+        return None
+    low = text.lower()
+    return "over-window" if any(w in low for w in OVER_WINDOW_WORDS) else "error"
+
+
+def classify(proc, env, result_text):
+    """Return (outcome, error_text). The decline rule runs BEFORE the is_error rule."""
+    stderr_text = proc["stderr"].decode("utf-8", "replace")
+    if proc["timeout"]:
+        return "timeout", stderr_text
+    if env is None:
+        return "unparseable", stderr_text
+    text = result_text or stderr_text
+    for rule in (_declined, _errored):  # M16-anchor
+        outcome = rule(env, text)
+        if outcome:
+            return outcome, text
+    if proc["returncode"] != 0:
+        return "error", text
+    return "ok", None
 
 
 def write_json(path, obj):
@@ -332,26 +353,22 @@ def run_locked(args, out_dir):
     stdin_payload, extra_args = text_bytes, []  # M1-anchor
     argv = build_argv(args.claude_bin, system_prompt.decode("utf-8"), args.model) + extra_args
     proc, dur = invoke(argv, stdin_payload, args.timeout)
-    if call_failed(proc):
+    env = parse_envelope(proc["stdout"])
+    result_text = env.get("result") if env and isinstance(env.get("result"), str) else ""
+    outcome, error_text = classify(proc, env, result_text)
+    if outcome != "ok":
         pass  # M6-anchor (never retry: a call that may have spent tokens is not repeated)
 
-    env = parse_envelope(proc["stdout"])
     usage = (env or {}).get("usage") or {}
     inp = int(usage.get("input_tokens") or 0)
     cc = int(usage.get("cache_creation_input_tokens") or 0)
     cr = int(usage.get("cache_read_input_tokens") or 0)
     out = int(usage.get("output_tokens") or 0)
     weighted = inp + cc + out + 0.1 * cr  # M9-anchor
-    failed = call_failed(proc)
-    declined = is_decline(env)
-    result_text = env.get("result") if env and isinstance(env.get("result"), str) else ""
-    stderr_text = proc["stderr"].decode("utf-8", "replace")
-    error_text = None
-    if failed:
-        for blob in (result_text, stderr_text):
-            if CTX_RE.search(blob):
-                error_text = blob.strip()[:2000]
-                break
+    failed = outcome != "ok"
+    if error_text is not None:
+        with open(os.path.join(out_dir, "error.txt"), "w", encoding="utf-8") as f:
+            f.write(error_text)
     tel.update({
         "input_tokens": inp, "cache_creation_input_tokens": cc, "cache_read_input_tokens": cr,
         "output_tokens": out, "weighted": round(weighted, 1), "duration_s": dur,
@@ -360,7 +377,9 @@ def run_locked(args, out_dir):
         "is_error": (env or {}).get("is_error"), "stop_reason": (env or {}).get("stop_reason"),
         "envelope_parsed": env is not None, "envelope_keys": sorted(env) if env else None,
         "stderr_sha256": sha256(proc["stderr"]), "result_sha256": sha256(result_text.encode("utf-8")),
-        "declined": declined, "over_window": error_text is not None, "error_text": error_text,
+        "outcome": outcome,
+        "error_text_sha256": None if error_text is None else sha256(error_text.encode("utf-8")),
+        "error_text_chars": None if error_text is None else len(error_text),
         "capped": False, "over_cap": False,
     })
     if env is not None:
@@ -396,7 +415,7 @@ def parse_args(argv):
                         "context-length error, logged over-window with its text, which triggers the "
                         "chunker line (#9a item 8).")
     p.add_argument("--claude-bin", default="claude")
-    p.add_argument("--lock-file", default=os.path.expanduser("<local data dir>/x1-extract.lock"))
+    p.add_argument("--lock-file", required=True, help="no default: the runner names it")
     p.add_argument("--repo", default=os.path.dirname(os.path.abspath(__file__)),
                    help="git repo holding the pin commits")
     p.add_argument("--timeout", type=float, default=3600.0)
@@ -417,7 +436,8 @@ def main(argv=None):
         except Refusal as e:
             write_json(os.path.join(out_dir, "meta.json"),
                        {"paper_id": args.paper_id, "refused": f"REFUSED: {e}",
-                        "over_window": e.over_window, "telemetry": None, "checks": None})
+                        "outcome": "over-window" if e.over_window else None,
+                        "telemetry": None, "checks": None})
             raise
         finally:
             if lock_path is not None:
