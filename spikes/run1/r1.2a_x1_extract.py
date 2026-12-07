@@ -45,10 +45,13 @@ Contract (packet #9 items 1-8, #9a items 1-9):
     of ASCII whitespace [ \\t\\n\\r\\f\\v] to one space in BOTH span and
     text; no other normalisation (no Unicode normalisation, no case
     folding).
-  * Outputs under --out-dir: result.txt (raw `.result`), claims.jsonl
-    (claim lines only, never truncated), calls.jsonl (one telemetry line
-    per call), meta.json (telemetry + checks), error.txt (non-ok outcome
-    only). Telemetry never carries paper text, claim text or error text.
+  * Outputs under --out-dir: envelope.json (raw stdout) and calls.jsonl
+    (one telemetry line per call), BOTH written immediately after the call
+    returns, before any check (packet #13 G2); then error.txt (non-ok
+    outcome only), result.txt (raw `.result`), claims.jsonl (claim lines
+    only, never truncated; lines after CLAIMS-END other than p4 are
+    counted as `post_end_lines`, never claims), meta.json (telemetry +
+    checks). Telemetry never carries paper text, claim text or error text.
 Exit codes: 0 outcome ok (checks are recorded, not gates);
 2 refused before any call; 3 any other outcome.
 """
@@ -175,12 +178,23 @@ def check_output(result_text, text, rubric_first_line, validator, registry):
     claims_end = False
     p4_present = False
     rubric_echo = None
+    post_end = 0
     for raw in result_text.splitlines():
         s = raw.strip()
         if not s:
             continue
         if s == "CLAIMS-END":
             claims_end = True
+            continue
+        if claims_end:  # after CLAIMS-END only the p4 line belongs; anything else is counted
+            try:
+                obj = json.loads(s)
+            except ValueError:
+                obj = None
+            if isinstance(obj, dict) and set(obj) == {"p4"}:
+                p4_present = True
+            else:
+                post_end += 1
             continue
         try:
             obj = json.loads(s)
@@ -190,7 +204,7 @@ def check_output(result_text, text, rubric_first_line, validator, registry):
         if not isinstance(obj, dict):
             json_failures += 1
         elif set(obj) == {"p4"}:
-            p4_present = p4_present or claims_end
+            p4_present = p4_present or claims_end  # M14-anchor (a p4 before CLAIMS-END is not p4)
         elif set(obj) == {"rubric_id"}:
             rubric_echo = obj["rubric_id"]
         else:
@@ -231,7 +245,7 @@ def check_output(result_text, text, rubric_first_line, validator, registry):
         "validator_failing_claims": validator_failing, "validator_violations": violations,
         "quote_not_verbatim": quote_bad, "attribution_bad": attr_bad_n,
         "rubric_echo_ok": rubric_echo == rubric_first_line, "claims_end_present": claims_end,
-        "p4_present": p4_present, "capped": capped, "over_cap": over_cap,
+        "p4_present": p4_present, "post_end_lines": post_end, "capped": capped, "over_cap": over_cap,
         "has_property_share": round(has_prop / n_claims, 4) if n_claims else 0.0,
         "doubt_true": doubt_true, "evidence_missing": ev_missing,
         "depends_on_premises_from_tail": dep_premises, "depends_on_without_tail": dep_no_tail,
@@ -295,6 +309,39 @@ def classify(proc, env, result_text):
     return "ok", None
 
 
+def after_call(proc, dur):
+    """Guarded parse + telemetry fields. Any parse failure = `unparseable`, usage zeroed."""
+    try:
+        env = parse_envelope(proc["stdout"])
+        result_text = env.get("result") if env and isinstance(env.get("result"), str) else ""
+        outcome, error_text = classify(proc, env, result_text)
+        usage = (env or {}).get("usage") or {}
+        inp = int(usage.get("input_tokens") or 0)
+        cc = int(usage.get("cache_creation_input_tokens") or 0)
+        cr = int(usage.get("cache_read_input_tokens") or 0)
+        out = int(usage.get("output_tokens") or 0)
+        keys = sorted(env) if env else None
+    except Exception:
+        env, result_text, keys = None, "", None
+        outcome, error_text = "unparseable", proc["stderr"].decode("utf-8", "replace")
+        inp = cc = cr = out = 0
+    weighted = inp + cc + out + 0.1 * cr  # M9-anchor
+    fields = {
+        "input_tokens": inp, "cache_creation_input_tokens": cc, "cache_read_input_tokens": cr,
+        "output_tokens": out, "weighted": round(weighted, 1), "duration_s": dur,
+        "duration_ms": (env or {}).get("duration_ms"), "total_cost_usd": (env or {}).get("total_cost_usd"),
+        "exit_status": "timeout" if proc["timeout"] else proc["returncode"],
+        "is_error": (env or {}).get("is_error"), "stop_reason": (env or {}).get("stop_reason"),
+        "envelope_parsed": env is not None, "envelope_keys": keys,
+        "envelope_sha256": sha256(proc["stdout"]),
+        "stderr_sha256": sha256(proc["stderr"]), "result_sha256": sha256(result_text.encode("utf-8")),
+        "outcome": outcome,
+        "error_text_sha256": None if error_text is None else sha256(error_text.encode("utf-8")),
+        "error_text_chars": None if error_text is None else len(error_text),
+    }
+    return env, result_text, outcome, error_text, fields
+
+
 def write_json(path, obj):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=1, sort_keys=True)
@@ -353,35 +400,21 @@ def run_locked(args, out_dir):
     stdin_payload, extra_args = text_bytes, []  # M1-anchor
     argv = build_argv(args.claude_bin, system_prompt.decode("utf-8"), args.model) + extra_args
     proc, dur = invoke(argv, stdin_payload, args.timeout)
-    env = parse_envelope(proc["stdout"])
-    result_text = env.get("result") if env and isinstance(env.get("result"), str) else ""
-    outcome, error_text = classify(proc, env, result_text)
+    # G2: raw envelope, guarded parse and the telemetry line, ALL before any check.
+    with open(os.path.join(out_dir, "envelope.json"), "wb") as f:
+        f.write(proc["stdout"])
+    env, result_text, outcome, error_text, fields = after_call(proc, dur)
+    tel.update(fields)
+    with open(os.path.join(out_dir, "calls.jsonl"), "a", encoding="utf-8") as f:
+        f.write(json.dumps(tel, sort_keys=True) + "\n")
     if outcome != "ok":
         pass  # M6-anchor (never retry: a call that may have spent tokens is not repeated)
 
-    usage = (env or {}).get("usage") or {}
-    inp = int(usage.get("input_tokens") or 0)
-    cc = int(usage.get("cache_creation_input_tokens") or 0)
-    cr = int(usage.get("cache_read_input_tokens") or 0)
-    out = int(usage.get("output_tokens") or 0)
-    weighted = inp + cc + out + 0.1 * cr  # M9-anchor
     failed = outcome != "ok"
+    tel = dict(tel, capped=False, over_cap=False)  # meta.json only; set by the checks below
     if error_text is not None:
         with open(os.path.join(out_dir, "error.txt"), "w", encoding="utf-8") as f:
             f.write(error_text)
-    tel.update({
-        "input_tokens": inp, "cache_creation_input_tokens": cc, "cache_read_input_tokens": cr,
-        "output_tokens": out, "weighted": round(weighted, 1), "duration_s": dur,
-        "duration_ms": (env or {}).get("duration_ms"), "total_cost_usd": (env or {}).get("total_cost_usd"),
-        "exit_status": "timeout" if proc["timeout"] else proc["returncode"],
-        "is_error": (env or {}).get("is_error"), "stop_reason": (env or {}).get("stop_reason"),
-        "envelope_parsed": env is not None, "envelope_keys": sorted(env) if env else None,
-        "stderr_sha256": sha256(proc["stderr"]), "result_sha256": sha256(result_text.encode("utf-8")),
-        "outcome": outcome,
-        "error_text_sha256": None if error_text is None else sha256(error_text.encode("utf-8")),
-        "error_text_chars": None if error_text is None else len(error_text),
-        "capped": False, "over_cap": False,
-    })
     if env is not None:
         with open(os.path.join(out_dir, "result.txt"), "w", encoding="utf-8") as f:
             f.write(result_text)
@@ -392,8 +425,6 @@ def run_locked(args, out_dir):
         with open(os.path.join(out_dir, "claims.jsonl"), "w", encoding="utf-8") as f:
             for line in claim_lines:
                 f.write(line + "\n")
-    with open(os.path.join(out_dir, "calls.jsonl"), "a", encoding="utf-8") as f:
-        f.write(json.dumps(tel, sort_keys=True) + "\n")
     write_json(os.path.join(out_dir, "meta.json"), {"telemetry": tel, "checks": checks, "refused": None})
     return 3 if failed else 0
 

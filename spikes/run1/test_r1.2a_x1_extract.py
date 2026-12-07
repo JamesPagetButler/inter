@@ -153,7 +153,7 @@ def test_normal_telemetry_and_checks(ns):
     assert k == {"n_claims": 4, "json_parse_failures": 0, "validator_failing_claims": 0,
                  "validator_violations": 0, "quote_not_verbatim": 0, "attribution_bad": 0,
                  "rubric_echo_ok": True, "claims_end_present": True, "p4_present": True,
-                 "capped": False, "over_cap": False, "has_property_share": 0.25,
+                 "post_end_lines": 0, "capped": False, "over_cap": False, "has_property_share": 0.25,
                  "doubt_true": 0, "evidence_missing": 0, "depends_on_premises_from_tail": 2,
                  "depends_on_without_tail": 0}
     assert (ns.tmp / "out" / "result.txt").read_bytes() == (FIX / "result-normal.txt").read_bytes()
@@ -310,6 +310,47 @@ def test_error_text_over_2000_chars_kept_whole(ns):
     line = json.loads((ns.tmp / "out" / "calls.jsonl").read_text())
     assert line["error_text_sha256"] == hashlib.sha256(blob).hexdigest()
     assert "synthetic long error" not in json.dumps(line)
+
+
+def test_post_end_lines_counted_not_claims(ns):
+    # result-postend.txt = result-normal.txt + a claim-shaped line + a prose line after p4.
+    r = run(ns, cli(ns), X1_FAKE_RESULT=str(FIX / "result-postend.txt"))
+    assert r.returncode == 0, r.stderr
+    k = meta(ns)["checks"]
+    assert (k["n_claims"], k["post_end_lines"], k["p4_present"]) == (4, 2, True)
+    assert k["json_parse_failures"] == 0
+    claims = (ns.tmp / "out" / "claims.jsonl").read_text().splitlines()
+    assert len(claims) == 4 and not any("late claim" in c for c in claims)
+
+
+def test_envelope_and_calls_written_before_checks(ns, monkeypatch):
+    mod = load_module()
+    for k in ("PATH", "X1_FAKE_LOG", "X1_FAKE_MODE", "X1_FAKE_RESULT"):
+        monkeypatch.setenv(k, ns.env[k])
+
+    def boom(*a, **kw):
+        raise RuntimeError("injected after invoke")
+    monkeypatch.setattr(mod, "check_output", boom)
+    with pytest.raises(RuntimeError, match="injected after invoke"):
+        mod.main(cli(ns))
+    out = ns.tmp / "out"
+    (fake_call,) = calls(ns)
+    env = json.loads((out / "envelope.json").read_text())
+    assert env["result"] == (FIX / "result-normal.txt").read_text(encoding="utf-8")
+    (line,) = [json.loads(x) for x in (out / "calls.jsonl").read_text().splitlines()]
+    assert line["outcome"] == "ok" and line["input_tokens"] == 1000
+    assert line["envelope_sha256"] == hashlib.sha256((out / "envelope.json").read_bytes()).hexdigest()
+    assert not (out / "meta.json").exists() and not ns.lock.exists()
+
+
+def test_unparseable_envelope_zeroes_usage(ns):
+    r = run(ns, cli(ns), X1_FAKE_MODE="nonzero")
+    assert r.returncode == 3
+    out = ns.tmp / "out"
+    assert (out / "envelope.json").read_bytes() == b""
+    (line,) = [json.loads(x) for x in (out / "calls.jsonl").read_text().splitlines()]
+    assert line["outcome"] == "unparseable" and line["envelope_parsed"] is False
+    assert (line["input_tokens"], line["output_tokens"], line["weighted"]) == (0, 0, 0.0)
 
 
 def test_lock_file_is_required(ns):
