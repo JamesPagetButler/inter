@@ -1,50 +1,76 @@
 ### boxrun -- python3 test_r1.2a_t1_edge_fetch.py
 test_429_on_probe_stops (__main__.T1) ... ok
 test_429_stops_void_no_output (__main__.T1) ... ok
+test_id_returned_under_other_wid_void (__main__.T1) ... ok
 test_kat_known_edges (__main__.T1) ... ok
 test_mailto_in_url_and_ua_host_select_batch (__main__.T1) ... ok
 test_manifest_sha_refusal (__main__.T1) ... ok
+test_missing_id_void (__main__.T1) ... ok
 test_nonempty_raw_dir_refused (__main__.T1) ... ok
 test_other_http_error_void (__main__.T1) ... ok
 test_pacing_at_least_4s (__main__.T1) ... ok
 test_probe_then_stop (__main__.T1) ... ok
+test_production_opener_refuses_redirect (__main__.T1) ... ok
+test_raw_dir_required (__main__.T1) ... ok
+test_redirect_handler_refuses_any_3xx (__main__.T1) ... ok
+test_run_default_opener_refuses_redirect (__main__.T1) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.018s
+Ran 15 tests in 0.029s
 
 OK
 rc=0
 
-### boxrun -- ./mutate-t1.sh
+### boxrun -- bash mutate-t1.sh
 === baseline (copy in <scratchpad>)
-test_other_http_error_void (__main__.T1) ... ok
-test_pacing_at_least_4s (__main__.T1) ... ok
-test_probe_then_stop (__main__.T1) ... ok
+test_raw_dir_required (__main__.T1) ... ok
+test_redirect_handler_refuses_any_3xx (__main__.T1) ... ok
+test_run_default_opener_refuses_redirect (__main__.T1) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.019s
+Ran 15 tests in 0.029s
 
 OK
 baseline: PASS
 === M1-429 (copy in <scratchpad>)
-  File "<scratchpad>/test_r1.2a_t1_edge_fetch.py", line 119, in test_429_stops_void_no_output
+  File "<scratchpad>/test_r1.2a_t1_edge_fetch.py", line 150, in test_429_stops_void_no_output
     self.assertNotEqual(rc, 0)
 AssertionError: 0 == 0
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.022s
+Ran 15 tests in 0.034s
 
 FAILED (failures=2)
 M1-429: KILLED
 === M2-pacing (copy in <scratchpad>)
-  File "<scratchpad>/test_r1.2a_t1_edge_fetch.py", line 141, in test_pacing_at_least_4s
+  File "<scratchpad>/test_r1.2a_t1_edge_fetch.py", line 172, in test_pacing_at_least_4s
     self.assertGreaterEqual(b - a, 4.0)
 AssertionError: 0.25 not greater than or equal to 4.0
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.018s
+Ran 15 tests in 0.029s
 
 FAILED (failures=1)
 M2-pacing: KILLED
+=== M3-missing (copy in <scratchpad>)
+  File "<scratchpad>/test_r1.2a_t1_edge_fetch.py", line 210, in test_missing_id_void
+    self.assertEqual(rc, 3)
+AssertionError: 0 != 3
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.031s
+
+FAILED (failures=2)
+M3-missing: KILLED
+=== M4-redirect (copy in <scratchpad>)
+  File "<scratchpad>/test_r1.2a_t1_edge_fetch.py", line 272, in test_run_default_opener_refuses_redirect
+    self.assertEqual(rc, 3)
+AssertionError: 0 != 3
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.029s
+
+FAILED (failures=4)
+M4-redirect: KILLED
 MUTATE-T1: OK (baseline PASS, all mutants KILLED)
 rc=0

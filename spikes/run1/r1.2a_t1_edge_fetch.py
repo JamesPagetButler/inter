@@ -13,13 +13,25 @@ Spec: deming's go, seq 906. Build only; this file was written and tested offline
     script prints the probe result and stops, writing nothing;
   * STOP at the first HTTP 429: no output, exit non-zero, run VOID, no retry. Any other HTTP,
     network or parse error also stops the run as VOID;
-  * raw JSON responses go to a fresh dir outside git (refused if non-empty; total capped under
-    20 MB). Nothing is written to disk until every request has succeeded;
+  * raw JSON responses go to a fresh dir outside git, named by the REQUIRED --raw-dir (no default;
+    refused if non-empty; total capped under 20 MB). Nothing is written to disk until every
+    request has succeeded;
+  * every requested id must come back under its own W-id: an id that is omitted, or returned under
+    a different W-id, VOIDs the run (exit 3, nothing written);
+  * redirects are refused: the production opener carries NoRedirect, which raises VOID on ANY 3xx,
+    so no request can be followed off the pinned host;
   * the committed artifact is the within-pool id-pair list
     {"fetched_utc", "host", "n_ids", "edges": [[citing, cited], ...]}, W-ids only, both ends in
     the 100, sorted and deduplicated. Its sha256 is printed.
 
-usage: r1.2a_t1_edge_fetch.py [--manifest P] [--raw-dir D] [--out P] [--batch-size N]
+Record notes:
+  (a) KNOWN UNDER-COUNT. A referenced work is matched to the pool by exact W-id. A citation to a
+      pool paper under an alternate (merged) W-id does not match the pool and is silently not
+      counted. The edge list is therefore a lower bound, not exact; a missing edge (or a paper with
+      no within-pool citations) is not evidence that the citation does not exist.
+  (b) The per-request timeout is 60 s; a timeout is a network error and VOIDs the run.
+
+usage: r1.2a_t1_edge_fetch.py --raw-dir D [--manifest P] [--out P] [--batch-size N]
                               [--continue-after-probe]
 exit: 0 ok (or probe-only stop), 3 VOID, 4 manifest refused, 5 output location refused.
 """
@@ -47,7 +59,6 @@ MAX_RAW_BYTES = 20 * 1024 * 1024
 PREFIX = "https://openalex.org/"
 HERE = Path(__file__).resolve().parent
 DEFAULT_MANIFEST = HERE / "s4_corpus_manifest_100.json"
-DEFAULT_RAW_DIR = Path("/home/prime/spike-data/seed-corpus-r1.2a/openalex-edges")
 DEFAULT_OUT = HERE / "r1.2a" / "openalex_edges_within_pool.json"
 WID = re.compile(r"^W\d+$")
 
@@ -62,6 +73,25 @@ class Refused(Exception):
     def __init__(self, msg, code):
         super().__init__(msg)
         self.code = code
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse EVERY 3xx: a followed redirect could leave the pinned host. Raises RunVoid."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise RunVoid(f"HTTP {code} redirect to {newurl!r} refused (redirects are never followed)")
+
+    def _refuse(self, req, fp, code, msg, headers):
+        loc = headers.get("Location") if headers is not None else None
+        raise RunVoid(f"HTTP {code} redirect to {loc!r} refused (redirects are never followed)")
+
+    http_error_300 = http_error_301 = http_error_302 = http_error_303 = _refuse
+    http_error_304 = http_error_305 = http_error_306 = http_error_307 = http_error_308 = _refuse
+
+
+def make_opener() -> urllib.request.OpenerDirector:
+    """The production opener: urllib's default handlers with the redirect handler replaced."""
+    return urllib.request.build_opener(NoRedirect())  # M4-anchor
 
 
 def load_ids(path: Path) -> list[str]:
@@ -109,6 +139,8 @@ def get(url: str, opener, pacer: Pacer) -> bytes:
         with opener(req, timeout=60) as r:
             status = getattr(r, "status", 200)
             body = r.read()
+    except RunVoid:
+        raise
     except urllib.error.HTTPError as e:
         if e.code == 429:
             raise RunVoid("HTTP 429 (rate limited): STOP, no retry")  # M1-anchor
@@ -129,11 +161,12 @@ def parse(body: bytes) -> dict:
         raise RunVoid(f"unparseable response: {type(e).__name__}")
 
 
-def run(argv=None, opener=urllib.request.urlopen, clock=time.monotonic, sleep=time.sleep,
+def run(argv=None, opener=None, clock=time.monotonic, sleep=time.sleep,
         out=print) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
-    ap.add_argument("--raw-dir", type=Path, default=DEFAULT_RAW_DIR)
+    ap.add_argument("--raw-dir", type=Path, required=True,
+                    help="fresh dir outside git for the raw responses (required, no default)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--batch-size", type=int, default=MAX_BATCH)
     ap.add_argument("--continue-after-probe", action="store_true")
@@ -150,6 +183,8 @@ def run(argv=None, opener=urllib.request.urlopen, clock=time.monotonic, sleep=ti
         out(f"REFUSED: {e}")
         return e.code
 
+    if opener is None:
+        opener = make_opener().open
     pool = set(ids)
     batches = [ids[i:i + a.batch_size] for i in range(0, len(ids), a.batch_size)]
     pacer = Pacer(clock, sleep)

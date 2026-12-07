@@ -3,6 +3,8 @@
 #   baseline: the unmutated source must PASS the KAT
 #   M1-429:    the 429 stop is replaced by a retry          -> must be KILLED
 #   M2-pacing: the pacing sleep is removed                  -> must be KILLED
+#   M3-missing: the missing-id VOID is disabled              -> must be KILLED
+#   M4-redirect: NoRedirect is dropped from the opener       -> must be KILLED
 # Exits non-zero if the baseline fails or any mutant SURVIVES.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -38,6 +40,12 @@ run_case M1-429 \
 run_case M2-pacing \
   'self.sleep(wait)  # M2-anchor' \
   'pass  # M2: no pacing'
+run_case M3-missing \
+  'if missing:' \
+  'if False:  # M3: missing-id VOID disabled'
+run_case M4-redirect \
+  'return urllib.request.build_opener(NoRedirect())  # M4-anchor' \
+  'return urllib.request.build_opener()  # M4: default handler follows redirects'
 
 if [ "$fail" -ne 0 ]; then echo "MUTATE-T1: FAIL"; exit 1; fi
 echo "MUTATE-T1: OK (baseline PASS, all mutants KILLED)"
