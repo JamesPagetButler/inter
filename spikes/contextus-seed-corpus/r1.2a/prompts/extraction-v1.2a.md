@@ -23,7 +23,7 @@ Rules:
 - If a claim fits none of the listed types, do not emit it; describe it in the close-out report's `friction`.
 - If a locator you rely on is not visible in full in the text you were given (the text is cut off, or the body is missing), set `doubt` to `true` and begin `doubt_reason` with `evidence-missing:`.
 - Draw claims from the whole paper, not only the abstract and introduction.
-- Prefer the paper's main results. Emit at most 40 claims.
+- Emit every claim the text asserts that meets the rubric, in the order the paper presents them. There is no limit on the number of claims. If you run short of output room, stop after a complete claim line and still write the rubric echo, `CLAIMS-END` and the close-out report.
 - Do not emit syntheses, analogies, comments, or links to other fields.
 
 Output exactly these lines, in this order, and nothing else:
