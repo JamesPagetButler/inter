@@ -181,7 +181,7 @@ def attribution_problem(claim, norm_text, normalise):
         if not verbatim(a["source_span"], norm_text, normalise):
             return "source_span not verbatim"
     elif m == "stated":
-        if not a.get("statement_quote") or not a.get("no_citation_note"):
+        if not a.get("statement_quote") or not a.get("no_citation_note"):  # M13-anchor
             return "stated without statement_quote and no_citation_note"
         if not verbatim(a["statement_quote"], norm_text, normalise):
             return "statement_quote not verbatim"
@@ -264,7 +264,7 @@ def check_output(result_text, text, rubric_first_line, validator, registry, norm
         "n_claims": n_claims, "json_parse_failures": json_failures,
         "validator_failing_claims": validator_failing, "validator_violations": violations,
         "quote_not_verbatim": quote_bad, "attribution_bad": attr_bad_n,
-        "rubric_echo_ok": rubric_echo == rubric_first_line, "claims_end_present": claims_end,
+        "rubric_echo_ok": rubric_echo == rubric_first_line, "claims_end_present": claims_end,  # M12-anchor
         "p4_present": p4_present, "post_end_lines": post_end, "capped": capped, "over_cap": over_cap,
         "has_property_share": round(has_prop / n_claims, 4) if n_claims else 0.0,
         "doubt_true": doubt_true, "evidence_missing": ev_missing,
@@ -316,35 +316,39 @@ def classify(proc, env, result_text):
     """Return (outcome, error_text). The decline rule runs BEFORE the is_error rule."""
     stderr_text = proc["stderr"].decode("utf-8", "replace")
     if proc["timeout"]:
-        return "timeout", stderr_text
+        return "timeout", stderr_text  # M26-anchor
     if env is None:
         return "unparseable", stderr_text
-    text = result_text or stderr_text
+    text = result_text or stderr_text  # M25-anchor
     for rule in (_declined, _errored):  # M16-anchor
         outcome = rule(env, text)
         if outcome:
             return outcome, text
-    if proc["returncode"] != 0:
+    if proc["returncode"] != 0:  # M24-anchor
         return "error", text
     return "ok", None
 
 
 def after_call(proc, dur):
-    """Guarded parse + telemetry fields. Any parse failure = `unparseable`, usage zeroed."""
+    """Guarded parse + telemetry fields (packet #14 G2e: two separate guards).
+
+    A JSON parse failure is `unparseable` with usage zeroed (parse_envelope returns None and
+    classify says so). A bad `usage` zeroes the token fields and sets usage_parse_failed, but
+    KEEPS env and the outcome, so result.txt and claims.jsonl are still written."""
+    env = parse_envelope(proc["stdout"])
+    result_text = env.get("result") if env and isinstance(env.get("result"), str) else ""
+    outcome, error_text = classify(proc, env, result_text)
+    keys = sorted(env) if env else None
+    usage_parse_failed = False
     try:
-        env = parse_envelope(proc["stdout"])
-        result_text = env.get("result") if env and isinstance(env.get("result"), str) else ""
-        outcome, error_text = classify(proc, env, result_text)
         usage = (env or {}).get("usage") or {}
         inp = int(usage.get("input_tokens") or 0)
         cc = int(usage.get("cache_creation_input_tokens") or 0)
         cr = int(usage.get("cache_read_input_tokens") or 0)
         out = int(usage.get("output_tokens") or 0)
-        keys = sorted(env) if env else None
-    except Exception:
-        env, result_text, keys = None, "", None
-        outcome, error_text = "unparseable", proc["stderr"].decode("utf-8", "replace")
+    except (AttributeError, TypeError, ValueError):  # M27-anchor
         inp = cc = cr = out = 0
+        usage_parse_failed = True
     weighted = inp + cc + out + 0.1 * cr  # M9-anchor
     fields = {
         "input_tokens": inp, "cache_creation_input_tokens": cc, "cache_read_input_tokens": cr,
@@ -353,6 +357,7 @@ def after_call(proc, dur):
         "exit_status": "timeout" if proc["timeout"] else proc["returncode"],
         "is_error": (env or {}).get("is_error"), "stop_reason": (env or {}).get("stop_reason"),
         "envelope_parsed": env is not None, "envelope_keys": keys,
+        "usage_parse_failed": usage_parse_failed,
         "envelope_sha256": sha256(proc["stdout"]),
         "stderr_sha256": sha256(proc["stderr"]), "result_sha256": sha256(result_text.encode("utf-8")),
         "outcome": outcome,
@@ -411,7 +416,8 @@ def run_locked(args, out_dir):
             window = int(args.window_tokens)
         except ValueError:
             raise Refusal("--window-tokens must be an integer or 'unknown'.")
-        if est * 10 > 9 * window:  # M5-anchor
+        over = est * 10 > 9 * window  # M15-anchor (strictly over 0.9 x W; equal is sent)
+        if over:  # M5-anchor
             raise Refusal(f"over-window: estimate {est} tokens exceeds 0.9 x W "
                           f"(W={window}, source: {args.window_source}).", over_window=True)
     tel = {

@@ -11,7 +11,10 @@ Behaviour, selected by $X1_FAKE_MODE:
   normal  -> success; `result` is the bytes of the fixture $X1_FAKE_RESULT
   decline -> is_error: true, exit 1
   refusal -> stop_reason: "refusal", is_error: false, exit 0
-  nonzero -> no stdout, a stderr line, exit 1
+  nonzero -> a VALID envelope (is_error false, empty `result`), a stderr line, exit 1
+  empty   -> no stdout, a stderr line, exit 1
+  garbage -> stdout that is not JSON, exit 0
+  badusage-> as normal, but `usage` token fields are non-integers
   sleep   -> sleeps $X1_FAKE_SLEEP seconds (default 2), then as normal
   ctxlen  -> is_error: true, a context-length error text, exit 1
   errtext -> is_error: true, `result` = the bytes of $X1_FAKE_RESULT,
@@ -61,8 +64,21 @@ def main():
         time.sleep(float(os.environ.get("X1_FAKE_SLEEP", "2")))
         mode = "normal"
     if mode == "nonzero":
+        print(json.dumps(envelope("", False, "end_turn", "success")))
         sys.stderr.write("fake_claude_x1: simulated failure\n")
         return 1
+    if mode == "empty":
+        sys.stderr.write("fake_claude_x1: simulated failure\n")
+        return 1
+    if mode == "garbage":
+        print("fake_claude_x1: {not json")
+        return 0
+    if mode == "badusage":
+        with open(os.environ["X1_FAKE_RESULT"], encoding="utf-8") as f:
+            env = envelope(f.read(), False, "end_turn", "success")
+        env["usage"]["input_tokens"] = "lots"
+        print(json.dumps(env))
+        return 0
     if mode == "normal":
         with open(os.environ["X1_FAKE_RESULT"], encoding="utf-8") as f:
             print(json.dumps(envelope(f.read(), False, "end_turn", "success")))

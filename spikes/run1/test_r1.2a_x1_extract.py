@@ -107,6 +107,11 @@ def meta(ns, out="out"):
     return json.loads((ns.tmp / out / "meta.json").read_text())
 
 
+def dcalls(ns, out="out"):
+    """The DRIVER's calls.jsonl lines (calls() reads the fake's own invocation log)."""
+    return [json.loads(x) for x in (ns.tmp / out / "calls.jsonl").read_text().splitlines()]
+
+
 def test_fake_is_the_binary_invoked(ns):
     assert shutil.which("claude", path=ns.env["PATH"]) == str(ns.fakebin / "claude")
     r = run(ns, cli(ns))
@@ -321,9 +326,11 @@ def test_unknown_window_with_test_flag_is_logged(ns):
 
 # outcome oracle, by hand from fake_claude_x1.py: decline mode = is_error true, text
 # "Fake decline: synthetic error text." (neither word) -> error; refusal mode = stop_reason
-# refusal -> declined; nonzero mode = empty stdout -> unparseable.
+# refusal -> declined; empty stdout -> unparseable; non-JSON stdout -> unparseable (exit 0);
+# nonzero = a VALID envelope, is_error false, exit 1 -> error (cartan G1d, seq 1244).
 @pytest.mark.parametrize("mode,outcome,exit_status", [
-    ("decline", "error", 1), ("refusal", "declined", 0), ("nonzero", "unparseable", 1)])
+    ("decline", "error", 1), ("refusal", "declined", 0), ("empty", "unparseable", 1),
+    ("garbage", "unparseable", 0), ("nonzero", "error", 1)])
 def test_failure_recorded_without_retry(ns, mode, outcome, exit_status):
     r = run(ns, cli(ns), X1_FAKE_MODE=mode)
     assert r.returncode == 3
@@ -413,13 +420,85 @@ def test_envelope_and_calls_written_before_checks(ns, monkeypatch):
 
 
 def test_unparseable_envelope_zeroes_usage(ns):
-    r = run(ns, cli(ns), X1_FAKE_MODE="nonzero")
+    r = run(ns, cli(ns), X1_FAKE_MODE="empty")
     assert r.returncode == 3
     out = ns.tmp / "out"
     assert (out / "envelope.json").read_bytes() == b""
     (line,) = [json.loads(x) for x in (out / "calls.jsonl").read_text().splitlines()]
     assert line["outcome"] == "unparseable" and line["envelope_parsed"] is False
     assert (line["input_tokens"], line["output_tokens"], line["weighted"]) == (0, 0, 0.0)
+
+
+# ---- packet #14 G4: cartan's survivors S1-S4 (M12-M15), G1d-f (M24-M26), G2e (M27) ----
+# ORACLE: result-bad-rubric / -stated-no-note / -p4-first are result-normal.txt with ONE edit each
+# (rubric id "v3" -> "v2"; claim 1's no_citation_note deleted; the p4 line moved before the rubric
+# line and CLAIMS-END), checked by `diff` by hand.
+
+def test_s1_wrong_rubric_echo_not_ok(ns):
+    r = run(ns, cli(ns), X1_FAKE_RESULT=str(FIX / "result-bad-rubric.txt"))
+    assert r.returncode == 0, r.stderr
+    assert meta(ns)["checks"]["rubric_echo_ok"] is False
+
+
+def test_s2_stated_without_no_citation_note_is_bad(ns):
+    r = run(ns, cli(ns), X1_FAKE_RESULT=str(FIX / "result-stated-no-note.txt"))
+    assert r.returncode == 0, r.stderr
+    assert meta(ns)["checks"]["attribution_bad"] == 1
+
+
+def test_s3_p4_before_claims_end_is_not_p4(ns):
+    r = run(ns, cli(ns), X1_FAKE_RESULT=str(FIX / "result-p4-first.txt"))
+    assert r.returncode == 0, r.stderr
+    k = meta(ns)["checks"]
+    assert (k["p4_present"], k["claims_end_present"], k["post_end_lines"]) == (False, True, 0)
+
+
+def test_s4_estimate_equal_to_0_9_w_is_sent(ns):
+    # ORACLE (hand): 994 'x': ceil(0.454 x 994 = 451.276) = 452; 12028 + 452 + 30000 = 42480;
+    # 0.9 x 47200 = 42480 exactly (est x 10 = 424800 = 9 x 47200). Packet #14's 991 gives 42478 (<, not =).
+    p = ns.tmp / "x994.txt"
+    p.write_bytes(b"x" * 994)
+    r = run(ns, cli(ns, text=p, text_sha=hashlib.sha256(b"x" * 994).hexdigest(), window="47200"))
+    assert r.returncode == 0, r.stderr
+    assert meta(ns)["telemetry"]["estimate_tokens"] == 42480
+    assert len(calls(ns)) == 1
+
+
+def test_g1d_g1e_valid_envelope_nonzero_exit_is_error_with_stderr_text(ns):
+    r = run(ns, cli(ns), X1_FAKE_MODE="nonzero")
+    assert r.returncode == 3
+    (line,) = dcalls(ns)
+    assert (line["outcome"], line["is_error"], line["envelope_parsed"], line["exit_status"]) == (
+        "error", False, True, 1)
+    # G1e: `result` is empty, so error.txt is the stderr text, whole.
+    assert (ns.tmp / "out" / "error.txt").read_text() == "fake_claude_x1: simulated failure\n"
+
+
+def test_g1f_timeout_is_the_outcome(ns):
+    r = run(ns, cli(ns, extra=("--timeout", "1")), X1_FAKE_MODE="sleep", X1_FAKE_SLEEP="3")
+    assert r.returncode == 3
+    (line,) = dcalls(ns)
+    assert (line["outcome"], line["exit_status"]) == ("timeout", "timeout")
+
+
+def test_g2e_bad_usage_keeps_envelope_and_outcome(ns):
+    r = run(ns, cli(ns), X1_FAKE_MODE="badusage")
+    assert r.returncode == 0, r.stderr
+    (line,) = dcalls(ns)
+    assert (line["outcome"], line["envelope_parsed"], line["usage_parse_failed"]) == ("ok", True, True)
+    assert (line["input_tokens"], line["output_tokens"], line["weighted"]) == (0, 0, 0.0)
+    out = ns.tmp / "out"
+    assert (out / "result.txt").read_bytes() == (FIX / "result-normal.txt").read_bytes()
+    assert len((out / "claims.jsonl").read_text().splitlines()) == 4
+
+
+def test_g2e_unparseable_stdout_is_unparseable_not_bad_usage(ns):
+    r = run(ns, cli(ns), X1_FAKE_MODE="garbage")
+    assert r.returncode == 3
+    (line,) = dcalls(ns)
+    assert (line["outcome"], line["envelope_parsed"], line["usage_parse_failed"]) == (
+        "unparseable", False, False)
+    assert (line["input_tokens"], line["weighted"]) == (0, 0.0)
 
 
 def test_lock_file_is_required(ns):

@@ -6,7 +6,7 @@
 # copy changed, then run the suite serially (no -n / xdist) with X1_MODULE pointing at
 # the copy. The original is never edited; its sha is verified unchanged at the end.
 # Mutants: packet #9's seven (M1-M7), #9a item 1 (M8), #9a item 5's three (M9-M11);
-# packet #14 G3's four (M20-M23; M12-M15 are G4's;
+# packet #14 G3's four (M20-M23); packet #15 G4's eight (M12-M15, M24-M27;
 # an M16 anchor in the G2 code predates packet #14 and has no mutant here). The shared loader r1.2a_quote_norm.py is
 # copied beside each mutant; FILE[i] names which copy the anchor is in (x1 = driver, qn = loader).
 set -u
@@ -23,8 +23,10 @@ NAMES=(
   "" "text-to-argv" "pin-check-removed" "verbatim-removed" "capped-removed"
   "over-window-removed" "retry-added" "lock-removed" "text-sha-removed"
   "weighted-0.1-to-1.0" "validate_claim-removed" "attribution-check-removed"
-  "" "" "" "" "" "" "" ""
+  "rubric-echo-forced-true" "stated-note-unchecked" "p4-before-end-accepted" "window-gt-to-ge"
+  "" "" "" ""
   "ascii-only-collapse" "latex-false" "strip-skipped" "whole-file-sha-skipped"
+  "nonzero-exit-ok" "no-stderr-fallback" "timeout-as-error" "usage-guard-narrowed"
 )
 REPL=(
   ""
@@ -39,16 +41,24 @@ REPL=(
   "weighted = inp + cc + out + 1.0 * cr"
   "viol = []"
   "attr_bad = None"
-  "" "" "" "" "" "" "" ""
+  "\"rubric_echo_ok\": True, \"claims_end_present\": claims_end,"
+  "if not a.get(\"statement_quote\"):"
+  "p4_present = True"
+  "over = est * 10 >= 9 * window"
+  "" "" "" ""
   "return WS_RE.sub(\" \", s)"
   "QUOTE_LATEX = False"
   "span_n = norm_quote(span, normalise)"
   "if False:"
+  "if False:"
+  "text = result_text"
+  "return \"error\", stderr_text"
+  "except ZeroDivisionError:"
 )
 FILE=()
-for i in $(seq 0 23); do FILE[$i]=x1; done
+for i in $(seq 0 27); do FILE[$i]=x1; done
 FILE[23]=qn
-IDS="1 2 3 4 5 6 7 8 9 10 11 20 21 22 23"
+IDS="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 20 21 22 23 24 25 26 27"
 
 fail=0
 printf '%-4s %-28s %s\n' "ID" "MUTANT" "RESULT"
