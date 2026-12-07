@@ -1,0 +1,151 @@
+{
+ "assertions": {
+  "a_exclusion_overlap_with_manifest": 0,
+  "a_expected": 0,
+  "b_pools_disjoint": true,
+  "c_pool_counts": {
+   "cal-in": 18,
+   "cal-out": 80
+  }
+ },
+ "counts": {
+  "cal_in_cal_out_overlap": 0,
+  "cal_in_pool": 18,
+  "cal_in_seed_neighbours_in_pool": 1,
+  "cal_out_pool": 80,
+  "cal_out_seed_neighbours_in_pool": 2,
+  "edges": 223,
+  "exclusion_ids": 33,
+  "exclusion_overlap_with_manifest": 0,
+  "manifest_ids": 100,
+  "r11_double_graded_papers": 20,
+  "r11_removed_from_manifest": 20
+ },
+ "halves": {
+  "cal-in": [
+   {
+    "id": "W7160385925",
+    "link": "seed",
+    "rank": 1,
+    "role": "paper",
+    "seed": true
+   },
+   {
+    "id": "W7168273025",
+    "link": "neighbour",
+    "rank": 2,
+    "role": "paper",
+    "seed": false
+   },
+   {
+    "id": "W1820708574",
+    "link": "fallback",
+    "rank": 3,
+    "role": "paper",
+    "seed": false
+   },
+   {
+    "id": "W2985524293",
+    "link": "fallback",
+    "rank": 4,
+    "role": "paper",
+    "seed": false
+   },
+   {
+    "id": "W7213497312",
+    "link": "fallback",
+    "rank": 5,
+    "role": "paper",
+    "seed": false
+   },
+   {
+    "id": "W2015765968",
+    "link": "fallback",
+    "rank": 6,
+    "role": "reserve",
+    "seed": false
+   },
+   {
+    "id": "W4313326288",
+    "link": "fallback",
+    "rank": 7,
+    "role": "reserve",
+    "seed": false
+   }
+  ],
+  "cal-out": [
+   {
+    "id": "W3044313830",
+    "link": "seed",
+    "rank": 1,
+    "role": "paper",
+    "seed": true
+   },
+   {
+    "id": "W2148984222",
+    "link": "neighbour",
+    "rank": 2,
+    "role": "paper",
+    "seed": false
+   },
+   {
+    "id": "W2123061623",
+    "link": "neighbour",
+    "rank": 3,
+    "role": "paper",
+    "seed": false
+   },
+   {
+    "id": "W2759111404",
+    "link": "fallback",
+    "rank": 4,
+    "role": "paper",
+    "seed": false
+   },
+   {
+    "id": "W4281690824",
+    "link": "fallback",
+    "rank": 5,
+    "role": "paper",
+    "seed": false
+   },
+   {
+    "id": "W7223152136",
+    "link": "fallback",
+    "rank": 6,
+    "role": "reserve",
+    "seed": false
+   },
+   {
+    "id": "W2067585970",
+    "link": "fallback",
+    "rank": 7,
+    "role": "reserve",
+    "seed": false
+   }
+  ]
+ },
+ "inputs": {
+  "a8": [
+   "b71eca89478949c872e5521360a5e43ca7de5b2607cd34f38a0469c89715a4a0"
+  ],
+  "calin": [
+   "996f174bec74731f14841a60a4d879006d5af5fc60028ecc553c21c5da769d8a"
+  ],
+  "edges": [
+   "85d9eea46400cb42b3828516896b2242fb13fbab2b60f1531c88e44f7e03e331"
+  ],
+  "exclusion": [
+   "71542af3725112386a06a066ad204316f9cbe4bfb9ba6bb897be55321329b722",
+   "542711375b877c2df26dfb168e1ba001868c9dd6c18781226f7f5de68ad77e12",
+   "3e39de35bb25c66bd36df2e64166fe38cef1a2341686d2934e61ee2dcbec6a1f",
+   "dfea5b6810e824f10264400d678300e4de37619ecfaa7d1226a20ec8c506b256"
+  ],
+  "manifest": [
+   "0446031c71dce9cc050473f0d9ef825c9c49c44fb092fd46e06e2d0290c1130e"
+  ]
+ },
+ "k": 7,
+ "rule": "pre-reg s2.1 + r40 + r41: sha256(seed+tag+id) asc; seed, undirected in-pool neighbours, fallback; 5 paper + 2 reserve",
+ "seed": "7553adf79b678a7a"
+}
