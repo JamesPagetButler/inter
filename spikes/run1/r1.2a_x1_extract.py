@@ -41,10 +41,13 @@ Contract (packet #9 items 1-8, #9a items 1-9):
     (never cut) and its sha256 into the telemetry line.
   * --lock-file is REQUIRED (no default, no host path in this file).
   * Quote rule (#9a item 2), for `quote`, `source_span` and
-    `statement_quote`: exact substring of the text after collapsing runs
-    of ASCII whitespace [ \\t\\n\\r\\f\\v] to one space in BOTH span and
-    text; no other normalisation (no Unicode normalisation, no case
-    folding).
+    `statement_quote`: after round 1.1's pinned `normalise(s, latex=True)`
+    (director ruling (b), seq 1236; loaded by r1.2a_quote_norm.py from the
+    pinned l2_build.py, never re-implemented) is applied to BOTH span and
+    text, the span, `.strip()`ped, is an exact substring of the text.
+    `normalise` collapses whitespace runs (Unicode isspace), maps curly
+    quotes to straight ones and drops LaTeX `$ { }` and `\\( \\) \\[ \\]`;
+    nothing else (no Unicode normalisation, no case folding).
   * Outputs under --out-dir: envelope.json (raw stdout) and calls.jsonl
     (one telemetry line per call), BOTH written immediately after the call
     returns, before any check (packet #13 G2); then error.txt (non-ok
@@ -67,6 +70,19 @@ import sys
 import tempfile
 import time
 import types
+
+
+def _load_quote_norm():
+    """The one shared loader module, imported from this file's own directory."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "r1.2a_quote_norm.py")
+    spec = importlib.util.spec_from_file_location("r1_2a_quote_norm", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+quote_norm = _load_quote_norm()
+QUOTE_LATEX = True  # M21-anchor
 
 PINS = {
     "prompt": {"commit": "48d3feda5ec91d1795eb921306b6e3d6e58fa179",
@@ -140,17 +156,21 @@ def estimate(chars):
     return EST_FIXED + (EST_MILLI_PER_CHAR * chars + 999) // 1000 + OUTPUT_RESERVE
 
 
-def norm_ws(s):
-    return WS_RE.sub(" ", s)
+def norm_quote(s, normalise):
+    """The pinned round 1.1 normalise (string part); applied to the span AND the text."""
+    return normalise(s, latex=QUOTE_LATEX)[0]  # M20-anchor
 
 
-def verbatim(span, norm_text):
+def verbatim(span, norm_text, normalise):
     if not isinstance(span, str) or not span:
         return False
-    return norm_ws(span) in norm_text  # M3-anchor
+    span_n = norm_quote(span, normalise).strip()  # M22-anchor
+    if not span_n:
+        return False
+    return span_n in norm_text  # M3-anchor
 
 
-def attribution_problem(claim, norm_text):
+def attribution_problem(claim, norm_text, normalise):
     a = claim.get("attribution")
     m = claim.get("modality")
     if not isinstance(a, dict):
@@ -158,21 +178,21 @@ def attribution_problem(claim, norm_text):
     if m == "cited":
         if not a.get("source_span"):
             return "cited without source_span"
-        if not verbatim(a["source_span"], norm_text):
+        if not verbatim(a["source_span"], norm_text, normalise):
             return "source_span not verbatim"
     elif m == "stated":
         if not a.get("statement_quote") or not a.get("no_citation_note"):
             return "stated without statement_quote and no_citation_note"
-        if not verbatim(a["statement_quote"], norm_text):
+        if not verbatim(a["statement_quote"], norm_text, normalise):
             return "statement_quote not verbatim"
     else:
         return "modality neither stated nor cited"
     return None
 
 
-def check_output(result_text, text, rubric_first_line, validator, registry):
+def check_output(result_text, text, rubric_first_line, validator, registry, normalise):
     """Mechanical checks; returns (checks, claim_lines). Counts only, no text."""
-    norm_text = norm_ws(text)
+    norm_text = norm_quote(text, normalise)
     claims, claim_lines = [], []
     json_failures = 0
     claims_end = False
@@ -223,9 +243,9 @@ def check_output(result_text, text, rubric_first_line, validator, registry):
         if viol:
             validator_failing += 1
             violations += len(viol)
-        if not verbatim(c.get("quote"), norm_text):
+        if not verbatim(c.get("quote"), norm_text, normalise):
             quote_bad += 1
-        attr_bad = attribution_problem(c, norm_text)  # M11-anchor
+        attr_bad = attribution_problem(c, norm_text, normalise)  # M11-anchor
         if attr_bad:
             attr_bad_n += 1
         if c.get("relation_type") == "has-property":
@@ -370,6 +390,11 @@ def run_locked(args, out_dir):
     text = text_bytes.decode("utf-8")
     raw = {n: git_show(args.repo, p["commit"], p["path"]) for n, p in PINS.items()}
     pin_shas = {n: check_pin(n, b) for n, b in raw.items()}
+    qp = quote_norm.PIN
+    try:
+        normalise = quote_norm.load(git_show(args.repo, qp["commit"], qp["path"]))
+    except quote_norm.QuoteNormRefusal as e:
+        raise Refusal(str(e))
     validator = load_validator(raw["validator"])
     registry = json.loads(raw["registry"].decode("utf-8"))
     rubric_first_line = raw["rubric"].decode("utf-8").split("\n", 1)[0]
@@ -391,6 +416,7 @@ def run_locked(args, out_dir):
                           f"(W={window}, source: {args.window_source}).", over_window=True)
     tel = {
         "paper_id": args.paper_id, "model": args.model, "pins_sha256": pin_shas,
+        "quote_norm_pin_sha256": qp["sha256"],
         "system_prompt_sha256": sha256(system_prompt), "text_sha256": text_sha,
         "text_chars": chars, "estimate_tokens": est, "window_tokens": window,
         "window_source": args.window_source, "allow_unknown_window": bool(args.allow_unknown_window),
@@ -420,7 +446,8 @@ def run_locked(args, out_dir):
             f.write(result_text)
     checks = None
     if not failed:
-        checks, claim_lines = check_output(result_text, text, rubric_first_line, validator, registry)
+        checks, claim_lines = check_output(result_text, text, rubric_first_line, validator, registry,
+                                             normalise)
         tel["capped"], tel["over_cap"] = checks["capped"], checks["over_cap"]
         with open(os.path.join(out_dir, "claims.jsonl"), "w", encoding="utf-8") as f:
             for line in claim_lines:

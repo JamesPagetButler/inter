@@ -139,6 +139,7 @@ def test_normal_telemetry_and_checks(ns):
     m = meta(ns)
     t, k = m["telemetry"], m["checks"]
     assert t["pins_sha256"] == PIN_SHAS
+    assert t["quote_norm_pin_sha256"] == "6bfe3e7b29fcaae0150745e66cd1ebbe5e123739a9be8349ad5194c0e3d31fca"
     assert t["system_prompt_sha256"] == SYSTEM_PROMPT_SHA
     assert t["text_sha256"] == PAPER_SHA256 and t["text_chars"] == PAPER_CHARS
     assert t["estimate_tokens"] == PAPER_ESTIMATE
@@ -178,11 +179,79 @@ def test_mixed_fixture_checks(ns):
     assert k["rubric_echo_ok"] is True and k["claims_end_present"] is True
 
 
-def test_quote_rule_linebreak_passes_one_char_fails():
+# G3 (ruling (b), seq 1236). ORACLE: the pinned l2_build.py is read with `git show`, and its
+# sha256 6bfe3e7b..1fca was checked by hand. Lines 238-240 hold QUOTE_EQ / LATEX_PAIRS /
+# LATEX_CHARS and lines 247-268 hold normalise (`sed -n` by hand; those lines' sha256 is 93b0cd4a..a273).
+QN_REF = "f9ea0a371699415145fbddace7d85a07d47df5a8:spikes/run1/r1.1/l2_build.py"
+QN_SHA = "6bfe3e7b29fcaae0150745e66cd1ebbe5e123739a9be8349ad5194c0e3d31fca"
+QN_LINES = {"QUOTE_EQ": (238, 238), "LATEX_PAIRS": (239, 239), "LATEX_CHARS": (240, 240),
+            "normalise": (247, 268)}
+
+
+def _pinned_src():
+    return subprocess.run(["git", "-C", str(REPO), "show", QN_REF], check=True,
+                          capture_output=True).stdout
+
+
+def _verbatim(mod, span, text):
+    norm = mod.quote_norm.load(_pinned_src())
+    return mod.verbatim(span, mod.norm_quote(text, norm), norm)
+
+
+def test_quote_norm_segments_byte_equal_pinned_slice():
     mod = load_module()
-    text = mod.norm_ws("Every quasi-tame lattice admits a\nflurb decomposition.")
-    assert mod.verbatim("Every quasi-tame lattice admits a flurb decomposition.", text) is True
-    assert mod.verbatim("Every quasi-tame lattice admits a flurb Decomposition.", text) is False
+    src = _pinned_src()
+    assert hashlib.sha256(src).hexdigest() == QN_SHA
+    lines = src.decode("utf-8").split("\n")
+    segs = mod.quote_norm.extract_segments(src.decode("utf-8"))
+    for name, (a, b) in QN_LINES.items():
+        assert segs[name] == "\n".join(lines[a - 1:b]), name
+    assert mod.quote_norm.free_names(segs) == []
+
+
+def test_quote_norm_no_l0_l1_l2_reference_or_import():
+    import ast
+    mod = load_module()
+    segs = mod.quote_norm.extract_segments(_pinned_src().decode("utf-8"))
+    banned = {"l0_checks", "l1_ingest", "l2_ingest"}
+    for seg in segs.values():
+        names = {n.id for n in ast.walk(ast.parse(seg)) if isinstance(n, ast.Name)}
+        names |= {n.attr for n in ast.walk(ast.parse(seg)) if isinstance(n, ast.Attribute)}
+        assert not (names & banned)
+    mod.quote_norm.load(_pinned_src())
+    assert not (banned & set(sys.modules))
+
+
+def test_quote_norm_refuses_whole_file_sha_mismatch():
+    mod = load_module()
+    with pytest.raises(mod.quote_norm.QuoteNormRefusal, match="sha256 mismatch"):
+        mod.quote_norm.load(_pinned_src() + b"# one more line\n")
+
+
+@pytest.mark.parametrize("span,text,ok", [
+    ("admits a flurb decomposition.", "Every lattice admits a flurb decomposition.", True),
+    ("the \"zorbic\" bound holds", "the “zorbic” bound holds here", True),
+    ("for every x in the set", "for every $x$ in the set", True),
+    (" Every quasi-tame lattice", "Every quasi-tame lattice admits it.", True),
+    ("Every quasi-tame lattice admits a\nflurb decomposition.",
+     "Every quasi-tame lattice admits a flurb decomposition.", True),
+    ("Every quasi-tame lattice admits a flurb Decomposition.",
+     "Every quasi-tame lattice admits a flurb decomposition.", False),
+], ids=["nbsp", "curly-quote", "latex-dollar", "leading-space", "linebreak", "one-char-fails"])
+def test_quote_rule_fixtures(span, text, ok):
+    assert _verbatim(load_module(), span, text) is ok
+
+
+def test_quote_rule_round_1_1_own_cases():
+    # Copied verbatim from round 1.1's test_l2_build.py at f9ea0a37 (sha256 0cc2d16e..bbe9):
+    # test_q_plus_latex_whitespace_quotes_cut_original_bytes and test_q_plus_ellipsis_split.
+    # r1.1 matched normalise(fragment)[0].strip() inside normalise(text); same call here.
+    mod = load_module()
+    orig = "We have $\\alpha_{1}$ \n   equal to ‘one’ in every case shown"
+    assert _verbatim(mod, "We have \\alpha_1 equal to 'one' in every case shown", orig) is True
+    body = "z" * 1500 + " first part of the long quote here. " + "y" * 2000 + " second part of that same quote."
+    assert _verbatim(mod, "first part of the long quote here ", body) is True
+    assert _verbatim(mod, " second part of that same quote", body) is True
 
 
 def _many(ns, n):
