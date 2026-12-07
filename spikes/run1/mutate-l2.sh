@@ -23,6 +23,15 @@ MUTANTS=(
   "M3|r1.2a_textstruct.py|e[\"end\"] = line_off + n - 1|end-inclusive-off-by-one"
   "M4|r1.2a_textstruct.py|self.math = 1|math-depth-not-tracked"
   "M5|r1.2a_textstruct.py|line_off = prev_cum|offset-map-shifted-one-line"
+  "M6|r1.2a_ladder.py|S2_SENTENCES = 1|s2-plus-minus-1"
+  "M7|r1.2a_ladder.py|S2_SENTENCES = 3|s2-plus-minus-3"
+  "M8|r1.2a_textstruct.py|pass|split-on-abbreviation"
+  "M9|r1.2a_textstruct.py|in_math = False|split-inside-math"
+  "M10|r1.2a_ladder.py|pass|s2-without-paragraph"
+  "M11|r1.2a_ladder.py|pass|s2-crosses-section-heading"
+  "M12|r1.2a_ladder.py|span_check = \"ok\"|span-check-forced-ok"
+  "M13|r1.2a_ladder.py|nq = quote|normaliser-bypassed-plain-in"
+  "M14|r1.2a_ladder.py|hits = [max(0, paper.nt.find(nq[: len(nq) // 2]))]|unplaceable-quote-guessed"
 )
 
 want=("$@")

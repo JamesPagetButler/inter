@@ -135,3 +135,115 @@ def test_g1_inline_element_leading_space_not_in_span():
     t, u = _by_id(elems, "t"), _by_id(elems, "u")
     assert (t["start"], t["end"]) == (2, 3)
     assert (u["start"], u["end"]) == (4, 5)
+
+
+# ---------------------------------------------------------------- G2: quote location, S1, S2
+lad = _load("L2_LADDER", "r1.2a_ladder.py", "r1_2a_ladder")
+G2 = ('<body><section class="ltx_section"><h2 class="ltx_title ltx_title_section">1 Alpha</h2>'
+      '<div class="ltx_para"><p class="ltx_p">One here. Two here.</p></div>'
+      '<div class="ltx_para"><p class="ltx_p">Three here.</p></div>'
+      '<div class="ltx_para"><p class="ltx_p">Four here.</p></div>'
+      '<div class="ltx_para"><p class="ltx_p">Five here.</p></div>'
+      '<div class="ltx_para"><p class="ltx_p">Six here. Seven here.</p></div></section>'
+      '<section class="ltx_section"><h2 class="ltx_title ltx_title_section">2 Beta</h2>'
+      '<div class="ltx_para"><p class="ltx_p">Before eq. holds as</p>'
+      '<table class="ltx_equation"><tr><td>(2.3)</td></tr></table>'
+      '<p class="ltx_p">so that we win. As in Thm. 4 we see e.g. Cats. Math <math alttext="a. B">'
+      '<mi>a</mi></math> ok. Note<span class="ltx_note"><span class="ltx_note_content">Foot text.'
+      '</span></span> ends. Repeat me. Repeat me.</p></div></section></body>').encode()
+G2_TEXT = ("1 Alpha\nOne here. Two here.\nThree here.\nFour here.\nFive here.\nSix here. Seven here.\n"
+           "2 Beta\nBefore eq. holds as\n(2.3)\nso that we win. As in Thm. 4 we see e.g. Cats. "
+           "Math $a. B$ ok. NoteFoot text. ends. Repeat me. Repeat me.\n")
+B1 = "Before eq. holds as\n(2.3)\nso that we win."
+PB = B1 + " As in Thm. 4 we see e.g. Cats. Math $a. B$ ok. NoteFoot text. ends. Repeat me. Repeat me."
+_NORM = {}
+
+
+def _norm():
+    if "f" not in _NORM:
+        _NORM["f"] = lad.load_normalise(str(REPO))
+    return _NORM["f"]
+
+
+def _paper(raw=G2, text=None):
+    bm = ts.build(raw, sha(text or G2_TEXT))
+    return lad.Paper(bm, _norm())
+
+
+def _rec(quote, raw=G2, text=None, part=None):
+    p = _paper(raw, text)
+    r = lad.ladder_s1_s2(p, {"id": "c", "quote": quote, "part_span": part})
+    seg = lambda k: None if r[k] is None else lad.joined(p, r[k], "[...]")
+    return p, r, seg
+
+
+def test_g2_fixture_text():
+    assert ts.replay(G2)[0] == G2_TEXT
+
+
+def test_g2_s2_two_sentences_each_side():
+    _, r, seg = _rec("Four here")
+    assert seg("s1") == "Four here."
+    assert seg("s2") == "Two here.\nThree here.\nFour here.\nFive here.\nSix here."
+
+
+def test_g2_quote_crossing_display_equation_one_paragraph():
+    _, r, seg = _rec("holds as (2.3) so that")
+    assert r["span_check"] == "ok" and r["quote_status"] == "placed"
+    assert seg("quote") == "holds as\n(2.3)\nso that"
+    assert seg("s1") == B1
+
+
+def test_g2_s2_holds_whole_paragraph_and_never_crosses_heading():
+    _, r, seg = _rec("Cats")
+    assert seg("s1") == "As in Thm. 4 we see e.g. Cats."
+    assert seg("s2") == PB
+    assert "2 Beta" not in seg("s2") and "Seven" not in seg("s2")
+
+
+def test_g2_period_inside_math_is_not_a_split():
+    assert _rec("ok")[2]("s1") == "Math $a. B$ ok."
+
+
+def test_g2_footnote_stays_inline():
+    assert _rec("Foot text. ends")[2]("s1") == "NoteFoot text. ends."
+
+
+def test_g2_repeated_quote_ambiguous_unless_part_span():
+    _, r, _ = _rec("Repeat me")
+    assert r["quote_status"] == "ambiguous-offset" and r["span_check"] == "ok" and r["s1"] is None
+    last = G2_TEXT.rindex("Repeat me.")
+    _, r, seg = _rec("Repeat me", part=(last, len(G2_TEXT)))
+    assert r["quote_status"] == "placed" and r["quote"] == [[last, last + 9]]
+
+
+def test_g2_unplaceable_quote_never_guessed():
+    _, r, _ = _rec("Repeat you")
+    assert r["quote_status"] == "unplaced" and r["span_check"] == "fail"
+    assert r["quote"] is None and r["s1"] is None and r["s2"] is None
+    assert {"event": "unplaced"} in r["log"]
+
+
+NQ = '<body><div class="ltx_para"><p>We say “big” <math alttext="x"></math> wins.</p></div></body>'.encode()
+NQ_TEXT = "We say “big” $x$ wins.\n"
+
+
+def test_g2_shared_normaliser_nbsp_curly_math():
+    assert ts.replay(NQ)[0] == NQ_TEXT
+    _, r, seg = _rec('say "big" x wins', raw=NQ, text=NQ_TEXT)
+    assert r["quote_status"] == "placed"
+    assert seg("quote") == "say “big” $x$ wins"
+
+
+def test_g2_sentence_rule_abbreviations_and_digits():
+    t = "See Fig. 2 now. Then 3 more. See Lem. A and et al. B ok. Big? Yes! 4 i.e. Z"
+    assert [t[s:e] for s, e in ts.sentences(t, 0, len(t))] == [
+        "See Fig. 2 now.", "Then 3 more.", "See Lem. A and et al. B ok.", "Big?", "Yes!", "4 i.e. Z"]
+
+
+def test_g2_unbalanced_math_logged_not_dropped():
+    log = []
+    t = "A $x. B y. C"
+    spans = ts.sentences(t, 0, len(t), log)
+    assert "".join(t[s:e] for s, e in spans).replace(" ", "") == t.replace(" ", "")
+    assert log and log[0]["event"] == "unbalanced-math"

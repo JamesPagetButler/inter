@@ -198,6 +198,73 @@ def build(raw_html, expected_text_sha):
     return {"text": text, "text_sha256": got, "elems": elems}
 
 
+# ---------------------------------------------------------------- structure (G2)
+SECTION_TITLES = {"ltx_title_section", "ltx_title_subsection", "ltx_title_subsubsection",
+                  "ltx_title_paragraph", "ltx_title_appendix", "ltx_title_chapter",
+                  "ltx_title_bibliography", "ltx_title_document", "ltx_title_abstract"}
+ABBREVIATIONS = ("et al.", "e.g.", "i.e.", "cf.", "Thm.", "Lem.", "Prop.", "Cor.", "Def.",
+                 "Fig.", "Eq.", "Sec.", "vs.", "resp.")
+
+
+def has_cls(e, k):
+    return k in e["cls"]
+
+
+def paragraphs(bm):
+    """Outermost `ltx_para` blocks (a footnote's own ltx_para stays inside its sentence's
+    paragraph), sorted by start; empty ones dropped."""
+    ps = sorted((e for e in bm["elems"] if has_cls(e, "ltx_para") and e["end"] > e["start"]),
+                key=lambda e: (e["start"], -e["end"]))
+    out = []
+    for e in ps:
+        if out and e["start"] >= out[-1]["start"] and e["end"] <= out[-1]["end"]:
+            continue
+        out.append(e)
+    return out
+
+
+def headings(bm):
+    """(start, end) of each sectional-unit title, sorted."""
+    return sorted({(e["start"], e["end"]) for e in bm["elems"]
+                   if SECTION_TITLES.intersection(e["cls"]) and e["end"] > e["start"]})
+
+
+def _is_abbrev(text, lo, i):
+    """True iff text[lo:i+1] ends with a listed abbreviation that starts a word."""
+    for a in ABBREVIATIONS:
+        k = i + 1 - len(a)
+        if k >= lo and text[k:i + 1] == a and (k == lo or not text[k - 1].isalpha()):
+            return True  # M8-anchor
+    return False
+
+
+def sentences(text, start, end, log=None):
+    """Split text[start:end] (one paragraph) into sentence spans [s, e). A split is a `.`, `?`
+    or `!` followed by whitespace and an upper-case or digit start, outside `$...$` and outside
+    ABBREVIATIONS. An odd `$` count is logged (the paragraph is still split, never dropped)."""
+    out, s, in_math, i = [], start, False, start
+    while i < end:
+        c = text[i]
+        if c == "$":
+            in_math = not in_math  # M9-anchor
+        elif (c in ".?!" and not in_math and i + 1 < end and text[i + 1].isspace()
+              and not _is_abbrev(text, start, i)):
+            j = i + 1
+            while j < end and text[j].isspace():
+                j += 1
+            if j < end and (text[j].isupper() or text[j].isdigit()):
+                out.append((s, i + 1))
+                s = j
+                i = j
+                continue
+        i += 1
+    if s < end:
+        out.append((s, end))
+    if in_math and log is not None:
+        log.append({"event": "unbalanced-math", "para": [start, end]})
+    return out
+
+
 def manifest_entries(data_dir):
     """Every (paper_dir, manifest entry) under snapshots-cal/, both halves, manifest order."""
     out = []
