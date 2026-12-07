@@ -54,7 +54,7 @@ go vet exit=0
     wyrdload_test.go:381: L3 n=1000 wall=11.107158ms peak_heap=2.60MiB heap_sys=7.72MiB export=428417B nodes=498 edges=1000 | per1000: 11.11 ms, 2.60 MiB
 --- PASS: TestL3L4Report (0.02s)
 PASS
-ok  	wyrdload	0.035s
+ok  	wyrdload	(cached)
 ?   	wyrdload/cmd/l3l4	[no test files]
 ?   	wyrdload/wyrdmodel	[no test files]
 
@@ -79,4 +79,15 @@ cartan-A realPair != to == | KILLED | TestL5CausalPlantedPositive TestMutantsL5 
 cartan-B DependsOnCone follows Nodes[0] (all uses) | KILLED | TestL4DependsOnCone 
 dropped-followstep DependsOnCone advance-Nodes0 keep-guard (reconstructed T-G3FIX) | KILLED (timeout) | timeout@30s
 KAT-hang DependsOnCone no-pop q0 | KILLED (timeout) | timeout@30s
-KAT-survive GenClaims pool reorder equivalent | SURVIVED | -
+KAT-survive (classifier control -- not a gate-3 surviving mutant) GenClaims pool reorder equivalent | SURVIVED | -
+
+=== T0 assertion bite (2026-12-07) ===
+(a) bite copy (scratchpad only, never committed): mutate-gate3.sh with run_src's timeout branch replaced by `if false; then`
+    command: boxrun --wait --timeout 900 --label t0-bite -- bash <scratchpad>/mutate-gate3-bite.sh
+    exit: 1
+    assertion line: KAT ASSERT FAIL: KAT-hang expected 'KILLED (timeout)', got 'SURVIVED'
+(b) script as committed
+    command: boxrun --wait --timeout 900 --label t0-asis -- bash ./mutate-gate3.sh
+    exit: 0
+    assertion line: KAT ASSERT OK: KAT-hang=KILLED (timeout); KAT-survive (classifier control)=SURVIVED
+Note: KAT-survive is a classifier control, not a gate-3 surviving mutant.

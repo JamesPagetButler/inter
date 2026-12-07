@@ -52,7 +52,17 @@ run_src "dropped-followstep DependsOnCone advance-Nodes0 keep-guard (reconstruct
 # KAT control (hang): never pop the BFS queue -> len(q)>0 forever. Provable hang; MUST log KILLED (timeout).
 run_src "KAT-hang DependsOnCone no-pop q0" bench.go '/^func DependsOnCone/,/^}/ s/q = q\[1:\]/q = q[0:]/'
 # KAT control (survive): commutative reorder of pool, provably equivalent. MUST log SURVIVED.
-run_src "KAT-survive GenClaims pool reorder equivalent" bench.go '/^func GenClaims/,/^}/ s|pool := n/2 + 5|pool := 5 + n/2|'
+run_src "KAT-survive (classifier control -- not a gate-3 surviving mutant) GenClaims pool reorder equivalent" bench.go '/^func GenClaims/,/^}/ s|pool := n/2 + 5|pool := 5 + n/2|'
 rm -f .t.out .m.out
 cat "$LOG" | sed -n '/=== MUTANT TABLE/,$p'
+# T0 (2026-12-07): assert the classifier KAT controls. A mismatch fails the run.
+kat_hang=$(awk -F' [|] ' '/^KAT-hang /{print $2}' "$LOG")
+kat_surv=$(awk -F' [|] ' '/^KAT-survive \(classifier control/{print $2}' "$LOG")
+if [ "$kat_hang" != "KILLED (timeout)" ]; then
+  echo "KAT ASSERT FAIL: KAT-hang expected 'KILLED (timeout)', got '$kat_hang'"; exit 1
+fi
+if [ "$kat_surv" != "SURVIVED" ]; then
+  echo "KAT ASSERT FAIL: KAT-survive (classifier control) expected 'SURVIVED', got '$kat_surv'"; exit 1
+fi
+echo "KAT ASSERT OK: KAT-hang=KILLED (timeout); KAT-survive (classifier control)=SURVIVED"
 exit $rc
