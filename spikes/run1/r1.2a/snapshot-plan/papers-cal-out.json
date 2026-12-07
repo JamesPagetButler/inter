@@ -1,0 +1,55 @@
+{
+ "vocabulary": [
+  {
+   "rank": 1,
+   "wid": "W3044313830",
+   "arxiv": [
+    "2007.10914"
+   ],
+   "half": "cal-out",
+   "draw_rank": 1,
+   "link": "seed"
+  },
+  {
+   "rank": 2,
+   "wid": "W2148984222",
+   "arxiv": [
+    "hep-th/9606001"
+   ],
+   "half": "cal-out",
+   "draw_rank": 2,
+   "link": "neighbour"
+  },
+  {
+   "rank": 3,
+   "wid": "W2123061623",
+   "arxiv": [
+    "hep-th/0608221"
+   ],
+   "half": "cal-out",
+   "draw_rank": 3,
+   "link": "neighbour"
+  },
+  {
+   "rank": 4,
+   "wid": "W2759111404",
+   "arxiv": [
+    "1709.07343"
+   ],
+   "half": "cal-out",
+   "draw_rank": 4,
+   "link": "fallback"
+  },
+  {
+   "rank": 5,
+   "wid": "W4281690824",
+   "arxiv": [
+    "2011.08808"
+   ],
+   "half": "cal-out",
+   "draw_rank": 5,
+   "link": "fallback"
+  }
+ ],
+ "reserve": []
+}

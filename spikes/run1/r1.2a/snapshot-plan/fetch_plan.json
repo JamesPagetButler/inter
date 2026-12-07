@@ -1,0 +1,186 @@
+{
+ "tool": "r1.2a_t4_snapshot_plan.py",
+ "arxiv_source": "round-1 mapping text_cache_manifest.jsonl (openalex_id -> arxiv_id only; status not read); ids used as-is",
+ "inputs": {
+  "draw_result": {
+   "name": "draw_result.json",
+   "bytes": 3003,
+   "sha256": "4ab919ce38f86dd30891319f68a2aa086db4ba279f56a71d67c1b0efb0533e26"
+  },
+  "mapping": {
+   "name": "text_cache_manifest.jsonl",
+   "bytes": 37474,
+   "sha256": "0d98966d972d9d87cc5d6caf4457a70db57aa5886f57feb8f26d2f3cd6d4636f"
+  }
+ },
+ "notes": [
+  "(a) 'vocabulary' is a FORMAT key of snapshot_fetch.py only, not section 2.3's vocabulary set",
+  "(b) a reserve is fetched only to replace a paper the fetch tool itself logged unavailable; at most 4 in total (deming seq 896/993)",
+  "(c) the 10 papers and 4 reserves are the whole fetch; no other id",
+  "a reserve may only replace a paper in its OWN half, in rank order (6 then 7)"
+ ],
+ "snapshot_root": "snapshots-cal",
+ "max_reserves_fetched": 4,
+ "files": [
+  {
+   "file": "papers-cal-in.json",
+   "half": "cal-in",
+   "role": "paper",
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "link": [
+    "seed",
+    "neighbour",
+    "fallback",
+    "fallback",
+    "fallback"
+   ],
+   "wid": [
+    "W7160385925",
+    "W7168273025",
+    "W1820708574",
+    "W2985524293",
+    "W7213497312"
+   ],
+   "arxiv": [
+    "2605.03655",
+    "2607.10184",
+    "1510.02402",
+    "1911.01991",
+    "2609.18162"
+   ],
+   "planned_out_dir": "snapshots-cal/cal-in-papers",
+   "sha256": "ac7fb03ab0bb77d10125f1765592f657f2a79f3120e40f90fa5ab4c8679abfa5"
+  },
+  {
+   "file": "reserve-cal-in-6.json",
+   "half": "cal-in",
+   "role": "reserve",
+   "ranks": [
+    6
+   ],
+   "link": [
+    "fallback"
+   ],
+   "wid": [
+    "W2015765968"
+   ],
+   "arxiv": [
+    "hep-th/0610241"
+   ],
+   "planned_out_dir": "snapshots-cal/cal-in-reserve-6",
+   "sha256": "aa698c87bd0171a0cf82ef86919813bcee76f3623bf65f9b1d976781fc86c15c",
+   "may_replace_paper_of_half": "cal-in"
+  },
+  {
+   "file": "reserve-cal-in-7.json",
+   "half": "cal-in",
+   "role": "reserve",
+   "ranks": [
+    7
+   ],
+   "link": [
+    "fallback"
+   ],
+   "wid": [
+    "W4313326288"
+   ],
+   "arxiv": [
+    "1912.13288"
+   ],
+   "planned_out_dir": "snapshots-cal/cal-in-reserve-7",
+   "sha256": "bebf81c0ef74213b9172fb0cc89a3387aae3bb85e3b930314de16ec25f6477de",
+   "may_replace_paper_of_half": "cal-in"
+  },
+  {
+   "file": "papers-cal-out.json",
+   "half": "cal-out",
+   "role": "paper",
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "link": [
+    "seed",
+    "neighbour",
+    "neighbour",
+    "fallback",
+    "fallback"
+   ],
+   "wid": [
+    "W3044313830",
+    "W2148984222",
+    "W2123061623",
+    "W2759111404",
+    "W4281690824"
+   ],
+   "arxiv": [
+    "2007.10914",
+    "hep-th/9606001",
+    "hep-th/0608221",
+    "1709.07343",
+    "2011.08808"
+   ],
+   "planned_out_dir": "snapshots-cal/cal-out-papers",
+   "sha256": "0a6328e04dbee64abbf3518d1aa382ca8635a99cf5da945a5ec3453e7d01a576"
+  },
+  {
+   "file": "reserve-cal-out-6.json",
+   "half": "cal-out",
+   "role": "reserve",
+   "ranks": [
+    6
+   ],
+   "link": [
+    "fallback"
+   ],
+   "wid": [
+    "W7223152136"
+   ],
+   "arxiv": [
+    "2610.27918"
+   ],
+   "planned_out_dir": "snapshots-cal/cal-out-reserve-6",
+   "sha256": "3eee43e475a73297cf69c9660ad01c285eadeff3c40ae2e482b81113417a465a",
+   "may_replace_paper_of_half": "cal-out"
+  },
+  {
+   "file": "reserve-cal-out-7.json",
+   "half": "cal-out",
+   "role": "reserve",
+   "ranks": [
+    7
+   ],
+   "link": [
+    "fallback"
+   ],
+   "wid": [
+    "W2067585970"
+   ],
+   "arxiv": [
+    "1201.3150"
+   ],
+   "planned_out_dir": "snapshots-cal/cal-out-reserve-7",
+   "sha256": "d4cc05bef5907e86322d4d236f229590a9e1c24cbead0d24cd8157ffec96efc2",
+   "may_replace_paper_of_half": "cal-out"
+  }
+ ],
+ "replacement_order": {
+  "cal-in": [
+   "reserve-cal-in-6.json",
+   "reserve-cal-in-7.json"
+  ],
+  "cal-out": [
+   "reserve-cal-out-6.json",
+   "reserve-cal-out-7.json"
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "vocabulary": [
+  {
+   "rank": 1,
+   "wid": "W7160385925",
+   "arxiv": [
+    "2605.03655"
+   ],
+   "half": "cal-in",
+   "draw_rank": 1,
+   "link": "seed"
+  },
+  {
+   "rank": 2,
+   "wid": "W7168273025",
+   "arxiv": [
+    "2607.10184"
+   ],
+   "half": "cal-in",
+   "draw_rank": 2,
+   "link": "neighbour"
+  },
+  {
+   "rank": 3,
+   "wid": "W1820708574",
+   "arxiv": [
+    "1510.02402"
+   ],
+   "half": "cal-in",
+   "draw_rank": 3,
+   "link": "fallback"
+  },
+  {
+   "rank": 4,
+   "wid": "W2985524293",
+   "arxiv": [
+    "1911.01991"
+   ],
+   "half": "cal-in",
+   "draw_rank": 4,
+   "link": "fallback"
+  },
+  {
+   "rank": 5,
+   "wid": "W7213497312",
+   "arxiv": [
+    "2609.18162"
+   ],
+   "half": "cal-in",
+   "draw_rank": 5,
+   "link": "fallback"
+  }
+ ],
+ "reserve": []
+}
