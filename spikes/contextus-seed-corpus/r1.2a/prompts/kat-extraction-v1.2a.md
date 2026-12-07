@@ -107,3 +107,5 @@ Definition 3.48. A *48-widget* is a widget W with exactly 48 fixed points.
 Definition 3.49. A *49-widget* is a widget W with exactly 49 fixed points.
 Definition 3.50. A *50-widget* is a widget W with exactly 50 fixed points.
 ---
+
+**Negative control on arm N (qbp-architecture 1230 R1).** Run the same text ONCE against rev3 (`1bb1e2c5…c56f`, the prompt with the cap), same model. Expected: it stops at 40 or fewer claims. That shows arm N tells the old rule from the new one, so a rev4 pass is not just the model ignoring the instruction. About 25k output, under the 30k reserve, so it does not exercise `over-reserve` (that is left to the real papers). Run by the runner at gate 7, with arm N, not yet run.
