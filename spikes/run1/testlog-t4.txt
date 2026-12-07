@@ -1,0 +1,39 @@
+# testlog-t4 -- r1.2a T4 snapshot-plan adapter (build only; fixtures only; not run on real data; no network)
+## $ python3 spikes/run1/test_r1.2a_t4_snapshot_plan.py -v
+test_arxiv_is_one_element_list_of_str (__main__.T4) ... ok
+test_conflict_refused (__main__.T4) ... ok
+test_default_mapping_pins_match_real_round1_file (__main__.T4) ... ok
+test_docstring_rules (__main__.T4) ... ok
+test_draw_sha_mismatch_refused (__main__.T4) ... ok
+test_draw_size_mismatch_refused (__main__.T4) ... ok
+test_duplicate_id_across_halves_refused (__main__.T4) ... ok
+test_duplicate_same_value_ok (__main__.T4) ... ok
+test_exact_file_set (__main__.T4) ... ok
+test_half_with_six_rows_refused (__main__.T4) ... ok
+test_mapping_pin_mismatch_refused (__main__.T4) ... ok
+test_missing_key_refused (__main__.T4) ... ok
+test_missing_row_refused (__main__.T4) ... ok
+test_null_refused (__main__.T4) ... ok
+test_out_dir_exists_refused (__main__.T4) ... ok
+test_papers_files (__main__.T4) ... ok
+test_plan (__main__.T4) ... ok
+test_reserve_files (__main__.T4) ... ok
+test_role_inconsistent_refused (__main__.T4) ... ok
+test_seam_snapshot_fetch_run (__main__.T4) ... ok
+test_status_field_ignored (__main__.T4) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in <t>s
+
+OK
+exit=0
+## $ bash spikes/run1/mutate-t4.sh
+baseline: PASS
+KILLED   M1-null-arxiv-refusal-dropped  (2 tests failed)
+KILLED   M2-reads-status  (12 tests failed)
+KILLED   M3-paper-reserve-swap  (7 tests failed)
+KILLED   M4-reserve-crosses-half  (1 tests failed)
+KILLED   M5-arxiv-as-string  (7 tests failed)
+KILLED   M6-draw-sha-check-dropped  (1 tests failed)
+mutants: killed 6/6, survived 0
+exit=0

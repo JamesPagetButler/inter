@@ -1,0 +1,109 @@
+{
+ "rule": "T4 fixture (hand-written, not a real draw)",
+ "seed": "fixture",
+ "k": 7,
+ "halves": {
+  "cal-in": [
+   {
+    "rank": 1,
+    "id": "W9100000001",
+    "role": "paper",
+    "seed": true,
+    "link": "seed"
+   },
+   {
+    "rank": 2,
+    "id": "W9100000002",
+    "role": "paper",
+    "seed": false,
+    "link": "neighbour"
+   },
+   {
+    "rank": 3,
+    "id": "W9100000003",
+    "role": "paper",
+    "seed": false,
+    "link": "neighbour"
+   },
+   {
+    "rank": 4,
+    "id": "W9100000004",
+    "role": "paper",
+    "seed": false,
+    "link": "fallback"
+   },
+   {
+    "rank": 5,
+    "id": "W9100000005",
+    "role": "paper",
+    "seed": false,
+    "link": "fallback"
+   },
+   {
+    "rank": 6,
+    "id": "W9100000006",
+    "role": "reserve",
+    "seed": false,
+    "link": "fallback"
+   },
+   {
+    "rank": 7,
+    "id": "W9100000007",
+    "role": "reserve",
+    "seed": false,
+    "link": "fallback"
+   }
+  ],
+  "cal-out": [
+   {
+    "rank": 7,
+    "id": "W9200000007",
+    "role": "reserve",
+    "seed": false,
+    "link": "fallback"
+   },
+   {
+    "rank": 6,
+    "id": "W9200000006",
+    "role": "reserve",
+    "seed": false,
+    "link": "fallback"
+   },
+   {
+    "rank": 5,
+    "id": "W9200000005",
+    "role": "paper",
+    "seed": false,
+    "link": "fallback"
+   },
+   {
+    "rank": 4,
+    "id": "W9200000004",
+    "role": "paper",
+    "seed": false,
+    "link": "fallback"
+   },
+   {
+    "rank": 3,
+    "id": "W9200000003",
+    "role": "paper",
+    "seed": false,
+    "link": "fallback"
+   },
+   {
+    "rank": 2,
+    "id": "W9200000002",
+    "role": "paper",
+    "seed": false,
+    "link": "neighbour"
+   },
+   {
+    "rank": 1,
+    "id": "W9200000001",
+    "role": "paper",
+    "seed": true,
+    "link": "seed"
+   }
+  ]
+ }
+}
