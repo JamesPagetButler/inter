@@ -5,7 +5,7 @@ You will receive the full text of one mathematics or physics paper as the user m
 - `n`: the claim's number, starting at 1.
 - `subject`: the subject, of the kind the rubric's Kinds require for the type (for example a result, the paper itself, an object, a model or theory, a condition, an example). For `depends-on`, the subject is the head.
 - `relation_type`: one of `proves`, `has-property`, `defines`, `equivalent-to`, `depends-on`, `generalises`, `subobject-of`, `counterexample-to`, `conjectures`, `uses-technique`, `predicts`, `agrees-with`, `excludes`. Emit `generalises`, never `specialises`. A sign is never a claim field.
-- `object`: what the relation points to, as the rubric's Kinds for that type require. It is never empty. For `depends-on`, write the premise set as the rubric's examples do: `{"premise one", "premise two"}`.
+- `object`: a JSON string, never empty: what the relation points to, as the rubric's Kinds for that type require. For `depends-on`, write the premises inside that one string, separated by `; ` (for example `"Lemma 2; [14]"`); the structured list goes in `tail`.
 - `modality`: `stated` if this paper asserts it as its own; `cited` if the paper attributes it to another work. Modality is never a relation: `cites` is not a type.
 - `locator`: where the asserting words are: the theorem, definition, remark or equation label and number, or the section number. Required. If you cannot give a locator, do not emit the claim.
 - `quote`: a verbatim span from the paper that holds the asserting words. It is checked mechanically against the text, so copy it exactly.
