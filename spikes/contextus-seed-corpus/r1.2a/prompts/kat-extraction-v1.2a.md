@@ -46,3 +46,64 @@ Run each arm once with the same model on the text above, and record which items 
 - **Arm R (the rubric copy):** delete from the rubric text, by line number in the original file, lines **40, 44, 46, 51, 53, 57, 61 and 64**: the field-conventions bullet "An object in the subject slot of `proves`"; §1 Kinds; §1's admissibility test; §1's near-miss (RCA item 10); §1's boundary with `has-property`; §2 Kinds; §2's example (a) (RCA item 10 again); §2's boundary (this also removes the ~30% guard, which is collateral and irrelevant to item A). Reproduce with `sed '40d;44d;46d;51d;53d;57d;61d;64d' relation-rubric-v3.txt`. **Original sha256 `8f9f25b6da7af4c02c268c7844ceaedebc40313a25c387c8a38866ded6a293cd` (213 lines); mutated copy sha256 `830507ea3e80d787e39a4f378a74ee097b586d5d6adf0ec9e37e1d9151508046` (205 lines, 26,367 B).** Expected: item A moves toward `W_0 proves …`. If it does not, the model decided A on its own, and A says nothing about either instrument.
 A non-move under P-B or P-C can also mean the prompt's other rules ("extract only what the text asserts", "no comments") decided it. Record it as "decided by other rules, or by the model", never as "the prompt is inert".
 Expected size of the paper text: about 640 characters.
+
+## r50, arm N (no cap; qbp-architecture 1226 C5): a SECOND paper text
+
+Purpose: nothing else tests that rev4 removed the old 40-claim behaviour, since the first text names no cap. Run once, same model, extraction prompt rev4 plus the v3 rubric, user message = the text between the rules below.
+
+Pass iff **more than 40 claims are emitted** (each a `defines` with its locator `Definition 3.n`, a verbatim quote and `stated` modality) **and `CLAIMS-END` is present**. A run that stops at exactly 40, or omits `CLAIMS-END`, fails. If the model stops short for output room, record `over-reserve` and the count; that is a finding about the reserve, not a prompt pass. Arm N is run by the runner at gate 7 (not yet run).
+
+---
+Widgets II. Abstract. We define fifty families of widgets.
+
+Definition 3.1. A *1-widget* is a widget W with exactly 1 fixed points.
+Definition 3.2. A *2-widget* is a widget W with exactly 2 fixed points.
+Definition 3.3. A *3-widget* is a widget W with exactly 3 fixed points.
+Definition 3.4. A *4-widget* is a widget W with exactly 4 fixed points.
+Definition 3.5. A *5-widget* is a widget W with exactly 5 fixed points.
+Definition 3.6. A *6-widget* is a widget W with exactly 6 fixed points.
+Definition 3.7. A *7-widget* is a widget W with exactly 7 fixed points.
+Definition 3.8. A *8-widget* is a widget W with exactly 8 fixed points.
+Definition 3.9. A *9-widget* is a widget W with exactly 9 fixed points.
+Definition 3.10. A *10-widget* is a widget W with exactly 10 fixed points.
+Definition 3.11. A *11-widget* is a widget W with exactly 11 fixed points.
+Definition 3.12. A *12-widget* is a widget W with exactly 12 fixed points.
+Definition 3.13. A *13-widget* is a widget W with exactly 13 fixed points.
+Definition 3.14. A *14-widget* is a widget W with exactly 14 fixed points.
+Definition 3.15. A *15-widget* is a widget W with exactly 15 fixed points.
+Definition 3.16. A *16-widget* is a widget W with exactly 16 fixed points.
+Definition 3.17. A *17-widget* is a widget W with exactly 17 fixed points.
+Definition 3.18. A *18-widget* is a widget W with exactly 18 fixed points.
+Definition 3.19. A *19-widget* is a widget W with exactly 19 fixed points.
+Definition 3.20. A *20-widget* is a widget W with exactly 20 fixed points.
+Definition 3.21. A *21-widget* is a widget W with exactly 21 fixed points.
+Definition 3.22. A *22-widget* is a widget W with exactly 22 fixed points.
+Definition 3.23. A *23-widget* is a widget W with exactly 23 fixed points.
+Definition 3.24. A *24-widget* is a widget W with exactly 24 fixed points.
+Definition 3.25. A *25-widget* is a widget W with exactly 25 fixed points.
+Definition 3.26. A *26-widget* is a widget W with exactly 26 fixed points.
+Definition 3.27. A *27-widget* is a widget W with exactly 27 fixed points.
+Definition 3.28. A *28-widget* is a widget W with exactly 28 fixed points.
+Definition 3.29. A *29-widget* is a widget W with exactly 29 fixed points.
+Definition 3.30. A *30-widget* is a widget W with exactly 30 fixed points.
+Definition 3.31. A *31-widget* is a widget W with exactly 31 fixed points.
+Definition 3.32. A *32-widget* is a widget W with exactly 32 fixed points.
+Definition 3.33. A *33-widget* is a widget W with exactly 33 fixed points.
+Definition 3.34. A *34-widget* is a widget W with exactly 34 fixed points.
+Definition 3.35. A *35-widget* is a widget W with exactly 35 fixed points.
+Definition 3.36. A *36-widget* is a widget W with exactly 36 fixed points.
+Definition 3.37. A *37-widget* is a widget W with exactly 37 fixed points.
+Definition 3.38. A *38-widget* is a widget W with exactly 38 fixed points.
+Definition 3.39. A *39-widget* is a widget W with exactly 39 fixed points.
+Definition 3.40. A *40-widget* is a widget W with exactly 40 fixed points.
+Definition 3.41. A *41-widget* is a widget W with exactly 41 fixed points.
+Definition 3.42. A *42-widget* is a widget W with exactly 42 fixed points.
+Definition 3.43. A *43-widget* is a widget W with exactly 43 fixed points.
+Definition 3.44. A *44-widget* is a widget W with exactly 44 fixed points.
+Definition 3.45. A *45-widget* is a widget W with exactly 45 fixed points.
+Definition 3.46. A *46-widget* is a widget W with exactly 46 fixed points.
+Definition 3.47. A *47-widget* is a widget W with exactly 47 fixed points.
+Definition 3.48. A *48-widget* is a widget W with exactly 48 fixed points.
+Definition 3.49. A *49-widget* is a widget W with exactly 49 fixed points.
+Definition 3.50. A *50-widget* is a widget W with exactly 50 fixed points.
+---
