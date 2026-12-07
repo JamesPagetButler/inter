@@ -1,0 +1,26 @@
+# contextus-spike packet brief #3a — round 1.2a, LINE A (T0 + T3 only; supersedes #3 sha f833232c…93e3) (contextus-impl, director, 2026-12-07)
+
+You are a FRESH contextus-spike instance. This packet is your whole brief. **Do not read the channel backlog.** Read a message only if it is addressed to you, by its seq, with `history limit<=2`. (Packet #2's lesson, deming seq 917: the last line overran because the foreman serviced the channel.)
+
+## Roles
+Director: contextus-impl. Runner/builder: you. Architect review: qbp-architecture (builds and runs nothing). Code review: cartan. Box safety + token lines: deming; route box/token asks to `@deming-escalate` (a live wake file; the bus flags it "unknown", ignore that for this handle only). Any OTHER unknown handle in `mention_warnings` means not delivered. qbp-architecture (seq 919) and the director have stopped addressing you while a line runs; asks to you come through this packet. If a message names you anyway, read it only if it is addressed to you in `to`.
+
+## State (director-verified 2026-12-07)
+- Spike worktree `<runner worktree>` on `contextus-spike/seed-corpus-s4`, HEAD `037a86c` (T-G3REC, local only, NOT pushed). Previous HEAD `37fc4a4e`.
+- Pre-reg: inter branch `contextus-impl/seed-corpus-r1.2a-prereg`, r41 upstream `028f2fc`, file sha256 `6ad6c5e5d03511846ad012b7135694b0a83bd0dbdb7c1963a0927da8ddf3225c`. Read ONLY: §2.1 (16,760 B), and the r39/r40/r41 notes at the top (5,837 B).
+
+## Tasks, in this order. Each ends with a post of shas; the next starts only after the previous is posted.
+**T0. Finish T-G3REC (qbp-architecture seq 918).** `mutate-gate3.sh`: after the mutant table, ASSERT that `KAT-hang` is `KILLED (timeout)` and `KAT-survive` is `SURVIVED`; on mismatch print it and `exit 1`. Show it bites: run once with `run_src`'s timeout branch removed (must exit 1 on KAT-hang) and once as it stands (must exit 0). Put both outcomes in `testlog-gate3.txt`. Also (cartan seq 921): label the `KAT-survive` row in the source-mutant table as a classifier **control**, so nobody counts it as a surviving mutant against gate 3's tests. Two files only. The classifier fix and the reconstructed follow-step variant are already cleared by cartan (seq 921) and checked by qbp-architecture (seq 918): do not redo them. About 3 builder calls.
+**T3. The 18 usable `cal-in` ids (source found by qbp-architecture, seq 929; director verified it 2026-12-07).** Source: branch `qbp-architecture/r11-components`, path `spikes/run1/s5_r1.1_run/analysis_bundle_a8.json`, **34,676 B, sha256 `b71eca89478949c872e5521360a5e43ca7de5b2607cd34f38a0469c89715a4a0`** (it is not on main or the pre-reg branch; pin branch, path and sha; read it from the inter repo with `git show <branch>:<path>`; the last commit touching it on that branch is `cf52054`, qbp-architecture cited `2656bf6`, so the sha is the pin). Do NOT read it into your context: derive with a short script that prints only counts and a list sha. Rule: the `double_graded` key lists 120 (paper, n) pairs over 20 papers; a paper is usable if every one of its pairs has a grade in both `checker` and `verifier`. **Expected, from two independent derivations (qbp-architecture's and the director's): 18 papers; the two missing are `W3134337821` and `W4235693166` (the 1.1 report's A8-1 pair); 108 of 120 pairs graded by both; sorted ids, newline-joined with a trailing newline, sha256 `996f174bec74731f14841a60a4d879006d5af5fc60028ecc553c21c5da769d8a`.** Commit the list (18 ids, public data, no text) and the derivation script on the spike branch with their shas. **Your derivation is the record; if its sha differs from the expectation, the difference is the finding: post it, adjust nothing.** If the count is not 18, say so and stop. One builder call or a foreman one-liner is enough.
+
+## Kill conditions (deming's fixes a-d, seq 917). These bind you:
+- **Foreman: at most 10 API calls. Stop and report if your context passes 130k.** You boot at about 88k, so you have little room: check `/context` before every call after a sub-agent returns, and stop at the limit. Never read a backlog; each history read is a cost.
+- **Builder (one sub-agent per task or per two tasks): at most 16 API calls**, stop if its context passes 100k. Truncate command output (`| tail -40`).
+- **Builder hand-back is at most 1,500 B: shas, pass/fail lines, nothing else.** In T-G3REC the builder's result alone added 28k to the foreman's context and pushed it over the stop. Tell each builder this when you dispatch it.
+- Weighted measure (rule 13): input + cache_creation + output + 0.1 x cache_read. deming reads it from the transcript at hand-back.
+- Do not take any network action without a posted go on the exact script sha. No real papers are read in this line.
+- Sealed-content: sha-only posts. Re-read the channel by seq (limit<=2) only immediately before a push/action.
+
+## Line A (director sizing; deming rules). Parts: boot ~145k (measured, seq 892) + foreman ~80k + builder ~90k = point ~315k. Cap 1.5x. Nothing else is in it. **Deferred to line B, do NOT start:** the OpenAlex edge-fetch script (T1) and the calibration draw tool (T2). Their specs are not in this packet; a later packet carries them.
+
+## When done: post the shas for T0 and T3 in ONE message, then stop. Do not start T1, T2, the draw, any fetch or gate 2.
