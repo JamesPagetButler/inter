@@ -49,12 +49,12 @@ go vet exit=0
 --- PASS: TestL4DependsOnCone (0.00s)
 === RUN   TestL3L4Report
     wyrdload_test.go:376: 
-        L3 n=200 wall=1.962356ms peak_heap=0.91MiB heap_sys=7.75MiB export=85313B nodes=104 edges=200 | per1000: 9.81 ms, 4.54 MiB
-        L4 depends-on cone from ent:entity 0: 2 nodes in 6.362µs
-    wyrdload_test.go:381: L3 n=1000 wall=11.020553ms peak_heap=2.60MiB heap_sys=7.72MiB export=428417B nodes=498 edges=1000 | per1000: 11.02 ms, 2.60 MiB
+        L3 n=200 wall=1.919266ms peak_heap=0.91MiB heap_sys=7.75MiB export=85313B nodes=104 edges=200 | per1000: 9.60 ms, 4.56 MiB
+        L4 depends-on cone from ent:entity 0: 2 nodes in 5.959µs
+    wyrdload_test.go:381: L3 n=1000 wall=11.107158ms peak_heap=2.60MiB heap_sys=7.72MiB export=428417B nodes=498 edges=1000 | per1000: 11.11 ms, 2.60 MiB
 --- PASS: TestL3L4Report (0.02s)
 PASS
-ok  	wyrdload	0.036s
+ok  	wyrdload	0.035s
 ?   	wyrdload/cmd/l3l4	[no test files]
 ?   	wyrdload/wyrdmodel	[no test files]
 
@@ -77,3 +77,6 @@ Half validation removed | KILLED | TestMutantHalfValidationRemoved
 === MUTANT TABLE (source mutants, applied to a temp copy of the package) ===
 cartan-A realPair != to == | KILLED | TestL5CausalPlantedPositive TestMutantsL5 TestL5CausalBaselineOnly TestMutantS5BaselineOnly 
 cartan-B DependsOnCone follows Nodes[0] (all uses) | KILLED | TestL4DependsOnCone 
+dropped-followstep DependsOnCone advance-Nodes0 keep-guard (reconstructed T-G3FIX) | KILLED (timeout) | timeout@30s
+KAT-hang DependsOnCone no-pop q0 | KILLED (timeout) | timeout@30s
+KAT-survive GenClaims pool reorder equivalent | SURVIVED | -
