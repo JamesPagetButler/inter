@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Round 1.2a text-structure module (packet #17, line L2).
+
+`fulltext.txt` has no paragraph structure: every HTML block boundary became one `\\n` and blank
+lines were dropped, so the LaTeXML environment classes (`ltx_para`, `ltx_theorem_*`, `ltx_proof`,
+`ltx_section`, ...) survive only in `source.html`. This module REPLAYS gate 0's `extract_text`
+exactly (the parser below is a copy of `_Text` / `extract_text` from REPLAY_SOURCE, instrumented
+only to note raw positions; nothing it emits is changed) and maps each block's and each `ltx_*`
+element's start and end into offsets of the output text.
+
+The replay output's sha256 must equal the pinned `fulltext.txt` sha AND the manifest's
+`text_sha256` before any offset is used; otherwise the paper is refused (TextStructRefusal).
+Offsets: `start` inclusive, `end` exclusive, in characters of the decoded `fulltext.txt`.
+The data directory is always an argument; no host path is written here.
+"""
+import hashlib
+import html
+import json
+import os
+import sys
+from html.parser import HTMLParser
+
+REPLAY_SOURCE = {"branch": "contextus-spike/gate0-replay",
+                 "path": "spikes/run1/r1.2a/snapshot_fetch.py",
+                 "sha256": "5b615ded7ddde33987255674ef3b6405d077061c80e509d956e50a9547a1c26e"}
+
+# Copied verbatim from REPLAY_SOURCE.
+SKIP = {"script", "style", "head", "noscript", "svg"}  # M2-anchor
+BLOCK = {"p", "div", "section", "article", "h1", "h2", "h3", "h4", "h5", "h6", "li", "tr",
+         "table", "figure", "figcaption", "blockquote", "br", "hr", "dt", "dd", "pre",
+         "header", "footer", "nav", "ul", "ol"}
+# HTML void elements never get an end tag, so they are not pushed on the element stack.
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param",
+        "source", "track", "wbr"}
+
+
+class TextStructRefusal(Exception):
+    pass
+
+
+def sha256(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+class _Replay(HTMLParser):
+    """gate 0's _Text, plus: `pos` (length of the raw stream so far), an element stack and
+    `elems` (tracked elements: BLOCK tags and any element with an `ltx_*` class, outside skip
+    and math). Each position is taken BEFORE the element's own emission."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip, self.math = [], 0, 0
+        self.pos, self.stack, self.elems = 0, [], []
+
+    def _emit(self, s):
+        self.out.append(s)
+        self.pos += len(s)
+
+    def _track(self, tag, attrs):
+        if self.skip or self.math:
+            return None
+        a = dict(attrs)
+        cls = [c for c in (a.get("class") or "").split() if c.startswith("ltx_")]
+        if tag not in BLOCK and not cls:
+            return None
+        self.elems.append({"tag": tag, "cls": cls, "id": a.get("id"), "raw_start": self.pos,
+                           "raw_end": None, "depth": len([s for s in self.stack if s[1] is not None])})
+        return len(self.elems) - 1
+
+    def _close(self, rec):
+        if rec is not None:
+            self.elems[rec]["raw_end"] = self.pos
+
+    def handle_starttag(self, tag, attrs):
+        rec = self._track(tag, attrs)
+        if tag not in VOID:
+            self.stack.append((tag, rec))
+        else:
+            self._close(rec)
+        if tag in SKIP:
+            self.skip += 1
+            return
+        if tag == "math":
+            if not self.skip and not self.math:
+                alt = dict(attrs).get("alttext")
+                if alt:
+                    self._emit(f" ${alt}$ ")
+            self.math += 1  # M4-anchor
+            return
+        if tag in BLOCK and not self.skip and not self.math:
+            self._emit("\n")
+
+    def handle_startendtag(self, tag, attrs):
+        rec = self._track(tag, attrs)
+        self._close(rec)
+        if tag in BLOCK and not self.skip and not self.math:
+            self._emit("\n")
+
+    def handle_endtag(self, tag):
+        if any(t == tag for t, _ in self.stack):
+            while self.stack:
+                t, rec = self.stack.pop()
+                self._close(rec)
+                if t == tag:
+                    break
+        if tag in SKIP:
+            self.skip = max(0, self.skip - 1)
+            return
+        if tag == "math":
+            self.math = max(0, self.math - 1)  # M4b-anchor
+            return
+        if tag in BLOCK and not self.skip and not self.math:
+            self._emit("\n")  # M1-anchor
+
+    def handle_data(self, data):
+        if not self.skip and not self.math:
+            self._emit(data)
+
+    def finish(self):
+        while self.stack:
+            self._close(self.stack.pop()[1])
+
+
+def _collapse_with_cuts(chunks):
+    """Whitespace-collapse the concatenated chunks exactly as `" ".join(s.split())` does, and
+    return (line, marks): marks[k] = (chars emitted before chunk k+1 starts, pending space)."""
+    out, pending, marks = [], False, []
+    for ch_text in chunks:
+        for ch in ch_text:
+            if ch.isspace():
+                pending = bool(out)
+            else:
+                if pending:
+                    out.append(" ")
+                    pending = False
+                out.append(ch)
+        marks.append((len(out), pending))
+    return "".join(out), marks
+
+
+def replay(raw_html):
+    """Return (text, elems). text is extract_text's output, byte for byte; each elem gets
+    `start`/`end` offsets in text (start inclusive, end exclusive)."""
+    p = _Replay()
+    p.feed(raw_html.decode("utf-8", errors="replace"))
+    p.close()
+    p.finish()
+    raw = "".join(p.out)
+    events = {}
+    for i, e in enumerate(p.elems):
+        events.setdefault(e["raw_start"], []).append((i, "start"))
+        events.setdefault(e["raw_end"], []).append((i, "end"))
+    lines, cum, prev_cum, line_start = [], 0, 0, 0
+    for line in raw.split("\n"):
+        cols = sorted(c - line_start for c in events if line_start <= c <= line_start + len(line))
+        bounds = [0] + cols + [len(line)]
+        chunks = [html.unescape(line[a:b]) for a, b in zip(bounds, bounds[1:])]
+        if "".join(chunks) != html.unescape(line):
+            raise TextStructRefusal(f"an entity straddles an element boundary at raw {line_start}")
+        L, marks = _collapse_with_cuts(chunks)
+        if L != " ".join(html.unescape(line).split()):
+            raise TextStructRefusal(f"collapse mismatch at raw {line_start}")
+        line_off = cum  # M5-anchor
+        for col, (n, pending) in zip(cols, marks):
+            for i, kind in events[line_start + col]:
+                e = p.elems[i]
+                if kind == "start":
+                    s = n + (1 if pending else 0)
+                    if s < len(L) and L[s] == " ":  # the element's own text starts with a space
+                        s += 1
+                    if L and s < len(L):
+                        e["start"] = line_off + s
+                    else:
+                        e["start"] = cum + (len(L) + 1 if L else 0)
+                else:
+                    if L and n > 0:
+                        e["end"] = line_off + n  # M3-anchor
+                    else:
+                        e["end"] = cum - 1 if cum else 0
+        if L:
+            lines.append(L)
+            prev_cum, cum = cum, cum + len(L) + 1
+        line_start += len(line) + 1
+    text = "\n".join(lines) + "\n"
+    for e in p.elems:
+        if e["end"] < e["start"]:
+            e["start"] = e["end"]
+        del e["raw_start"], e["raw_end"]
+    return text, p.elems
+
+
+def build(raw_html, expected_text_sha):
+    """The block map, refused unless the replay text's sha256 equals expected_text_sha."""
+    text, elems = replay(raw_html)
+    got = sha256(text.encode("utf-8"))
+    if got != expected_text_sha:
+        raise TextStructRefusal(f"replay text sha256 {got} != pinned {expected_text_sha}")
+    return {"text": text, "text_sha256": got, "elems": elems}
+
+
+def manifest_entries(data_dir):
+    """Every (paper_dir, manifest entry) under snapshots-cal/, both halves, manifest order."""
+    out = []
+    for half in ("cal-in-papers", "cal-out-papers"):
+        hdir = os.path.join(data_dir, "snapshots-cal", half)
+        with open(os.path.join(hdir, "manifest.json"), "rb") as f:
+            man = json.loads(f.read())
+        for ent in man["papers"]:
+            out.append((os.path.join(hdir, ent["arxiv"]), ent))
+    return out
+
+
+def load_paper(paper_dir, ent):
+    """Read one snapshot: check source.html against html_sha256, fulltext.txt against
+    text_sha256, then the replay against both. Any mismatch refuses."""
+    with open(os.path.join(paper_dir, "source.html"), "rb") as f:
+        raw = f.read()
+    with open(os.path.join(paper_dir, "fulltext.txt"), "rb") as f:
+        ft = f.read()
+    if sha256(raw) != ent["html_sha256"]:
+        raise TextStructRefusal(f"{ent['arxiv']}: source.html sha256 != manifest html_sha256")
+    if sha256(ft) != ent["text_sha256"]:
+        raise TextStructRefusal(f"{ent['arxiv']}: fulltext.txt sha256 != manifest text_sha256")
+    bm = build(raw, ent["text_sha256"])
+    if bm["text"].encode("utf-8") != ft:
+        raise TextStructRefusal(f"{ent['arxiv']}: replay text != fulltext.txt bytes")
+    return bm
+
+
+def kat(data_dir):
+    """Counts and shas only: one line per paper; exit 0 iff all rebuild byte-exact."""
+    bad = 0
+    for pdir, ent in manifest_entries(data_dir):
+        try:
+            bm = load_paper(pdir, ent)
+            n_para = sum(1 for e in bm["elems"] if "ltx_para" in e["cls"])
+            print(f"{ent['arxiv']} OK chars={len(bm['text'])} sha={bm['text_sha256'][:12]} "
+                  f"elems={len(bm['elems'])} paras={n_para}")
+        except TextStructRefusal as e:
+            bad += 1
+            print(f"{ent['arxiv']} REFUSED {str(e)[:120]}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3 or sys.argv[1] != "kat":
+        sys.exit("usage: r1.2a_textstruct.py kat DATA_DIR")
+    sys.exit(kat(sys.argv[2]))
