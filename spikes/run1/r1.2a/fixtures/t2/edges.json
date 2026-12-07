@@ -46,6 +46,6 @@
   ]
  ],
  "fetched_utc": "2026-12-06T00:00:00Z",
- "host": "fixture",
- "n_ids": 21
+ "host": "https://api.openalex.org/works",
+ "n_ids": 100
 }

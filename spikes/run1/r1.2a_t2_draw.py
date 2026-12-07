@@ -17,6 +17,17 @@ Every input is a pinned file, read by sha256 (and size where pinned). Any mismat
 non-zero exit, no output written. No network. Standard library only.
 An input source is a filesystem path or `git:<ref>:<path>` (read with `git show`, never a checkout).
 
+Refusals also cover (T2 fix round): a draw_result.json already present in --out (never overwritten),
+and an edge file whose `host` is not https://api.openalex.org/works or whose `n_ids` is not 100.
+
+Record notes:
+  (a) The `git:` default sources name LOCAL branches (`contextus-spike/gate0-replay`,
+      `qbp-architecture/r11-components`). On a fresh clone they fail closed (REFUSE: cannot read)
+      until those refs exist locally. Create/fetch the refs; never repoint the pins.
+  (b) --expect-overlap defaults to 0 and is the operator's argument. Run recipe: run with the
+      default; if it refuses, post the reported overlap count; never re-run with
+      --expect-overlap N without a ruling.
+
 Usage:
   r1.2a_t2_draw.py --edges PATH --edges-sha SHA [--edges-size N] --out DIR
                    [--calin SRC --calin-sha SHA --calin-size N|-]
@@ -110,7 +121,8 @@ def draw_half(pool, tag, edges):
     seed = o[0]
     nb = {b for a, b in edges if a == seed} | {a for a, b in edges if b == seed}
     nb = (nb & pool) - {seed}
-    ranked = [seed] + [i for i in o[1:] if i in nb] + [i for i in o[1:] if i not in nb]
+    nb_ranked = [i for i in o[1:] if i in nb]  # M7-anchor: neighbours in HASH order, never id order
+    ranked = [seed] + nb_ranked + [i for i in o[1:] if i not in nb]
     picked = ranked[:K]
     items = []
     for r, i in enumerate(picked, 1):
@@ -133,6 +145,8 @@ def main(argv=None):
     excl_pins = [tuple(x) for x in a.excl] if a.excl else [tuple(x) for x in PIN_EXCL]
     if len(excl_pins) != 4:
         refuse(f"exclusion set needs exactly 4 files, got {len(excl_pins)}")
+    if (Path(a.out) / "draw_result.json").exists():  # M8-anchor
+        refuse("draw_result.json already exists in --out; refusing to overwrite")
 
     calin_b = read_pinned(a.calin, a.calin_sha, sz(a.calin_size))
     man_b = read_pinned(a.manifest, a.manifest_sha, sz(a.manifest_size))
@@ -153,6 +167,8 @@ def main(argv=None):
     ej = json.loads(edges_b)
     if not (isinstance(ej, dict) and {"fetched_utc", "host", "n_ids", "edges"} <= set(ej)):
         refuse("edge file is not in the T1 artifact format")
+    if ej["host"] != "https://api.openalex.org/works" or ej["n_ids"] != 100:  # M9-anchor
+        refuse(f"edge file host/n_ids wrong: host={str(ej['host'])[:60]!r} n_ids={str(ej['n_ids'])[:20]}")
     edges = [(wid(c, "edges"), wid(d, "edges")) for c, d in ej["edges"]]
 
     overlap = len(excl & man_ids)

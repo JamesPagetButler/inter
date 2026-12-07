@@ -8,6 +8,13 @@ fixture edge list read by hand. They are never computed from the module under te
   cal-in  order: W207 W206 W208 W205 W202 W203 W204 W201 W209   (seed W207; W207->W209, W201->W207)
   cal-out order: W103 W111 W101 W107 W109 W102 W108 W105 W104 W106 W110 W112
                  (W111, W112 excluded; seed W103; W103->W110, W106->W103)
+B1 (neighbour order): edges_b1.json = edges.json + W202->W207, W207->W205, so the cal-in seed W207 has
+4 in-pool neighbours {W201, W202, W205, W209}. Derived by a separate one-off hashlib command
+(sha256("7553adf79b678a7a" + "cal-in" + id).hexdigest(), module NOT imported):
+  W207 187cf179ca  W206 2b2d08d0af  W208 335163b448  W205 3f4997dec4  W202 4a825fc268
+  W203 8d9541ed64  W204 df2a3e3d15  W201 f4adeeed98  W209 fac3d8535a
+  neighbour HASH order W205 W202 W201 W209  !=  ID order W201 W202 W205 W209
+so an id-ordered neighbour list (reviewer mutant C4 = M7) yields a different ranking.
 """
 import importlib.util, json, os, subprocess, sys, tempfile
 from pathlib import Path
@@ -19,7 +26,10 @@ PINS = {  # fixture pins (sha256, bytes)
     "a8.json": ("98a66b7a9cf51465b96276903072f2e2252c5a64b0efa3518e9bccf5e7febc79", 667),
     "calin_bad.txt": ("e6b479913da13c760e0d326555794c87b4254ad77b82963c07ed6e2641066bc8", 45),
     "calin.txt": ("0ffdf61c872c646a72c58744bdebd1e379e6733ca4c56a698ee76a2fd7870e72", 45),
-    "edges.json": ("421149ebda15ccf613afadcc060e5f559aaa109c0baa59eefd5dbccebaff87fa", 443),
+    "edges.json": ("adff64b6ffc903508ef23a1fb7f778410d55982162a56eae5bc8761cb0aa36e4", 467),
+    "edges_b1.json": ("0ac37d3b44642a6ad6d0d23cd62005e4d7ae10780789ec492cb1a029b459ddbb", 527),
+    "edges_badhost.json": ("054346028e70b6ffa26c32651312f3a67dab940946032c51211bb034fe1c903c", 462),
+    "edges_badn.json": ("bd759d62872cb0661e6aef1a85f7e1935f67b9cc3ae3b05ba6e0e6ebf15dad11", 466),
     "excl_draw_out_a1.json": ("9358d1b92c77c6adb8afb05ffb819845c756630fa0e9d5237365a78db3924933", 141),
     "excl_draw_out_a2.json": ("a29c0d5cf5411e2c69592f54c2b376c5974ca1c59d17912f5ce17ed70dfd1e07", 100),
     "excl_draw_out.json": ("fa2f121eb5a5828d6c5152c86914ddb004647179cd886fc3ef634c0513f7430a", 309),
@@ -37,9 +47,12 @@ EXPECT = {  # (id, role, link)
 EXPECT_COUNTS = {"cal_in_pool": 9, "manifest_ids": 23, "r11_double_graded_papers": 11, "r11_removed_from_manifest": 11,
                  "exclusion_ids": 6, "exclusion_overlap_with_manifest": 2, "cal_out_pool": 10, "cal_in_cal_out_overlap": 0,
                  "edges": 11, "cal_in_seed_neighbours_in_pool": 2, "cal_out_seed_neighbours_in_pool": 2}
+EXPECT_B1_CALIN = [("W207", "paper", "seed"), ("W205", "paper", "neighbour"), ("W202", "paper", "neighbour"),
+                   ("W201", "paper", "neighbour"), ("W209", "paper", "neighbour"),
+                   ("W206", "reserve", "fallback"), ("W208", "reserve", "fallback")]
 
 
-def args(out, calin="calin.txt", over=None, expect_overlap=2):
+def args(out, calin="calin.txt", over=None, expect_overlap=2, edges="edges.json"):
     p = dict(PINS)
     p.update(over or {})
     a = ["--out", str(out), "--expect-overlap", str(expect_overlap)]
@@ -47,7 +60,7 @@ def args(out, calin="calin.txt", over=None, expect_overlap=2):
         a += [f"--{flag}", str(FX / f), f"--{flag}-sha", p[f][0], f"--{flag}-size", str(p[f][1])]
     for f in ("excl_draw_out.json", "excl_draw_out_a1.json", "excl_draw_out_a2.json", "excl_snap_manifest.json"):
         a += ["--excl", str(FX / f), p[f][0], str(p[f][1])]
-    a += ["--edges", str(FX / "edges.json"), "--edges-sha", p["edges.json"][0], "--edges-size", str(p["edges.json"][1])]
+    a += ["--edges", str(FX / edges), "--edges-sha", p[edges][0], "--edges-size", str(p[edges][1])]
     return a
 
 
@@ -139,8 +152,36 @@ def t_pin_constants(tmp):
     ), m.PIN_EXCL
 
 
+def t_b1_neighbour_hash_order(tmp):
+    exp_nb = [e[0] for e in EXPECT_B1_CALIN if e[2] == "neighbour"]
+    assert exp_nb != sorted(exp_nb), "fixture does not distinguish hash order from id order"
+    d, _ = ok_run(Path(tmp) / "b1", edges="edges_b1.json")
+    got = [(x["id"], x["role"], x["link"]) for x in d["halves"]["cal-in"]]
+    assert got == EXPECT_B1_CALIN, got
+    assert [(x["id"], x["role"], x["link"]) for x in d["halves"]["cal-out"]] == EXPECT["cal-out"]
+    assert d["counts"]["cal_in_seed_neighbours_in_pool"] == 4 and d["counts"]["edges"] == 13, d["counts"]
+
+
+def t_refuse_overwrite(tmp):
+    out = Path(tmp) / "ow"; out.mkdir()
+    (out / "draw_result.json").write_bytes(b"sentinel\n")
+    r = run(args(out))
+    assert r.returncode != 0, "expected refusal, got exit 0"
+    assert "already exists" in r.stderr, r.stderr[-300:]
+    assert (out / "draw_result.json").read_bytes() == b"sentinel\n", "existing draw_result.json was overwritten"
+
+
+def t_refuse_edges_host(tmp):
+    refused(tmp, "host/n_ids", edges="edges_badhost.json")
+
+
+def t_refuse_edges_n_ids(tmp):
+    refused(tmp, "host/n_ids", edges="edges_badn.json")
+
+
 TESTS = [t_kat, t_determinism_cartan, t_counts_a_b_c, t_refuse_a_default_overlap_zero, t_refuse_b_not_disjoint,
-         t_refuse_sha_edges, t_refuse_sha_excl, t_refuse_sha_calin, t_refuse_size_a8, t_pin_constants]
+         t_refuse_sha_edges, t_refuse_sha_excl, t_refuse_sha_calin, t_refuse_size_a8, t_pin_constants,
+         t_b1_neighbour_hash_order, t_refuse_overwrite, t_refuse_edges_host, t_refuse_edges_n_ids]
 
 if __name__ == "__main__":
     passed = 0

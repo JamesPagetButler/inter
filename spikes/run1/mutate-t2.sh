@@ -24,11 +24,15 @@ PY
     echo "KILLED   $name  ($(grep -c '^FAIL' "$T/m.log") tests failed)"; killed=$((killed+1))
   fi
 }
-mutant ordering  '[["key=lambda i: _h(tag, i))", "key=lambda i: _h(tag, i), reverse=True)"]]'
-mutant direction '[["nb = {b for a, b in edges if a == seed} | {a for a, b in edges if b == seed}", "nb = {b for a, b in edges if a == seed}"]]'
-mutant tag-swap  '[["draw_half(cin, TAG_IN, edges)", "draw_half(cin, TAG_OUT, edges)"], ["draw_half(cout, TAG_OUT, edges)", "draw_half(cout, TAG_IN, edges)"]]'
-mutant reserve-reversed '[["picked = ranked[:K]", "picked = ranked[:N_PAPER] + ranked[N_PAPER:K][::-1]"]]'
-mutant missing-pin '[["if hashlib.sha256(b).hexdigest() != sha:", "if False:"]]'
-mutant overlap-removal '[["cout = man_ids - dg - excl", "cout = man_ids - dg"]]'
-echo "mutants: killed $killed/6, survived $survived"
-[ "$survived" -eq 0 ] && [ "$killed" -eq 6 ]
+mutant M1-ordering  '[["key=lambda i: _h(tag, i))", "key=lambda i: _h(tag, i), reverse=True)"]]'
+mutant M2-direction '[["nb = {b for a, b in edges if a == seed} | {a for a, b in edges if b == seed}", "nb = {b for a, b in edges if a == seed}"]]'
+mutant M3-tag-swap  '[["draw_half(cin, TAG_IN, edges)", "draw_half(cin, TAG_OUT, edges)"], ["draw_half(cout, TAG_OUT, edges)", "draw_half(cout, TAG_IN, edges)"]]'
+mutant M4-reserve-reversed '[["picked = ranked[:K]", "picked = ranked[:N_PAPER] + ranked[N_PAPER:K][::-1]"]]'
+mutant M5-missing-pin '[["if hashlib.sha256(b).hexdigest() != sha:", "if False:"]]'
+mutant M6-overlap-removal '[["cout = man_ids - dg - excl", "cout = man_ids - dg"]]'
+# M7 = reviewer cartan's C4: seed neighbours ordered by id instead of by hash
+mutant M7-neighbour-id-order '[["nb_ranked = [i for i in o[1:] if i in nb]  # M7-anchor", "nb_ranked = sorted(i for i in o[1:] if i in nb)  # M7-anchor"]]'
+mutant M8-overwrite-refusal-removed '[["if (Path(a.out) / \"draw_result.json\").exists():  # M8-anchor", "if False:  # M8-anchor"]]'
+mutant M9-host-nids-check-removed '[["if ej[\"host\"] != \"https://api.openalex.org/works\" or ej[\"n_ids\"] != 100:  # M9-anchor", "if False:  # M9-anchor"]]'
+echo "mutants: killed $killed/9, survived $survived"
+[ "$survived" -eq 0 ] && [ "$killed" -eq 9 ]
