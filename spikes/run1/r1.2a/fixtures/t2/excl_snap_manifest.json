@@ -1,0 +1,11 @@
+{
+ "papers": [
+  {
+   "arxiv": "2101.00002",
+   "rank": 1,
+   "set": "vocabulary",
+   "wid": "https://openalex.org/W111"
+  }
+ ],
+ "tool": "fixture"
+}

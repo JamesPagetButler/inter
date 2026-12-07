@@ -1,0 +1,24 @@
+# testlog-t2: r1.2a_t2_draw.py (build only; fixture-tested; NOT run on real data). 2026-12-07T01:08:36Z
+## boxrun -- python3 test_r1.2a_t2_draw.py
+PASS t_kat
+PASS t_determinism_cartan
+PASS t_counts_a_b_c
+PASS t_refuse_a_default_overlap_zero
+PASS t_refuse_b_not_disjoint
+PASS t_refuse_sha_edges
+PASS t_refuse_sha_excl
+PASS t_refuse_sha_calin
+PASS t_refuse_size_a8
+PASS t_pin_constants
+t2 tests: 10/10 passed
+exit=0
+## boxrun -- bash mutate-t2.sh
+baseline: PASS
+KILLED   ordering  (3 tests failed)
+KILLED   direction  (3 tests failed)
+KILLED   tag-swap  (3 tests failed)
+KILLED   reserve-reversed  (2 tests failed)
+KILLED   missing-pin  (3 tests failed)
+KILLED   overlap-removal  (3 tests failed)
+mutants: killed 6/6, survived 0
+exit=0

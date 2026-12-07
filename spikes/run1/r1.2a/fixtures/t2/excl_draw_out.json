@@ -1,0 +1,23 @@
+{
+ "control_resolution": [
+  {
+   "control": "c1",
+   "wid": "https://openalex.org/W902"
+  }
+ ],
+ "reserve": [],
+ "vocabulary": [
+  {
+   "arxiv": [
+    "2101.00001"
+   ],
+   "rank": 1,
+   "wid": "https://openalex.org/W112"
+  },
+  {
+   "arxiv": [],
+   "rank": 2,
+   "wid": "https://openalex.org/W901"
+  }
+ ]
+}
