@@ -1,0 +1,343 @@
+"""Known-answer tests for r1.2a_x1_extract.py (L1), synthetic fixtures + fake claude only.
+
+No test may exec the real claude (<local claude path>): every run passes
+--claude-bin <fake_claude_x1.py> AND puts a dir whose `claude` is the fake first on PATH;
+test_fake_is_the_binary_invoked asserts the fake's own log marker and path.
+
+ORACLE (independent of the module; how each literal was derived):
+  PAPER_SHA256      `sha256sum r1.2a/fixtures/x1/paper.txt`
+  PAPER_CHARS       python3 -c "print(len(open('paper.txt',encoding='utf-8').read()))" -> 623
+  PAPER_ESTIMATE    hand: 0.454 x 623 = 282.842 -> ceil 283; 12028 + 283 + 30000 = 42311
+  SYSTEM_PROMPT_SHA (git show <prompt pin>; printf -- '---\\n'; git show <rubric pin>) | sha256sum
+                    (the prompt's last byte is 0x0a, checked with xxd)
+  PIN_SHAS          the brief's foreman-verified pins (packet #9 / foreman brief)
+  WEIGHTED 29000.0  hand: fake usage 1000 + 20000 + 3000 + 0.1 x 50000
+  boundary          1000 'x' chars: 12028 + 454 + 30000 = 42482; 0.9 x 47202 = 42481.8 < 42482
+                    (refuse); 0.9 x 47203 = 42482.7 >= 42482 (send)
+  mixed counts      read by hand from result-mixed.txt: 7 claims; 1 non-JSON line; claim 2's
+                    quote differs by one char ('Finite') -> 1 quote failure; claim 3's quote
+                    differs from the text only by a line break -> passes; claim 4 has no
+                    attribution and claim 6 is `cited` with a stated-shape attribution -> 2;
+                    claim 5 is typed `cites` -> 1 validator failure; claim 7 doubt + evidence-missing.
+  normal counts     result-normal.txt: 4 claims, 1 has-property -> 0.25; the depends-on claim's
+                    tail has 2 refs while its `object` has 3 '; '-separated parts.
+  40/41 claims      built in the test from claim-template.json (n = 1..40 / 1..41).
+"""
+import hashlib
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import types
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+MODULE = os.environ.get("X1_MODULE", str(HERE / "r1.2a_x1_extract.py"))
+FAKE = str(HERE / "fake_claude_x1.py")
+FIX = HERE / "r1.2a" / "fixtures" / "x1"
+REAL_CLAUDE = "<local claude path>"
+
+PAPER_SHA256 = "f6f6b1416d46c3be3ab03ecd792bb8134485aa058a4b7e389bb2242d9bd0ecaf"
+PAPER_CHARS = 623
+PAPER_ESTIMATE = 42311
+SYSTEM_PROMPT_SHA = "fbe35cd6cc9fd1cee62eb56c724f6a0a2dd6889a41667a755f693399262c821c"
+PIN_SHAS = {
+    "prompt": "1bb1e2c55f6309269f394fe6eaefa9270c9dbfe658b2282be88a5267852ac56f",
+    "rubric": "8f9f25b6da7af4c02c268c7844ceaedebc40313a25c387c8a38866ded6a293cd",
+    "registry": "ccaa5f2a1d7d9255fc75936d4bb72538370e4c1a30645a2f62d0caaa47253144",
+    "validator": "de691ceb24131663cda0c37592a7e41fe5d5ac2a76388caeed6e37651a9c1247",
+}
+PIN_REFS = {
+    "prompt": "48d3feda5ec91d1795eb921306b6e3d6e58fa179:spikes/contextus-seed-corpus/r1.2a/prompts/extraction-v1.2a.md",
+    "rubric": "13d9a9ef35c291e19add5cf699cba59800c0a992:ontology/relation-vocabulary/v3/relation-rubric-v3.txt",
+    "registry": "13d9a9ef35c291e19add5cf699cba59800c0a992:ontology/relation-vocabulary/v3/relation-types-v3.json",
+    "validator": "b70f490945e36c01b651010bfaaf9df5e9826520:spikes/run1/r1.1/relation_validator.py",
+}
+CTXLEN_TEXT = "Prompt is too long: 1200000 tokens > 1000000 maximum"
+
+
+def load_module():
+    spec = importlib.util.spec_from_file_location("x1_under_test", MODULE)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@pytest.fixture
+def ns(tmp_path):
+    fakebin = tmp_path / "fakebin"
+    fakebin.mkdir()
+    (fakebin / "claude").symlink_to(FAKE)
+    env = dict(os.environ)
+    env["PATH"] = f"{fakebin}:{env.get('PATH', '')}"
+    env["X1_FAKE_LOG"] = str(tmp_path / "fake.log")
+    env["X1_FAKE_MODE"] = "normal"
+    env["X1_FAKE_RESULT"] = str(FIX / "result-normal.txt")
+    return types.SimpleNamespace(tmp=tmp_path, env=env, log=tmp_path / "fake.log",
+                                 lock=tmp_path / "x1.lock", fakebin=fakebin)
+
+
+def cli(ns, out="out", text=None, text_sha=PAPER_SHA256, window="1000000", extra=()):
+    return ["--paper-id", "synthetic-x1", "--text-file", str(text or FIX / "paper.txt"),
+            "--text-sha256", text_sha, "--out-dir", str(ns.tmp / out),
+            "--window-tokens", window, "--window-source", "test fixture",
+            "--claude-bin", FAKE, "--lock-file", str(ns.lock), "--repo", str(REPO), *extra]
+
+
+def run(ns, argv, **envover):
+    env = dict(ns.env, **envover)
+    return subprocess.run([sys.executable, MODULE, *argv], env=env, capture_output=True,
+                          text=True, timeout=120)
+
+
+def calls(ns):
+    if not ns.log.exists():
+        return []
+    return [json.loads(x) for x in ns.log.read_text().splitlines() if x.strip()]
+
+
+def meta(ns, out="out"):
+    return json.loads((ns.tmp / out / "meta.json").read_text())
+
+
+def test_fake_is_the_binary_invoked(ns):
+    assert shutil.which("claude", path=ns.env["PATH"]) == str(ns.fakebin / "claude")
+    r = run(ns, cli(ns))
+    assert r.returncode == 0, r.stderr
+    c = calls(ns)
+    assert len(c) == 1
+    assert c[0]["marker"] == "FAKE_CLAUDE_X1_INVOKED"
+    assert c[0]["exe"] == FAKE and c[0]["exe"] != REAL_CLAUDE
+
+
+def test_text_on_stdin_not_in_argv(ns):
+    r = run(ns, cli(ns))
+    assert r.returncode == 0, r.stderr
+    (c,) = calls(ns)
+    assert c["stdin_sha256"] == PAPER_SHA256
+    argv = c["argv"]
+    # 'zorbic'/'flurb' are invented words found only in the fixture paper ('Smi99' is NOT
+    # usable: the pinned prompt itself carries 'due to [Smi99]' as an example).
+    paper = (FIX / "paper.txt").read_text(encoding="utf-8")
+    assert not any("zorbic" in a or "flurb" in a or paper in a for a in argv)
+    assert argv[:9] == ["-p", "--tools", "", "--strict-mcp-config", "--setting-sources", "",
+                        "--disable-slash-commands", "--no-session-persistence", "--system-prompt"]
+    assert argv[10:] == ["--model", "claude-opus-5-5", "--output-format", "json"]
+    assert hashlib.sha256(argv[9].encode()).hexdigest() == SYSTEM_PROMPT_SHA
+
+
+def test_normal_telemetry_and_checks(ns):
+    r = run(ns, cli(ns))
+    assert r.returncode == 0, r.stderr
+    m = meta(ns)
+    t, k = m["telemetry"], m["checks"]
+    assert t["pins_sha256"] == PIN_SHAS
+    assert t["system_prompt_sha256"] == SYSTEM_PROMPT_SHA
+    assert t["text_sha256"] == PAPER_SHA256 and t["text_chars"] == PAPER_CHARS
+    assert t["estimate_tokens"] == PAPER_ESTIMATE
+    assert (t["input_tokens"], t["cache_creation_input_tokens"], t["cache_read_input_tokens"],
+            t["output_tokens"]) == (1000, 20000, 50000, 3000)
+    assert t["weighted"] == 29000.0
+    assert (t["declined"], t["over_window"], t["capped"], t["over_cap"], t["chunked"]) == \
+        (False, False, False, False, False)
+    assert t["window_tokens"] == 1000000 and t["window_source"] == "test fixture"
+    assert t["exit_status"] == 0
+    assert k == {"n_claims": 4, "json_parse_failures": 0, "validator_failing_claims": 0,
+                 "validator_violations": 0, "quote_not_verbatim": 0, "attribution_bad": 0,
+                 "rubric_echo_ok": True, "claims_end_present": True, "p4_present": True,
+                 "capped": False, "over_cap": False, "has_property_share": 0.25,
+                 "doubt_true": 0, "evidence_missing": 0, "depends_on_premises_from_tail": 2,
+                 "depends_on_without_tail": 0}
+    assert (ns.tmp / "out" / "result.txt").read_bytes() == (FIX / "result-normal.txt").read_bytes()
+    assert len((ns.tmp / "out" / "claims.jsonl").read_text().splitlines()) == 4
+    calls_lines = (ns.tmp / "out" / "calls.jsonl").read_text().splitlines()
+    assert len(calls_lines) == 1
+    for blob in (json.dumps(m), calls_lines[0]):
+        assert "zorbic" not in blob and "flurb" not in blob
+    assert not ns.lock.exists()
+
+
+def test_mixed_fixture_checks(ns):
+    r = run(ns, cli(ns), X1_FAKE_RESULT=str(FIX / "result-mixed.txt"))
+    assert r.returncode == 0, r.stderr
+    k = meta(ns)["checks"]
+    assert k["n_claims"] == 7
+    assert k["json_parse_failures"] == 1
+    assert k["quote_not_verbatim"] == 1
+    assert k["attribution_bad"] == 2
+    assert k["validator_failing_claims"] == 1
+    assert k["doubt_true"] == 1 and k["evidence_missing"] == 1
+    assert k["rubric_echo_ok"] is True and k["claims_end_present"] is True
+
+
+def test_quote_rule_linebreak_passes_one_char_fails():
+    mod = load_module()
+    text = mod.norm_ws("Every quasi-tame lattice admits a\nflurb decomposition.")
+    assert mod.verbatim("Every quasi-tame lattice admits a flurb decomposition.", text) is True
+    assert mod.verbatim("Every quasi-tame lattice admits a flurb Decomposition.", text) is False
+
+
+def _many(ns, n):
+    tmpl = json.loads((FIX / "claim-template.json").read_text())
+    tail = (FIX / "result-normal.txt").read_text().splitlines()[-3:]
+    lines = [json.dumps(dict(tmpl, n=i)) for i in range(1, n + 1)] + tail
+    p = ns.tmp / f"result-{n}.txt"
+    p.write_text("\n".join(lines) + "\n")
+    return str(p)
+
+
+def test_exactly_40_sets_capped(ns):
+    r = run(ns, cli(ns), X1_FAKE_RESULT=_many(ns, 40))
+    assert r.returncode == 0, r.stderr
+    m = meta(ns)
+    assert m["checks"]["n_claims"] == 40
+    assert m["checks"]["capped"] is True and m["checks"]["over_cap"] is False
+    assert m["telemetry"]["capped"] is True
+
+
+def test_41_sets_over_cap_never_truncates(ns):
+    r = run(ns, cli(ns), X1_FAKE_RESULT=_many(ns, 41))
+    assert r.returncode == 0, r.stderr
+    m = meta(ns)
+    assert m["checks"]["n_claims"] == 41
+    assert m["checks"]["capped"] is False and m["checks"]["over_cap"] is True
+    assert len((ns.tmp / "out" / "claims.jsonl").read_text().splitlines()) == 41
+
+
+def _xtext(ns):
+    p = ns.tmp / "x1000.txt"
+    p.write_bytes(b"x" * 1000)
+    return p, hashlib.sha256(b"x" * 1000).hexdigest()
+
+
+def test_over_window_refused_before_call(ns):
+    p, s = _xtext(ns)
+    r = run(ns, cli(ns, text=p, text_sha=s, window="47202"))
+    assert r.returncode == 2
+    assert r.stderr == ("REFUSED: over-window: estimate 42482 tokens exceeds 0.9 x W "
+                        "(W=47202, source: test fixture).\n")
+    assert calls(ns) == []
+    assert meta(ns)["over_window"] is True
+
+
+def test_estimate_at_boundary_is_sent(ns):
+    p, s = _xtext(ns)
+    r = run(ns, cli(ns, text=p, text_sha=s, window="47203"))
+    assert r.returncode == 0, r.stderr
+    assert meta(ns)["telemetry"]["estimate_tokens"] == 42482
+    assert len(calls(ns)) == 1
+
+
+def test_unknown_window_refused_without_flag(ns):
+    r = run(ns, cli(ns, window="unknown"))
+    assert r.returncode == 2
+    assert r.stderr == "REFUSED: window unknown and --allow-unknown-window not given.\n"
+    assert calls(ns) == []
+
+
+def test_unknown_window_with_test_flag_is_logged(ns):
+    r = run(ns, cli(ns, window="unknown", extra=("--allow-unknown-window",)))
+    assert r.returncode == 0, r.stderr
+    t = meta(ns)["telemetry"]
+    assert t["window_tokens"] is None and t["allow_unknown_window"] is True
+
+
+@pytest.mark.parametrize("mode,declined,exit_status", [
+    ("decline", True, 1), ("refusal", True, 0), ("nonzero", False, 1)])
+def test_failure_recorded_without_retry(ns, mode, declined, exit_status):
+    r = run(ns, cli(ns), X1_FAKE_MODE=mode)
+    assert r.returncode == 3
+    assert len(calls(ns)) == 1
+    m = meta(ns)
+    assert m["telemetry"]["declined"] is declined
+    assert m["telemetry"]["exit_status"] == exit_status
+    assert m["telemetry"]["over_window"] is False
+    assert m["checks"] is None
+    assert not (ns.tmp / "out" / "claims.jsonl").exists()
+    assert len((ns.tmp / "out" / "calls.jsonl").read_text().splitlines()) == 1
+
+
+def test_context_length_error_logged_over_window(ns):
+    r = run(ns, cli(ns), X1_FAKE_MODE="ctxlen")
+    assert r.returncode == 3
+    assert len(calls(ns)) == 1
+    t = meta(ns)["telemetry"]
+    assert t["over_window"] is True
+    assert t["error_text"] == CTXLEN_TEXT
+    assert t["declined"] is True
+
+
+def test_text_sha_mismatch_refused(ns):
+    r = run(ns, cli(ns, text_sha="0" * 64))
+    assert r.returncode == 2
+    assert r.stderr == f"REFUSED: text sha256 mismatch: expected {'0' * 64}, got {PAPER_SHA256}.\n"
+    assert calls(ns) == []
+
+
+@pytest.mark.parametrize("name", sorted(PIN_SHAS))
+def test_pin_refuses_changed_byte(name):
+    mod = load_module()
+    data = subprocess.run(["git", "-C", str(REPO), "show", PIN_REFS[name]], check=True,
+                          capture_output=True).stdout
+    assert mod.check_pin(name, data) == PIN_SHAS[name]
+    changed = data[:-1] + bytes([data[-1] ^ 1])
+    with pytest.raises(mod.Refusal) as e:
+        mod.check_pin(name, changed)
+    assert str(e.value) == (f"pin {name} sha256 mismatch: expected {PIN_SHAS[name]}, "
+                            f"got {hashlib.sha256(changed).hexdigest()}.")
+
+
+@pytest.mark.parametrize("name", sorted(PIN_SHAS))
+def test_pin_refusal_end_to_end(ns, name, monkeypatch, capsys):
+    mod = load_module()
+    for k in ("PATH", "X1_FAKE_LOG", "X1_FAKE_MODE", "X1_FAKE_RESULT"):
+        monkeypatch.setenv(k, ns.env[k])
+    monkeypatch.setitem(mod.PINS[name], "sha256", "f" * 64)
+    rc = mod.main(cli(ns))
+    assert rc == 2
+    assert capsys.readouterr().err == (f"REFUSED: pin {name} sha256 mismatch: expected {'f' * 64}, "
+                                       f"got {PIN_SHAS[name]}.\n")
+    assert calls(ns) == []
+
+
+def test_existing_out_dir_refused(ns):
+    (ns.tmp / "out").mkdir()
+    r = run(ns, cli(ns))
+    assert r.returncode == 2
+    assert r.stderr == f"REFUSED: out dir {ns.tmp / 'out'} already exists.\n"
+    assert calls(ns) == []
+
+
+def test_second_concurrent_run_refused(ns):
+    env = dict(ns.env, X1_FAKE_MODE="sleep", X1_FAKE_SLEEP="3")
+    first = subprocess.Popen([sys.executable, MODULE, *cli(ns, out="out1")], env=env,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        deadline = time.monotonic() + 30
+        while not ns.log.exists() and time.monotonic() < deadline:
+            time.sleep(0.05)
+        assert ns.log.exists(), "first run never reached the fake"
+        r = run(ns, cli(ns, out="out2"), X1_FAKE_MODE="sleep", X1_FAKE_SLEEP="3")
+        assert r.returncode == 2
+        assert r.stderr == (f"REFUSED: lock file {ns.lock} exists; another run is active or a run "
+                            f"died (a stale lock is removed only by hand, and logged).\n")
+    finally:
+        assert first.wait(timeout=60) == 0
+    assert len(calls(ns)) == 1
+    assert not ns.lock.exists()
+
+
+def test_stale_lock_refuses_and_stays(ns):
+    ns.lock.write_text("pid=999999 (a run that died)\n")
+    r = run(ns, cli(ns))
+    assert r.returncode == 2
+    assert r.stderr == (f"REFUSED: lock file {ns.lock} exists; another run is active or a run "
+                        f"died (a stale lock is removed only by hand, and logged).\n")
+    assert ns.lock.exists()
+    assert calls(ns) == []

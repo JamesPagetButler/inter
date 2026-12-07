@@ -1,0 +1,15 @@
+Synthetic Paper X1: Flurb Indices of Zorbic Lattices (invented for tests)
+
+Abstract. We study the zorbic lattice Z_k and show that every zorbic lattice is quasi-tame.
+
+1. Introduction
+Theorem 1 (due to [Smi99]). Every quasi-tame lattice admits a
+flurb decomposition.
+Definition 2. A lattice is zorbic if its flurb index is finite.
+Lemma 3. The flurb index of Z_k is at most k.
+
+2. Main result
+Theorem 4. Every zorbic lattice is quasi-tame.
+Proof. By Lemma 3 and the bound; see [3], the result follows.
+We found no earlier source for Theorem 4 in this text.
+Remark 5. Theorem 9 is used below but its statement is not shown.

@@ -1,0 +1,29 @@
+# testlog-x1 -- r1.2a L1 extraction driver (build only; fake claude; no model call)
+# Suite: boxrun --wait --priority P3 --label x1-tests --timeout 600 -- python3 -m pytest -q --import-mode=importlib spikes/run1/test_r1.2a_x1_extract.py
+# (--import-mode=importlib added: the brief's file name has a dot, default import mode cannot collect it)
+# Earlier runs: q2451 collection error (dotted name); q2452 26/27, test_text_on_stdin_not_in_argv
+#   probed 'Smi99', which the pinned prompt itself contains; probe changed to fixture-only invented words.
+
+## Test suite (q2453)
+boxrun: queued as q2453 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2453: starting after 0s in the queue
+...........................                                              [100%]
+27 passed in 5.33s
+
+## Mutants: boxrun --wait --priority P3 --label x1-mutants --timeout 600 -- bash spikes/run1/mutate-x1.sh (q2454)
+## tests failed per mutant in parentheses
+boxrun: queued as q2454 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2454: starting after 0s in the queue
+ID   MUTANT                       RESULT
+M1   text-to-argv                 KILLED(1)
+M2   pin-check-removed            KILLED(8)
+M3   verbatim-removed             KILLED(2)
+M4   capped-removed               KILLED(1)
+M5   over-window-removed          KILLED(1)
+M6   retry-added                  KILLED(4)
+M7   lock-removed                 KILLED(2)
+M8   text-sha-removed             KILLED(1)
+M9   weighted-0.1-to-1.0          KILLED(1)
+M10  validate_claim-removed       KILLED(1)
+M11  attribution-check-removed    KILLED(1)
+original sha256 75ae5e6b21baea4cea99cea53f4275c299cd759d0ca23ffb1b71b9c39fe99263 verified unchanged
