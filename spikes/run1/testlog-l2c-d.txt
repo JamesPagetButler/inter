@@ -1,0 +1,757 @@
+== L2c G5r full run: all tests (test_r1.2a_l2.py) ==
+boxrun: queued as q2785 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2785: starting after 0s in the queue
+....................2605.03655 asis sites=0 elems=11960 seg_mismatch=0 outside_parent=0 inverted=1010 inverted_nonempty=0 tag_mismatch=0
+2605.03655 entity sites=570 elems=11960 seg_mismatch=0 outside_parent=0 inverted=1010 inverted_nonempty=0 tag_mismatch=0
+2605.03655 unclosed sites=137 elems=11960 seg_mismatch=0 outside_parent=0 inverted=1010 inverted_nonempty=0 tag_mismatch=0
+2607.10184 asis sites=0 elems=2510 seg_mismatch=0 outside_parent=0 inverted=158 inverted_nonempty=0 tag_mismatch=0
+2607.10184 entity sites=97 elems=2510 seg_mismatch=0 outside_parent=0 inverted=158 inverted_nonempty=0 tag_mismatch=0
+2607.10184 unclosed sites=17 elems=2510 seg_mismatch=0 outside_parent=0 inverted=158 inverted_nonempty=0 tag_mismatch=0
+1510.02402 asis sites=0 elems=1796 seg_mismatch=0 outside_parent=0 inverted=371 inverted_nonempty=0 tag_mismatch=0
+1510.02402 entity sites=144 elems=1796 seg_mismatch=0 outside_parent=0 inverted=371 inverted_nonempty=0 tag_mismatch=0
+1510.02402 unclosed sites=29 elems=1796 seg_mismatch=0 outside_parent=0 inverted=371 inverted_nonempty=0 tag_mismatch=0
+1911.01991 asis sites=0 elems=10153 seg_mismatch=0 outside_parent=0 inverted=1031 inverted_nonempty=0 tag_mismatch=0
+1911.01991 entity sites=587 elems=10153 seg_mismatch=0 outside_parent=0 inverted=1031 inverted_nonempty=0 tag_mismatch=0
+1911.01991 unclosed sites=13 elems=10153 seg_mismatch=0 outside_parent=0 inverted=1031 inverted_nonempty=0 tag_mismatch=0
+2609.18162 asis sites=0 elems=3009 seg_mismatch=0 outside_parent=0 inverted=553 inverted_nonempty=0 tag_mismatch=0
+2609.18162 entity sites=161 elems=3009 seg_mismatch=0 outside_parent=0 inverted=553 inverted_nonempty=0 tag_mismatch=0
+2609.18162 unclosed sites=62 elems=3009 seg_mismatch=0 outside_parent=0 inverted=553 inverted_nonempty=0 tag_mismatch=0
+2007.10914 asis sites=0 elems=8626 seg_mismatch=0 outside_parent=0 inverted=1113 inverted_nonempty=0 tag_mismatch=0
+2007.10914 entity sites=0 elems=8626 seg_mismatch=0 outside_parent=0 inverted=1113 inverted_nonempty=0 tag_mismatch=0
+2007.10914 unclosed sites=250 elems=8626 seg_mismatch=0 outside_parent=0 inverted=1113 inverted_nonempty=0 tag_mismatch=0
+hep-th/9606001 asis sites=0 elems=1762 seg_mismatch=0 outside_parent=0 inverted=442 inverted_nonempty=0 tag_mismatch=0
+hep-th/9606001 entity sites=147 elems=1762 seg_mismatch=0 outside_parent=0 inverted=442 inverted_nonempty=0 tag_mismatch=0
+hep-th/9606001 unclosed sites=35 elems=1762 seg_mismatch=0 outside_parent=0 inverted=442 inverted_nonempty=0 tag_mismatch=0
+hep-th/0608221 asis sites=0 elems=618 seg_mismatch=0 outside_parent=0 inverted=116 inverted_nonempty=0 tag_mismatch=0
+hep-th/0608221 entity sites=45 elems=618 seg_mismatch=0 outside_parent=0 inverted=116 inverted_nonempty=0 tag_mismatch=0
+hep-th/0608221 unclosed sites=0 elems=618 seg_mismatch=0 outside_parent=0 inverted=116 inverted_nonempty=0 tag_mismatch=0
+1709.07343 asis sites=0 elems=23165 seg_mismatch=0 outside_parent=0 inverted=1399 inverted_nonempty=0 tag_mismatch=0
+1709.07343 entity sites=401 elems=23165 seg_mismatch=0 outside_parent=0 inverted=1399 inverted_nonempty=0 tag_mismatch=0
+1709.07343 unclosed sites=413 elems=23165 seg_mismatch=0 outside_parent=0 inverted=1399 inverted_nonempty=0 tag_mismatch=0
+2011.08808 asis sites=0 elems=7861 seg_mismatch=0 outside_parent=0 inverted=1188 inverted_nonempty=0 tag_mismatch=0
+2011.08808 entity sites=407 elems=7861 seg_mismatch=0 outside_parent=0 inverted=1188 inverted_nonempty=0 tag_mismatch=0
+2011.08808 unclosed sites=63 elems=7861 seg_mismatch=0 outside_parent=0 inverted=1188 inverted_nonempty=0 tag_mismatch=0
+perturbation sites {'entity': 2559, 'unclosed': 1019, 'straddle': 9}
+.......2605.03655 chars=346454 uncovered=8522 abstract_chars=0 abstract_uncovered=0 unsplit-candidates=152
+2607.10184 chars=70291 uncovered=3786 abstract_chars=889 abstract_uncovered=0 unsplit-candidates=27
+1510.02402 chars=61089 uncovered=1309 abstract_chars=301 abstract_uncovered=0 unsplit-candidates=19
+1911.01991 chars=258410 uncovered=8093 abstract_chars=833 abstract_uncovered=0 unsplit-candidates=35
+2609.18162 chars=56103 uncovered=3180 abstract_chars=395 abstract_uncovered=0 unsplit-candidates=13
+2007.10914 chars=263840 uncovered=25351 abstract_chars=1159 abstract_uncovered=0 unsplit-candidates=67
+hep-th/9606001 chars=54818 uncovered=108 abstract_chars=0 abstract_uncovered=0 unsplit-candidates=8
+hep-th/0608221 chars=17221 uncovered=1593 abstract_chars=471 abstract_uncovered=0 unsplit-candidates=2
+1709.07343 chars=643919 uncovered=11013 abstract_chars=521 abstract_uncovered=0 unsplit-candidates=422
+2011.08808 chars=252816 uncovered=6896 abstract_chars=769 abstract_uncovered=0 unsplit-candidates=88
+worst uncovered fraction 0.0961
+....2605.03655 chars=346454 display_eq_uncovered=0
+2607.10184 chars=70291 display_eq_uncovered=52
+1510.02402 chars=61089 display_eq_uncovered=63
+1911.01991 chars=258410 display_eq_uncovered=158
+2609.18162 chars=56103 display_eq_uncovered=0
+2007.10914 chars=263840 display_eq_uncovered=619
+hep-th/9606001 chars=54818 display_eq_uncovered=0
+hep-th/0608221 chars=17221 display_eq_uncovered=0
+1709.07343 chars=643919 display_eq_uncovered=0
+2011.08808 chars=252816 display_eq_uncovered=0
+........2605.03655 envs=172 labelled=172 selfmap=172 proofs=76 secs=24 numbered_secs=15 claims=60 strata={'s3-env': 26, 's3-section': 33, 's4-direct': 1} unmapped_logged=0 nesting_violations=0
+2607.10184 envs=40 labelled=40 selfmap=40 proofs=23 secs=15 numbered_secs=13 claims=60 strata={'s3-env': 26, 's3-none': 1, 's3-section': 29, 's4-direct': 4} unmapped_logged=0 nesting_violations=0
+1510.02402 envs=13 labelled=13 selfmap=13 proofs=2 secs=8 numbered_secs=4 claims=43 strata={'s3-env': 8, 's3-none': 1, 's3-oversize': 20, 's3-section': 10, 's4-direct': 4} unmapped_logged=0 nesting_violations=0
+1911.01991 envs=102 labelled=102 selfmap=102 proofs=25 secs=42 numbered_secs=40 claims=60 strata={'s3-env': 30, 's3-none': 1, 's3-section': 28, 's4-direct': 1} unmapped_logged=0 nesting_violations=0
+2609.18162 envs=37 labelled=36 selfmap=36 proofs=14 secs=14 numbered_secs=12 claims=60 strata={'s3-env': 27, 's3-none': 1, 's3-section': 32} unmapped_logged=0 nesting_violations=0
+2007.10914 envs=21 labelled=21 selfmap=21 proofs=14 secs=30 numbered_secs=29 claims=51 strata={'s3-env': 21, 's3-none': 1, 's3-section': 29} unmapped_logged=0 nesting_violations=0
+hep-th/9606001 envs=0 labelled=0 selfmap=0 proofs=0 secs=0 numbered_secs=0 claims=30 strata={'s3-none': 28, 's4-direct': 2} unmapped_logged=0 nesting_violations=0
+hep-th/0608221 envs=0 labelled=0 selfmap=0 proofs=0 secs=4 numbered_secs=4 claims=20 strata={'s3-none': 1, 's3-section': 19} unmapped_logged=0 nesting_violations=0
+1709.07343 envs=349 labelled=349 selfmap=349 proofs=214 secs=27 numbered_secs=27 claims=60 strata={'s3-env': 25, 's3-none': 1, 's3-section': 26, 's4-direct': 8} unmapped_logged=0 nesting_violations=0
+2011.08808 envs=142 labelled=135 selfmap=135 proofs=39 secs=27 numbered_secs=19 claims=60 strata={'s3-env': 20, 's3-none': 1, 's3-oversize': 1, 's3-section': 34, 's4-direct': 4} unmapped_logged=0 nesting_violations=0
+.2007.10914 uncovered=25351 [('ltx_Math', 11482), ('ltx_text', 9832), ('ltx_caption', 1640), ('ltx_math_unparsed', 1404), ('ltx_tag', 601), ('ltx_title', 182), ('div', 63), ('ltx_ref', 45), ('ltx_contact_name', 36), ('ltx_page_footer', 22), ('ltx_personname', 21), ('ltx_page_logo', 16)]
+........g4 fixture output sha256 47be20e3f12a6233381379f9d79085031f874c1ae437470984df4aef007547bf
+.2605.03655 claims=17 strata={('ladder', 'ok', None): 15, ('s4-direct', 'fail', 'unplaced'): 1, ('s4-direct', 'ok', 'ambiguous-offset'): 1} whole_sha=690187a36d7f63ca part_sha=bcf5ca5d10fcf2f1
+2607.10184 claims=17 strata={('ladder', 'ok', None): 13, ('s3-none', 'ok', None): 1, ('s4-direct', 'fail', 'unplaced'): 1, ('s4-direct', 'ok', 'ambiguous-offset'): 2} whole_sha=dee3bf0f79890ef6 part_sha=326de907adbe0eab
+1510.02402 claims=17 strata={('ladder', 'ok', None): 8, ('s3-none', 'ok', None): 1, ('s3-oversize', 'ok', None): 5, ('s4-direct', 'fail', 'unplaced'): 1, ('s4-direct', 'ok', 'ambiguous-offset'): 2} whole_sha=32f1f589ddfbd668 part_sha=27f69ee21e4e83a3
+1911.01991 claims=17 strata={('ladder', 'ok', None): 15, ('s3-none', 'ok', None): 1, ('s4-direct', 'fail', 'unplaced'): 1} whole_sha=82751dad99a95794 part_sha=535c0744e353ddea
+2609.18162 claims=17 strata={('ladder', 'ok', None): 15, ('s3-none', 'ok', None): 1, ('s4-direct', 'fail', 'unplaced'): 1} whole_sha=7290df75962a621e part_sha=cb016f2b4054bac0
+2007.10914 claims=17 strata={('ladder', 'ok', None): 15, ('s3-none', 'ok', None): 1, ('s4-direct', 'fail', 'unplaced'): 1} whole_sha=6dc1f038c3f48c84 part_sha=2f7a58b78929bbc3
+hep-th/9606001 claims=9 strata={('s3-none', 'ok', None): 8, ('s4-direct', 'fail', 'unplaced'): 1} whole_sha=f6d35ce9697c703f part_sha=0ec1183d39183198
+hep-th/0608221 claims=9 strata={('ladder', 'ok', None): 7, ('s3-none', 'ok', None): 1, ('s4-direct', 'fail', 'unplaced'): 1} whole_sha=ccc916be0c1bc41d part_sha=a0290fd14030c51f
+1709.07343 claims=17 strata={('ladder', 'ok', None): 14, ('s3-none', 'ok', None): 1, ('s4-direct', 'fail', 'unplaced'): 1, ('s4-direct', 'ok', 'ambiguous-offset'): 1} whole_sha=c4eedcb4a1d45e83 part_sha=6d9ec1b600ebcf43
+2011.08808 claims=17 strata={('ladder', 'ok', None): 12, ('s3-none', 'ok', None): 1, ('s4-direct', 'fail', 'unplaced'): 1, ('s4-direct', 'ok', 'ambiguous-offset'): 3} whole_sha=4fc791de9415c534 part_sha=f56e20eea5101a40
+g4 real-paper output sha256 (all, whole+part) 0fd1dca5d32d7e315909ec5b6eda1a4aa9870fd9bd8222d79ad0ccad15e8e02f
+....
+53 passed in 234.78s (0:03:54)
+-- tests try 1: boxrun exit 0
+== mutants M1-M56, one boxrun each, whole tree copied, full suite ==
+boxrun: queued as q2786 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2786: starting after 0s in the queue
+M1 block-end-newline-dropped: KILLED (7 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M1 try 1: boxrun exit 0
+boxrun: queued as q2787 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2787: starting after 0s in the queue
+M2 svg-not-skipped: KILLED (11 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M2 try 1: boxrun exit 0
+boxrun: queued as q2788 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2788: starting after 0s in the queue
+M3 end-inclusive-off-by-one: KILLED (14 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M3 try 1: boxrun exit 0
+boxrun: queued as q2789 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2789: starting after 0s in the queue
+M4 math-depth-not-tracked: KILLED (6 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M4 try 1: boxrun exit 0
+boxrun: queued as q2790 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2790: starting after 0s in the queue
+M5 offset-map-shifted-one-line: KILLED (36 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M5 try 1: boxrun exit 0
+boxrun: queued as q2791 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2791: starting after 1s in the queue
+M6 s2-plus-minus-1: KILLED (4 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M6 try 1: boxrun exit 0
+boxrun: queued as q2792 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2792: starting after 0s in the queue
+boxrun: GUARD PAUSE (Tctl 65.5C >= 65C for 2 ticks) — SIGSTOP pgid 1232186
+boxrun: GUARD RESUME — SIGCONT pgid 1232186
+M7 s2-plus-minus-3: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M7 try 1: boxrun exit 0
+boxrun: queued as q2793 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2793: starting after 0s in the queue
+M8 split-on-abbreviation: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M8 try 1: boxrun exit 0
+boxrun: queued as q2794 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2794: starting after 0s in the queue
+M9 split-inside-math: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M9 try 1: boxrun exit 0
+boxrun: queued as q2795 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2795: starting after 0s in the queue
+M10 s2-without-paragraph: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M10 try 1: boxrun exit 0
+boxrun: queued as q2796 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2796: starting after 0s in the queue
+boxrun: GUARD PAUSE (Tctl 65.5C >= 65C for 2 ticks) — SIGSTOP pgid 1263993
+boxrun: GUARD RESUME — SIGCONT pgid 1263993
+M11 s2-crosses-section-heading: KILLED (5 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M11 try 1: boxrun exit 0
+boxrun: queued as q2797 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2797: starting after 0s in the queue
+M12 span-check-forced-ok: KILLED (4 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M12 try 1: boxrun exit 0
+boxrun: queued as q2798 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2798: starting after 0s in the queue
+M13 normaliser-bypassed-plain-in: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M13 try 1: boxrun exit 0
+boxrun: queued as q2799 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2799: starting after 0s in the queue
+M14 unplaceable-quote-guessed: KILLED (4 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M14 try 1: boxrun exit 0
+boxrun: queued as q2800 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2800: starting after 0s in the queue
+M15 C-entity-straddle-refusal-off: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M15 try 1: boxrun exit 0
+boxrun: queued as q2801 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2801: starting after 0s in the queue
+M16 D-void-tags-pushed-on-stack: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M16 try 1: boxrun exit 0
+boxrun: queued as q2802 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2802: starting after 0s in the queue
+M17 E-end-tag-closes-only-top: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M17 try 1: boxrun exit 0
+boxrun: queued as q2803 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2803: starting after 0s in the queue
+M18 F-elements-tracked-inside-math: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M18 try 1: boxrun exit 0
+boxrun: queued as q2804 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2804: starting after 0s in the queue
+M19 G-no-unescape-per-chunk: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M19 try 1: boxrun exit 0
+boxrun: queued as q2805 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2805: starting after 0s in the queue
+M20 H-leading-space-at-cut-not-skipped: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M20 try 1: boxrun exit 0
+boxrun: queued as q2806 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2806: starting after 0s in the queue
+boxrun: GUARD PAUSE (Tctl 65.1C >= 65C for 2 ticks) — SIGSTOP pgid 1339401
+boxrun: GUARD: still paused (30s), box hot (Tctl 64.0C, GPU 34.0C) — pgid 1339401
+boxrun: GUARD RESUME — SIGCONT pgid 1339401
+M21 I-empty-line-end: KILLED (14 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M21 try 1: boxrun exit 0
+boxrun: queued as q2807 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2807: starting after 0s in the queue
+M22 inverted-range-silent-clamp: KILLED (2 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M22 try 1: boxrun exit 0
+boxrun: queued as q2808 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2808: starting after 0s in the queue
+M23 inverted-nonempty-not-refused: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M23 try 1: boxrun exit 0
+boxrun: queued as q2809 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2809: starting after 0s in the queue
+M24 replay-source-branch-not-commit: KILLED (4 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M24 try 1: boxrun exit 0
+boxrun: queued as q2810 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2810: starting after 0s in the queue
+M25 B1-unit-ltx_para-only: KILLED (2 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M25 try 1: boxrun exit 0
+boxrun: queued as q2811 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2811: head of queue — too hot to start: Tctl 63.6C > 60C
+boxrun: queue q2811: head of queue — too hot to start: Tctl 64.4C > 60C
+boxrun: queue q2811: head of queue — too hot to start: Tctl 63.9C > 60C
+boxrun: queue q2811: starting after 15s in the queue
+M26 B2-ambiguous-offset-given-guessed-s1: KILLED (2 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M26 try 1: boxrun exit 0
+boxrun: queued as q2812 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2812: starting after 0s in the queue
+M27 B2-unplaced-given-s1: KILLED (4 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M27 try 1: boxrun exit 0
+boxrun: queued as q2813 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2813: starting after 0s in the queue
+M28 N1-unsplit-candidates-not-counted: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M28 try 1: boxrun exit 0
+boxrun: queued as q2814 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2814: starting after 0s in the queue
+boxrun: GUARD PAUSE (Tctl 65.0C >= 65C for 2 ticks) — SIGSTOP pgid 1412389
+boxrun: GUARD RESUME — SIGCONT pgid 1412389
+M29 B1-ltx_item-dropped: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M29 try 1: boxrun exit 0
+boxrun: queued as q2815 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2815: starting after 0s in the queue
+M30 B1-ltx_p-in-ltx_para-own-unit: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M30 try 1: boxrun exit 0
+boxrun: queued as q2816 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2816: starting after 0s in the queue
+M31 A1-quote-outside-unit-sent-to-ladder: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M31 try 1: boxrun exit 0
+boxrun: queued as q2817 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2817: starting after 0s in the queue
+M32 G3-union-concatenated-not-merged: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M32 try 1: boxrun exit 0
+boxrun: queued as q2818 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2818: starting after 0s in the queue
+M33 G3-s3-from-locator-only-quote-missing: KILLED (6 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M33 try 1: boxrun exit 0
+boxrun: queued as q2819 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2819: head of queue — too hot to start: Tctl 60.6C > 60C
+boxrun: queue q2819: starting after 5s in the queue
+M34 G3-oversize-gt-to-ge: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M34 try 1: boxrun exit 0
+boxrun: queued as q2820 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2820: starting after 0s in the queue
+M35 G3-oversize-denominator-html-bytes: KILLED (10 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M35 try 1: boxrun exit 0
+boxrun: queued as q2821 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2821: starting after 0s in the queue
+M36 G3-proof-first-paragraph-skipped: KILLED (2 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M36 try 1: boxrun exit 0
+boxrun: queued as q2822 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2822: starting after 0s in the queue
+boxrun: GUARD PAUSE (Tctl 65.5C >= 65C for 2 ticks) — SIGSTOP pgid 1501600
+boxrun: GUARD RESUME — SIGCONT pgid 1501600
+boxrun: GUARD PAUSE (Tctl 66.4C >= 65C for 2 ticks) — SIGSTOP pgid 1501600
+boxrun: GUARD RESUME — SIGCONT pgid 1501600
+M37 G3-cf-targets-skipped: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M37 try 1: boxrun exit 0
+boxrun: queued as q2823 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2823: starting after 0s in the queue
+M38 G3-case-sensitive-matching: KILLED (7 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M38 try 1: boxrun exit 0
+boxrun: queued as q2824 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2824: starting after 0s in the queue
+M39 G3-abbreviations-not-expanded: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M39 try 1: boxrun exit 0
+boxrun: queued as q2825 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2825: starting after 0s in the queue
+M40 G3-locator-unmapped-hidden: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M40 try 1: boxrun exit 0
+boxrun: queued as q2826 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2826: starting after 0s in the queue
+M41 G3-s3-none-oversize-not-counted-at-s4: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M41 try 1: boxrun exit 0
+boxrun: queued as q2827 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2827: starting after 0s in the queue
+M42 G4-extractor-estimate-not-grader: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M42 try 1: boxrun exit 0
+boxrun: queued as q2828 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2828: starting after 0s in the queue
+M43 G4-per-claim-reserve-dropped: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M43 try 1: boxrun exit 0
+boxrun: queued as q2829 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2829: starting after 0s in the queue
+M44 G4-seam-always-first-part: KILLED (2 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M44 try 1: boxrun exit 0
+boxrun: queued as q2830 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2830: head of queue — too hot to start: Tctl 61.0C > 60C
+boxrun: queue q2830: starting after 5s in the queue
+boxrun: GUARD PAUSE (Tctl 65.1C >= 65C for 2 ticks) — SIGSTOP pgid 1604737
+boxrun: GUARD RESUME — SIGCONT pgid 1604737
+M45 G4-part-by-quote-offset-not-kept-copy: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M45 try 1: boxrun exit 0
+boxrun: queued as q2833 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2833: position 3 of 3 waiting (head: q2831)
+boxrun: queue q2833: position 2 of 2 waiting (head: q2832)
+boxrun: queue q2833: head of queue — box lease held by another run
+boxrun: queue q2833: starting after 40s in the queue
+M46 G4-markers-scan-joined-string: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M46 try 1: boxrun exit 0
+boxrun: queued as q2835 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2835: position 2 of 2 waiting (head: q2834)
+boxrun: queue q2835: starting after 5s in the queue
+M47 G4-window-widened-one-sentence: KILLED (3 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M47 try 1: boxrun exit 0
+boxrun: queued as q2838 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2838: position 3 of 3 waiting (head: q2836)
+boxrun: queue q2838: position 2 of 2 waiting (head: q2837)
+boxrun: queue q2838: head of queue — box lease held by another run
+boxrun: queue q2838: starting after 20s in the queue
+M48 G4-internal-listed-as-citation: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M48 try 1: boxrun exit 0
+boxrun: queued as q2842 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2842: position 4 of 4 waiting (head: q2839)
+boxrun: queue q2842: position 3 of 3 waiting (head: q2840)
+boxrun: queue q2842: position 2 of 2 waiting (head: q2841)
+boxrun: queue q2842: head of queue — box lease held by another run
+boxrun: queue q2842: starting after 45s in the queue
+M49 D1-G3a-plural-not-stripped: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M49 try 1: boxrun exit 0
+boxrun: queued as q2846 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2846: position 4 of 4 waiting (head: q2843)
+boxrun: queue q2846: position 3 of 3 waiting (head: q2844)
+boxrun: queue q2846: head of queue — box lease held by another run
+boxrun: queue q2846: starting after 1m05s in the queue
+M50 D1-G3a-continuation-kind-not-inherited: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M50 try 1: boxrun exit 0
+boxrun: queued as q2850 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2850: position 4 of 4 waiting (head: q2847)
+boxrun: queue q2850: position 2 of 2 waiting (head: q2849)
+boxrun: queue q2850: starting after 25s in the queue
+boxrun: GUARD PAUSE (Tctl 66.6C >= 65C for 2 ticks) — SIGSTOP pgid 1708865
+boxrun: GUARD RESUME — SIGCONT pgid 1708865
+M51 D1-G3a-dash-range-as-two-ends: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M51 try 1: boxrun exit 0
+boxrun: queued as q2852 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2852: position 2 of 2 waiting (head: q2851)
+boxrun: queue q2852: head of queue — box lease held by another run
+boxrun: queue q2852: starting after 15s in the queue
+M52 D1-G3b-open-vocabulary: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M52 try 1: boxrun exit 0
+boxrun: queued as q2855 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2855: position 3 of 3 waiting (head: q2853)
+boxrun: queue q2855: position 2 of 2 waiting (head: q2854)
+boxrun: queue q2855: head of queue — box lease held by another run
+boxrun: queue q2855: starting after 25s in the queue
+M53 D1-G3a-range-never-expanded: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M53 try 1: boxrun exit 0
+boxrun: queued as q2857 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2857: position 2 of 2 waiting (head: q2856)
+boxrun: queue q2857: starting after 5s in the queue
+M54 D1-G3b-noise-logged-as-unmapped: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M54 try 1: boxrun exit 0
+boxrun: queued as q2859 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2859: head of queue — box lease held by another run
+boxrun: queue q2859: starting after 5s in the queue
+boxrun: GUARD PAUSE (Tctl 65.2C >= 65C for 2 ticks) — SIGSTOP pgid 1760890
+boxrun: GUARD: still paused (30s), box hot (Tctl 65.8C, GPU 32.0C) — pgid 1760890
+boxrun: GUARD RESUME — SIGCONT pgid 1760890
+boxrun: GUARD PAUSE (Tctl 65.6C >= 65C for 2 ticks) — SIGSTOP pgid 1760890
+boxrun: GUARD RESUME — SIGCONT pgid 1760890
+M55 D1-G3c-s3-section-dropped-silently: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M55 try 1: boxrun exit 0
+boxrun: queued as q2861 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2861: position 2 of 2 waiting (head: q2860)
+boxrun: queue q2861: starting after 5s in the queue
+M56 D1-G3c-cf-section-dropped-silently: KILLED (1 failed, 0 errors)
+originals unchanged:
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+mutants: 1/1 KILLED
+-- M56 try 1: boxrun exit 0
+== module shas after run ==
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+module shas unchanged
+killed: 56/56; survived: 0; errors: 0
