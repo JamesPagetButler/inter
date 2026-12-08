@@ -1,0 +1,234 @@
+== tests 2026-12-08T02:48:23Z HEAD 0562304
+2011.08808 asis sites=0 elems=7861 seg_mismatch=0 outside_parent=0 inverted=1188 inverted_nonempty=0 tag_mismatch=0
+2011.08808 entity sites=407 elems=7861 seg_mismatch=0 outside_parent=0 inverted=1188 inverted_nonempty=0 tag_mismatch=0
+2011.08808 unclosed sites=63 elems=7861 seg_mismatch=0 outside_parent=0 inverted=1188 inverted_nonempty=0 tag_mismatch=0
+perturbation sites {'entity': 2559, 'unclosed': 1019, 'straddle': 9}
+.......2605.03655 chars=346454 uncovered=8522 abstract_chars=0 abstract_uncovered=0 unsplit-candidates=152
+2607.10184 chars=70291 uncovered=3786 abstract_chars=889 abstract_uncovered=0 unsplit-candidates=27
+1510.02402 chars=61089 uncovered=1309 abstract_chars=301 abstract_uncovered=0 unsplit-candidates=19
+1911.01991 chars=258410 uncovered=8093 abstract_chars=833 abstract_uncovered=0 unsplit-candidates=35
+2609.18162 chars=56103 uncovered=3180 abstract_chars=395 abstract_uncovered=0 unsplit-candidates=13
+2007.10914 chars=263840 uncovered=25351 abstract_chars=1159 abstract_uncovered=0 unsplit-candidates=67
+hep-th/9606001 chars=54818 uncovered=108 abstract_chars=0 abstract_uncovered=0 unsplit-candidates=8
+hep-th/0608221 chars=17221 uncovered=1593 abstract_chars=471 abstract_uncovered=0 unsplit-candidates=2
+1709.07343 chars=643919 uncovered=11013 abstract_chars=521 abstract_uncovered=0 unsplit-candidates=422
+2011.08808 chars=252816 uncovered=6896 abstract_chars=769 abstract_uncovered=0 unsplit-candidates=88
+worst uncovered fraction 0.0961
+....2605.03655 chars=346454 display_eq_uncovered=0
+2607.10184 chars=70291 display_eq_uncovered=52
+1510.02402 chars=61089 display_eq_uncovered=63
+1911.01991 chars=258410 display_eq_uncovered=158
+2609.18162 chars=56103 display_eq_uncovered=0
+2007.10914 chars=263840 display_eq_uncovered=619
+hep-th/9606001 chars=54818 display_eq_uncovered=0
+hep-th/0608221 chars=17221 display_eq_uncovered=0
+1709.07343 chars=643919 display_eq_uncovered=0
+2011.08808 chars=252816 display_eq_uncovered=0
+........boxrun: GUARD PAUSE (Tctl 66.8C >= 65C for 2 ticks) — SIGSTOP pgid 3337327
+boxrun: GUARD RESUME — SIGCONT pgid 3337327
+2605.03655 envs=172 labelled=172 selfmap=172 proofs=76 secs=24 numbered_secs=15 claims=60 strata={'s3-env': 30, 's3-section': 29, 's4-direct': 1} unmapped_logged=1 nesting_violations=0
+2607.10184 envs=40 labelled=40 selfmap=40 proofs=23 secs=15 numbered_secs=13 claims=60 strata={'s3-env': 26, 's3-none': 1, 's3-section': 29, 's4-direct': 4} unmapped_logged=0 nesting_violations=0
+1510.02402 envs=13 labelled=13 selfmap=13 proofs=2 secs=8 numbered_secs=4 claims=43 strata={'s3-env': 10, 's3-none': 1, 's3-oversize': 18, 's3-section': 10, 's4-direct': 4} unmapped_logged=0 nesting_violations=0
+1911.01991 envs=102 labelled=102 selfmap=102 proofs=25 secs=42 numbered_secs=40 claims=60 strata={'s3-env': 30, 's3-none': 1, 's3-section': 28, 's4-direct': 1} unmapped_logged=0 nesting_violations=0
+2609.18162 envs=37 labelled=36 selfmap=36 proofs=14 secs=14 numbered_secs=12 claims=60 strata={'s3-env': 30, 's3-none': 1, 's3-section': 29} unmapped_logged=0 nesting_violations=0
+2007.10914 envs=21 labelled=21 selfmap=21 proofs=14 secs=30 numbered_secs=29 claims=51 strata={'s3-env': 21, 's3-none': 1, 's3-section': 29} unmapped_logged=0 nesting_violations=0
+hep-th/9606001 envs=0 labelled=0 selfmap=0 proofs=0 secs=0 numbered_secs=0 claims=30 strata={'s3-none': 28, 's4-direct': 2} unmapped_logged=0 nesting_violations=0
+hep-th/0608221 envs=0 labelled=0 selfmap=0 proofs=0 secs=4 numbered_secs=4 claims=20 strata={'s3-none': 1, 's3-section': 19} unmapped_logged=0 nesting_violations=0
+1709.07343 envs=349 labelled=349 selfmap=349 proofs=214 secs=27 numbered_secs=27 claims=60 strata={'s3-env': 25, 's3-none': 1, 's3-section': 26, 's4-direct': 8} unmapped_logged=0 nesting_violations=0
+2011.08808 envs=142 labelled=135 selfmap=135 proofs=39 secs=27 numbered_secs=19 claims=60 strata={'s3-env': 26, 's3-none': 1, 's3-oversize': 1, 's3-section': 28, 's4-direct': 4} unmapped_logged=0 nesting_violations=0
+.2007.10914 uncovered=25351 [('ltx_Math', 11482), ('ltx_text', 9832), ('ltx_caption', 1640), ('ltx_math_unparsed', 1404), ('ltx_tag', 601), ('ltx_title', 182), ('div', 63), ('ltx_ref', 45), ('ltx_contact_name', 36), ('ltx_page_footer', 22), ('ltx_personname', 21), ('ltx_page_logo', 16)]
+.
+41 passed in 206.11s (0:03:26)
+== mutants
+boxrun: queued as q2687 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2687: position 2 of 2 waiting (head: q2686)
+boxrun: queue q2687: starting after 5s in the queue
+boxrun: GUARD PAUSE (Tctl 68.6C >= 65C for 2 ticks) — SIGSTOP pgid 3352488
+boxrun: GUARD RESUME — SIGCONT pgid 3352488
+M1 block-end-newline-dropped: KILLED (6 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2689 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2689: position 2 of 2 waiting (head: q2688)
+boxrun: queue q2689: head of queue — box lease held by another run
+boxrun: queue q2689: starting after 20s in the queue
+M2 svg-not-skipped: KILLED (10 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2690 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2690: head of queue — too hot to start: Tctl 61.0C > 60C
+boxrun: queue q2690: starting after 5s in the queue
+M3 end-inclusive-off-by-one: KILLED (11 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2691 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2691: starting after 0s in the queue
+M4 math-depth-not-tracked: KILLED (6 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2692 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2692: starting after 0s in the queue
+M5 offset-map-shifted-one-line: KILLED (28 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2693 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2693: starting after 0s in the queue
+M6 s2-plus-minus-1: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2694 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2694: starting after 0s in the queue
+M7 s2-plus-minus-3: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2695 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2695: starting after 0s in the queue
+boxrun: GUARD PAUSE (Tctl 65.0C >= 65C for 2 ticks) — SIGSTOP pgid 3415336
+boxrun: GUARD: still paused (30s), box hot (Tctl 62.0C, GPU 34.0C) — pgid 3415336
+boxrun: GUARD RESUME — SIGCONT pgid 3415336
+M8 split-on-abbreviation: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2696 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2696: starting after 0s in the queue
+M9 split-inside-math: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2697 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2697: starting after 0s in the queue
+M10 s2-without-paragraph: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2698 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2698: starting after 0s in the queue
+M11 s2-crosses-section-heading: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2699 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2699: starting after 0s in the queue
+M12 span-check-forced-ok: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2700 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2700: starting after 0s in the queue
+boxrun: GUARD PAUSE (Tctl 66.0C >= 65C for 2 ticks) — SIGSTOP pgid 3473977
+boxrun: GUARD RESUME — SIGCONT pgid 3473977
+M13 normaliser-bypassed-plain-in: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2701 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2701: starting after 0s in the queue
+M14 unplaceable-quote-guessed: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2702 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2702: starting after 0s in the queue
+M15 C-entity-straddle-refusal-off: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2703 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2703: starting after 0s in the queue
+M16 D-void-tags-pushed-on-stack: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2704 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2704: starting after 0s in the queue
+M17 E-end-tag-closes-only-top: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2705 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2705: starting after 0s in the queue
+M18 F-elements-tracked-inside-math: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2706 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2706: starting after 0s in the queue
+M19 G-no-unescape-per-chunk: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2707 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2707: starting after 0s in the queue
+M20 H-leading-space-at-cut-not-skipped: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2708 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2708: starting after 0s in the queue
+M21 I-empty-line-end: KILLED (14 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2709 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2709: starting after 0s in the queue
+M22 inverted-range-silent-clamp: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2710 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2710: head of queue — too hot to start: Tctl 63.1C > 60C
+boxrun: queue q2710: head of queue — too hot to start: Tctl 63.8C > 60C
+boxrun: queue q2710: head of queue — too hot to start: Tctl 63.6C > 60C
+boxrun: queue q2710: head of queue — too hot to start: Tctl 62.1C > 60C
+boxrun: queue q2710: head of queue — too hot to start: Tctl 62.5C > 60C
+boxrun: queue q2710: head of queue — too hot to start: Tctl 61.5C > 60C
+boxrun: queue q2710: starting after 30s in the queue
+M23 inverted-nonempty-not-refused: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2711 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2711: starting after 0s in the queue
+M24 replay-source-branch-not-commit: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2712 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2712: starting after 0s in the queue
+M25 B1-unit-ltx_para-only: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2713 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2713: starting after 0s in the queue
+M26 B2-ambiguous-offset-given-guessed-s1: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2714 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2714: starting after 0s in the queue
+M27 B2-unplaced-given-s1: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2715 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2715: starting after 0s in the queue
+M28 N1-unsplit-candidates-not-counted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2716 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2716: head of queue — too hot to start: Tctl 62.8C > 60C
+boxrun: queue q2716: head of queue — too hot to start: Tctl 63.5C > 60C
+boxrun: queue q2716: head of queue — too hot to start: Tctl 62.2C > 60C
+boxrun: queue q2716: head of queue — too hot to start: Tctl 62.4C > 60C
+boxrun: queue q2716: head of queue — too hot to start: Tctl 61.8C > 60C
+boxrun: queue q2716: starting after 25s in the queue
+M29 B1-ltx_item-dropped: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2717 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2717: starting after 0s in the queue
+M30 B1-ltx_p-in-ltx_para-own-unit: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2718 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2718: starting after 0s in the queue
+M31 A1-quote-outside-unit-sent-to-ladder: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2719 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2719: starting after 0s in the queue
+M32 G3-union-concatenated-not-merged: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2720 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2720: starting after 0s in the queue
+M33 G3-s3-from-locator-only-quote-missing: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2721 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2721: starting after 0s in the queue
+M34 G3-oversize-gt-to-ge: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2722 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2722: starting after 0s in the queue
+M35 G3-oversize-denominator-html-bytes: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2723 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2723: starting after 0s in the queue
+M36 G3-proof-first-paragraph-skipped: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2724 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2724: starting after 0s in the queue
+M37 G3-cf-targets-skipped: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2725 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2725: starting after 0s in the queue
+M38 G3-case-sensitive-matching: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2726 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2726: starting after 0s in the queue
+M39 G3-abbreviations-not-expanded: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2727 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2727: starting after 0s in the queue
+M40 G3-locator-unmapped-hidden: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+boxrun: queued as q2728 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q2728: starting after 0s in the queue
+M41 G3-s3-none-oversize-not-counted-at-s4: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+== module shas after
+f85f650818b75a083c23facecc8475f182dd2345c805f4f4b75e8690716f180f  r1.2a_textstruct.py
+db1627dd16de9f9d7f7ed08e32155c7cabee47d59dd5852e4f1cd2b4def15fb4  r1.2a_ladder.py
+f5ef3c0ccfa6a96e2fd33d6488fa38fdd75854322e9594b35e515d7be3d8f206  r1.2a_quote_norm.py
+890a617cbddf9d6885b10af7bd694b723593beee39607a7a95034f4655cbbc77  r1.2a_s3.py
+== done 2026-12-08T04:27:18Z

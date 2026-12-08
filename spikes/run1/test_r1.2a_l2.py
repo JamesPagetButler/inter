@@ -753,3 +753,33 @@ def test_g3_real_papers_locator_map_and_nesting_counts_only():
         assert bad == 0
         tot += 1
     assert tot == 10
+
+
+def test_closeout_2007_10914_uncovered_chars_by_enclosing_class_counts_only():
+    """Counts only (cartan seq 1392; logged, never asserted): 2007.10914's non-whitespace,
+    non-heading characters inside NO unit, split by the innermost enclosing element's first
+    class (its tag if it has none), to check the display-equation attribution."""
+    hit = 0
+    for pdir, ent in ts.manifest_entries(_data_dir()):
+        if ent["arxiv"] != "2007.10914":
+            continue
+        bm = ts.load_paper(pdir, ent)
+        text = bm["text"]
+        cov = bytearray(len(text))
+        for s, e in [(u["start"], u["end"]) for u in ts.paragraphs(bm)] + ts.headings(bm):
+            cov[s:e] = b"\x01" * (e - s)
+        inner = [None] * len(text)
+        for e in sorted((e for e in bm["elems"] if e["end"] > e["start"]),
+                        key=lambda e: -(e["end"] - e["start"])):
+            name = e["cls"][0] if e["cls"] else e["tag"]
+            for i in range(e["start"], e["end"]):
+                if not cov[i]:
+                    inner[i] = name
+        by = {}
+        for i, ch in enumerate(text):
+            if not cov[i] and not ch.isspace():
+                by[inner[i] or "<none>"] = by.get(inner[i] or "<none>", 0) + 1
+        print(ent["arxiv"], f"uncovered={sum(by.values())}",
+              sorted(by.items(), key=lambda kv: -kv[1])[:12])
+        hit += 1
+    assert hit == 1
