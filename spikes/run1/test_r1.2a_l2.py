@@ -8,7 +8,9 @@ module under test; the replay is also checked against gate 0's own extract_text 
 """
 import hashlib
 import importlib.util
+import html
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -16,7 +18,7 @@ from pathlib import Path
 import pytest
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent.parent
+REPO = Path(os.environ.get("L2_REPO", str(HERE.parent.parent)))  # the mutant harness runs a copy
 
 
 def _load(env, fname, name):
@@ -48,14 +50,20 @@ F2 = b"<body><p>A</p>B</body>"
 F2_TEXT = "A\nB\n"
 
 
-def _gate0_extract_text():
-    ref = f"{ts.REPLAY_SOURCE['branch']}:{ts.REPLAY_SOURCE['path']}"
-    src = subprocess.run(["git", "-C", str(REPO), "show", ref], check=True,
-                         capture_output=True).stdout
+def _gate0_ns():
+    """gate 0's snapshot_fetch.py at the PINNED COMMIT (a branch moves), sha256-checked."""
+    commit = ts.REPLAY_SOURCE["commit"]
+    assert re.fullmatch(r"[0-9a-f]{40}", commit), "REPLAY_SOURCE must pin a commit sha"
+    src = subprocess.run(["git", "-C", str(REPO), "show", f"{commit}:{ts.REPLAY_SOURCE['path']}"],
+                         check=True, capture_output=True).stdout
     assert hashlib.sha256(src).hexdigest() == ts.REPLAY_SOURCE["sha256"]
     ns = {"__name__": "gate0_snapshot_fetch"}
     exec(compile(src, "gate0_snapshot_fetch", "exec"), ns)
-    return ns["extract_text"]
+    return ns
+
+
+def _gate0_extract_text():
+    return _gate0_ns()["extract_text"]
 
 
 def _by_id(elems, i):
@@ -247,3 +255,188 @@ def test_g2_unbalanced_math_logged_not_dropped():
     spans = ts.sentences(t, 0, len(t), log)
     assert "".join(t[s:e] for s, e in spans).replace(" ", "") == t.replace(" ", "")
     assert log and log[0]["event"] == "unbalanced-math"
+
+
+# ---------------------------------------------------------------- L2b F1: offset property
+# HTML void elements per the HTML standard, written here independently of the module.
+_ORACLE_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
+                "param", "source", "track", "wbr"}
+
+
+def _oracle_cls():
+    """gate 0's own `_Text` (pinned commit), subclassed HERE to record, at replay time, each
+    tracked element's own raw stream segment with an independent element stack: an end tag
+    closes the nearest open element of its name and every element opened after it; a void
+    element never opens; nothing is tracked inside skip or math. Positions are taken before the
+    tag's own emission. Nothing here comes from the module under test."""
+    ns = _gate0_ns()
+    base, block = ns["_Text"], ns["BLOCK"]
+
+    class Oracle(base):
+        def __init__(self):
+            super().__init__()
+            self.k, self.pos, self.open, self.recs = 0, 0, [], []
+
+        def _sync(self):
+            while self.k < len(self.out):
+                self.pos += len(self.out[self.k])
+                self.k += 1
+
+        def _rec(self, tag, attrs):
+            self._sync()
+            cls = (dict(attrs).get("class") or "").split()
+            if self.skip or self.math or not (tag in block or any(c.startswith("ltx_") for c in cls)):
+                return None
+            par = next((r for _, r in reversed(self.open) if r is not None), None)
+            self.recs.append({"tag": tag, "id": dict(attrs).get("id"), "rs": self.pos,
+                              "re": None, "parent": par})
+            return len(self.recs) - 1
+
+        def handle_starttag(self, tag, attrs):
+            r = self._rec(tag, attrs)
+            if tag in _ORACLE_VOID:
+                if r is not None:
+                    self.recs[r]["re"] = self.pos
+            else:
+                self.open.append((tag, r))
+            super().handle_starttag(tag, attrs)
+
+        def handle_startendtag(self, tag, attrs):
+            r = self._rec(tag, attrs)
+            if r is not None:
+                self.recs[r]["re"] = self.pos
+            super().handle_startendtag(tag, attrs)
+
+        def handle_endtag(self, tag):
+            self._sync()
+            names = [t for t, _ in self.open]
+            if tag in names:
+                cut = len(names) - 1 - names[::-1].index(tag)
+                for _, r in self.open[cut:]:
+                    if r is not None:
+                        self.recs[r]["re"] = self.pos
+                del self.open[cut:]
+            super().handle_endtag(tag)
+
+        def done(self):
+            self._sync()
+            for _, r in self.open:
+                if r is not None:
+                    self.recs[r]["re"] = self.pos
+            return "".join(self.out), self.recs
+
+    return Oracle
+
+
+def offset_property(raw_html, text, elems, oracle_cls):
+    """(a) each tracked element's [start, end) lies inside its parent's; (b) text[start:end]
+    equals the element's own replayed raw segment after the same whitespace collapse (a newline
+    read as a space); (c) an `inverted` element has an empty raw segment. Returns counts."""
+    o = oracle_cls()
+    o.feed(raw_html.decode("utf-8", errors="replace"))
+    o.close()
+    raw, recs = o.done()
+    assert len(recs) == len(elems), f"tracked elements {len(elems)} != oracle {len(recs)}"
+    n = {"elems": len(elems), "seg_mismatch": 0, "outside_parent": 0, "inverted": 0,
+         "inverted_nonempty": 0, "tag_mismatch": 0}
+    for e, r in zip(elems, recs):
+        if (e["tag"], e["id"]) != (r["tag"], r["id"]):
+            n["tag_mismatch"] += 1
+            continue
+        want = " ".join(html.unescape(raw[r["rs"]:r["re"]]).split())
+        if text[e["start"]:e["end"]].replace("\n", " ") != want:
+            n["seg_mismatch"] += 1
+        if r["parent"] is not None:
+            p = elems[r["parent"]]
+            if not (p["start"] <= e["start"] <= e["end"] <= p["end"]):
+                n["outside_parent"] += 1
+        if e["inverted"]:
+            n["inverted"] += 1
+            n["inverted_nonempty"] += want != ""
+    return n
+
+
+_P_START = re.compile(r'(<p [^>]*class="ltx_p"[^>]*>)([A-Za-z])')
+_P_SPAN = re.compile(r'(<span [^>]*class="ltx_text[^"]*"[^>]*>[^<]*)</span>(?=[^<]*</p>)')
+
+
+def perturb(raw_html, kind):
+    """Text-preserving perturbations of a real paper (the replay text must be byte-identical):
+    `entity` re-encodes the first letter of each ltx_p as `&amp;#N;` (the parser yields `&#N;`,
+    gate 0's unescape yields the letter); `unclosed` drops a span's `</span>` where only text
+    follows before `</p>`, so `</p>` closes it implicitly. `straddle` (not text-preserving)
+    splits one such entity across an element boundary, which must be refused as a straddle.
+    Returns (bytes, number of sites)."""
+    s = raw_html.decode("utf-8", errors="replace")
+    if kind == "entity":
+        s, k = _P_START.subn(lambda m: f"{m[1]}&amp;#{ord(m[2])};", s)
+    elif kind == "unclosed":
+        s, k = _P_SPAN.subn(lambda m: m[1], s)
+    else:
+        s, k = _P_START.subn(lambda m: f'{m[1]}&amp;#<span class="ltx_x">{ord(m[2])};</span>',
+                             s, count=1)
+    return s.encode("utf-8"), k
+
+
+def test_f1_offset_property_real_papers_counts_only():
+    """The F1 property on each real paper as fetched AND on its text-preserving perturbations
+    (counts only); a split entity must refuse as a straddle, never be mis-offset."""
+    oc = _oracle_cls()
+    tot, sites = 0, {"entity": 0, "unclosed": 0, "straddle": 0}
+    for pdir, ent in ts.manifest_entries(_data_dir()):
+        with open(os.path.join(pdir, "source.html"), "rb") as f:
+            raw = f.read()
+        bm = ts.load_paper(pdir, ent)
+        runs = [("asis", raw, bm, 0)]
+        for kind in ("entity", "unclosed"):
+            praw, k = perturb(raw, kind)
+            sites[kind] += k
+            runs.append((kind, praw, ts.build(praw, ent["text_sha256"]), k))
+        for kind, praw, pbm, k in runs:
+            n = offset_property(praw, pbm["text"], pbm["elems"], oc)
+            print(ent["arxiv"], kind, f"sites={k}", " ".join(f"{a}={v}" for a, v in n.items()))
+            assert n["elems"] > 0
+            assert (n["seg_mismatch"], n["outside_parent"], n["tag_mismatch"],
+                    n["inverted_nonempty"]) == (0, 0, 0, 0)
+        sraw, k = perturb(raw, "straddle")
+        if k:
+            sites["straddle"] += 1
+            with pytest.raises(ts.TextStructRefusal, match="straddles"):
+                ts.build(sraw, ent["text_sha256"])
+        tot += 1
+    print("perturbation sites", sites)
+    assert tot == 10 and min(sites.values()) > 0
+
+
+F1_INV = [b'<body><p>A</p><span class="ltx_e"></span><p>B</p></body>',
+          b'<body><p>A<span class="ltx_e"></span></p><p>B</p></body>',
+          b'<body><p>A</p><p><span class="ltx_e"></span>B</p></body>']
+
+
+def test_f1_inverted_empty_elements_flagged_and_inside_parent():
+    oc = _oracle_cls()
+    for raw in F1_INV:
+        text, elems = ts.replay(raw)
+        assert text == "A\nB\n"
+        (sp,) = [e for e in elems if e["tag"] == "span"]
+        assert sp["inverted"] is True and sp["start"] == sp["end"]
+        n = offset_property(raw, text, elems, oc)
+        assert (n["inverted"], n["seg_mismatch"], n["outside_parent"]) == (1, 0, 0)
+    assert [e["inverted"] for e in ts.replay(F1)[1]] == [False] * len(ts.replay(F1)[1])
+
+
+def test_f1_inverted_nonempty_refuses_never_clamps():
+    raw = "0123456ab \n &#32; z"
+    e = {"tag": "span", "id": "x", "start": 5, "end": 3, "raw_start": 7, "raw_end": 9}
+    with pytest.raises(ts.TextStructRefusal):
+        ts.check_inverted(e, None, raw)  # "ab": text, refuse
+    for rs, rend in ((7, 7), (9, 18)):  # raw-empty; whitespace and an escaped space only
+        e = {"tag": "span", "id": "y", "start": 5, "end": 3, "raw_start": rs, "raw_end": rend}
+        ts.check_inverted(e, None, raw)
+        assert e["inverted"] and e["start"] == e["end"] == 3
+
+
+def test_f1_replay_source_pins_commit_not_branch():
+    assert re.fullmatch(r"[0-9a-f]{40}", ts.REPLAY_SOURCE["commit"])
+    assert "branch" not in ts.REPLAY_SOURCE
+    assert _gate0_extract_text()(F1) == F1_TEXT

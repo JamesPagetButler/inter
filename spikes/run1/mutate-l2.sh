@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Mutation run for line L2 (packet #17): r1.2a_textstruct.py, r1.2a_ladder.py, r1.2a_markers.py.
-# Run ONLY under boxrun, with CONTEXTUS_R12A_DATA set in the environment (never in a file):
-#   boxrun --wait --priority P3 --label l2 --timeout 600 -- bash spikes/run1/mutate-l2.sh [ID...]
-# Each mutant: copy the three modules and the shared quote loader to a temp dir, replace the
-# single line marked `# <ID>-anchor` in one copy by sed (indentation kept), check the anchor
-# matched exactly once and the copy changed, then run the suite serially with L2_* pointing at
-# the copies. The originals are never edited; their shas are verified unchanged at the end.
+# Mutation run for lines L2/L2b (packets #17, #18): r1.2a_textstruct.py, r1.2a_ladder.py,
+# r1.2a_markers.py. Run ONLY under boxrun, ONE mutant per boxrun call (thermal pauses count
+# against the deadline), with CONTEXTUS_R12A_DATA set in the environment (never in a file):
+#   boxrun --wait --priority P3 --label l2b --timeout 600 -- bash spikes/run1/mutate-l2.sh ID
+# Each mutant: copy the WHOLE spikes/run1 tree (everything the code and tests load from) to a
+# temp dir, replace the single line marked `# <ID>-anchor` in one copied file by sed
+# (indentation kept), check the anchor matched exactly once and the copy changed, then run the
+# COPIED test file serially (it loads the copied modules; L2_REPO names the git repo for the
+# pinned gate-0 source). The originals are never edited; their shas are verified at the end.
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
@@ -32,6 +34,16 @@ MUTANTS=(
   "M12|r1.2a_ladder.py|span_check = \"ok\"|span-check-forced-ok"
   "M13|r1.2a_ladder.py|nq = quote|normaliser-bypassed-plain-in"
   "M14|r1.2a_ladder.py|hits = [max(0, paper.nt.find(nq[: len(nq) // 2]))]|unplaceable-quote-guessed"
+  "M15|r1.2a_textstruct.py|if False:|C-entity-straddle-refusal-off"
+  "M16|r1.2a_textstruct.py|if True:|D-void-tags-pushed-on-stack"
+  "M17|r1.2a_textstruct.py|if True:|E-end-tag-closes-only-top"
+  "M18|r1.2a_textstruct.py|if self.skip:|F-elements-tracked-inside-math"
+  "M19|r1.2a_textstruct.py|chunks = [line[a:b] for a, b in zip(bounds, bounds[1:])]|G-no-unescape-per-chunk"
+  "M20|r1.2a_textstruct.py|if False:|H-leading-space-at-cut-not-skipped"
+  "M21|r1.2a_textstruct.py|e[\"end\"] = cum|I-empty-line-end"
+  "M22|r1.2a_textstruct.py|e[\"start\"] = min(e[\"start\"], e[\"end\"])|inverted-range-silent-clamp"
+  "M23|r1.2a_textstruct.py|if False:|inverted-nonempty-not-refused"
+  "M24|r1.2a_textstruct.py|REPLAY_SOURCE = {\"branch\": \"contextus-spike/gate0-replay\",|replay-source-branch-not-commit"
 )
 
 want=("$@")
@@ -40,8 +52,9 @@ for m in "${MUTANTS[@]}"; do
   IFS='|' read -r id file repl name <<<"$m"
   if [ ${#want[@]} -gt 0 ] && [[ ! " ${want[*]} " == *" $id "* ]]; then continue; fi
   total=$((total+1))
-  W="$TMP/$id"; mkdir -p "$W"
-  for f in "${FILES[@]}"; do [ -f "$D/$f" ] && cp "$D/$f" "$W/$f"; done
+  W="$TMP/$id/spikes/run1"; mkdir -p "$W" || exit 1
+  cp -r "$D/." "$W/" || exit 1
+  rm -rf "$W/__pycache__"
   n=$(grep -c "# $id-anchor" "$W/$file")
   if [ "$n" != "1" ]; then echo "$id $name: ANCHOR COUNT $n (not 1) -- ERROR"; fails+=("$id"); continue; fi
   before=$(sha256sum "$W/$file" | cut -d' ' -f1)
@@ -49,9 +62,9 @@ for m in "${MUTANTS[@]}"; do
   sed -i -E "s|^([[:space:]]*).*# $id-anchor.*\$|\\1$esc  # mutated $id|" "$W/$file"
   after=$(sha256sum "$W/$file" | cut -d' ' -f1)
   if [ "$before" = "$after" ]; then echo "$id $name: COPY UNCHANGED -- ERROR"; fails+=("$id"); continue; fi
-  out=$(L2_TEXTSTRUCT="$W/r1.2a_textstruct.py" L2_LADDER="$W/r1.2a_ladder.py" \
-        L2_MARKERS="$W/r1.2a_markers.py" PYTHONDONTWRITEBYTECODE=1 \
-        python3 -m pytest -q -p no:cacheprovider --import-mode=importlib "$TEST" 2>&1)
+  out=$(L2_REPO="$PWD" PYTHONDONTWRITEBYTECODE=1 \
+        python3 -m pytest -q -p no:cacheprovider --import-mode=importlib "$W/$(basename "$TEST")" 2>&1)
+  rm -rf "$TMP/$id"
   nfail=$(printf '%s\n' "$out" | grep -Eo '[0-9]+ failed' | tail -1 | cut -d' ' -f1)
   nerr=$(printf '%s\n' "$out" | grep -Eo '[0-9]+ error' | tail -1 | cut -d' ' -f1)
   nfail=${nfail:-0}; nerr=${nerr:-0}

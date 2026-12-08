@@ -13,6 +13,7 @@ The replay output's sha256 must equal the pinned `fulltext.txt` sha AND the mani
 Offsets: `start` inclusive, `end` exclusive, in characters of the decoded `fulltext.txt`.
 The data directory is always an argument; no host path is written here.
 """
+import bisect
 import hashlib
 import html
 import json
@@ -20,7 +21,8 @@ import os
 import sys
 from html.parser import HTMLParser
 
-REPLAY_SOURCE = {"branch": "contextus-spike/gate0-replay",
+REPLAY_SOURCE = {"commit": "397bb81a8993e517cf0fbc7b48a7f6d54afce49a",  # M24-anchor
+                 "branch_at_pin": "contextus-spike/gate0-replay",
                  "path": "spikes/run1/r1.2a/snapshot_fetch.py",
                  "sha256": "5b615ded7ddde33987255674ef3b6405d077061c80e509d956e50a9547a1c26e"}
 
@@ -57,14 +59,16 @@ class _Replay(HTMLParser):
         self.pos += len(s)
 
     def _track(self, tag, attrs):
-        if self.skip or self.math:
+        if self.skip or self.math:  # M18-anchor
             return None
         a = dict(attrs)
         cls = [c for c in (a.get("class") or "").split() if c.startswith("ltx_")]
         if tag not in BLOCK and not cls:
             return None
         self.elems.append({"tag": tag, "cls": cls, "id": a.get("id"), "raw_start": self.pos,
-                           "raw_end": None, "depth": len([s for s in self.stack if s[1] is not None])})
+                           "raw_end": None, "depth": len([s for s in self.stack if s[1] is not None]),
+                           "parent": next((s[1] for s in reversed(self.stack) if s[1] is not None),
+                                          None)})
         return len(self.elems) - 1
 
     def _close(self, rec):
@@ -73,7 +77,7 @@ class _Replay(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         rec = self._track(tag, attrs)
-        if tag not in VOID:
+        if tag not in VOID:  # M16-anchor
             self.stack.append((tag, rec))
         else:
             self._close(rec)
@@ -101,7 +105,7 @@ class _Replay(HTMLParser):
             while self.stack:
                 t, rec = self.stack.pop()
                 self._close(rec)
-                if t == tag:
+                if t == tag:  # M17-anchor
                     break
         if tag in SKIP:
             self.skip = max(0, self.skip - 1)
@@ -150,23 +154,28 @@ def replay(raw_html):
     for i, e in enumerate(p.elems):
         events.setdefault(e["raw_start"], []).append((i, "start"))
         events.setdefault(e["raw_end"], []).append((i, "end"))
+    keys = sorted(events)
     lines, cum, prev_cum, line_start = [], 0, 0, 0
     for line in raw.split("\n"):
-        cols = sorted(c - line_start for c in events if line_start <= c <= line_start + len(line))
+        lo = bisect.bisect_left(keys, line_start)
+        hi = bisect.bisect_right(keys, line_start + len(line))
+        cols = [c - line_start for c in keys[lo:hi]]
         bounds = [0] + cols + [len(line)]
-        chunks = [html.unescape(line[a:b]) for a, b in zip(bounds, bounds[1:])]
-        if "".join(chunks) != html.unescape(line):
+        chunks = [html.unescape(line[a:b]) for a, b in zip(bounds, bounds[1:])]  # M19-anchor
+        if "".join(chunks) != html.unescape(line):  # M15-anchor
             raise TextStructRefusal(f"an entity straddles an element boundary at raw {line_start}")
         L, marks = _collapse_with_cuts(chunks)
         if L != " ".join(html.unescape(line).split()):
             raise TextStructRefusal(f"collapse mismatch at raw {line_start}")
         line_off = cum  # M5-anchor
-        for col, (n, pending) in zip(cols, marks):
+        for col, (n, _pending) in zip(cols, marks):
             for i, kind in events[line_start + col]:
                 e = p.elems[i]
                 if kind == "start":
-                    s = n + (1 if pending else 0)
-                    if s < len(L) and L[s] == " ":  # the element's own text starts with a space
+                    # A pending space at the cut is always emitted at L[n], so this one skip
+                    # covers it (an `n + pending` term here was dead code: cartan's H, L2b F1).
+                    s = n
+                    if s < len(L) and L[s] == " ":  # M20-anchor
                         s += 1
                     if L and s < len(L):
                         e["start"] = line_off + s
@@ -176,17 +185,36 @@ def replay(raw_html):
                     if L and n > 0:
                         e["end"] = line_off + n  # M3-anchor
                     else:
-                        e["end"] = cum - 1 if cum else 0
+                        e["end"] = cum - 1 if cum else 0  # M21-anchor
         if L:
             lines.append(L)
             prev_cum, cum = cum, cum + len(L) + 1
         line_start += len(line) + 1
     text = "\n".join(lines) + "\n"
+    for e in p.elems:  # parents precede their children, so a parent is final when read
+        check_inverted(e, p.elems[e["parent"]] if e["parent"] is not None else None, raw)  # M22-anchor
     for e in p.elems:
-        if e["end"] < e["start"]:
-            e["start"] = e["end"]
         del e["raw_start"], e["raw_end"]
     return text, p.elems
+
+
+def check_inverted(e, parent, raw):
+    """An inverted range (end < start) is allowed ONLY for an element that emits no text: its own
+    raw stream segment is empty or collapses to nothing (whitespace only after unescape; on the
+    10 real papers 9-250 such elements per paper are whitespace-only, not raw-empty), e.g. at a
+    line boundary: `end` is then the gap after the previous
+    character and `start` the gap before the next, the two sides of one dropped newline. It is
+    flagged `inverted` and placed at the side that lies inside its parent (the end side if both
+    do). Any other inversion refuses. Never a silent clamp."""
+    e["inverted"] = e["end"] < e["start"]
+    if not e["inverted"]:
+        return
+    if html.unescape(raw[e["raw_start"]:e["raw_end"]]).split():  # M23-anchor
+        raise TextStructRefusal(f"inverted range on a non-empty element {e['tag']} {e['id']}")
+    if parent is not None and not parent["start"] <= e["end"] <= parent["end"]:
+        e["end"] = e["start"]
+    else:
+        e["start"] = e["end"]
 
 
 def build(raw_html, expected_text_sha):
