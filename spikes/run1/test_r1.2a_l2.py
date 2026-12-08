@@ -520,3 +520,64 @@ def test_f2_real_papers_unit_coverage_and_unsplit_counts_only():
         tot += 1
     print(f"worst uncovered fraction {worst:.4f}")
     assert tot == 10 and with_abs == F2_PAPERS_WITH_ABSTRACT and worst <= F2_UNCOVERED_MAX
+
+
+# ---- L2c A1: quote-outside-unit (cartan seq 1381; the unit definition is FROZEN) ----
+A1 = ('<body><section class="ltx_section"><h2 class="ltx_title ltx_title_section">1 Gamma</h2>'
+      '<div class="ltx_para"><p class="ltx_p">Alpha one. Alpha two is</p></div>'
+      '<table class="ltx_equation"><tr><td><math alttext="E=mc^2"><mi>E</mi></math></td>'
+      '<td>(1.1)</td></tr></table>'
+      '<div class="ltx_para"><p class="ltx_p">Then more. Last one.</p></div></section></body>').encode()
+A1_TEXT = "1 Gamma\nAlpha one. Alpha two is\n$E=mc^2$ (1.1)\nThen more. Last one.\n"
+
+
+def test_a1_fixture_text_equation_outside_para():
+    assert ts.replay(A1)[0] == A1_TEXT
+    p = _paper(A1, A1_TEXT)
+    eq = A1_TEXT.index("$E")
+    assert not any(s <= eq < e for s, e in p.sents)  # the equation line is in no unit
+
+
+def test_a1_full_case_quote_outside_unit_routes_s4_direct():
+    p, r, seg = _rec("(1.1)", A1, A1_TEXT)
+    assert r["quote_status"] == "placed" and r["span_check"] == "ok"
+    assert r["stratum"] == "s4-direct" and r["reason"] == "quote-outside-unit"
+    assert r["s1"] is None and r["s2"] is None and r.get("s3") is None
+    assert seg("quote") == "(1.1)"
+    assert {"event": "quote-outside-unit"} in r["log"]
+    assert not any(ev.get("event") == "quote-outside-para" for ev in r["log"])
+    recs = [r, lad.ladder_s1_s2(p, {"id": "l", "quote": "Then more", "part_span": None})]
+    assert lad.stratum_counts(recs, by_reason=True) == {
+        ("s4-direct", "ok", "quote-outside-unit"): 1, ("ladder", "ok", None): 1}
+    assert lad.stratum_counts(recs) == {("s4-direct", "ok"): 1, ("ladder", "ok"): 1}
+
+
+def test_a1_partial_case_straddling_unit_and_equation_stays_on_ladder():
+    _, r, seg = _rec("Alpha two is $E=mc^2$ (1.1)", A1, A1_TEXT)
+    assert r["quote_status"] == "placed" and r["span_check"] == "ok"
+    assert r["stratum"] == "ladder" and r.get("reason") is None
+    assert seg("quote") == "Alpha two is\n$E=mc^2$ (1.1)"
+    assert seg("s1") == "Alpha two is\n$E=mc^2$ (1.1)"
+    assert any(ev.get("event") == "quote-outside-para" for ev in r["log"])
+    assert seg("s2") == "Alpha one. Alpha two is\n$E=mc^2$ (1.1)\nThen more. Last one."
+
+
+def test_a1_real_papers_display_equation_chars_outside_units_counts_only():
+    """Counts only (prices the r1.3 finding; logged, never asserted): per paper, non-heading,
+    non-whitespace characters inside NO unit that lie on display-equation lines ($...$ lines)."""
+    tot = 0
+    for pdir, ent in ts.manifest_entries(_data_dir()):
+        bm = ts.load_paper(pdir, ent)
+        text = bm["text"]
+        cov = bytearray(len(text))
+        for s, e in [(u["start"], u["end"]) for u in ts.paragraphs(bm)] + ts.headings(bm):
+            cov[s:e] = b"\x01" * (e - s)
+        eqc = pos = 0
+        for line in text.split("\n"):
+            st = line.strip()
+            if st.startswith("$") and st.count("$") >= 2:
+                eqc += sum(1 for i, ch in enumerate(line, pos) if not cov[i] and not ch.isspace())
+            pos += len(line) + 1
+        print(ent["arxiv"], f"chars={len(text)} display_eq_uncovered={eqc}")
+        tot += 1
+    assert tot == 10

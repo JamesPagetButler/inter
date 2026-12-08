@@ -50,6 +50,7 @@ MUTANTS=(
   "M28|r1.2a_textstruct.py|pass|N1-unsplit-candidates-not-counted"
   "M29|r1.2a_textstruct.py|UNIT_CLASSES = (\"ltx_para\", \"ltx_p\")|B1-ltx_item-dropped"
   "M30|r1.2a_textstruct.py|nested = bool(out) and e[\"start\"] >= out[-1][\"start\"] and e[\"end\"] <= out[-1][\"end\"] and not has_cls(e, \"ltx_p\")|B1-ltx_p-in-ltx_para-own-unit"
+  "M31|r1.2a_ladder.py|pass|A1-quote-outside-unit-sent-to-ladder"
 )
 
 want=("$@")

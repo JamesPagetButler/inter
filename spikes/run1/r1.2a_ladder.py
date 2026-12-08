@@ -139,6 +139,12 @@ def ladder_s1_s2(paper, claim):
         return to_s4(rec, status)  # M26-anchor
     if status == "unplaced":
         return to_s4(rec, status)  # M27-anchor
+    # A1 (L2c): a uniquely placed quote overlapping ZERO sentences lies wholly outside every
+    # paragraph unit (e.g. a display equation outside any ltx_para): S4 by rule, span_check
+    # stays ok, no S1/S2/S3. A partial overlap stays on the ladder (quote-outside-para log).
+    if not any(s < q[1] and e > q[0] for s, e in paper.sents):
+        rec["quote"] = [list(q)]
+        return to_s4(rec, "quote-outside-unit")  # M31-anchor
     s1 = s1_range(paper, q, log)
     s2 = s2_range(paper, s1, q, log)
     rec.update(quote=[list(q)], s1=[list(s1)], s2=[list(s2)])
@@ -149,14 +155,19 @@ def to_s4(rec, reason):
     """B2: route a claim straight to S4 by rule (no S1/S2/S3, nothing guessed)."""
     rec["log"].append({"event": reason})
     rec["stratum"] = "s4-direct"
+    rec["reason"] = reason
     return rec
 
 
-def stratum_counts(recs):
-    """{(stratum, span_check): n}: an s4-direct claim is counted at S4, span_check beside it."""
+def stratum_counts(recs, by_reason=False):
+    """{(stratum, span_check): n}: an s4-direct claim is counted at S4, span_check beside it.
+    by_reason=True keys (stratum, span_check, reason) so e.g. `quote-outside-unit` is carried
+    per paper (call it on one paper's records); reason is None for a ladder claim."""
     out = {}
     for r in recs:
         k = (r["stratum"], r["span_check"])
+        if by_reason:
+            k += (r.get("reason"),)
         out[k] = out.get(k, 0) + 1
     return out
 
