@@ -6,7 +6,7 @@
 # copy changed, then run the suite serially (no -n / xdist) with X1_MODULE pointing at
 # the copy. The original is never edited; its sha is verified unchanged at the end.
 # Mutants: packet #9's seven (M1-M7), #9a item 1 (M8), #9a item 5's three (M9-M11);
-# packet #14 G3's four (M20-M23); packet #15 G4's eight (M12-M15, M24-M27) and G6's two (M28-M29;
+# packet #14 G3's four (M20-M23); packet #15 G4's eight (M12-M15, M24-M27) and G6's two (M28-M29); packet #27's four loader survivors (M57-M60;
 # an M16 anchor in the G2 code predates packet #14 and has no mutant here). The shared loader r1.2a_quote_norm.py is
 # copied beside each mutant; FILE[i] names which copy the anchor is in (x1 = driver, qn = loader).
 set -u
@@ -47,7 +47,7 @@ REPL=(
   "p4_present = True"
   "over = est * 10 >= 9 * window"
   "" "" "" ""
-  "return WS_RE.sub(\" \", s)"
+  "return __import__(\"re\").sub(\"[\" + \"\".join(map(chr, (32, 9, 10, 13, 12, 11))) + \"]+\", \" \", s)"
   "QUOTE_LATEX = False"
   "span_n = norm_quote(span, normalise)"
   "if False:"
@@ -61,7 +61,12 @@ REPL=(
 FILE=()
 for i in $(seq 0 29); do FILE[$i]=x1; done
 FILE[23]=qn
-IDS="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 20 21 22 23 24 25 26 27 28 29"
+# packet #27 (L1h) loader survivors, cartan seq 1269: G3a, G3d, G3h in the loader, G3g in the driver.
+NAMES[57]="qn-extra-check-off";   REPL[57]="if False:";                     FILE[57]=qn
+NAMES[58]="qn-missing-check-off"; REPL[58]="if False:";                     FILE[58]=qn
+NAMES[59]="qn-builtins-unfiltered"; REPL[59]="return sorted(loaded - bound)"; FILE[59]=qn
+NAMES[60]="qn-refusal-unmapped";  REPL[60]="raise";                         FILE[60]=x1
+IDS="${X1_IDS:-1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 20 21 22 23 24 25 26 27 28 29 57 58 59 60}"  # X1_IDS: one batch-script call per mutant
 
 fail=0
 printf '%-4s %-28s %s\n' "ID" "MUTANT" "RESULT"

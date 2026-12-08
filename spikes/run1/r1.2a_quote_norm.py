@@ -37,7 +37,7 @@ def extract_segments(src):
               and isinstance(node.targets[0], ast.Name) and node.targets[0].id in NAMES):
             segs[node.targets[0].id] = ast.get_source_segment(src, node)
     missing = [n for n in NAMES if n not in segs]
-    if missing:
+    if missing:  # M58-anchor
         raise QuoteNormRefusal(f"pinned segments missing: {missing}")
     return segs
 
@@ -51,7 +51,7 @@ def free_names(segs):
                 (loaded if isinstance(node.ctx, ast.Load) else bound).add(node.id)
             elif isinstance(node, ast.arg):
                 bound.add(node.arg)
-    return sorted(n for n in loaded - bound if not hasattr(builtins, n))
+    return sorted(n for n in loaded - bound if not hasattr(builtins, n))  # M59-anchor
 
 
 def load(src_bytes):
@@ -61,7 +61,7 @@ def load(src_bytes):
         raise QuoteNormRefusal(f"pin l2_build.py sha256 mismatch: expected {PIN['sha256']}, got {got}.")
     segs = extract_segments(src_bytes.decode("utf-8"))
     extra = free_names(segs)
-    if extra:
+    if extra:  # M57-anchor
         raise QuoteNormRefusal(f"pinned segments need other free names: {extra}")
     ns = {"__builtins__": builtins}
     for name in NAMES:  # definition order: the constants before normalise

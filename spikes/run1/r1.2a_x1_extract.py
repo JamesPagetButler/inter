@@ -63,7 +63,6 @@ import hashlib
 import importlib.util
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -103,7 +102,6 @@ EST_FIXED = 12028
 EST_MILLI_PER_CHAR = 454
 OUTPUT_RESERVE = 30000
 CAP = 40
-WS_RE = re.compile(r"[ \t\n\r\f\v]+")
 OVER_WINDOW_WORDS = ("context", "too long")  # matched case-insensitively, nothing broader
 
 
@@ -399,7 +397,7 @@ def run_locked(args, out_dir):
     try:
         normalise = quote_norm.load(git_show(args.repo, qp["commit"], qp["path"]))
     except quote_norm.QuoteNormRefusal as e:
-        raise Refusal(str(e))
+        raise Refusal(str(e))  # M60-anchor
     validator = load_validator(raw["validator"])
     registry = json.loads(raw["registry"].decode("utf-8"))
     rubric_first_line = raw["rubric"].decode("utf-8").split("\n", 1)[0]

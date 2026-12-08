@@ -1,0 +1,152 @@
+== io pressure: some avg10=0.00 avg60=0.14 avg300=0.09 total=1267316154
+== HEAD 4c8995a; driver a012ded6 loader 3b9738c7 tests 1754d47a
+== tests try 1 boxrun exit 0
+...................................................................      [100%]
+67 passed in 11.92s
+== M1 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M1   text-to-argv                 KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M2 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M2   pin-check-removed            KILLED(9)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M3 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M3   verbatim-removed             KILLED(2)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M4 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M4   capped-removed               KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M5 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M5   over-window-removed          KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M6 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M6   retry-added                  KILLED(9)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M7 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M7   lock-removed                 KILLED(2)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M8 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M8   text-sha-removed             KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M9 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M9   weighted-0.1-to-1.0          KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M10 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M10  validate_claim-removed       KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M11 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M11  attribution-check-removed    KILLED(2)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M12 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M12  rubric-echo-forced-true      KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M13 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M13  stated-note-unchecked        KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M14 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M14  p4-before-end-accepted       KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M15 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M15  window-gt-to-ge              KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M20 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M20  ascii-only-collapse          KILLED(4)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M21 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M21  latex-false                  KILLED(2)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M22 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M22  strip-skipped                KILLED(2)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M23 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M23  whole-file-sha-skipped       KILLED(2)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M24 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M24  nonzero-exit-ok              KILLED(2)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M25 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M25  no-stderr-fallback           KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M26 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M26  timeout-as-error             KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M27 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M27  usage-guard-narrowed         KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M28 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M28  over-reserve-max-tokens-dropped KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M29 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M29  over-band-low-bound-dropped  KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M57 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M57  qn-extra-check-off           KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M58 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M58  qn-missing-check-off         KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M59 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M59  qn-builtins-unfiltered       KILLED(48)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== M60 try 1 boxrun exit 0
+ID   MUTANT                       RESULT
+M60  qn-refusal-unmapped          KILLED(1)
+original sha256 a012ded670f34060a6bf31f9d125ca750cfa62659fcc6d3ae2aa259cae463ef3 verified unchanged
+original loader sha256 3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f verified unchanged
+== SUMMARY
+batch done

@@ -616,6 +616,61 @@ def test_g6_old_rev3_prompt_commit_refused(ns, monkeypatch, capsys):
     assert calls(ns) == []
 
 
+# ---- packet #27 (L1h) loader survivors, cartan seq 1269 (M57-M60) ----
+# ORACLE (hand): synthetic sources, not the pinned file. QN_FULL binds the four NAMES and loads only
+# builtins (len, str) and its own arg s -> free_names []. QN_MISSING lacks normalise. QN_FREE_RE loads
+# `re`, bound nowhere and not a builtin -> free_names ['re'].
+QN_HEAD = "QUOTE_EQ = 1\nLATEX_PAIRS = 2\nLATEX_CHARS = 3\n"
+QN_FULL = QN_HEAD + "def normalise(s, latex=True):\n    return len(s), str(latex)\n"
+QN_MISSING = QN_HEAD
+QN_FREE_RE = QN_HEAD + "def normalise(s, latex=True):\n    return re.sub('a', 'b', s), latex\n"
+
+
+def test_qn_extract_segments_refuses_missing_name():  # G3d, M58
+    mod = load_module()
+    assert sorted(mod.quote_norm.extract_segments(QN_FULL)) == sorted(
+        ["QUOTE_EQ", "LATEX_PAIRS", "LATEX_CHARS", "normalise"])
+    with pytest.raises(mod.quote_norm.QuoteNormRefusal) as e:
+        mod.quote_norm.extract_segments(QN_MISSING)
+    assert str(e.value) == "pinned segments missing: ['normalise']"
+
+
+def test_qn_free_names_filters_builtins_and_reports_free_re():  # G3h, M59
+    qn = load_module().quote_norm
+    assert qn.free_names(qn.extract_segments(QN_FULL)) == []
+    assert qn.free_names(qn.extract_segments(QN_FREE_RE)) == ["re"]
+
+
+def test_qn_load_refuses_free_name(monkeypatch):  # G3a, M57
+    qn = load_module().quote_norm
+    src = QN_FREE_RE.encode("utf-8")
+    monkeypatch.setitem(qn.PIN, "sha256", hashlib.sha256(src).hexdigest())
+    with pytest.raises(qn.QuoteNormRefusal) as e:
+        qn.load(src)
+    assert str(e.value) == "pinned segments need other free names: ['re']"
+
+
+def test_g3g_doctored_loader_file_refused_end_to_end(ns, monkeypatch, capsys):  # G3g, M60
+    mod = load_module()
+    for k in ("PATH", "X1_FAKE_LOG", "X1_FAKE_MODE", "X1_FAKE_RESULT"):
+        monkeypatch.setenv(k, ns.env[k])
+    real, qpath = mod.git_show, mod.quote_norm.PIN["path"]
+    got = {}
+
+    def doctored(repo, commit, path):
+        data = real(repo, commit, path)
+        if path == qpath:
+            data = data[:-1] + bytes([data[-1] ^ 1])
+            got["sha"] = hashlib.sha256(data).hexdigest()
+        return data
+    monkeypatch.setattr(mod, "git_show", doctored)
+    rc = mod.main(cli(ns))
+    assert rc == 2
+    assert capsys.readouterr().err == (f"REFUSED: pin l2_build.py sha256 mismatch: expected {QN_SHA}, "
+                                       f"got {got['sha']}.\n")
+    assert calls(ns) == []
+
+
 def test_existing_out_dir_refused(ns):
     (ns.tmp / "out").mkdir()
     r = run(ns, cli(ns))
