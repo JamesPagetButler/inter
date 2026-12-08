@@ -55,9 +55,10 @@ class Paper:
         self.paras = ts.paragraphs(bm)
         self.heads = ts.headings(bm)
         self.log = []
+        self.counts = {"unsplit-candidates": 0}
         self.sents = []
         for p in self.paras:
-            self.sents.extend(ts.sentences(self.text, p["start"], p["end"], self.log))
+            self.sents.extend(ts.sentences(self.text, p["start"], p["end"], self.log, self.counts))
 
     def norm(self, s):
         return self.normalise(s, latex=QUOTE_LATEX)[0].strip()
@@ -125,19 +126,39 @@ def s2_range(paper, s1, q, log):
 
 
 def ladder_s1_s2(paper, claim):
-    """One claim -> record with span_check, quote_status, quote, s1, s2 (segment lists) and log."""
+    """One claim -> record with span_check, quote_status, stratum, quote, s1, s2 (segment lists)
+    and log. B2 (L2b F2): an `ambiguous-offset` or `unplaced` quote gets NO S1, S2 or S3 and no
+    occurrence is ever guessed: its context is S4, stratum `s4-direct`, counted at S4 with its
+    span_check beside it (stratum_counts). A placed quote has stratum `ladder`."""
     log = []
     status, q = locate(paper, claim["quote"], claim.get("part_span"))
     span_check = "ok" if status != "unplaced" else "fail"  # M12-anchor
     rec = {"id": claim["id"], "span_check": span_check, "quote_status": status,
-           "quote": None, "s1": None, "s2": None, "log": log}
-    if status != "placed":
-        log.append({"event": status})
-        return rec
+           "stratum": "ladder", "quote": None, "s1": None, "s2": None, "log": log}
+    if status == "ambiguous-offset":
+        return to_s4(rec, status)  # M26-anchor
+    if status == "unplaced":
+        return to_s4(rec, status)  # M27-anchor
     s1 = s1_range(paper, q, log)
     s2 = s2_range(paper, s1, q, log)
     rec.update(quote=[list(q)], s1=[list(s1)], s2=[list(s2)])
     return rec
+
+
+def to_s4(rec, reason):
+    """B2: route a claim straight to S4 by rule (no S1/S2/S3, nothing guessed)."""
+    rec["log"].append({"event": reason})
+    rec["stratum"] = "s4-direct"
+    return rec
+
+
+def stratum_counts(recs):
+    """{(stratum, span_check): n}: an s4-direct claim is counted at S4, span_check beside it."""
+    out = {}
+    for r in recs:
+        k = (r["stratum"], r["span_check"])
+        out[k] = out.get(k, 0) + 1
+    return out
 
 
 def joined(paper, segments, sep):

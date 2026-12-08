@@ -440,3 +440,83 @@ def test_f1_replay_source_pins_commit_not_branch():
     assert re.fullmatch(r"[0-9a-f]{40}", ts.REPLAY_SOURCE["commit"])
     assert "branch" not in ts.REPLAY_SOURCE
     assert _gate0_extract_text()(F1) == F1_TEXT
+
+
+# ---- L2b F2: B1 paragraph unit, B2 direct-to-S4 route, N1 unsplit candidates ----
+F2 = (b'<body><div class="ltx_abstract"><h6 class="ltx_title ltx_title_abstract">Abstract</h6>'
+      b'<p class="ltx_p">We show a. then b.</p></div><section class="ltx_section">'
+      b'<h2 class="ltx_title ltx_title_section">1 Intro</h2><div class="ltx_para">'
+      b'<p class="ltx_p">First p.</p><p class="ltx_p">Second p.</p></div><ul class="ltx_itemize">'
+      b'<li class="ltx_item"><span class="ltx_tag ltx_tag_item">1.</span><div class="ltx_para">'
+      b'<p class="ltx_p">Item one.</p></div></li></ul></section></body>')
+F2_TEXT = "Abstract\nWe show a. then b.\n1 Intro\nFirst p.\nSecond p.\n1.\nItem one.\n"
+
+
+def test_f2_paragraph_unit_outermost_para_bare_p_item():
+    bm = ts.build(F2, sha(F2_TEXT))
+    units = [F2_TEXT[e["start"]:e["end"]] for e in ts.paragraphs(bm)]
+    # bare-ltx_p abstract is a unit; an ltx_p inside an ltx_para is not its own unit; the
+    # ltx_item (tag included) is the unit, not its inner ltx_para
+    assert units == ["We show a. then b.", "First p.\nSecond p.", "1.\nItem one."]
+
+
+def test_f2_unsplit_candidates_counted_not_split():
+    c = {}
+    t = "We use x. then y. Done e.g. z. In $a. b$ c! ok? 7 fine."
+    out = ts.sentences(t, 0, len(t), counts=c)
+    # "x. then" and "c! ok" are unsplit candidates; "e.g. z" (abbreviation) and "$a. b$" (math)
+    # are not; "y. Done", "z. In" and "ok? 7" split
+    assert c == {"unsplit-candidates": 2}
+    assert [t[s:e] for s, e in out] == ["We use x. then y.", "Done e.g. z.", "In $a. b$ c! ok?",
+                                        "7 fine."]
+    # G2: "eq. holds" and "text. ends" (inside the B1 / footnote paragraph)
+    assert _paper().counts == {"unsplit-candidates": 2}
+
+
+def test_f2_ambiguous_and_unplaced_route_s4_direct_never_guessed():
+    p = _paper()
+    recs = [lad.ladder_s1_s2(p, {"id": i, "quote": q, "part_span": None})
+            for i, q in (("a", "Four here"), ("b", "Repeat me"), ("c", "Repeat you"))]
+    assert recs[0]["stratum"] == "ladder" and recs[0]["s1"] is not None
+    for r, st in ((recs[1], "ambiguous-offset"), (recs[2], "unplaced")):
+        assert r["quote_status"] == st and r["stratum"] == "s4-direct"
+        assert r["quote"] is None and r["s1"] is None and r["s2"] is None
+        assert {"event": st} in r["log"]
+    assert lad.stratum_counts(recs) == {("ladder", "ok"): 1, ("s4-direct", "ok"): 1,
+                                        ("s4-direct", "fail"): 1}
+
+
+# Regression tripwire set FROM the measured worst (0.0961, 2007.10914), not an a-priori bound:
+# the uncovered text is bibliography, theorem tags and run-in titles, display equations outside
+# any ltx_para, ToC, captions and page chrome. 8 of the 10 papers have an ltx_abstract.
+F2_UNCOVERED_MAX = 0.10
+F2_PAPERS_WITH_ABSTRACT = 8
+
+
+def test_f2_real_papers_unit_coverage_and_unsplit_counts_only():
+    """Counts only: per paper, non-whitespace, non-heading characters inside NO paragraph unit
+    (and how many of them are in the abstract, which must be 0), and unsplit-candidates."""
+    tot = with_abs = worst = 0
+    for pdir, ent in ts.manifest_entries(_data_dir()):
+        bm = ts.load_paper(pdir, ent)
+        text = bm["text"]
+        cov = bytearray(len(text))
+        for s, e in [(u["start"], u["end"]) for u in ts.paragraphs(bm)] + ts.headings(bm):
+            cov[s:e] = b"\x01" * (e - s)
+        unc = sum(1 for i, ch in enumerate(text) if not cov[i] and not ch.isspace())
+        abs_chars = abs_unc = 0
+        for a in (e for e in bm["elems"] if "ltx_abstract" in e["cls"]):
+            for i in range(a["start"], a["end"]):
+                if not text[i].isspace():
+                    abs_chars += 1
+                    abs_unc += 0 if cov[i] else 1
+        paper = lad.Paper(bm, _norm())
+        print(ent["arxiv"], f"chars={len(text)} uncovered={unc} abstract_chars={abs_chars}",
+              f"abstract_uncovered={abs_unc}",
+              f"unsplit-candidates={paper.counts['unsplit-candidates']}")
+        assert abs_unc == 0
+        worst = max(worst, unc / len(text))
+        with_abs += abs_chars > 0
+        tot += 1
+    print(f"worst uncovered fraction {worst:.4f}")
+    assert tot == 10 and with_abs == F2_PAPERS_WITH_ABSTRACT and worst <= F2_UNCOVERED_MAX

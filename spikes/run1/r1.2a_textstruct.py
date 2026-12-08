@@ -238,14 +238,20 @@ def has_cls(e, k):
     return k in e["cls"]
 
 
+UNIT_CLASSES = ("ltx_para", "ltx_p", "ltx_item")  # M29-anchor
+
+
 def paragraphs(bm):
-    """Outermost `ltx_para` blocks (a footnote's own ltx_para stays inside its sentence's
-    paragraph), sorted by start; empty ones dropped."""
-    ps = sorted((e for e in bm["elems"] if has_cls(e, "ltx_para") and e["end"] > e["start"]),
+    """The paragraph UNITS (L2b F2, B1): the OUTERMOST of an `ltx_para`, an `ltx_p` in no
+    `ltx_para`, or an `ltx_item` (so a bare-`ltx_p` abstract has paragraphs; a footnote's own
+    ltx_para stays inside its sentence's unit), sorted by start; empty ones dropped."""
+    unit = set(UNIT_CLASSES)  # M25-anchor
+    ps = sorted((e for e in bm["elems"] if unit.intersection(e["cls"]) and e["end"] > e["start"]),
                 key=lambda e: (e["start"], -e["end"]))
     out = []
     for e in ps:
-        if out and e["start"] >= out[-1]["start"] and e["end"] <= out[-1]["end"]:
+        nested = bool(out) and e["start"] >= out[-1]["start"] and e["end"] <= out[-1]["end"]  # M30-anchor
+        if nested:
             continue
         out.append(e)
     return out
@@ -266,10 +272,13 @@ def _is_abbrev(text, lo, i):
     return False
 
 
-def sentences(text, start, end, log=None):
+def sentences(text, start, end, log=None, counts=None):
     """Split text[start:end] (one paragraph) into sentence spans [s, e). A split is a `.`, `?`
     or `!` followed by whitespace and an upper-case or digit start, outside `$...$` and outside
-    ABBREVIATIONS. An odd `$` count is logged (the paragraph is still split, never dropped)."""
+    ABBREVIATIONS. An odd `$` count is logged (the paragraph is still split, never dropped).
+    N1 (L2b F2): `counts["unsplit-candidates"]` counts each sentence end (outside math and the
+    abbreviations, followed by whitespace) whose next character is neither upper-case nor a
+    digit, which therefore does not split."""
     out, s, in_math, i = [], start, False, start
     while i < end:
         c = text[i]
@@ -285,6 +294,8 @@ def sentences(text, start, end, log=None):
                 s = j
                 i = j
                 continue
+            if j < end and counts is not None:
+                counts["unsplit-candidates"] = counts.get("unsplit-candidates", 0) + 1  # M28-anchor
         i += 1
     if s < end:
         out.append((s, end))

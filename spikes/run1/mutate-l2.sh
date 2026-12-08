@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mutation run for lines L2/L2b (packets #17, #18): r1.2a_textstruct.py, r1.2a_ladder.py,
+# Mutation run for lines L2/L2b (packets #17, #18, #19): r1.2a_textstruct.py, r1.2a_ladder.py,
 # r1.2a_markers.py. Run ONLY under boxrun, ONE mutant per boxrun call (thermal pauses count
 # against the deadline), with CONTEXTUS_R12A_DATA set in the environment (never in a file):
 #   boxrun --wait --priority P3 --label l2b --timeout 600 -- bash spikes/run1/mutate-l2.sh ID
@@ -44,6 +44,12 @@ MUTANTS=(
   "M22|r1.2a_textstruct.py|e[\"start\"] = min(e[\"start\"], e[\"end\"])|inverted-range-silent-clamp"
   "M23|r1.2a_textstruct.py|if False:|inverted-nonempty-not-refused"
   "M24|r1.2a_textstruct.py|REPLAY_SOURCE = {\"branch\": \"contextus-spike/gate0-replay\",|replay-source-branch-not-commit"
+  "M25|r1.2a_textstruct.py|unit = {\"ltx_para\"}|B1-unit-ltx_para-only"
+  "M26|r1.2a_ladder.py|status, q = locate(paper, claim[\"quote\"], (0, paper.text.find(claim[\"quote\"]) + len(claim[\"quote\"])))|B2-ambiguous-offset-given-guessed-s1"
+  "M27|r1.2a_ladder.py|q = (0, len(claim[\"quote\"]))|B2-unplaced-given-s1"
+  "M28|r1.2a_textstruct.py|pass|N1-unsplit-candidates-not-counted"
+  "M29|r1.2a_textstruct.py|UNIT_CLASSES = (\"ltx_para\", \"ltx_p\")|B1-ltx_item-dropped"
+  "M30|r1.2a_textstruct.py|nested = bool(out) and e[\"start\"] >= out[-1][\"start\"] and e[\"end\"] <= out[-1][\"end\"] and not has_cls(e, \"ltx_p\")|B1-ltx_p-in-ltx_para-own-unit"
 )
 
 want=("$@")
