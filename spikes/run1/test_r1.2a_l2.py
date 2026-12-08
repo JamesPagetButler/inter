@@ -783,3 +783,195 @@ def test_closeout_2007_10914_uncovered_chars_by_enclosing_class_counts_only():
               sorted(by.items(), key=lambda kv: -kv[1])[:12])
         hit += 1
     assert hit == 1
+
+
+# ---- L2c G4: S4 fit, citation markers, determinism (packet #23) ----
+mk = _load("L2_MARKERS", "r1.2a_markers.py", "r1_2a_markers")
+
+
+def g4_est(chars, n_claims, reserve=1000):
+    """Hand oracle from the rulings (not the module): 12,028 + ceil(0.454 x chars) + 1,000 per claim."""
+    return 12028 + -(-454 * chars // 1000) + reserve * n_claims
+
+
+def g4_min_fit_w(est):
+    """Smallest integer W with est <= 0.9 x W."""
+    return -(-10 * est // 9)
+
+
+def test_g4_s4_whole_at_boundary_grader_not_extractor_reserve_per_claim():
+    p, r, _ = _g3("Sub text one.", "")
+    n = len(p.text)
+    est = g4_est(n, 2)
+    w = g4_min_fit_w(est)
+    assert 10 * est <= 9 * w and 10 * est > 9 * (w - 1)  # the boundary is exact
+    # extractor's estimate (30,000 fixed reserve) would NOT fit at w: the two straddle 0.9 x W
+    assert 10 * g4_est(n, 0, 0) + 10 * 30000 > 9 * w
+    recs = [dict(r, log=list(r["log"])), dict(r, log=list(r["log"]))]
+    s3m.s4_assign(p, recs, w)
+    assert [x["s4_mode"] for x in recs] == ["s4-whole"] * 2 and recs[0]["s4"] == [[0, n]]
+    recs = [dict(r, log=list(r["log"])), dict(r, log=list(r["log"]))]
+    s3m.s4_assign(p, recs, w - 1, parts=[[0, n]], kept_parts=[0, 0])  # one over: 2,000 reserve counts
+    assert [x["s4_mode"] for x in recs] == ["s4-part"] * 2
+
+
+def test_g4_s4_part_seam_claim_takes_kept_copy_part_not_first_nor_quote_offset():
+    p, r, _ = _g3("Sub text one.", "")
+    n, sub = len(p.text), p.text.index("Sub text one.")
+    assert r["s3_stratum"] == "s3-section" and sub - 20 > 30
+    parts = [[0, sub - 50], [sub - 100, sub + 40], [sub - 20, n]]  # quote in the seam of parts 1, 2
+    s3m.s4_assign(p, [r], 1000, parts=parts, fixed=[[0, 30]], kept_parts=[2])
+    assert r["s4_mode"] == "s4-part" and r["s4_part"] == 2
+    assert r["s4"] == [[0, 30], [sub - 20, n]] and _nested(r)
+    assert {"event": "s4-part", "part": 2} in r["log"]
+
+
+def test_g4_s4_part_rule_strata_kept_s3_none_equals_s4_counted_apart():
+    raw = ("<body>" + g3_para("Lonely text here. More lonely text.")
+           + g3_para("Far one here. Far two here. Far three here. Far four here.") + "</body>").encode()
+    p, r, _ = _g3("Lonely text", "Theorem 1", raw)
+    _, d, _ = _g3("nowhere at all", "", raw)
+    n, f4 = len(p.text), p.text.index("Far four")
+    e2 = r["s2"][0][1]
+    assert r["s2"][0][0] == 0 and len(r["s2"]) == 1 and e2 < f4  # S2 is an input here, shape checked
+    s3m.s4_assign(p, [r, d], 1, parts=[[0, 10], [f4, n]], kept_parts=[1, 0])
+    assert r["s4"] == [[0, e2], [f4, n]] and r["s3"] == r["s4"] and _nested(r)
+    assert d["s4"] == [[0, 10]] and d["s3"] is None
+    assert (r["stratum"], d["stratum"], d["reason"]) == ("s3-none", "s4-direct", "unplaced")
+    assert lad.stratum_counts([r, d], by_reason=True) == {
+        ("s3-none", "ok", None): 1, ("s4-direct", "fail", "unplaced"): 1}
+    with pytest.raises(ValueError):
+        s3m.s4_assign(p, [r], 1)
+
+
+MKT = ("Cats purr due to [Smi99]. Dogs bark, see [14]. Mice run by induction. Birds fly, see Section 3. "
+       "Fish swim following Smith and Jones (1999). Owls hoot cf. Theorem 2 of [Smi99, Thm. 2]. "
+       "Bees hum by Lemma 2.3. Ants march [Ant01, Thm. 4]. Rats see Theorem 2.1 here. "
+       "Math $[0,1]$ is not one. A gap [...] then [7] cites.")
+MK = ("<body>" + g3_sec("1", "Intro", g3_para(MKT)) + "</body>").encode()
+MK_ALL = [("due to [Smi99]", "external"), ("see [14]", "external"), ("see Section 3", "internal"),
+          ("following Smith and Jones (1999)", "external"),
+          ("cf. Theorem 2 of [Smi99, Thm. 2]", "external"), ("by Lemma 2.3", "internal"),
+          ("[Ant01, Thm. 4]", "external"), ("see Theorem 2.1", "internal"), ("[7]", "external")]
+
+
+def _mk():
+    t = ts.replay(MK)[0]
+    return _paper(MK, t)
+
+
+def test_g4_markers_kinds_whole_text_no_induction_no_separator_no_math():
+    p = _mk()
+    n = len(p.text)
+    got = mk.scan(p, [[0, n]])
+    assert [(m["text"], m["kind"]) for m in got] == MK_ALL
+    assert all(m["seg"] == 0 and p.text[m["offset"]:m["offset"] + len(m["text"])] == m["text"] for m in got)
+    assert not any(m["text"] in ("[...]", SEP.strip()) or "[...]" in m["text"] for m in got)
+
+
+def test_g4_markers_window_edges_either_side():
+    p = _mk()
+    t = p.text
+    a = t.index("see [14]")
+    b = a + len("see [14]")
+    assert [m["text"] for m in mk.scan(p, [[a, b]])] == ["see [14]"]
+    assert mk.scan(p, [[a, b - 1]]) == []
+    assert [m["text"] for m in mk.scan(p, [[a + 1, b]])] == ["[14]"]  # the phrase is cut, the bracket is whole
+    c = t.index("see Theorem 2.1")
+    assert mk.scan(p, [[c, c + len("see Theorem 2")]]) == []  # cut from "2.1": not listed
+    assert [m["text"] for m in mk.scan(p, [[c, c + len("see Theorem 2.1")]])] == ["see Theorem 2.1"]
+
+
+def test_g4_markers_per_segment_offsets_with_a_literal_ellipsis_in_the_paper():
+    p = _mk()
+    t = p.text
+    g, s = t.index("A gap [...]"), t.index("then [7]")
+    seg1, seg2 = [t.index("Dogs bark"), t.index("Mice run")], [g, len(t.rstrip())]
+    got = mk.scan(p, [seg1, seg2])
+    assert got == [{"text": "see [14]", "kind": "external", "seg": 0, "offset": len("Dogs bark, ")},
+                   {"text": "[7]", "kind": "external", "seg": 1, "offset": s + len("then ") - g}]
+
+
+def test_g4_markers_s1_window_and_theorem_header_citation_s3_and_s1_only_with_header():
+    p = _mk()
+    r = lad.ladder_s1_s2(p, {"id": "c", "quote": "Dogs bark", "part_span": None})
+    s1 = [m["text"] for m in mk.step_markers(p, r)["s1"]]
+    assert s1 == ["see [14]"]  # the next sentence's "by induction" / "see Section 3" are outside S1
+    p, r, _ = _g3("A cat is a feline.", "Definition 2.4")
+    ms = mk.step_markers(p, r)
+    cite = "[Sch19, Theorem 9.9]"
+    assert cite not in [m["text"] for m in ms["s1"]]
+    hit = [m for m in ms["s3"] if m["text"] == cite]
+    assert len(hit) == 1 and hit[0]["kind"] == "external"
+    s0 = r["s3"][hit[0]["seg"]][0]
+    assert p.text.index(cite) == s0 + hit[0]["offset"]
+    hq = p.text[p.text.index("Definition 2.4"):p.text.index("A cat is a feline.") + len("A cat is a feline.")]
+    p2, r2, _ = _g3(hq, "Definition 2.4")
+    assert cite in [m["text"] for m in mk.step_markers(p2, r2)["s1"]]
+
+
+def test_g4_determinism_byte_identical_twice_sha_recorded_fixture():
+    def run():
+        p, r, _ = _g3("Sub text one.", "")
+        _, d, _ = _g3("nowhere at all", "")
+        s3m.s4_assign(p, [r, d], 10 ** 6)
+        return mk.output_bytes(p, [r, d])
+    a, b = run(), run()
+    assert a == b
+    print("g4 fixture output sha256", hashlib.sha256(a).hexdigest())
+
+
+G4_W = 10 ** 6  # a test parameter (the packet's "W about 1M"), never the grader's real window
+
+
+def _g4_paper_run(pdir, ent, w, split):
+    """One fresh pipeline pass over one paper: synthetic claims (first sentence of up to 8
+    labelled environments, own label as locator; of up to 8 paragraph units, no locator; one
+    unplaced quote), S1-S3, S4 at W=w; split=True forces s4-part with two halves overlapping by
+    1,000 chars, every claim kept in part 0 (synthetic). Returns (bytes, recs)."""
+    p = lad.Paper(ts.load_paper(pdir, ent), _norm())
+    st = s3m.structure(p)
+    claims = []
+    for e in [e for e in st["envs"] if e["keys"]][:8]:
+        s = next(((a, b) for a, b in p.sents if e["start"] <= a and b <= e["end"]), None)
+        if s:
+            k, n = sorted(e["keys"])[0]
+            claims.append((p.text[s[0]:s[1]], f"{k} {n}"))
+    for u in p.paras[::max(1, len(p.paras) // 8)][:8]:
+        s = next(((a, b) for a, b in p.sents if u["start"] <= a and b <= u["end"]), None)
+        if s:
+            claims.append((p.text[s[0]:s[1]], ""))
+    claims.append(("zz no such quote zz", ""))
+    recs = [s3m.s3_build(p, lad.ladder_s1_s2(p, {"id": str(i), "quote": q, "part_span": None}), loc)
+            for i, (q, loc) in enumerate(claims)]
+    n = len(p.text)
+    if split:
+        h = n // 2
+        s3m.s4_assign(p, recs, w, parts=[[0, h + 500], [h - 500, n]], fixed=[[0, min(n, 2000)]],
+                      kept_parts=[0] * len(recs))
+    else:
+        s3m.s4_assign(p, recs, w)
+    return mk.output_bytes(p, recs), recs
+
+
+def test_g4_real_papers_fit_determinism_and_s4_counts_only():
+    """Counts and shas only: at W=1M every paper's grader call fits (s4-whole); two fresh runs
+    give byte-identical output (sha recorded), also in forced s4-part mode (W=1), where S1 in S2
+    in S3 in S4 must hold; every claim at S4 by rule keeps its stratum, counted apart."""
+    tot, allsha = 0, hashlib.sha256()
+    for pdir, ent in ts.manifest_entries(_data_dir()):
+        a, recs = _g4_paper_run(pdir, ent, G4_W, False)
+        b, _ = _g4_paper_run(pdir, ent, G4_W, False)
+        assert a == b and all(r["s4_mode"] == "s4-whole" for r in recs)
+        c, prec = _g4_paper_run(pdir, ent, 1, True)
+        d, _ = _g4_paper_run(pdir, ent, 1, True)
+        assert c == d and all(r["s4_mode"] == "s4-part" for r in prec)
+        bad = sum(1 for r in prec if r["s3"] is not None and not _nested(r))
+        assert bad == 0
+        assert [r["stratum"] for r in recs] == [r["stratum"] for r in prec]
+        allsha.update(a + c)
+        print(ent["arxiv"], f"claims={len(recs)}", f"strata={dict(sorted(lad.stratum_counts(recs, by_reason=True).items(), key=str))}",
+              f"whole_sha={hashlib.sha256(a).hexdigest()[:16]} part_sha={hashlib.sha256(c).hexdigest()[:16]}")
+        tot += 1
+    print("g4 real-paper output sha256 (all, whole+part)", allsha.hexdigest())
+    assert tot == 10

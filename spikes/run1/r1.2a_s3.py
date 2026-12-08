@@ -191,3 +191,45 @@ def s3_build(paper, rec, locator):
     rec["s3"], rec["s3_stratum"] = [[0, n]], label
     rec["stratum"] = label  # M41-anchor
     return rec
+
+
+# ---- L2c G4 (packet #23): S4 fit ----
+EST_FIXED = 12028  # the driver's admission rule: 12,028 + ceil(0.454 x characters), fixed here
+EST_MILLI_PER_CHAR = 454
+GRADER_OUT_PER_CLAIM = 1000  # M43-anchor director's ruling: an admission reserve, a hypothesis until L3
+FIT_NUM, FIT_DEN = 9, 10  # the call fits iff estimate <= 0.9 x W
+
+
+def grader_estimate(chars, n_claims):
+    """The GRADER's batched call (all of a paper's claims at that step), never the extractor's."""
+    return EST_FIXED + (EST_MILLI_PER_CHAR * chars + 999) // 1000 + GRADER_OUT_PER_CLAIM * n_claims
+
+
+def s4_assign(paper, recs, grader_w, parts=None, fixed=(), kept_parts=None):
+    """S4 for all of one paper's records. `s4-whole` (the whole text) when the grader's batched
+    call fits 0.9 x grader_w (W = the GRADER model's window, always an argument). Otherwise
+    `s4-part`: the claim's part, parts[kept_parts[i]] (the part its KEPT copy came from after
+    dedup, so a seam claim takes that part, never simply the first part nor the part its quote
+    offset falls in), plus the fixed context, plus its own S3 (S2 for s3-none / s3-oversize;
+    the quote for s4-direct), merged, so S1 within S2 within S3 within S4 still holds. s3-none / s3-oversize (S3 sent to S4) get S3 = S4. The stratum label is never
+    changed: a claim at S4 by rule stays counted at S4, apart (stratum_counts)."""
+    n = len(paper.text)
+    est = grader_estimate(n, len(recs))  # M42-anchor
+    if FIT_DEN * est <= FIT_NUM * grader_w:
+        for r in recs:
+            r["s4"], r["s4_mode"], r["s4_part"] = [[0, n]], "s4-whole", None
+        return recs
+    if parts is None or kept_parts is None or len(kept_parts) != len(recs):
+        raise ValueError("s4-part needs the parts and one kept part per claim")
+    for i, r in enumerate(recs):
+        k = kept_parts[i]  # M44-anchor # M45-anchor
+        if r.get("s3_stratum") in ("s3-env", "s3-section"):
+            own = r["s3"]
+        else:  # s3-none / s3-oversize: S2 (holds S1 and the quote); s4-direct: its quote, if placed
+            own = (r.get("s2") or []) + (r.get("quote") or [])
+        r["s4"] = merge([tuple(parts[k])] + [tuple(x) for x in fixed] + [tuple(x) for x in own])
+        r["s4_mode"], r["s4_part"] = "s4-part", k
+        r["log"].append({"event": "s4-part", "part": k})
+        if r.get("s3_stratum") in ("s3-none", "s3-oversize"):
+            r["s3"] = [list(x) for x in r["s4"]]
+    return recs

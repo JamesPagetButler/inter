@@ -8,6 +8,7 @@
 # (indentation kept), check the anchor matched exactly once and the copy changed, then run the
 # COPIED test file serially (it loads the copied modules; L2_REPO names the git repo for the
 # pinned gate-0 source). The originals are never edited; their shas are verified at the end.
+# L2_K (optional, environment) selects tests with pytest -k, e.g. L2_K=g4 for one group's new tests.
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
@@ -61,6 +62,13 @@ MUTANTS=(
   "M39|r1.2a_s3.py|ABBREV = {}|G3-abbreviations-not-expanded"
   "M40|r1.2a_s3.py|pass|G3-locator-unmapped-hidden"
   "M41|r1.2a_s3.py|pass|G3-s3-none-oversize-not-counted-at-s4"
+  "M42|r1.2a_s3.py|est = EST_FIXED + (EST_MILLI_PER_CHAR * n + 999) // 1000 + 30000|G4-extractor-estimate-not-grader"
+  "M43|r1.2a_s3.py|GRADER_OUT_PER_CLAIM = 0|G4-per-claim-reserve-dropped"
+  "M44|r1.2a_s3.py|k = 0|G4-seam-always-first-part"
+  "M45|r1.2a_s3.py|k = next(j for j, q in enumerate(parts) if r.get(\"quote\") and q[0] <= r[\"quote\"][0][0] < q[1])|G4-part-by-quote-offset-not-kept-copy"
+  "M46|r1.2a_markers.py|seg = SEP.join(text[x:y] for x, y in segs)|G4-markers-scan-joined-string"
+  "M47|r1.2a_markers.py|segs = [(max([x for x, y in paper.sents if y <= s0] or [s0]), min([y for x, y in paper.sents if x >= e0] or [e0])) for s0, e0 in segments]|G4-window-widened-one-sentence"
+  "M48|r1.2a_markers.py|return \"external\"|G4-internal-listed-as-citation"
 )
 
 want=("$@")
@@ -80,7 +88,7 @@ for m in "${MUTANTS[@]}"; do
   after=$(sha256sum "$W/$file" | cut -d' ' -f1)
   if [ "$before" = "$after" ]; then echo "$id $name: COPY UNCHANGED -- ERROR"; fails+=("$id"); continue; fi
   out=$(L2_REPO="$PWD" PYTHONDONTWRITEBYTECODE=1 \
-        python3 -m pytest -q -p no:cacheprovider --import-mode=importlib "$W/$(basename "$TEST")" 2>&1)
+        python3 -m pytest -q -p no:cacheprovider --import-mode=importlib ${L2_K:+-k "$L2_K"} "$W/$(basename "$TEST")" 2>&1)
   rm -rf "$TMP/$id"
   nfail=$(printf '%s\n' "$out" | grep -Eo '[0-9]+ failed' | tail -1 | cut -d' ' -f1)
   nerr=$(printf '%s\n' "$out" | grep -Eo '[0-9]+ error' | tail -1 | cut -d' ' -f1)

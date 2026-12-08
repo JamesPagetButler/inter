@@ -1,0 +1,13 @@
+L2c G4 (packet #23) -- seat C. G4 new tests only (pytest -k g4, boxrun 1 core): 9/9 passed, 77 s.
+g4 fixture output sha256 47be20e3f12a6233381379f9d79085031f874c1ae437470984df4aef007547bf
+g4 real-paper output sha256 (10 papers, whole+part, two runs byte-identical) c8c019f148769b7068694280d144402d7dbd8151a02f852833f970059b4ee435
+At W=1M (test parameter) all 10 papers s4-whole.
+Mutants (L2_K=g4, whole-tree copy, one boxrun per mutant):
+M42 G4-extractor-estimate-not-grader: KILLED (1 failed, 0 errors)
+M43 G4-per-claim-reserve-dropped: KILLED (1 failed, 0 errors)
+M44 G4-seam-always-first-part: KILLED (2 failed, 0 errors)
+M45 G4-part-by-quote-offset-not-kept-copy: KILLED (3 failed, 0 errors)
+M46 G4-markers-scan-joined-string: KILLED (1 failed, 0 errors)
+M47 G4-window-widened-one-sentence: KILLED (3 failed, 0 errors)
+M48 G4-internal-listed-as-citation: KILLED (1 failed, 0 errors)
+mutants: 7/7 KILLED; originals unchanged each run.
