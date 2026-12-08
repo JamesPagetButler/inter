@@ -12,7 +12,7 @@ set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
 TEST=$D/test_r1.2a_l2.py
-FILES=(r1.2a_textstruct.py r1.2a_ladder.py r1.2a_markers.py r1.2a_quote_norm.py)
+FILES=(r1.2a_textstruct.py r1.2a_ladder.py r1.2a_markers.py r1.2a_quote_norm.py r1.2a_s3.py)
 orig_shas() { for f in "${FILES[@]}"; do [ -f "$D/$f" ] && sha256sum "$D/$f"; done; }
 BEFORE=$(orig_shas)
 TMP=$(mktemp -d)
@@ -51,6 +51,16 @@ MUTANTS=(
   "M29|r1.2a_textstruct.py|UNIT_CLASSES = (\"ltx_para\", \"ltx_p\")|B1-ltx_item-dropped"
   "M30|r1.2a_textstruct.py|nested = bool(out) and e[\"start\"] >= out[-1][\"start\"] and e[\"end\"] <= out[-1][\"end\"] and not has_cls(e, \"ltx_p\")|B1-ltx_p-in-ltx_para-own-unit"
   "M31|r1.2a_ladder.py|pass|A1-quote-outside-unit-sent-to-ladder"
+  "M32|r1.2a_s3.py|rec[\"s3\"], rec[\"s3_stratum\"] = [list(x) for x in sorted(parts)], \"s3-env\"|G3-union-concatenated-not-merged"
+  "M33|r1.2a_s3.py|base = []|G3-s3-from-locator-only-quote-missing"
+  "M34|r1.2a_s3.py|elif sec[\"end\"] - sec[\"start\"] >= S3_OVERSIZE * denom:|G3-oversize-gt-to-ge"
+  "M35|r1.2a_s3.py|denom = max(e[\"raw_end\"] or 0 for e in paper.bm[\"elems\"])|G3-oversize-denominator-html-bytes"
+  "M36|r1.2a_s3.py|fp = None|G3-proof-first-paragraph-skipped"
+  "M37|r1.2a_s3.py|pass|G3-cf-targets-skipped"
+  "M38|r1.2a_s3.py|w = word|G3-case-sensitive-matching"
+  "M39|r1.2a_s3.py|ABBREV = {}|G3-abbreviations-not-expanded"
+  "M40|r1.2a_s3.py|pass|G3-locator-unmapped-hidden"
+  "M41|r1.2a_s3.py|pass|G3-s3-none-oversize-not-counted-at-s4"
 )
 
 want=("$@")

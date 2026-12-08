@@ -581,3 +581,175 @@ def test_a1_real_papers_display_equation_chars_outside_units_counts_only():
         print(ent["arxiv"], f"chars={len(text)} display_eq_uncovered={eqc}")
         tot += 1
     assert tot == 10
+
+
+# ---- L2c G3: S3, the locator map and the segments ----
+s3m = _load("L2_S3", "r1.2a_s3.py", "r1_2a_s3")
+
+
+def g3_sec(n, title, body, cls="ltx_section", tcls="ltx_title_section", tagc="ltx_tag_section"):
+    return (f'<section class="{cls}"><h2 class="ltx_title {tcls}"><span class="ltx_tag {tagc}">{n} </span>'
+            f'{title}</h2>{body}</section>')
+def g3_para(t):
+    return f'<div class="ltx_para"><p class="ltx_p">{t}</p></div>'
+def g3_env(kind, tag, body, extra=""):
+    return (f'<div class="ltx_theorem ltx_theorem_{kind}"><h6 class="ltx_title ltx_runin ltx_title_theorem">'
+            f'<span class="ltx_tag ltx_tag_theorem">{tag}</span>{extra}.</h6>{body}</div>')
+def g3_proof(*ps):
+    return ('<div class="ltx_proof"><h6 class="ltx_title ltx_runin ltx_title_proof">Proof.</h6>'
+            + "".join(g3_para(p) for p in ps) + '</div>')
+MAIN = (g3_env("theorem", "Theorem 2.1", g3_para(
+            "Cats purr one. Cats purr two. Cats purr three. Cats purr four. Cats purr five (cf. Lemma 2.3)."))
+        + g3_proof("First step here.", "Second step here.") + g3_para("Between text one.")
+        + g3_env("lemma", "Lemma 2.3", g3_para("Small cats purr too."))
+        + g3_env("definition", "Definition 2.4", g3_para("A cat is a feline."), " ([Sch19, Theorem 9.9])")
+        + g3_env("remark", "2.5 Remark", g3_para("Remarks are fine.")))
+SUB = g3_sec("3.1", "Sub", g3_para("Sub text one. Sub text two."), "ltx_subsection", "ltx_title_subsection",
+          "ltx_tag_subsection")
+G3 = ("<body>" + g3_sec("1", "Intro", g3_para("We study cats. See the main result below."))
+      + g3_sec("2", "Main", MAIN) + g3_sec("3", "Extra", SUB + g3_para("Outside sub para."))
+      + g3_sec("4", "Filler", g3_para(" ".join(["Filler words go here."] * 40))) + "</body>").encode()
+# Hand-derived from the fixture: element ends exclude the block's trailing newline.
+THM = "Theorem 2.1.\nCats purr one. Cats purr two. Cats purr three. Cats purr four. Cats purr five (cf. Lemma 2.3)."
+LEM = "Lemma 2.3.\nSmall cats purr too."
+SEP = "\n[...]\n"
+
+
+def _g3(quote, locator, raw=G3):
+    t = ts.replay(raw)[0]
+    p = _paper(raw, t)
+    r = s3m.s3_build(p, lad.ladder_s1_s2(p, {"id": "c", "quote": quote, "part_span": None}), locator)
+    seg = lambda k: None if r.get(k) is None else lad.joined(p, r[k], SEP)
+    return p, r, seg
+
+
+def _nested(r):
+    """S1 within S2 within S3 within S4, segment-wise, plus the quote within S1."""
+    inside = lambda a, b: all(any(y0 <= x0 and x1 <= y1 for y0, y1 in b) for x0, x1 in a)
+    return (inside(r["quote"], r["s1"]) and inside(r["s1"], r["s2"]) and inside(r["s2"], r["s3"])
+            and inside(r["s3"], r["s4"]))
+
+
+def test_g3_sep_is_one_fixed_line():
+    assert s3m.S3_SEP == SEP
+
+
+def test_g3_locator_map_forms_case_abbrev_attribution_section():
+    p = _paper(G3, ts.replay(G3)[0])
+    t = p.text
+    thm, lem, dfn = t.index("Theorem 2.1"), t.index("Lemma 2.3.\n"), t.index("Definition 2.4")
+    for loc in ("Theorem 2.1", "Thm. 2.1", "theorem 2.1(ii)", "THM 2.1", "thm 2.1"):
+        log = []
+        got = s3m.map_locator(p, loc, log)
+        assert [(k, d["start"]) for k, d in got] == [("env", thm)] and log == [], loc
+    log = []
+    got = s3m.map_locator(p, "Lemma 2.3 and Def. 2.4", log)
+    assert [d["start"] for _, d in got] == [lem, dfn] and log == []
+    log = []
+    got = s3m.map_locator(p, "Definition 2.4 ([Sch19, Theorem 9.9])", log)
+    assert [d["start"] for _, d in got] == [dfn] and log == []  # the attribution is struck
+    assert [d["start"] for _, d in s3m.map_locator(p, "Remark 2.5", [])] == [t.index("2.5 Remark")]
+    assert [(k, d["start"]) for k, d in s3m.map_locator(p, "§3", [])] == [("section", t.index("3 Extra"))]
+    assert [(k, d["start"]) for k, d in s3m.map_locator(p, "§3.1", [])] == [("section", t.index("3.1 Sub"))]
+    log = []
+    assert s3m.map_locator(p, "Theorem 7.7 and Lemma 2.3", log)[0][1]["start"] == lem
+    assert log == [{"event": "locator-unmapped", "ref": ["theorem", "7.7"], "source": "locator"}]
+
+
+def test_g3_s2_inside_theorem_union_merges_no_repeat_with_proof_and_cf():
+    p, r, seg = _g3("purr three", "Thm. 2.1")
+    assert seg("s2") == THM.split("\n", 1)[1]  # S2 lies inside the theorem
+    assert r["s3_stratum"] == "s3-env" and r["stratum"] == "ladder"
+    assert seg("s3") == THM + SEP + "First step here." + SEP + LEM
+    assert len(r["s3"]) == 3 and _nested(r)
+
+
+def test_g3_s3_keeps_the_quote_when_locator_points_elsewhere():
+    p, r, seg = _g3("We study cats", "Theorem 2.1")
+    # S2 (G2 rule) runs to the next heading's start, so it keeps the block's trailing newline.
+    assert seg("s3") == "We study cats. See the main result below.\n" + SEP + THM + SEP + "First step here." + SEP + LEM
+    assert _nested(r)
+
+
+def test_g3_unmapped_result_locator_logged_then_section_route():
+    p, r, seg = _g3("Sub text one", "Theorem 7.7")
+    assert {"event": "locator-unmapped", "ref": ["theorem", "7.7"], "source": "locator"} in r["log"]
+    assert r["s3_stratum"] == "s3-section" and r["stratum"] == "ladder"
+    assert seg("s3") == "3.1 Sub\nSub text one. Sub text two.\nOutside sub para."
+    assert _nested(r)
+
+
+def _quarter(extra):
+    """Two sections; section 2 is exactly a quarter of the replay text (extra=0), or one character
+    over (extra=1, the character lies in section 2). Found by growing section 1's filler."""
+    for k in range(1, 4000):
+        raw = ("<body>" + g3_sec("1", "A", g3_para("x" * k)) + g3_sec("2", "B", g3_para("Claim here."))
+               + "</body>").encode()
+        t = ts.replay(raw)[0]
+        s = (len(t) - 1) - t.index("2 B")  # section 2 ends before the final newline
+        if 4 * s == len(t):
+            break
+    else:
+        raise AssertionError("no exact-quarter fixture")
+    if extra:
+        raw = raw.replace(b"Claim here.", b"Claim hereX.")
+        t = ts.replay(raw)[0]
+        assert 4 * ((len(t) - 1) - t.index("2 B")) == len(t) + 3
+    return raw
+
+
+def test_g3_section_exactly_25pct_is_s3_section_one_over_is_oversize_to_s4():
+    _, r, seg = _g3("Claim here", "", _quarter(0))
+    assert r["s3_stratum"] == "s3-section" and r["stratum"] == "ladder"
+    assert seg("s3") == "2 B\nClaim here." and _nested(r)
+    p, r, _ = _g3("Claim hereX", "§2", _quarter(1))
+    assert r["s3_stratum"] == "s3-oversize" and r["stratum"] == "s3-oversize"
+    assert r["s3"] == [[0, len(p.text)]] == r["s4"] and {"event": "s3-oversize"} in r["log"]
+    assert _nested(r)
+
+
+def test_g3_no_section_is_s3_none_counted_at_s4_apart_from_s4_direct():
+    raw = ("<body>" + g3_para("Lonely text here. More lonely text.") + "</body>").encode()
+    p, r, _ = _g3("Lonely text", "Theorem 1", raw)
+    assert r["s3_stratum"] == "s3-none" and r["stratum"] == "s3-none"
+    assert r["s3"] == [[0, len(p.text)]] and {"event": "s3-none"} in r["log"] and _nested(r)
+    p2, d, _ = _g3("nowhere at all", "", raw)
+    assert d["stratum"] == "s4-direct" and d["s3"] is None
+    assert lad.stratum_counts([r, d]) == {("s3-none", "ok"): 1, ("s4-direct", "fail"): 1}
+
+
+def test_g3_real_papers_locator_map_and_nesting_counts_only():
+    """Counts only: per paper, environments / labelled / self-mapping uniquely, proofs, numbered
+    sections; then synthetic claims (the first sentence of up to 30 labelled environments, with
+    the environment's own label as locator, and of up to 30 paragraph units, no locator), their
+    strata, and the S1-in-S2-in-S3-in-S4 nesting, which must hold for every claim on the ladder."""
+    tot = 0
+    for pdir, ent in ts.manifest_entries(_data_dir()):
+        p = lad.Paper(ts.load_paper(pdir, ent), _norm())
+        st = s3m.structure(p)
+        lab = [e for e in st["envs"] if e["keys"]]
+        selfmap = sum(1 for e in lab if any(s3m.map_ref(p, k) == ("env", e) for k in e["keys"]))
+        claims = []
+        for e in lab[:30]:
+            s = next(((a, b) for a, b in p.sents if e["start"] <= a and b <= e["end"]), None)
+            if s:
+                k, n = sorted(e["keys"])[0]
+                claims.append((p.text[s[0]:s[1]], f"{k} {n}"))
+        for u in p.paras[::max(1, len(p.paras) // 30)][:30]:
+            s = next(((a, b) for a, b in p.sents if u["start"] <= a and b <= u["end"]), None)
+            if s:
+                claims.append((p.text[s[0]:s[1]], ""))
+        recs = [s3m.s3_build(p, lad.ladder_s1_s2(p, {"id": str(i), "quote": q, "part_span": None}), loc)
+                for i, (q, loc) in enumerate(claims)]
+        bad = sum(1 for r in recs if r["s3"] is not None and not _nested(r))
+        s3c = {}
+        for r in recs:
+            s3c[r["s3_stratum"] or r["stratum"]] = s3c.get(r["s3_stratum"] or r["stratum"], 0) + 1
+        unm = sum(1 for r in recs for ev in r["log"] if ev.get("event") == "locator-unmapped")
+        print(ent["arxiv"], f"envs={len(st['envs'])} labelled={len(lab)} selfmap={selfmap}",
+              f"proofs={len(st['proofs'])} secs={len(st['secs'])}",
+              f"numbered_secs={sum(1 for s in st['secs'] if s['num'])} claims={len(recs)}",
+              f"strata={dict(sorted(s3c.items()))} unmapped_logged={unm} nesting_violations={bad}")
+        assert bad == 0
+        tot += 1
+    assert tot == 10
