@@ -85,9 +85,9 @@ quote_norm = _load_quote_norm()
 QUOTE_LATEX = True  # M21-anchor
 
 PINS = {
-    "prompt": {"commit": "48d3feda5ec91d1795eb921306b6e3d6e58fa179",
+    "prompt": {"commit": "c9a31969fe7a97bb1d385544d2288008e8d05485",
                "path": "spikes/contextus-seed-corpus/r1.2a/prompts/extraction-v1.2a.md",
-               "sha256": "1bb1e2c55f6309269f394fe6eaefa9270c9dbfe658b2282be88a5267852ac56f"},
+               "sha256": "b461e9e9a6127c9947f2c99a1a066e1e19c15794c1a095e55060bc468a2530af"},
     "rubric": {"commit": "13d9a9ef35c291e19add5cf699cba59800c0a992",
                "path": "ontology/relation-vocabulary/v3/relation-rubric-v3.txt",
                "sha256": "8f9f25b6da7af4c02c268c7844ceaedebc40313a25c387c8a38866ded6a293cd"},
@@ -431,6 +431,8 @@ def run_locked(args, out_dir):
 
     stdin_payload, extra_args = text_bytes, []  # M1-anchor
     argv = build_argv(args.claude_bin, system_prompt.decode("utf-8"), args.model) + extra_args
+    if args.rate is not None and (args.band_lo is None or args.band_hi is None):
+        raise Refusal("--rate needs both --band-lo and --band-hi.")
     proc, dur = invoke(argv, stdin_payload, args.timeout)
     # G2: raw envelope, guarded parse and the telemetry line, ALL before any check.
     with open(os.path.join(out_dir, "envelope.json"), "wb") as f:
@@ -444,6 +446,10 @@ def run_locked(args, out_dir):
 
     failed = outcome != "ok"
     tel = dict(tel, capped=False, over_cap=False)  # meta.json only; set by the checks below
+    # packet #15 G6: informational FLAGS only; they never change the outcome and never truncate.
+    hit_max = (env or {}).get("stop_reason") == "max_tokens"  # M28-anchor
+    tel["over_reserve"] = hit_max  # OR'd with a missing CLAIMS-END once the checks have run
+    tel["over_band"] = None  # null unless --rate was given AND the checks ran
     if error_text is not None:
         with open(os.path.join(out_dir, "error.txt"), "w", encoding="utf-8") as f:
             f.write(error_text)
@@ -455,6 +461,10 @@ def run_locked(args, out_dir):
         checks, claim_lines = check_output(result_text, text, rubric_first_line, validator, registry,
                                              normalise)
         tel["capped"], tel["over_cap"] = checks["capped"], checks["over_cap"]
+        tel["over_reserve"] = hit_max or not checks["claims_end_present"]
+        if args.rate is not None:
+            n, expect = checks["n_claims"], args.rate * len(text)
+            tel["over_band"] = n < args.band_lo * expect or n > args.band_hi * expect  # M29-anchor
         with open(os.path.join(out_dir, "claims.jsonl"), "w", encoding="utf-8") as f:
             for line in claim_lines:
                 f.write(line + "\n")
@@ -478,6 +488,10 @@ def parse_args(argv):
                         "documentation (pointer), <date>'; a smaller real window then shows up as a "
                         "context-length error, logged over-window with its text, which triggers the "
                         "chunker line (#9a item 8).")
+    p.add_argument("--rate", type=float, default=None,
+                   help="claims per character, for the informational over_band flag (G6)")
+    p.add_argument("--band-lo", type=float, default=None, help="factor; required with --rate")
+    p.add_argument("--band-hi", type=float, default=None, help="factor; required with --rate")
     p.add_argument("--claude-bin", default="claude")
     p.add_argument("--lock-file", required=True, help="no default: the runner names it")
     p.add_argument("--repo", default=os.path.dirname(os.path.abspath(__file__)),

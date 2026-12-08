@@ -6,7 +6,7 @@
 # copy changed, then run the suite serially (no -n / xdist) with X1_MODULE pointing at
 # the copy. The original is never edited; its sha is verified unchanged at the end.
 # Mutants: packet #9's seven (M1-M7), #9a item 1 (M8), #9a item 5's three (M9-M11);
-# packet #14 G3's four (M20-M23); packet #15 G4's eight (M12-M15, M24-M27;
+# packet #14 G3's four (M20-M23); packet #15 G4's eight (M12-M15, M24-M27) and G6's two (M28-M29;
 # an M16 anchor in the G2 code predates packet #14 and has no mutant here). The shared loader r1.2a_quote_norm.py is
 # copied beside each mutant; FILE[i] names which copy the anchor is in (x1 = driver, qn = loader).
 set -u
@@ -27,6 +27,7 @@ NAMES=(
   "" "" "" ""
   "ascii-only-collapse" "latex-false" "strip-skipped" "whole-file-sha-skipped"
   "nonzero-exit-ok" "no-stderr-fallback" "timeout-as-error" "usage-guard-narrowed"
+  "over-reserve-max-tokens-dropped" "over-band-low-bound-dropped"
 )
 REPL=(
   ""
@@ -54,11 +55,13 @@ REPL=(
   "text = result_text"
   "return \"error\", stderr_text"
   "except ZeroDivisionError:"
+  "hit_max = False"
+  "tel[\"over_band\"] = n > args.band_hi * expect"
 )
 FILE=()
-for i in $(seq 0 27); do FILE[$i]=x1; done
+for i in $(seq 0 29); do FILE[$i]=x1; done
 FILE[23]=qn
-IDS="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 20 21 22 23 24 25 26 27"
+IDS="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 20 21 22 23 24 25 26 27 28 29"
 
 fail=0
 printf '%-4s %-28s %s\n' "ID" "MUTANT" "RESULT"

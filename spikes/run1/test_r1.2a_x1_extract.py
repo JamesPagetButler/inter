@@ -11,7 +11,7 @@ ORACLE (independent of the module; how each literal was derived):
   PAPER_ESTIMATE    hand: 0.454 x 623 = 282.842 -> ceil 283; 12028 + 283 + 30000 = 42311
   SYSTEM_PROMPT_SHA (git show <prompt pin>; printf -- '---\\n'; git show <rubric pin>) | sha256sum
                     (the prompt's last byte is 0x0a, checked with xxd)
-  PIN_SHAS          the brief's foreman-verified pins (packet #9 / foreman brief)
+  PIN_SHAS          the brief's foreman-verified pins (packet #9 / foreman brief); prompt moved to rev4 (packet #15 G6 iii), commit c9a31969 = the rev4 commit on the prereg branch
   WEIGHTED 29000.0  hand: fake usage 1000 + 20000 + 3000 + 0.1 x 50000
   boundary          1000 'x' chars: 12028 + 454 + 30000 = 42482; 0.9 x 47202 = 42481.8 < 42482
                     (refuse); 0.9 x 47203 = 42482.7 >= 42482 (send)
@@ -47,15 +47,15 @@ REAL_CLAUDE = shutil.which("claude")  # run time, before any test prepends the f
 PAPER_SHA256 = "f6f6b1416d46c3be3ab03ecd792bb8134485aa058a4b7e389bb2242d9bd0ecaf"
 PAPER_CHARS = 623
 PAPER_ESTIMATE = 42311
-SYSTEM_PROMPT_SHA = "fbe35cd6cc9fd1cee62eb56c724f6a0a2dd6889a41667a755f693399262c821c"
+SYSTEM_PROMPT_SHA = "0dc2a793a90f7544e1467eda5383d8dd9caa881ded860f2f5f322dc2d63dfd0d"
 PIN_SHAS = {
-    "prompt": "1bb1e2c55f6309269f394fe6eaefa9270c9dbfe658b2282be88a5267852ac56f",
+    "prompt": "b461e9e9a6127c9947f2c99a1a066e1e19c15794c1a095e55060bc468a2530af",
     "rubric": "8f9f25b6da7af4c02c268c7844ceaedebc40313a25c387c8a38866ded6a293cd",
     "registry": "ccaa5f2a1d7d9255fc75936d4bb72538370e4c1a30645a2f62d0caaa47253144",
     "validator": "de691ceb24131663cda0c37592a7e41fe5d5ac2a76388caeed6e37651a9c1247",
 }
 PIN_REFS = {
-    "prompt": "48d3feda5ec91d1795eb921306b6e3d6e58fa179:spikes/contextus-seed-corpus/r1.2a/prompts/extraction-v1.2a.md",
+    "prompt": "c9a31969fe7a97bb1d385544d2288008e8d05485:spikes/contextus-seed-corpus/r1.2a/prompts/extraction-v1.2a.md",
     "rubric": "13d9a9ef35c291e19add5cf699cba59800c0a992:ontology/relation-vocabulary/v3/relation-rubric-v3.txt",
     "registry": "13d9a9ef35c291e19add5cf699cba59800c0a992:ontology/relation-vocabulary/v3/relation-types-v3.json",
     "validator": "b70f490945e36c01b651010bfaaf9df5e9826520:spikes/run1/r1.1/relation_validator.py",
@@ -284,6 +284,8 @@ def test_41_sets_over_cap_never_truncates(ns):
     assert m["checks"]["n_claims"] == 41
     assert m["checks"]["capped"] is False and m["checks"]["over_cap"] is True
     assert len((ns.tmp / "out" / "claims.jsonl").read_text().splitlines()) == 41
+    (line,) = dcalls(ns)
+    assert line["outcome"] == "ok"  # G6 (b): the cap is informational, never an outcome
 
 
 def _xtext(ns):
@@ -501,6 +503,52 @@ def test_g2e_unparseable_stdout_is_unparseable_not_bad_usage(ns):
     assert (line["input_tokens"], line["weighted"]) == (0, 0.0)
 
 
+# ---- packet #15 G6: informational flags over_reserve (M28) and over_band (M29) ----
+# ORACLE (hand): result-normal.txt has 4 claims and a CLAIMS-END line; paper.txt is 623 chars.
+# rate 0.01 -> expect 6.23; band [0.8, 1.5] -> [4.984, 9.345]: 4 is BELOW -> over_band true;
+# band [0.5, 1.5] -> [3.115, 9.345]: 4 is inside -> false. Flags never change the outcome.
+
+def test_g6_flags_default_off_and_null(ns):
+    assert run(ns, cli(ns)).returncode == 0
+    t = meta(ns)["telemetry"]
+    assert (t["over_reserve"], t["over_band"]) == (False, None)
+
+
+def test_g6_max_tokens_is_over_reserve_not_an_outcome(ns):
+    r = run(ns, cli(ns), X1_FAKE_MODE="maxtokens")
+    assert r.returncode == 0, r.stderr
+    assert meta(ns)["telemetry"]["over_reserve"] is True
+    (line,) = dcalls(ns)
+    assert (line["outcome"], line["stop_reason"]) == ("ok", "max_tokens")
+    assert len((ns.tmp / "out" / "claims.jsonl").read_text().splitlines()) == 4
+
+
+def test_g6_missing_claims_end_is_over_reserve(ns):
+    src = (FIX / "result-normal.txt").read_text().splitlines(keepends=True)
+    kept = [x for x in src if x.strip() != "CLAIMS-END"]
+    assert len(kept) == len(src) - 1
+    p = ns.tmp / "result-no-end.txt"
+    p.write_text("".join(kept))
+    r = run(ns, cli(ns), X1_FAKE_RESULT=str(p))
+    assert r.returncode == 0, r.stderr
+    m = meta(ns)
+    assert (m["checks"]["claims_end_present"], m["telemetry"]["over_reserve"]) == (False, True)
+
+
+@pytest.mark.parametrize("lo,hi,want", [("0.8", "1.5", True), ("0.5", "1.5", False),
+                                        ("0.5", "0.6", True)])
+def test_g6_over_band(ns, lo, hi, want):
+    r = run(ns, cli(ns, extra=("--rate", "0.01", "--band-lo", lo, "--band-hi", hi)))
+    assert r.returncode == 0, r.stderr
+    assert meta(ns)["telemetry"]["over_band"] is want
+
+
+def test_g6_rate_without_band_is_refused_before_any_call(ns):
+    r = run(ns, cli(ns, extra=("--rate", "0.01")))
+    assert r.returncode == 2, r.stderr
+    assert calls(ns) == []
+
+
 def test_lock_file_is_required(ns):
     argv = cli(ns)
     i = argv.index("--lock-file")
@@ -551,6 +599,20 @@ def test_pin_refusal_end_to_end(ns, name, monkeypatch, capsys):
     assert rc == 2
     assert capsys.readouterr().err == (f"REFUSED: pin {name} sha256 mismatch: expected {'f' * 64}, "
                                        f"got {PIN_SHAS[name]}.\n")
+    assert calls(ns) == []
+
+
+def test_g6_old_rev3_prompt_commit_refused(ns, monkeypatch, capsys):
+    # G6 (a): the pre-rev4 prompt (commit 48d3feda, sha 1bb1e2c5, the brief's old pin) is refused.
+    mod = load_module()
+    for k in ("PATH", "X1_FAKE_LOG", "X1_FAKE_MODE", "X1_FAKE_RESULT"):
+        monkeypatch.setenv(k, ns.env[k])
+    monkeypatch.setitem(mod.PINS["prompt"], "commit", "48d3feda5ec91d1795eb921306b6e3d6e58fa179")
+    rc = mod.main(cli(ns))
+    assert rc == 2
+    assert capsys.readouterr().err == (
+        f"REFUSED: pin prompt sha256 mismatch: expected {PIN_SHAS['prompt']}, "
+        "got 1bb1e2c55f6309269f394fe6eaefa9270c9dbfe658b2282be88a5267852ac56f.\n")
     assert calls(ns) == []
 
 
