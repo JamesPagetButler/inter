@@ -975,3 +975,63 @@ def test_g4_real_papers_fit_determinism_and_s4_counts_only():
         tot += 1
     print("g4 real-paper output sha256 (all, whole+part)", allsha.hexdigest())
     assert tot == 10
+
+
+# ---- L2c D1: cartan's G3 findings (G3-a continuations/plurals, G3-b noise, G3-c sections) ----
+D1MAIN = (g3_env("lemma", "Lemma 2.1", g3_para("Lemma one holds."))
+          + g3_env("lemma", "Lemma 2.2", g3_para("Lemma two holds."))
+          + g3_env("remark", "Remark 2.3", g3_para("A remark here."))
+          + g3_env("lemma", "Lemma 2.4", g3_para("Lemma four holds."))
+          + g3_env("theorem", "Theorem 2.5", g3_para("Big cats purr loudly (see §3 and Lemma 2.1).")))
+D1 = ("<body>" + g3_sec("1", "Intro", g3_para("We study cats.")) + g3_sec("2", "Main", D1MAIN)
+      + g3_sec("3", "Extra", g3_para("Extra text here."))
+      + g3_sec("4", "Filler", g3_para(" ".join(["Filler words go here."] * 40))) + "</body>").encode()
+
+
+def _d1():
+    p = _paper(D1, ts.replay(D1)[0])
+    at = {n: p.text.index(n) for n in ("Lemma 2.1", "Lemma 2.2", "Remark 2.3", "Lemma 2.4", "Theorem 2.5",
+                                       "1 Intro", "3 Extra")}
+    def go(loc):
+        log = []
+        return [(k, d["start"]) for k, d in s3m.map_locator(p, loc, log)], log
+    return p, at, go
+
+
+def test_d1_g3a_plurals_continuations_and_ranges():
+    p, at, go = _d1()
+    E = lambda *ns: [("env", at[n]) for n in ns]
+    for loc in ("Lemmas 2.1 and 2.4", "Lemma 2.1, 2.4", "Lemma 2.1 & 2.4", "lemmas 2.1, and 2.4"):
+        assert go(loc) == (E("Lemma 2.1", "Lemma 2.4"), []), loc
+    assert go("Thms. 2.5") == (E("Theorem 2.5"), [])
+    # the bare number inherits the previous kind: unmapped as a theorem, never as "and"
+    assert go("Theorem 2.5 and 2.6") == (E("Theorem 2.5"), [
+        {"event": "locator-unmapped", "ref": ["theorem", "2.6"], "source": "locator"}])
+    # a dash range expands over its own kind only when both ends map
+    for loc in ("Lemmas 2.1-2.4", "Lemmas 2.1–2.4", "Lemma 2.1 – 2.4"):
+        assert go(loc) == (E("Lemma 2.1", "Lemma 2.2", "Lemma 2.4"), []), loc
+    assert go("Lemmas 2.1-2.9") == (E("Lemma 2.1"), [
+        {"event": "locator-unmapped", "ref": ["lemma", "2.9"], "source": "locator"}])
+    assert go("Sections 1 and 3") == ([("section", at["1 Intro"]), ("section", at["3 Extra"])], [])
+
+
+def test_d1_g3b_closed_vocabulary_other_words_are_noise_not_unmapped():
+    p, at, go = _d1()
+    got, log = go("proved in 2007 (Eq. 3, Fig. 2) of 10 cases; Theorem 2.5")
+    assert got == [("env", at["Theorem 2.5"])]
+    assert log == [{"event": "locator-noise", "ref": [w, n], "source": "locator"}
+                   for w, n in (("in", "2007"), ("Eq", "3"), ("Fig", "2"), ("of", "10"))]
+    assert s3m.parse_refs("Eq. 3 and Remark 2.3") == [("remark", "2.3")]
+
+
+def test_d1_g3c_mapped_section_logged_in_s3_build_and_cf():
+    p, at, go = _d1()
+    env = next(e for e in s3m.structure(p)["envs"] if e["start"] == at["Theorem 2.5"])
+    log = []
+    assert [t["start"] for t in s3m.cf_targets(p, env, log)] == [at["Lemma 2.1"]]
+    assert log == [{"event": "locator-section-ignored"}]  # "see §3" in the theorem body
+    p, r, seg = _g3("Big cats purr loudly", "Theorem 2.5 and §3", D1)
+    assert r["s3_stratum"] == "s3-env"
+    assert r["log"].count({"event": "locator-section-ignored"}) == 2  # the locator's §3 + the cf §3
+    p, r, seg = _g3("We study cats", "§3", D1)
+    assert r["log"].count({"event": "locator-section-ignored"}) == 1 and _nested(r)

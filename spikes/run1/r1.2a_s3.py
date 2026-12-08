@@ -32,18 +32,48 @@ TAG_KIND_NUM = re.compile(r"^\s*([A-Za-z/]+)\.?\s+(" + NUM + r")\.?\s*$")
 TAG_NUM_KIND = re.compile(r"^\s*(" + NUM + r")\.?\s+([A-Za-z/]+)\.?\s*$")
 
 
+RESULT_KINDS = {"theorem", "lemma", "proposition", "corollary", "definition", "remark", "example",
+                "conjecture", "claim"}
+DIGIT_NUM = r"\d+(?:\.(?:\d+|[A-Z]))*"
+# A bare number after ",", "and", "&" or a dash continues the previous kind ("Theorems 1.2 and 1.3").
+CONT = re.compile(r"(?:\s*\([ivx]+\))?\s*(,\s*(?:and\s+)?|and\s+|&\s*|[–-]\s*)")
+
+
 def kind_key(word):
     w = word.lower()  # M38-anchor
+    if w not in ABBREV and w not in SECTION_WORDS and w not in RESULT_KINDS and w.endswith("s"):
+        v = w[:-1]  # M49-anchor
+        if v in ABBREV or v in SECTION_WORDS or v in RESULT_KINDS:
+            w = v
     return ABBREV.get(w, w)
 
 
-def parse_refs(s):
-    """[(kind, number)] in order; kind "section" for § / Section / Appendix."""
-    out = []
-    for m in REF.finditer(CITE.sub(" ", s)):
-        k = kind_key(m.group(1))
-        out.append(("section" if k in SECTION_WORDS else k, m.group(2)))
-    return out
+def parse_refs(s, noise=None):
+    """[(kind, number)] or ("range", (kind, a), (kind, b)) in order; kind "section" for § /
+    Section / Appendix. Only the closed vocabulary (RESULT_KINDS, SECTION_WORDS, ABBREV) is a
+    reference; any other "word number" pair goes to noise as (word, number), never a reference."""
+    out, s, pos = [], CITE.sub(" ", s), 0
+    while True:
+        m = REF.search(s, pos)
+        if m is None:
+            return out
+        pos, k = m.end(), kind_key(m.group(1))
+        if k not in RESULT_KINDS and k not in SECTION_WORDS:  # M52-anchor
+            if noise is not None:
+                noise.append((m.group(1), m.group(2)))
+            continue
+        k, num = ("section" if k in SECTION_WORDS else k), m.group(2)
+        out.append((k, num))
+        while True:
+            c = CONT.match(s, pos)
+            n = c and re.compile(DIGIT_NUM if num[0].isdigit() else NUM).match(s, c.end())
+            if not n or (n.end() < len(s) and (s[n.end()].isalnum() or s[n.end()] == "_")):
+                break
+            pos, num = n.end(), n.group(0)
+            if c.group(1)[0] in "–-" and out[-1][0] != "range":
+                out[-1] = ("range", out[-1], (k, num))  # M51-anchor
+            else:
+                out.append((k, num))  # M50-anchor
 
 
 def _tag_in(tags, lo, hi, prefix):
@@ -103,15 +133,36 @@ def map_ref(paper, ref):
 
 
 def map_locator(paper, locator, log, source="locator"):
-    """Parsed references mapped in order; each unmapped one is logged, never hidden."""
-    out = []
-    for ref in parse_refs(locator or ""):
-        m = map_ref(paper, ref)
-        if m is None:
-            log.append({"event": "locator-unmapped", "ref": list(ref), "source": source})  # M40-anchor
+    """Parsed references mapped in order; each unmapped one is logged, never hidden; a word
+    outside the vocabulary is logged as locator-noise. A dash range expands to every environment
+    of its kind between its ends only when both ends map to environments; else the ends alone."""
+    out, noise = [], []
+    for ref in parse_refs(locator or "", noise):
+        if ref[0] == "range":
+            ends = [(r, map_ref(paper, r)) for r in ref[1:]]
         else:
-            out.append(m)
+            ends = [(ref, map_ref(paper, ref))]
+        for r, m in ends:
+            if m is None:
+                log.append({"event": "locator-unmapped", "ref": list(r), "source": source})  # M40-anchor
+        (ka, a), (kb, b) = ends[0][1] or (None, None), ends[-1][1] or (None, None)
+        if len(ends) == 2 and ka == kb == "env" and a["start"] <= b["start"]:  # M53-anchor
+            kind = ref[1][0]
+            out += [("env", e) for e in structure(paper)["envs"] if a["start"] <= e["start"] <= b["start"]
+                    and any(k == kind for k, _ in e["keys"])]
+        else:
+            out += [m for _, m in ends if m is not None]
+    for w, num in noise:
+        log.append({"event": "locator-noise", "ref": [w, num], "source": source})  # M54-anchor
     return out
+
+
+def _envs_only(mapped, log):
+    """The environments of a mapped locator; each mapped section is logged, never dropped silently."""
+    for k, _ in mapped:
+        if k == "section":
+            log.append({"event": "locator-section-ignored"})
+    return [t for k, t in mapped if k == "env"]
 
 
 def merge(ranges):
@@ -146,9 +197,10 @@ def cf_targets(paper, env, log):
     out = []
     for m in CF.finditer(body):
         run = re.match(r"[\s(\[]*((?:(?:§|[A-Za-z]+)\.?\s*" + NUM + r"(?:\s*\([ivx]+\))?"
-                       r"(?:\s*(?:,|and|&)\s*)?)+)", body[m.end():])
+                       r"(?:\s*(?:,|and|&|[–-])\s*(?:(?:§|[A-Za-z]+)\.?\s*)?" + NUM
+                       + r"(?:\s*\([ivx]+\))?)*))", body[m.end():])
         if run:
-            out += [t for k, t in map_locator(paper, run.group(1), log, "cf") if k == "env"]
+            out += _envs_only(map_locator(paper, run.group(1), log, "cf"), log)  # M56-anchor
     return out
 
 
@@ -167,7 +219,7 @@ def s3_build(paper, rec, locator):
         return rec
     log, q = rec["log"], rec["quote"][0]
     base = [tuple(x) for x in rec["s2"]] + [tuple(q)]  # M33-anchor
-    envs = [t for k, t in map_locator(paper, locator, log) if k == "env"]
+    envs = _envs_only(map_locator(paper, locator, log), log)  # M55-anchor
     if envs:
         parts = list(base)
         for env in envs:

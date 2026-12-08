@@ -69,6 +69,14 @@ MUTANTS=(
   "M46|r1.2a_markers.py|seg = SEP.join(text[x:y] for x, y in segs)|G4-markers-scan-joined-string"
   "M47|r1.2a_markers.py|segs = [(max([x for x, y in paper.sents if y <= s0] or [s0]), min([y for x, y in paper.sents if x >= e0] or [e0])) for s0, e0 in segments]|G4-window-widened-one-sentence"
   "M48|r1.2a_markers.py|return \"external\"|G4-internal-listed-as-citation"
+  "M49|r1.2a_s3.py|v = w|D1-G3a-plural-not-stripped"
+  "M50|r1.2a_s3.py|out.append((\"and\", num))|D1-G3a-continuation-kind-not-inherited"
+  "M51|r1.2a_s3.py|out.append((k, num))|D1-G3a-dash-range-as-two-ends"
+  "M52|r1.2a_s3.py|if False:|D1-G3b-open-vocabulary"
+  "M53|r1.2a_s3.py|if len(ends) == 2 and False:|D1-G3a-range-never-expanded"
+  "M54|r1.2a_s3.py|log.append({\"event\": \"locator-unmapped\", \"ref\": [w, num], \"source\": source})|D1-G3b-noise-logged-as-unmapped"
+  "M55|r1.2a_s3.py|envs = [t for k, t in map_locator(paper, locator, log) if k == \"env\"]|D1-G3c-s3-section-dropped-silently"
+  "M56|r1.2a_s3.py|out += [t for k, t in map_locator(paper, run.group(1), log, \"cf\") if k == \"env\"]|D1-G3c-cf-section-dropped-silently"
 )
 
 want=("$@")
