@@ -267,8 +267,8 @@ Dispatch policy (per `feedback_delegation_policy.md`):
 | `~/Documents/inter/best-practices/architecture-diagrams-best-practices.md` | Diagram review conventions |
 | `~/Documents/inter/best-practices/github-best-practices.md` | Federation governance; branch protection; PR-required; linear history |
 | `~/Documents/CLAUDE.md` "Process Hard Gates" | PR-merge-completeness hard gate; rationalization-prevention table |
-| `~/.claude/projects/-home-prime-Documents/memory/feedback_code_review_policy.md` | Memory pointer |
-| `~/.claude/projects/-home-prime-Documents/memory/feedback_delegation_policy.md` | Cart-model mapping; effort by review significance |
+| `~/.claude/projects/<workspace-project-slug>/memory/feedback_code_review_policy.md` | Memory pointer |
+| `~/.claude/projects/<workspace-project-slug>/memory/feedback_delegation_policy.md` | Cart-model mapping; effort by review significance |
 | https://github.com/ozgurcd/gograph | Go repo context indexer |
 | https://github.com/ozontech/testo | Go suite-based testing framework |
 
