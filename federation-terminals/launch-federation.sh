@@ -214,6 +214,13 @@ send_resume_reanchor() {  # $1=persona $2=workdir $3=persona_file
   tmux send-keys -t "$pane" -l "$msg"
   sleep 0.4
   tmux send-keys -t "$pane" Enter
+  # Same check as onboard (inter#339): a pane that fell back to a shell did not get the re-anchor.
+  sleep "${ONBOARD_VERIFY_DELAY:-2}"
+  local cmd; cmd="$(tmux display -p -t "$pane" '#{pane_current_command}' 2>/dev/null)"
+  if [ "$cmd" != "${ONBOARD_EXPECT_CMD:-claude}" ]; then
+    echo "  ✗ $persona: pane $pane is running '${cmd:-?}', not ${ONBOARD_EXPECT_CMD:-claude}, after the re-anchor send — NOT re-anchored. Restart claude in it by hand."
+    return 1
+  fi
   echo "  → resume re-anchor sent to $persona (pane $pane)"
 }
 
