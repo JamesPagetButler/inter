@@ -3,9 +3,9 @@ name: roadmap-authoring
 scope: federation
 type: skill
 maintained-by: qbp-architecture
-primary-user: qbp-architecture (workspace roadmap — persona-local ownership, see ledger); each project implementor (per-project roadmaps)
+primary-user: qbp-architecture (the workspace roadmap; its ownership rules are in `wisdoms/qbp-architecture.md`); each project implementor (per-project roadmaps)
 applies-to: roadmap, phase and "where we are / where we're going" documents
-provenance: best-practices/roadmap-best-practices.md v0.2 §1–§10 (§11 cross-reference index folded into References)
+provenance: best-practices/roadmap-best-practices.md §1–§10 (§11 cross-reference index folded into References). Source byline: "Author: qbp-architecture (Claude Opus 4.7) + James Paget Butler", Date 2026-05-13, Status v0.2 (adds Tier 1 Mermaid visualizations + Now/Next/Later horizons + audience-tailored color coding). Source footer: Co-Authored-By: James Paget Butler (Beekeeper), Co-Authored-By: Claude Opus 4.7 (qbp-architecture)
 refined: 2026-10-22 (inter#61 transcription). Example blocks copied verbatim from the source by line range.
 ---
 
@@ -126,7 +126,7 @@ Optional but recommended:
 - §9 **History note** — major prior phase transitions (one line each)
 - §10 **Glossary cross-ref** — pointer to canonical definitions (e.g., A18 §2 for Stance/Locale/Scout/Scoring)
 
-(Ledger CONFLICT C14: the template below numbers these differently.)
+The order above is the required order (ruling C14, inter#202). The template below, kept as the source wrote it, puts an unnumbered header first and numbers the remaining sections differently (§1 Now/Next/Later … §8 Update protocol, §9 History); where the two disagree, follow the eight-section order above.
 
 ## Template for a new roadmap document
 
@@ -202,7 +202,7 @@ Wyrd v0.2 native DB with Mímir engram layer [WALK: SPECIFIED per Wyrd README + 
 This is consistent across BMA's existing docs and the workspace phase architecture doc (marker vocabulary: `skills/architecture-diagrams.md` § phase markers).
 
 ### File location
-Workspace-level integration docs live at `~/Documents/inter/`: `best-practices/roadmap-best-practices.md`, `best-practices/architecture-diagrams-best-practices.md`, `workspace-roadmap.md` (the actual federation roadmap), `workspace-phase-architecture.md` (per-phase architecture diagrams), `best-practices/github-best-practices.md` (federation governance). `~/Documents/CLAUDE.md` (workspace-root config) stays at `~/Documents/` because Claude Code auto-loads it from there.
+Workspace-level integration docs live at `~/Documents/inter/`: `best-practices/roadmap-best-practices.md` (this skill's source), `best-practices/architecture-diagrams-best-practices.md` (companion), `workspace-roadmap.md` (the actual federation roadmap), `workspace-phase-architecture.md` (per-phase architecture diagrams), `best-practices/github-best-practices.md` (federation governance). `~/Documents/CLAUDE.md` (workspace-root config) stays at `~/Documents/` because Claude Code auto-loads it from there.
 
 Per-project roadmap-style docs live in the project repo, typically at `doc/roadmap.md` or in the README's Status section. They are **not** required to mirror the workspace doc — they can focus on the project's internal scheme — but they must cite the workspace doc as the canonical altitude reference.
 
@@ -304,7 +304,7 @@ Beyond status colors, roadmap diagrams can color-code by **work type** so differ
 | Governance | `#ffe` (pale yellow) | Beekeeper decisions, ADRs, succession |
 | External | `#fee` (pale red) | Hardware purchase, external API dependencies, vendor decisions |
 
-A single roadmap can render two views by changing the `classDef` mapping — same DAG, different colors. This is the "stakeholder vs implementor" tailoring without authoring two diagrams. (Ledger CONFLICT C7: these hex values also carry other meanings in the diagrams convention and the status convention above.)
+A single roadmap can render two views by changing the `classDef` mapping — same DAG, different colors. This is the "stakeholder vs implementor" tailoring without authoring two diagrams. The same hex values carry other meanings in the status convention above and in the diagram element-type legend (`skills/architecture-diagrams.md` § legends), so per-document legends are required: no colour has a workspace-wide meaning (ruling C7, inter#202).
 
 ### Audience-tailored sections
 A roadmap doc may contain **multiple visualizations of the same content** for different audiences:
@@ -386,7 +386,7 @@ A roadmap doc is updated when:
 A roadmap doc is **not** updated when: PRs merge (except when the merge satisfies a gate); reviews complete; issues are filed; sessionbridge meetings conclude; new decisions are recorded (those go in ADRs / decision logs).
 
 ### Who updates
-The workspace roadmap's ownership is persona-local to qbp-architecture with beekeeper ratification (ledger). Per-project roadmaps are owned by each project's implementor instance + the beekeeper.
+The workspace roadmap is owned by **qbp-architecture** in coordination with **the beekeeper**: the architect drafts updates, the beekeeper ratifies before commit, and no one else writes to the workspace roadmap (`wisdoms/qbp-architecture.md` § workspace roadmap ownership). Per-project roadmaps are owned by each project's implementor instance + the beekeeper.
 
 ### Cadence
 There is no calendar cadence. The roadmap is event-driven. If nothing on the update-trigger list happens, the doc doesn't change. A doc that hasn't changed in three weeks is not stale — it's stable.
@@ -400,7 +400,7 @@ Roadmap docs that exhibit these should be refactored.
 - **The "5+ repos" anti-pattern.** *"BMA #117 unblocks Wyrd #35 which gates Contextus #9 which is blocked by CTH #58 which is referenced by QBP-CU #27..."* If understanding "where we are" requires holding five repos' issue states in your head simultaneously, the roadmap has failed. Reshape the chain into gate dependencies — each row should be readable in isolation.
 - **The "aspirational mush" anti-pattern.** *"In Run phase, BMA will exhibit emergent cognitive properties and the federation will achieve self-governance."* This is vision-doc content. Roadmap content for Run phase should be: *"Run gate: 30 consecutive days of continuous operation with at least one Honing Loop completion per day and zero beekeeper-required interventions."* Specific, measurable, binary.
 - **The "calendar deadline" anti-pattern.** *"Walk phase complete by Q3 2026."* Calendar dates in a phase-gate roadmap are fiction. The phase completes when the gate passes. If you need calendar planning, that's a separate doc (calendar.md), and it derives FROM the roadmap, not vice versa.
-- **The "stale because no one updated it" anti-pattern.** If the roadmap is wrong, an update trigger fired and no one updated. Check who updates — usually the architect. If the architect didn't update, it's because the gate didn't actually pass yet; the roadmap is correct, the perception is wrong. (The ">1 week = architect failure" accountability line is persona-local to qbp-architecture — ledger.)
+- **The "stale because no one updated it" anti-pattern.** If the roadmap is wrong, an update trigger fired and no one updated. Check who updates — usually the architect. If the architect didn't update, it's because the gate didn't actually pass yet; the roadmap is correct, the perception is wrong. If a gate truly passed and the doc didn't update for >1 week, that's an architect failure, not a doc-cadence problem (`wisdoms/qbp-architecture.md` § workspace roadmap ownership).
 
 ## References
 | Doc | Role |

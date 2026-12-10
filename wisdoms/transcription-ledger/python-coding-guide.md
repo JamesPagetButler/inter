@@ -4,6 +4,7 @@ type: coverage-ledger
 source: ~/Documents/python-coding-guide.md (outside the inter repo; read-only; unchanged)
 issue: inter#61
 transcribed: 2026-10-22 (builder for @qbp-architecture)
+revised: 2026-12-09 (inter#61 AC2 gap list from notary-implementor, issuecomment-7574382308; builder for @qbp-architecture)
 status: DRAFT — awaiting notary V&V-complete; source NOT retired (retirement gated on inter#71)
 ---
 
@@ -25,11 +26,11 @@ Destination key as in the `github-best-practices.md` ledger.
 | SKILL | 48 | 49 |
 | PERSONA-LOCAL | 1 | 1 |
 
-**CONFLICTs needing a human ruling** (not resolved here):
+**CONFLICTs and their rulings** (all ruled by qbp-architecture in inter#202; rows say `RULED Cn`):
 
-- **C8** — Python checks: github-best-practices §4.1 CI (`mypy` where typed; `uv lock` no diff) vs python-coding-guide (`pyright` preferred, `mypy --strict` acceptable; `uv lock --check`).
+- **C8** — Python checks: github-best-practices §4.1 CI (`mypy` where typed; `uv lock` no diff) vs python-coding-guide (`pyright` preferred, `mypy --strict` acceptable; `uv lock --check`). **Ruling:** CI is the contract (github §4.1: `mypy`, `uv lock` with no diff); the guide's preferences become optional. Stated in skills/ci-workflows.md and skills/python-coding.md; the skill's local lists keep the guide's wording.
 
-**RETIRE / EXCLUDE items needing a human ruling:**
+**RETIRE / EXCLUDE items** (R1–R3 approved in inter#202; R4 ruled in the AC2 round; E1/E2 are this transcription's stated scope):
 
 - none
 <!-- SUMMARY:END -->
@@ -42,7 +43,7 @@ Destination key as in the `github-best-practices.md` ledger.
 | 2 | Stack & versions — "Python 3.12+ (target the version pinned in … `.python-version` or `pyproject.toml`)" | SKILL skills/python-coding.md#stack--versions | |
 | 3 | Stack — "Project manager: `uv` (replaces pip + venv + pip-tools + poetry)" | SKILL skills/python-coding.md#stack--versions | |
 | 4 | Stack — "Lint + format: `ruff` (replaces flake8 + black + isort + pyupgrade)" | SKILL skills/python-coding.md#stack--versions | |
-| 5 | Stack — "Type checker: `pyright` preferred; `mypy --strict` acceptable" | SKILL skills/python-coding.md#stack--versions | CONFLICT C8 (github §4.1 CI lists `mypy`) |
+| 5 | Stack — "Type checker: `pyright` preferred; `mypy --strict` acceptable" | SKILL skills/python-coding.md#stack--versions | Verbatim. RULED C8 (inter#202): CI is the contract (`mypy`); the skill's intro says the `pyright` preference is optional locally |
 | 6 | Stack — "Test runner: `pytest`" | SKILL skills/python-coding.md#stack--versions | |
 | 7 | Stack — "Async: stdlib `asyncio`; `anyio` if structured concurrency / cross-runtime is needed" | SKILL skills/python-coding.md#stack--versions | |
 | 8 | Commands — Sync deps `uv sync` / Add dep `uv add <pkg>` (`--dev`) | SKILL skills/python-coding.md#commands | |
@@ -82,8 +83,8 @@ Destination key as in the `github-best-practices.md` ledger.
 | 42 | Boundaries — Never do: "Depend on `dict` insertion order for correctness…" | SKILL skills/python-coding.md#boundaries ; WISDOM-CITED _federation.md#w-determinism | |
 | 43 | Boundaries — Never do: "Use `assert` for runtime validation that must hold in production (asserts are stripped under `-O`)" | SKILL skills/python-coding.md#boundaries | |
 | 44 | Boundaries — Never do: "Call blocking I/O from inside an `async def` without `asyncio.to_thread` or equivalent" | SKILL skills/python-coding.md#boundaries | |
-| 45 | Verification — "After any non-trivial change, the agent must observe all of the following pass:" items 1–5 (ruff check / ruff format --check / pyright or mypy --strict / pytest / `uv lock --check`) | SKILL skills/python-coding.md#verification ; SKILL skills/ci-workflows.md#per-language-minimum | CONFLICT C8 (`uv lock --check` vs CI "`uv lock` (no diff)") |
+| 45 | Verification — "After any non-trivial change, the agent must observe all of the following pass:" items 1–5 (ruff check / ruff format --check / pyright or mypy --strict / pytest / `uv lock --check`) | SKILL skills/python-coding.md#verification ; SKILL skills/ci-workflows.md#per-language-minimum | Verbatim. RULED C8 (inter#202): CI runs `uv lock` with no diff; `uv lock --check` is the optional local form |
 | 46 | References — PEP 8 / PEP 484 / PEP 604 / Google Python Style Guide / ruff rules / uv docs / pyright config | SKILL skills/python-coding.md#references | |
-| 47 | Workspace-specific notes — "MCP servers (`~/.claude/mcp-servers/*`) use `fastmcp` over the `mcp` SDK. Each server has its own venv … Don't share venvs across servers…" | SKILL skills/python-coding.md#workspace-tooling-note | Shared workspace tooling, no single owning seat → federation |
-| 48 | Workspace-specific notes — "QBP analysis pipelines (`~/Documents/QBP/`) use `numpy`, `astropy`, `gwpy` for GW-GRB work. Treat any change to numerical code as needing both unit tests and a regression check against a known-good output." | PERSONA-LOCAL (qbp-oppenheimer) | QBP-repo pipelines; QBP is qbp-oppenheimer's repo per seat roster (qbp-implementor holds an interim write-grant — adoption call for those seats) |
-| 49 | Workspace-specific notes — "Never commit API keys to source. They live in `~/.claude/settings.json` env block or per-project `.env` files (gitignored)." | SKILL skills/python-coding.md#boundaries | Placed under Never do |
+| 47 | Workspace-specific notes — "MCP servers (`~/.claude/mcp-servers/*`) use `fastmcp` over the `mcp` SDK. Each server has its own venv … Don't share venvs across servers…" | SKILL skills/python-coding.md#workspace-tooling-note | Shared workspace tooling, no single owning seat → federation. Path scrubbed, now disclosed: "(`~/.claude/mcp-servers/*`)" is dropped and the skill says "Local MCP servers" (inter is public; local config paths are written generically, as in the inter#202 review). Rule kept |
+| 48 | Workspace-specific notes — "QBP analysis pipelines (`~/Documents/QBP/`) use `numpy`, `astropy`, `gwpy` for GW-GRB work. Treat any change to numerical code as needing both unit tests and a regression check against a known-good output." | PERSONA-LOCAL (qbp-oppenheimer) wisdoms/qbp-oppenheimer.md#carried-from-the-python-coding-guide-inter61 | Carried in the AC2 round in the seat's wisdoms file (QBP is qbp-oppenheimer's repo per the seat roster; personas are not edited). The wisdom notes that seats with a QBP write-grant follow the same rule there |
+| 49 | Workspace-specific notes — "Never commit API keys to source. They live in `~/.claude/settings.json` env block or per-project `.env` files (gitignored)." | SKILL skills/python-coding.md#boundaries | Placed under Never do. Path scrubbed, now disclosed: "`~/.claude/settings.json` env block" became "your local secrets/settings config" (same reason as row 47). Rule kept |

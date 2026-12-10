@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat named as a reviewer; dispatchers of review sub-agents
 applies-to: PR review across all workspace repos — the two-gate model (spec-compliance → code-quality), sign-off, sub-agent prompts, dispatch policy
-provenance: best-practices/code-review-best-practices.md v0.2 §1–§6, §7.3, §9–§11 (gograph §7.1 → `skills/gograph.md`; testo §7.2 → `skills/go-testing.md`; issue-test §8 → `skills/issue-authoring.md`)
+provenance: best-practices/code-review-best-practices.md v0.2 §1–§6, §7.3, §9–§11 (gograph §7.1 → `skills/gograph.md`; testo §7.2 → `skills/go-testing.md`; issue-test §8 → `skills/issue-authoring.md`). Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler, 2026-05-13, updated 2026-05-29 (code-review-best-practices v0.2; footer Co-Authored-By: James Paget Butler (Beekeeper), Claude Opus 4.7 (qbp-architecture)).
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
@@ -84,7 +84,7 @@ Under the federation's shared GitHub identity these verdicts are posted as signe
 | 5 | **Maintainability** | Will another developer read this in 6 months without a context-dump from the author? Names, structure, comments WHERE-non-obvious-only. | yes |
 | 6 | **Architecture** | Does this respect existing boundaries (`gograph boundaries`)? Does it match the relevant ADR / design doc? Does it match the workspace phase-architecture? | yes |
 
-Missing test coverage is **never an acceptable trade-off** for "we'll add tests later" (roadmap-best-practices §6; CLAUDE.md rationalization table). Tests block the merge.
+Missing test coverage is **never an acceptable trade-off** for "we'll add tests later" (CLAUDE.md rationalization table, gate `pr-merge-completeness`; the source cited roadmap-best-practices §6, which is about gate criteria and does not state this rule). Tests block the merge.
 
 ## Supporting tools
 - `gograph` for Go impact/boundaries — `skills/gograph.md`
@@ -98,10 +98,10 @@ Missing test coverage is **never an acceptable trade-off** for "we'll add tests 
 | Anti-pattern | What to do |
 |---|---|
 | "LGTM" with no checklist evidence | Comment requesting evidence per the Gate 1 + Gate 2 checklists; do not Approve |
-| "Tests are in a follow-up PR" | Request changes; tests ship with the code. A written deferral under the `pr-merge-completeness` hard gate (~/Documents/CLAUDE.md) needs a linked tracking issue PLUS explicit beekeeper acknowledgement in the PR thread; a follow-up issue alone does not satisfy the gate |
+| "Tests are in a follow-up PR" | CHANGES REQUESTED; tests ship with the code. A written deferral under the `pr-merge-completeness` hard gate (~/Documents/CLAUDE.md) needs a linked tracking issue PLUS explicit beekeeper acknowledgement in the PR thread; a follow-up issue alone does not satisfy the gate |
 | "This is just a refactor, no tests needed" | Refactor must either (a) demonstrate existing tests cover the change, or (b) include new tests for new boundaries |
 | "Gate 2 while Gate 1 is FAIL" | Stop. Gate 1 must PASS first. |
-| Architecture decision baked into a PR without a design doc | Block with Request changes; require a design doc / ADR first — this is a Gate 1 FAIL (S4) |
+| Architecture decision baked into a PR without a design doc | Block with CHANGES REQUESTED; require a design doc / ADR first — this is a Gate 1 FAIL (S4) |
 | Comment-thread arguing whether the design is right | Comment "this re-litigates DECISION-X (link); discuss there or escalate" — don't burn cycles on settled work |
 | God-diff PRs (>500 lines net change, >10 files) | Request split unless the change is structurally one thing (e.g., generated code, codebase rename) |
 
@@ -110,7 +110,7 @@ Missing test coverage is **never an acceptable trade-off** for "we'll add tests 
 ## Sign-off provenance
 Per Systema progressive-hardening + Wyrd's soundness pattern: when the reviewer's name is on an Approve, the review becomes part of the provenance chain for that code. If the code later causes a vigilance backflow signal (defect found in production), the review is one of the audit anchors. Approve responsibly — your name attaches to the outcome.
 
-Record what tools were run, e.g.: "Gate 1 PASS — spec fully covered. Gate 2 APPROVE — reviewed with gograph impact + boundaries; all six Gate 2 categories pass", so future audits have a concrete trail.
+Recommended: when reviewing, drop a comment recording what tools were run, e.g.: "Gate 1 PASS — spec fully covered. Gate 2 APPROVE — reviewed with gograph impact + boundaries; all six Gate 2 categories pass", so future audits have a concrete trail.
 
 ## Per-PR-kind guidance
 - **Architectural design PRs**: full two-gate review; gograph boundaries especially relevant for Gate 2 category 6.
@@ -119,6 +119,7 @@ Record what tools were run, e.g.: "Gate 1 PASS — spec fully covered. Gate 2 AP
 - **BMA-side PRs** at Toddle: cart-tools-harness PRs require both runtime tests AND a usage example demonstrating the tool through a cart invocation.
 
 ## Dispatch policy
+Dispatch sub-agents when the PR warrants dedicated gate reviews.
 - Architectural-significance reviews: Opus + HIGH effort, Gate 1 + Gate 2 in sequence.
 - Routine tactical reviews: Sonnet, Gate 2 only (if spec is unambiguous and Gate 1 is trivially PASS).
 - When dispatching sub-agents: Gate 1 sub-agent runs first; Gate 2 sub-agent dispatched only on PASS. Each gate is independent — dispatch in series, not in parallel.

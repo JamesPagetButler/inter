@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: authors of design-surface PRs that commit to follow-on implementation PRs; reviewers of those implementation PRs
 applies-to: the `## Implementation sequence` table and its enforcement at implementation-PR review
-provenance: best-practices/issue-authoring-best-practices.md §2.2.1
+provenance: best-practices/issue-authoring-best-practices.md §2.2.1. Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-15 (issue-authoring-best-practices v0.3).
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
