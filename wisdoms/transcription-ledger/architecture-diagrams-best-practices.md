@@ -4,6 +4,7 @@ type: coverage-ledger
 source: inter/architecture-diagrams-best-practices.md v0.1 (unchanged by this PR)
 issue: inter#61
 transcribed: 2026-10-22 (builder for @qbp-architecture)
+revised: 2026-12-09 (inter#61 AC2 gap list from notary-implementor, issuecomment-7574382308; builder for @qbp-architecture)
 status: DRAFT — awaiting notary V&V-complete; source NOT retired (retirement gated on inter#71)
 ---
 
@@ -23,19 +24,19 @@ into the skill by exact source line range (byte-identical).
 |---|---|---|
 | WISDOM-NEW | 0 | 6 |
 | WISDOM-CITED | 0 | 2 |
-| SKILL | 58 | 59 |
-| META | 4 | 4 |
-| RETIRED | 2 | 2 |
+| SKILL | 60 | 60 |
+| META | 3 | 3 |
+| RETIRED | 1 | 1 |
 
-**CONFLICTs needing a human ruling** (not resolved here):
+**CONFLICTs and their rulings** (all ruled by qbp-architecture in inter#202; rows say `RULED Cn`):
 
-- **C6** — architecture-diagrams internal: §5.1/§9.2 'no bidirectional arrows' vs §5.1 example 'goroutine A ↔ B' and the §3.3 L2 example's `<-->` edges (including cross-system `Subconscious <-->|read/write| Wyrd`).
-- **C7** — Colour semantics: architecture-diagrams §5.2 element-type palette ('consistent across all workspace docs': #eef internal, #efe storage, #ffe bus, #fee external) vs roadmap §5.5 status palette (#cfc passed, #ffe active, #fee blocked, #eef future) vs roadmap §5.6 work-type palette (#fce theory, #eef infra, #efe implementation, #ffe governance, #fee external).
-- **C13** — Minor: architecture-diagrams §5.4 marks `[WALK: TARGET]` as preferred over SPECIFIED, while roadmap §5.3 examples use `[WALK: SPECIFIED]` and roadmap §5.2 status values (CONFIRMED/STRUCTURAL/PENDING/THEORETICAL) differ from the diagram marker set.
+- **C6** — architecture-diagrams internal: §5.1/§9.2 'no bidirectional arrows' vs §5.1 example 'goroutine A ↔ B' and the §3.3 L2 example's `<-->` edges (including cross-system `Subconscious <-->|read/write| Wyrd`). **Ruling:** the 'no bidirectional arrows' rule stands; the source's examples are fixed in a source-doc follow-up. The skill keeps the examples as written and says not to copy their notation.
+- **C7** — Colour semantics: architecture-diagrams §5.2 element-type palette ('consistent across all workspace docs': #eef internal, #efe storage, #ffe bus, #fee external) vs roadmap §5.5 status palette (#cfc passed, #ffe active, #fee blocked, #eef future) vs roadmap §5.6 work-type palette (#fce theory, #eef infra, #efe implementation, #ffe governance, #fee external). **Ruling:** per-document legends are required; the 'consistent across all workspace docs' claim is dropped. Applied in skills/architecture-diagrams.md and skills/roadmap-authoring.md.
+- **C13** — Minor: architecture-diagrams §5.4 marks `[WALK: TARGET]` as preferred over SPECIFIED, while roadmap §5.3 examples use `[WALK: SPECIFIED]` and roadmap §5.2 status values (CONFIRMED/STRUCTURAL/PENDING/THEORETICAL) differ from the diagram marker set. **Ruling:** one marker vocabulary, fixed in a source-doc follow-up. The skills carry both as written.
 
-**RETIRE / EXCLUDE items needing a human ruling:**
+**RETIRE / EXCLUDE items** (R1–R3 approved in inter#202; R4 ruled in the AC2 round; E1/E2 are this transcription's stated scope):
 
-- **R4** — architecture-diagrams §11 — Workspace Diagram Inventory: point-in-time to-do list, not a practice (two rows already done 2026-05-13). Ruling needed: convert the four open re-render rows to `housekeeping` issues, or drop.
+- **R4** — architecture-diagrams §11 — Workspace Diagram Inventory: point-in-time to-do list, not a practice (two rows done 2026-05-13). Ruled RETIRED by qbp-architecture in the inter#61 AC2 round (2026-12-09), no issues filed: the four open re-render rows were checked and not yet done; point-in-time inventory; re-render on next touch per the skill's rule (skills/architecture-diagrams.md, 'Legacy diagrams re-render on next touch').
 <!-- SUMMARY:END -->
 
 ## Ledger
@@ -43,7 +44,7 @@ into the skill by exact source line range (byte-identical).
 | # | Source locator (heading + short quote) | Destination | Note |
 |---|---|---|---|
 | 1 | Title "# Architecture Diagrams — Best Practices" + "Workspace conventions for authoring architecture diagrams that are both human-readable and instance-readable." | META | |
-| 2 | Byline / Date 2026-05-13 / Status v0.1 / Scope / Companion | META | → skill `provenance:` |
+| 2 | Byline / Date 2026-05-13 / Status v0.1 / Scope / Companion | META | Carried in the AC2 round: byline ("qbp-architecture (Claude Opus 4.7) + James Paget Butler"), date, status and companion are in the skill's `provenance:` line. Scope → `applies-to:` |
 | 3 | 1. Purpose — "An architecture diagram answers one specific question … one specific altitude … one specific audience." | SKILL skills/architecture-diagrams.md#the-visualization-tier-model ; WISDOM-NEW _federation.md#w-one-purpose | Quoted at skill head (above first heading) |
 | 4 | §1 "Examples of good diagram purposes:" 3 bullets | SKILL skills/architecture-diagrams.md#the-visualization-tier-model | Skill head |
 | 5 | §1 "A diagram that tries to be everything to everyone is a God Diagram and fails at all three." | SKILL skills/architecture-diagrams.md#no-god-diagrams | |
@@ -57,7 +58,7 @@ into the skill by exact source line range (byte-identical).
 | 13 | §3.1 "L4 is rarely needed — well-named code documents itself. L1-L3 cover most…" | SKILL skills/architecture-diagrams.md#the-c4-model-adopted | |
 | 14 | 3.2 Example — L1 System Context for the federation — C4Context block | SKILL skills/architecture-diagrams.md#l1-system-context--federation-at-crawl | Verbatim (src L118–145); federation state is a Crawl-era snapshot, labelled as such |
 | 15 | §3.2 "That diagram answers: 'what's in the federation…' — one question, one altitude, one audience." | SKILL skills/architecture-diagrams.md#l1-system-context--federation-at-crawl | |
-| 16 | 3.3 Example — L2 Container for BMA process at Walk — flowchart block | SKILL skills/architecture-diagrams.md#l2-container--bma-process-at-walk | Verbatim (src L151–188). CONFLICT C6 (uses `<-->` incl. cross-system `Subconscious <-->\|read/write\| Wyrd`) |
+| 16 | 3.3 Example — L2 Container for BMA process at Walk — flowchart block | SKILL skills/architecture-diagrams.md#l2-container--bma-process-at-walk | Verbatim (src L151–188). RULED C6 (inter#202): the rule stands. The skill keeps the source's examples as written and says not to copy their notation; the examples are fixed in a source-doc follow-up |
 | 17 | §3.3 "Answers: 'what runs inside the BMA process at Walk…' — same project as L1, but one level deeper." | SKILL skills/architecture-diagrams.md#l2-container--bma-process-at-walk | |
 | 18 | 4. Diagrams-as-Code Discipline — "Every workspace diagram lives in source control as text, never as a binary artifact…" | SKILL skills/architecture-diagrams.md#diagrams-as-code | |
 | 19 | 4.1 Why DaC — Version control / Diffability / Automation / No bit-rot | SKILL skills/architecture-diagrams.md#diagrams-as-code | |
@@ -66,18 +67,18 @@ into the skill by exact source line range (byte-identical).
 | 22 | 4.3 PR-review conventions — one-line summary / render and inspect / material changes require explicit beekeeper review | SKILL skills/architecture-diagrams.md#diagrams-in-pr-review | |
 | 23 | 5. Notation Conventions — "These conventions apply to all tiers…" | SKILL skills/architecture-diagrams.md#notation-conventions-all-tiers | |
 | 24 | 5.1 Arrows — "Always directional." | SKILL skills/architecture-diagrams.md#arrows | |
-| 25 | §5.1 "No bidirectional arrows. A `<->` arrow hides complexity…" | SKILL skills/architecture-diagrams.md#arrows | CONFLICT C6 |
+| 25 | §5.1 "No bidirectional arrows. A `<->` arrow hides complexity…" | SKILL skills/architecture-diagrams.md#arrows | RULED C6 (inter#202): the rule stands. The skill keeps the source's examples as written and says not to copy their notation; the examples are fixed in a source-doc follow-up |
 | 26 | §5.1 "Label every cross-system arrow." | SKILL skills/architecture-diagrams.md#arrows | |
-| 27 | §5.1 "Intra-system arrows may be unlabeled … (e.g., goroutine A ↔ B within Conscious tier)." | SKILL skills/architecture-diagrams.md#arrows | CONFLICT C6 (example uses a bidirectional arrow) |
+| 27 | §5.1 "Intra-system arrows may be unlabeled … (e.g., goroutine A ↔ B within Conscious tier)." | SKILL skills/architecture-diagrams.md#arrows | RULED C6 (inter#202): the rule stands. The skill keeps the source's examples as written and says not to copy their notation; the examples are fixed in a source-doc follow-up (this example uses a bidirectional arrow) |
 | 28 | 5.2 Legends — "Every diagram with more than 5 distinct visual elements needs a legend … `classDef`" + legend block | SKILL skills/architecture-diagrams.md#legends | Verbatim (src L238–253) |
-| 29 | §5.2 Color conventions table (#eef / #efe / #ffe / #fee / #fff) | SKILL skills/architecture-diagrams.md#legends | CONFLICT C7 (roadmap reuses hexes with other meanings) |
-| 30 | §5.2 "These are accessibility-safe … and consistent across all workspace docs." | SKILL skills/architecture-diagrams.md#legends | CONFLICT C7 ("consistent across all workspace docs" is contradicted by roadmap §5.5/§5.6) |
+| 29 | §5.2 Color conventions table (#eef / #efe / #ffe / #fee / #fff) | SKILL skills/architecture-diagrams.md#legends | Table verbatim. RULED C7 (inter#202): per-document legends are required |
+| 30 | §5.2 "These are accessibility-safe … and consistent across all workspace docs." | SKILL skills/architecture-diagrams.md#legends | RULED C7 (inter#202): reversed, not carried. The skill drops "consistent across all workspace docs" and says per-document legends are required, because the roadmap palettes reuse these hexes with other meanings |
 | 31 | 5.3 System boundaries — Mermaid `subgraph` / C4 `System_Boundary`/`Container_Boundary` / ASCII labeled box | SKILL skills/architecture-diagrams.md#system-boundaries | |
 | 32 | §5.3 "A diagram without boundaries blurs scaling decisions, security posture, and ownership." | SKILL skills/architecture-diagrams.md#system-boundaries ; WISDOM-CITED _federation.md#w-separation-of-concerns | |
-| 33 | 5.4 Phase markers — 5 markers `[CRAWL: CONFIRMED]` … `[RUN: THEORETICAL]` + "This appears in the diagram title or as a subtitle." | SKILL skills/architecture-diagrams.md#phase-markers | CONFLICT C13 (minor: `[WALK: TARGET]` "preferred" vs roadmap examples using SPECIFIED) |
+| 33 | 5.4 Phase markers — 5 markers `[CRAWL: CONFIRMED]` … `[RUN: THEORETICAL]` + "This appears in the diagram title or as a subtitle." | SKILL skills/architecture-diagrams.md#phase-markers | RULED C13 (inter#202): one vocabulary, fixed in a source-doc follow-up; the skill carries the markers as written |
 | 34 | 6. Clarity Principles (section) | SKILL skills/architecture-diagrams.md#clarity-principles | |
 | 35 | 6.1 One purpose per diagram — "If you find yourself adding 'and also...' … split" + trench-coat counter-example | SKILL skills/architecture-diagrams.md#one-purpose-per-diagram ; WISDOM-NEW _federation.md#w-one-purpose | |
-| 36 | 6.2 Audience-appropriate altitude — Stakeholder L1 / Architect L2 / Implementor L3 | SKILL skills/architecture-diagrams.md#audience-appropriate-altitude ; WISDOM-NEW _federation.md#w-right-altitude | |
+| 36 | 6.2 Audience-appropriate altitude — Stakeholder L1 / Architect L2 / Implementor L3 | SKILL skills/architecture-diagrams.md#audience-appropriate-altitude ; WISDOM-NEW _federation.md#w-right-altitude | The rule is carried by the skill section; the atom is a related principle (each kind of information at its own altitude), not the carrier of the stakeholder/architect/implementor mapping |
 | 37 | §6.2 "A single canonical diagram is rarely possible. Three diagrams at three altitudes is normal." | SKILL skills/architecture-diagrams.md#audience-appropriate-altitude | |
 | 38 | 6.3 Element budget — "Soft cap: ≤9 distinct elements per diagram…" | SKILL skills/architecture-diagrams.md#element-budget | |
 | 39 | 6.4 No God Diagrams — "tries to show all systems … Refuse to author them." | SKILL skills/architecture-diagrams.md#no-god-diagrams ; WISDOM-NEW _federation.md#w-one-purpose | |
@@ -90,19 +91,19 @@ into the skill by exact source line range (byte-identical).
 | 46 | 8.4 Dependency graph — Walk-phase cross-project gates — flowchart block + "Answers: …" | SKILL skills/architecture-diagrams.md#dependency-graph--walk-phase-cross-project-gates | Verbatim (src L397–433) |
 | 47 | 9. Anti-Patterns (section) | SKILL skills/architecture-diagrams.md#anti-patterns | |
 | 48 | 9.1 The God Diagram — "Everything on one canvas. Always failing." | SKILL skills/architecture-diagrams.md#anti-patterns | |
-| 49 | 9.2 The bidirectional-arrow handwave | SKILL skills/architecture-diagrams.md#anti-patterns | CONFLICT C6 |
+| 49 | 9.2 The bidirectional-arrow handwave | SKILL skills/architecture-diagrams.md#anti-patterns | RULED C6 (inter#202): the rule stands. The skill keeps the source's examples as written and says not to copy their notation; the examples are fixed in a source-doc follow-up |
 | 50 | 9.3 The unlabeled-edge mystery | SKILL skills/architecture-diagrams.md#anti-patterns | |
-| 51 | 9.4 The orphan diagram — "Always introduce a diagram with one sentence: 'this answers X for Y audience.'" | SKILL skills/architecture-diagrams.md#anti-patterns ; WISDOM-NEW _federation.md#w-references-resolve-cold | |
+| 51 | 9.4 The orphan diagram — "Always introduce a diagram with one sentence: 'this answers X for Y audience.'" | SKILL skills/architecture-diagrams.md#anti-patterns ; WISDOM-NEW _federation.md#w-references-resolve-cold | The rule is carried by the skill's anti-pattern bullet; the atom is a related principle (references resolve cold), not the carrier |
 | 52 | 9.5 The drift diagram — update in same PR / mark `[OUTDATED — needs refresh]` / delete ("a missing diagram is better than a misleading one") | SKILL skills/architecture-diagrams.md#anti-patterns ; WISDOM-NEW _federation.md#w-misleading-worse-than-missing | |
 | 53 | 9.6 The screenshot — "re-author as Tier 1 (Mermaid) and delete the screenshot in the same PR" | SKILL skills/architecture-diagrams.md#anti-patterns | |
 | 54 | 10. Implementation Influence — "The diagram is the contract; the code is the realization." | SKILL skills/architecture-diagrams.md#implementation-influence | |
 | 55 | §10 Modular design / Boundary respect | SKILL skills/architecture-diagrams.md#implementation-influence ; WISDOM-CITED _federation.md#w-separation-of-concerns | |
 | 56 | §10 Dependency injection / Bottleneck visibility | SKILL skills/architecture-diagrams.md#implementation-influence | |
-| 57 | 11. Workspace Diagram Inventory — "The following diagrams exist … Each should be re-rendered in Tier 1 … as their parent docs evolve." | RETIRED — point-in-time inventory / to-do list, not a practice | RETIRE R4: two rows already done (2026-05-13); four open re-render tasks should become `housekeeping` issues if still wanted — human ruling |
-| 58 | §11 table rows (7-Layer Cognitive Foundation / Package Dependency Cascade / Autonomic State Machine / Workspace Phase Architecture / Workspace Roadmap dependency graph / QBP Federation Tenancy lifecycle) | RETIRED — inventory snapshot (see R4) | |
+| 57 | 11. Workspace Diagram Inventory — "The following diagrams exist … Each should be re-rendered in Tier 1 … as their parent docs evolve." | SKILL skills/architecture-diagrams.md#legacy-diagrams-re-render-on-next-touch | The standing rule (re-render in Tier 1 as parent docs evolve) is kept as a skill section, added in the AC2 round as "re-render on next touch". The inventory table is row 58 |
+| 58 | §11 table rows (7-Layer Cognitive Foundation / Package Dependency Cascade / Autonomic State Machine / Workspace Phase Architecture / Workspace Roadmap dependency graph / QBP Federation Tenancy lifecycle) | RETIRED — point-in-time inventory; re-render on next touch per the skill's rule | RETIRE R4, ruled RETIRED in the AC2 round (2026-12-09); no issues filed. Done 2026-05-13: Workspace Phase Architecture (`inter/workspace-phase-architecture.md`, 11 Mermaid blocks) and Workspace Roadmap dependency graph (`inter/workspace-roadmap.md`). Not done, checked 2026-12-09 on each repo's default branch (no Mermaid block in the file): 7-Layer Cognitive Foundation (bma-systema `infrastructure/BMA-Cognitive-Foundation.md`), Package Dependency Cascade (bma-systema `Start-Here.md`), Autonomic State Machine (bma-systema `spec/BMA-Spec-Consolidated-v9_0.md`), QBP Federation Tenancy lifecycle (contextus `doc/contextus-tenancy-pattern.md`) |
 | 59 | 12. Tooling Setup (section) | SKILL skills/architecture-diagrams.md#tooling-setup | |
 | 60 | 12.1 Local rendering — VS Code extension / `mermaid-cli` (`npm install -g @mermaid-js/mermaid-cli`) / GitHub native | SKILL skills/architecture-diagrams.md#local-rendering-tier-1 | Commands verbatim |
 | 61 | 12.2 Tier 2 (goadesign/model) — `go install goa.design/model/cmd/mdl@latest` / `mdl serve <package>` + Reference | SKILL skills/architecture-diagrams.md#tier-2-goadesignmodel | Verbatim |
 | 62 | 12.3 Tier 3 (Claude Design) — "Anthropic Labs offering … not for source-of-truth architecture." | SKILL skills/architecture-diagrams.md#tier-3-claude-design | |
-| 63 | 13. Cross-Reference Index — rows roadmap / phase-architecture / workspace-roadmap / github / CLAUDE.md / c4model / goadesign / claude-design / mermaid | META ; SKILL skills/architecture-diagrams.md#tooling-setup | External URLs carried into the skill; doc rows are companion pointers |
-| 64 | Footer "Architecture Diagrams Best Practices v0.1 \| 2026-05-13" + Co-Authored-By lines | META | |
+| 63 | 13. Cross-Reference Index — rows roadmap / phase-architecture / workspace-roadmap / github / CLAUDE.md / c4model / goadesign / claude-design / mermaid | SKILL skills/architecture-diagrams.md#related-documents | Carried in the AC2 round: all nine rows, as a Related documents table. The four doc pointers keep their roles; the roadmap and github rows also name the skills that now carry those docs |
+| 64 | Footer "Architecture Diagrams Best Practices v0.1 \| 2026-05-13" + Co-Authored-By lines | META | Carried in the AC2 round: the footer line and both Co-Authored-By lines (James Paget Butler (Beekeeper); Claude Opus 4.7 (qbp-architecture)) are in the skill's `provenance:` line |

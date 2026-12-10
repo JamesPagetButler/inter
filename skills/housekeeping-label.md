@@ -3,9 +3,9 @@ name: housekeeping-label
 scope: federation
 type: skill
 maintained-by: qbp-architecture
-primary-user: tenant implementors self-labeling; qbp-architecture auditing (persona-local audit duties: see ledger)
+primary-user: tenant implementors self-labeling; qbp-architecture auditing (its audit duties are in `wisdoms/qbp-architecture.md`)
 applies-to: the `housekeeping` label on federation repos
-provenance: best-practices/issue-authoring-best-practices.md §6a (effective 2026-05-15 per beekeeper standing ruling)
+provenance: best-practices/issue-authoring-best-practices.md §6a (effective 2026-05-15 per beekeeper standing ruling). Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-15 (issue-authoring-best-practices v0.3).
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
@@ -33,7 +33,7 @@ If any criterion fails, do not label. Escalate to sprint-scope (criterion 2 fail
 All four → apply. Any failure → re-classify or do-it-now or won't-fix.
 
 ## Who labels
-- **qbp-architecture** sets the policy and audits the queue (persona-local duty — see ledger).
+- **qbp-architecture** sets the policy and audits the housekeeping queue periodically, especially before sprint kickoff. A mislabel found by the audit is re-classified with a brief comment naming the failure mode; a pattern of mislabeling by a single implementor is surfaced to the beekeeper. (The audit duty and its outputs: `wisdoms/qbp-architecture.md` § housekeeping audit.)
 - **Tenant implementors** may apply the label themselves **after** qbp-architecture has notified them they're authorized (initial authorization via bridge announcement; renewed implicitly each sprint). The self-label path keeps momentum: an implementor who surfaces a non-blocking-important-non-trivial item tags it and continues with sprint work; the audit catches misclassifications.
 - **Beekeeper** can override any housekeeping classification at any time.
 
@@ -44,7 +44,7 @@ The most common failure mode is **using `housekeeping` to defer work that should
 - Bulk-labeling a batch of issues `housekeeping` to clear the sprint board → red flag. Each classification must pass the three-criteria test individually.
 
 ## The pre-sprint gate
-A new sprint cannot open while housekeeping work is outstanding → gate: `housekeeping-before-sprint` (CLAUDE.md). The close-out audit that feeds it is a qbp-architecture duty (ledger, persona-local). Ruling C3 (inter#202): the CLAUDE.md gate wins — housekeeping must be **resolved**; the source doc's "or explicitly deferred by beekeeper" is not carried.
+A new sprint cannot open while housekeeping work is outstanding → gate: `housekeeping-before-sprint` (CLAUDE.md). The close-out audit that feeds it is qbp-architecture's: the final sprint close-out step, producing a Briefing and a Housekeeping backlog classified by effort + repo (`wisdoms/qbp-architecture.md` § housekeeping audit). The next-sprint kickoff waits until that backlog is **resolved**. The source doc also allowed the backlog to be "explicitly deferred by beekeeper with named reasoning"; ruling C3 (inter#202) drops that clause, because the CLAUDE.md gate requires all housekeeping-labeled board items resolved and has no deferral clause.
 
 ## Wisdom anchors
 `w-honest-negatives` (honest classification) · `w-gate-driven` — see `inter/wisdoms/_federation.md`. Gate: `housekeeping-before-sprint`.

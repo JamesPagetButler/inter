@@ -4,6 +4,7 @@ type: coverage-ledger
 source: inter/code-review-best-practices.md v0.2 (the code-review two-gate policy; unchanged by this PR)
 issue: inter#61
 transcribed: 2026-10-22 (builder for @qbp-architecture)
+revised: 2026-12-09 (inter#61 AC2 gap list from notary-implementor, issuecomment-7574382308; builder for @qbp-architecture)
 status: DRAFT — awaiting notary V&V-complete; source NOT retired (retirement gated on inter#71)
 ---
 
@@ -27,11 +28,11 @@ Destination key as in the `github-best-practices.md` ledger.
 | META | 4 | 4 |
 | EXCLUDED | 1 | 2 |
 
-**CONFLICTs needing a human ruling** (not resolved here):
+**CONFLICTs and their rulings** (all ruled by qbp-architecture in inter#202; rows say `RULED Cn`):
 
-- **C5** — Review verdicts: code-review §3.4 frames sign-off as GitHub Approve / Request changes / Comment, which github §7.2.1 says is structurally impossible (review of record = signed PR comment); and three verdict vocabularies coexist (issue ack APPROVE/APPROVE-WITH-CONCERN/DEFER; Gate 1 PASS/FAIL/DEFER; Gate 2 APPROVE/APPROVE-WITH-CONCERN/REQUEST-CHANGES).
+- **C5** — Review verdicts: code-review §3.4 frames sign-off as GitHub Approve / Request changes / Comment, which github §7.2.1 says is structurally impossible (review of record = signed PR comment); and three verdict vocabularies coexist (issue ack APPROVE/APPROVE-WITH-CONCERN/DEFER; Gate 1 PASS/FAIL/DEFER; Gate 2 APPROVE/APPROVE-WITH-CONCERN/REQUEST-CHANGES). **Ruling:** github §7.2.1 wins: sign-off is the §I4 comment; vocabulary APPROVE / APPROVE-WITH-CONCERN / CHANGES REQUESTED / DEFER. Applied in skills/code-review.md.
 
-**RETIRE / EXCLUDE items needing a human ruling:**
+**RETIRE / EXCLUDE items** (R1–R3 approved in inter#202; R4 ruled in the AC2 round; E1/E2 are this transcription's stated scope):
 
 - **E2** — Feedback-memory pointers (code-review §11/§12 `feedback_delegation_policy.md`, `feedback_code_review_policy.md`; issue-authoring §2.2.2.e/§3/§6.3/§6a.4 `feedback_antifragility`, `feedback_repo_prefixed_refs`, `feedback_housekeeping_before_sprint`; github §1.5 YubiKey memory): the memory corpus is out of scope for this PR.
 <!-- SUMMARY:END -->
@@ -41,7 +42,7 @@ Destination key as in the `github-best-practices.md` ledger.
 | # | Source locator (heading + short quote) | Destination | Note |
 |---|---|---|---|
 | 1 | Title "# Code Review — Best Practices" + "Standards + workflow + tooling for high-quality code review across the federation." | META | |
-| 2 | Byline / "Date: 2026-05-13 \| Updated: 2026-05-29" / "Status: v0.2 — two-gate model, sub-agent patterns" / Scope / Companion docs | META | → skill `provenance:` |
+| 2 | Byline / "Date: 2026-05-13 \| Updated: 2026-05-29" / "Status: v0.2 — two-gate model, sub-agent patterns" / Scope / Companion docs | META | Carried in the AC2 round: byline, dates and version in the `provenance:` line of code-review, gograph, go-testing and issue-authoring skills |
 | 3 | 1. What HQ code review must achieve — "verifies, on the record, that the change matches the spec AND is implemented well … spec-compliance first, code-quality second." | SKILL skills/code-review.md#what-a-review-must-achieve ; WISDOM-CITED _federation.md#w-spec-before-code | |
 | 4 | §1 "Sign-off contract: when my name is on an Approve, I'm asserting I performed both gates…" | SKILL skills/code-review.md#what-a-review-must-achieve | |
 | 5 | 2. What HQ code review must NOT be — "A rubber-stamp pass for vibes / familiarity / time pressure" | SKILL skills/code-review.md#what-a-review-must-not-be ; WISDOM-NEW _federation.md#w-silence-not-assent | |
@@ -53,21 +54,21 @@ Destination key as in the `github-best-practices.md` ledger.
 | 11 | 3.1 Pre-review (before reading any diff) — step 1 "Read the PR description + linked issue … request fixes before reviewing the diff." | SKILL skills/code-review.md#pre-review-before-reading-any-diff | |
 | 12 | §3.1 step 2 "Identify the relevant spec/design doc/ADR. If none exists for a significant change, that is a Gate 1 FAIL." | SKILL skills/code-review.md#pre-review-before-reading-any-diff | |
 | 13 | §3.1 step 3 "Check CI status. Never review until green unless the author has explicitly asked for early input." | SKILL skills/code-review.md#pre-review-before-reading-any-diff ; GATE gate:pr-merge-completeness | |
-| 14 | §3.1 step 4 "Run `gograph impact --since <base-branch>` … Know the blast radius" | SKILL skills/code-review.md#pre-review-before-reading-any-diff ; SKILL skills/gograph.md#commands | |
+| 14 | §3.1 step 4 "Run `gograph impact --since <base-branch>` … Know the blast radius" | SKILL skills/code-review.md#pre-review-before-reading-any-diff ; SKILL skills/gograph.md#commands | The skill adds a step 5 (compare the diff to the published scope-glob, from issue-authoring §2.2.1 reviewer enforcement); not in this source |
 | 15 | 3.2 Gate 1 — Spec-Compliance Review — "Apply the §4 checklist. Answer: did we build what was specified?" | SKILL skills/code-review.md#gate-1--spec-compliance | |
-| 16 | §3.2 verdicts PASS / FAIL / DEFER | SKILL skills/code-review.md#gate-1--spec-compliance | CONFLICT C5 (vocabulary) |
+| 16 | §3.2 verdicts PASS / FAIL / DEFER | SKILL skills/code-review.md#gate-1--spec-compliance | RULED C5 (inter#202): verdict vocabulary APPROVE / APPROVE-WITH-CONCERN / CHANGES REQUESTED / DEFER. Gate 1 PASS / FAIL / DEFER carried as written |
 | 17 | §3.2 "Gate 2 does not begin until Gate 1 returns PASS…" | SKILL skills/code-review.md#gate-1--spec-compliance ; WISDOM-CITED _federation.md#w-spec-before-code | |
 | 18 | 3.3 Gate 2 — Code-Quality Review — "Apply the §5 checklist. Answer: is the implementation good?" | SKILL skills/code-review.md#gate-2--code-quality | |
-| 19 | §3.3 verdicts APPROVE ("State which tools were run") / APPROVE-WITH-CONCERN / REQUEST-CHANGES | SKILL skills/code-review.md#gate-2--code-quality | CONFLICT C5 |
-| 20 | 3.4 Sign-off conventions — Approve / Request changes / Comment | SKILL skills/code-review.md#sign-off-conventions | CONFLICT C5 (GitHub review states impossible under shared identity — github §7.2.1) |
+| 19 | §3.3 verdicts APPROVE ("State which tools were run") / APPROVE-WITH-CONCERN / REQUEST-CHANGES | SKILL skills/code-review.md#gate-2--code-quality | RULED C5 (inter#202): verdict vocabulary APPROVE / APPROVE-WITH-CONCERN / CHANGES REQUESTED / DEFER. The skill renames REQUEST-CHANGES to CHANGES REQUESTED |
+| 20 | 3.4 Sign-off conventions — Approve / Request changes / Comment | SKILL skills/code-review.md#sign-off-conventions | RULED C5 (inter#202): sign-off is the §I4 comment, not a GitHub review state; the skill says so. The skill also adds a shared-identity paragraph (github §7.2.1) and a compute-results bullet (ask for the `boxrun` wrapper, inter#323); neither is in this source |
 | 21 | §3.4 "Never Approve 'with a small follow-up' unless the follow-up is filed as a separate issue and linked" | SKILL skills/code-review.md#sign-off-conventions ; WISDOM-NEW _federation.md#w-define-done-testably | |
 | 22 | 4. Gate 1 checklist — Spec-Compliance — rows S1 Spec coverage / S2 Acceptance criteria / S3 Interface contracts / S4 Architecture alignment / S5 Spec ambiguity log | SKILL skills/code-review.md#gate-1-checklist--spec-compliance | All 5 rows verbatim |
 | 23 | 5. Gate 2 checklist — Code-Quality — rows 1 Correctness / 2 Tests / 3 Security / 4 Performance / 5 Maintainability / 6 Architecture | SKILL skills/code-review.md#gate-2-checklist--code-quality | All 6 rows verbatim |
 | 24 | §5 row 2 "Do tests *fail* without the change? (regression-only verification)" | WISDOM-NEW _federation.md#w-test-can-fail | |
-| 25 | §5 "Per `roadmap-best-practices.md` §6, missing test coverage is never an acceptable trade-off for 'we'll add tests later.' Tests block the merge." | SKILL skills/code-review.md#gate-2-checklist--code-quality ; WISDOM-CITED _federation.md#w-tests-ship-with-code ; GATE gate:pr-merge-completeness | Note: roadmap §6 is about gate criteria and does not itself state the tests rule — stale cross-ref; rule's canonical home is CLAUDE.md rationalization table |
-| 26 | 6. Sub-agent patterns — "Dispatch sub-agents when the PR warrants dedicated gate reviews. Each gate is independent — dispatch them in series…" | SKILL skills/code-review.md#dispatch-policy | |
-| 27 | 6.1 Spec-compliance reviewer (Gate 1) prompt block | SKILL skills/code-review.md#sub-agent-prompt--gate-1-spec-compliance-reviewer | Verbatim |
-| 28 | 6.2 Code-quality reviewer (Gate 2) prompt block | SKILL skills/code-review.md#sub-agent-prompt--gate-2-code-quality-reviewer | Verbatim |
+| 25 | §5 "Per `roadmap-best-practices.md` §6, missing test coverage is never an acceptable trade-off for 'we'll add tests later.' Tests block the merge." | SKILL skills/code-review.md#gate-2-checklist--code-quality ; WISDOM-CITED _federation.md#w-tests-ship-with-code ; GATE gate:pr-merge-completeness | The source cites roadmap §6, which is about gate criteria and does not state the tests rule. The skill cites the CLAUDE.md rationalization table and gate `pr-merge-completeness` instead, and says the source cite is stale |
+| 26 | 6. Sub-agent patterns — "Dispatch sub-agents when the PR warrants dedicated gate reviews. Each gate is independent — dispatch them in series…" | SKILL skills/code-review.md#dispatch-policy | The lead sentence "Dispatch sub-agents when the PR warrants dedicated gate reviews" was missing from the first transcription and is now at the head of the skill's dispatch policy; the series rule is there too |
+| 27 | 6.1 Spec-compliance reviewer (Gate 1) prompt block | SKILL skills/code-review.md#sub-agent-prompt--gate-1-spec-compliance-reviewer | Near-verbatim, not verbatim: the final "Posting authorization: …" line is replaced by "Posting authority: see ~/Documents/CLAUDE.md 'Federation-mode standing authorizations' (not restated here); disagreement or escalation goes to the beekeeper first". Steps 1–6 verbatim |
+| 28 | 6.2 Code-quality reviewer (Gate 2) prompt block | SKILL skills/code-review.md#sub-agent-prompt--gate-2-code-quality-reviewer | Near-verbatim, not verbatim: the same posting-authority replacement as row 27; REQUEST-CHANGES renamed CHANGES REQUESTED (ruling C5); step 4 gains three `boxrun` wrapper lines (inter#323); a note after the block maps "§5 checklist" to the Gate 2 checklist |
 | 29 | 7. Tool stack (section) | SKILL skills/code-review.md#supporting-tools | |
 | 30 | 7.1 gograph (Go repository context indexer) — "https://github.com/ozgurcd/gograph — AST/type-aware graph … Adopt as default for all Go code reviews." | SKILL skills/gograph.md#commands | |
 | 31 | §7.1 "Run on the PR branch before reading the diff:" + 5-command block | SKILL skills/gograph.md#commands | Verbatim |
@@ -83,14 +84,14 @@ Destination key as in the `github-best-practices.md` ledger.
 | 41 | 8. Effective tests in filed issues — "When filing an issue that has a code expectation, include the test that would prove the fix." + template block | SKILL skills/issue-authoring.md#include-the-test-that-would-prove-the-fix | Verbatim |
 | 42 | §8 "Why this matters:" 3 bullets | SKILL skills/issue-authoring.md#include-the-test-that-would-prove-the-fix ; WISDOM-NEW _federation.md#w-define-done-testably | |
 | 43 | 9. Anti-patterns to refuse — row "LGTM" with no checklist evidence | SKILL skills/code-review.md#anti-patterns-to-refuse ; WISDOM-NEW _federation.md#w-silence-not-assent | |
-| 44 | §9 row "Tests are in a follow-up PR" | SKILL skills/code-review.md#anti-patterns-to-refuse ; GATE gate:pr-merge-completeness | Also in CLAUDE.md rationalization table |
+| 44 | §9 row "Tests are in a follow-up PR" | SKILL skills/code-review.md#anti-patterns-to-refuse ; GATE gate:pr-merge-completeness | The skill tightens the source. The source said "merge the test into this PR or file separate issue + link"; the skill says a follow-up issue alone does not satisfy the gate, and a written deferral needs a linked issue plus the beekeeper's acknowledgement in the PR thread (CLAUDE.md `pr-merge-completeness`). Also in CLAUDE.md rationalization table |
 | 45 | §9 row "This is just a refactor, no tests needed" | SKILL skills/code-review.md#anti-patterns-to-refuse ; GATE gate:pr-merge-completeness | Also in CLAUDE.md rationalization table |
 | 46 | §9 row "Gate 2 while Gate 1 is FAIL" | SKILL skills/code-review.md#anti-patterns-to-refuse ; WISDOM-CITED _federation.md#w-spec-before-code | |
 | 47 | §9 row "Architecture decision baked into a PR without a design doc" → Gate 1 FAIL (S4) | SKILL skills/code-review.md#anti-patterns-to-refuse | |
 | 48 | §9 row "Comment-thread arguing whether the design is right" → "this re-litigates DECISION-X…" | SKILL skills/code-review.md#anti-patterns-to-refuse ; WISDOM-NEW _federation.md#w-settled-stays-settled | |
 | 49 | §9 row "God-diff PRs (>500 lines net change, >10 files)" | SKILL skills/code-review.md#anti-patterns-to-refuse ; WISDOM-NEW _federation.md#w-one-purpose | |
 | 50 | 10. Sign-off provenance — "Per Systema progressive-hardening + Wyrd's soundness pattern: … the review becomes part of the provenance chain…" | SKILL skills/code-review.md#sign-off-provenance ; WISDOM-CITED _federation.md#w-provenance | |
-| 51 | §10 "Recommend: … drop a comment recording what tools were run (e.g., 'Gate 1 PASS … Gate 2 APPROVE — reviewed with gograph…')" | SKILL skills/code-review.md#sign-off-provenance | |
+| 51 | §10 "Recommend: … drop a comment recording what tools were run (e.g., 'Gate 1 PASS … Gate 2 APPROVE — reviewed with gograph…')" | SKILL skills/code-review.md#sign-off-provenance | "Recommend:" carried as "Recommended:" (the first transcription had made it an imperative) |
 | 52 | 11. Federation-workflow guidance — "Architectural design PRs: full two-gate review…" | SKILL skills/code-review.md#per-pr-kind-guidance | |
 | 53 | §11 "Doc/spec correction PRs: Gate 1 §4-S4 maps to … Gate 2 §5-2 maps to 'spec citations correct.'" | SKILL skills/code-review.md#per-pr-kind-guidance | |
 | 54 | §11 "Wyrd-side PRs changing algebra invariants: Gate 2 §5-1 verified by Lean proof status…" | SKILL skills/code-review.md#per-pr-kind-guidance | Reviewer guidance used by any seat reviewing Wyrd → federation |
@@ -98,8 +99,8 @@ Destination key as in the `github-best-practices.md` ledger.
 | 56 | §11 "Dispatch policy (per `feedback_delegation_policy.md`):" | SKILL skills/code-review.md#dispatch-policy ; EXCLUDED — memory pointer (E2) | Policy content carried; memory filename not |
 | 57 | §11 "Architectural-significance reviews: Opus + HIGH effort, Gate 1 + Gate 2 in sequence." | SKILL skills/code-review.md#dispatch-policy | |
 | 58 | §11 "Routine tactical reviews: Sonnet, Gate 2 only (if spec is unambiguous and Gate 1 is trivially PASS)." | SKILL skills/code-review.md#dispatch-policy | |
-| 59 | §11 "When dispatching sub-agents: Gate 1 sub-agent runs first; Gate 2 sub-agent dispatched only on PASS." | SKILL skills/code-review.md#dispatch-policy | |
+| 59 | §11 "When dispatching sub-agents: Gate 1 sub-agent runs first; Gate 2 sub-agent dispatched only on PASS." | SKILL skills/code-review.md#dispatch-policy | The skill adds a `boxrun` dispatch bullet (reviewer sub-agents get the exact wrapper line, inter#323); not in this source |
 | 60 | 12. Cross-reference index — rows roadmap §6 / architecture-diagrams / github / CLAUDE.md "Process Hard Gates" | META ; GATE gate:pr-merge-completeness | Index of companions; each skill links its own neighbours |
 | 61 | §12 rows `feedback_code_review_policy.md` / `feedback_delegation_policy.md` (memory paths) | EXCLUDED — feedback-memory corpus out of scope for this PR (inter is public) | E2 |
 | 62 | §12 rows gograph URL / testo URL | SKILL skills/gograph.md#commands ; SKILL skills/go-testing.md#testo-ozon-tech-testing-framework | |
-| 63 | Footer "Code Review Best Practices v0.2 \| 2026-05-29" + Co-Authored-By lines | META | |
+| 63 | Footer "Code Review Best Practices v0.2 \| 2026-05-29" + Co-Authored-By lines | META | Carried in the AC2 round: both Co-Authored-By lines are in the `provenance:` line of the skills sourced from this doc |
