@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every implementing seat opening a PR
 applies-to: PR titles, bodies, commit messages, branch names, PR size, design-doc PRs, constitutional-document PRs, git hygiene on the way to a PR
-provenance: best-practices/github-best-practices.md §2.1–§2.5, §5.1–§5.3, §5.6, §5.7 (inter#210)
+provenance: best-practices/github-best-practices.md §2.1–§2.5, §5.1–§5.3, §5.6, §5.7 (inter#210). Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-07
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
@@ -63,12 +63,12 @@ git commit -m "$(cat <<'EOF'
 <body — wrap at 72 cols; explain WHY not WHAT>
 
 Co-Authored-By: <author1> <email1>
-Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+Co-Authored-By: <AI model trailer your session supplies> <noreply@anthropic.com>
 EOF
 )"
 ```
 
-Always include co-author trailers when AI-authored. The source's pattern (from the BMA repo) uses `Claude Opus 4.7 (1M context) <noreply@anthropic.com>` for Opus-authored commits; in practice use the attribution trailer(s) your running session supplies for its own model (see the ledger RETIRE note on the model string).
+Always include co-author trailers when AI-authored. Use the attribution trailer(s) your running session supplies for its own model. A literal model name copied from an old doc goes stale when the model changes, so this skill names none.
 
 ## Branch naming
 

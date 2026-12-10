@@ -12,6 +12,13 @@ refined: 2026-11-01 (first entry; folds the Sprint-3 / pre-Sprint-4 feedback set
 > **Wyrd substrate implementor** — the person who builds a formally-verified hypergraph DB that other
 > tenants' correctness rests on, so the bar is "prove the invariant," not "pass the test."
 
+## Carried from the Lean coding guide (inter#61)
+- **Wyrd's zero-sorries discipline is non-negotiable.** The headline number, "16 files / 0
+  sorries", is a contract with collaborators. Every PR must preserve it. *(lean-coding-guide,
+  "Workspace-specific notes", Wyrd bullet. "16 files" is the count when the guide was written;
+  the contract is zero sorries across the corpus, whatever its size. The general never-commit-a-
+  sorry rule is federation-wide: `skills/lean-proof-hygiene.md`.)*
+
 ## The substrate implementor's principles
 - **A reachability / completeness guarantee is a WHOLE-TRAVERSAL property — argue it over the whole
   bound, never per-step.** Per-ring / per-cut-site checks are structurally the wrong altitude: a

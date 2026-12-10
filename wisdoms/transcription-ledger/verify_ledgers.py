@@ -7,6 +7,7 @@ Checks, per ledger in this directory:
   2. ledger rows are numbered 1..N without gaps;
   3. every destination anchor exists: `_federation.md#w-*` as an `<a id>` in
      wisdoms/_federation.md, `skills/<f>.md#<slug>` as a GitHub heading slug in that skill,
+     `wisdoms/<seat>.md#<slug>` as a heading slug in that seat's wisdoms file,
      `gate:<name>` as a CLAUDE.md HARD-GATE name;
   4. WISDOM-NEW refs point at atoms added by this PR and WISDOM-CITED refs at atoms that
      already existed on origin/main;
@@ -27,15 +28,18 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 DOCS = os.path.expanduser("~/Documents")
 CLAUDE_MD = os.path.join(DOCS, "CLAUDE.md")
 
+# inter#61 AC3: the originals (best-practices/*.md in this repo and ~/Documents/*-coding-guide.md)
+# are now retired pointer indexes, so the ledgers are verified against frozen copies of the
+# transcribed text: the 5 inter docs as at bb6061c, the 3 guides as copied from ~/Documents.
 SOURCES = {
-    "github-best-practices.md": os.path.join(REPO, "best-practices", "github-best-practices.md"),
-    "issue-authoring-best-practices.md": os.path.join(REPO, "best-practices", "issue-authoring-best-practices.md"),
-    "code-review-best-practices.md": os.path.join(REPO, "best-practices", "code-review-best-practices.md"),
-    "architecture-diagrams-best-practices.md": os.path.join(REPO, "best-practices", "architecture-diagrams-best-practices.md"),
-    "roadmap-best-practices.md": os.path.join(REPO, "best-practices", "roadmap-best-practices.md"),
-    "go-coding-guide.md": os.path.join(DOCS, "go-coding-guide.md"),
-    "python-coding-guide.md": os.path.join(DOCS, "python-coding-guide.md"),
-    "lean-coding-guide.md": os.path.join(DOCS, "lean-coding-guide.md"),
+    "github-best-practices.md": os.path.join(HERE, "sources", "github-best-practices.md"),
+    "issue-authoring-best-practices.md": os.path.join(HERE, "sources", "issue-authoring-best-practices.md"),
+    "code-review-best-practices.md": os.path.join(HERE, "sources", "code-review-best-practices.md"),
+    "architecture-diagrams-best-practices.md": os.path.join(HERE, "sources", "architecture-diagrams-best-practices.md"),
+    "roadmap-best-practices.md": os.path.join(HERE, "sources", "roadmap-best-practices.md"),
+    "go-coding-guide.md": os.path.join(HERE, "sources", "go-coding-guide.md"),
+    "python-coding-guide.md": os.path.join(HERE, "sources", "python-coding-guide.md"),
+    "lean-coding-guide.md": os.path.join(HERE, "sources", "lean-coding-guide.md"),
 }
 
 # Atoms that existed in wisdoms/_federation.md before this PR (anchored by this PR).
@@ -74,12 +78,30 @@ CONFLICTS = {
     "C14": "roadmap-best-practices internal: §4 'eight sections, in this order' (1 Header, 2 Where we are, …, 8 Update protocol) vs §9 template (unnumbered header; §1 Now/Next/Later, §2 status table, … §8 Update protocol, §9 History).",
 }
 
+# Rulings by qbp-architecture, inter#202 PR body ("Conflict rulings"), and where each is applied.
+RULINGS = {
+    "C1": "github §7.5 wins: always `<repo>#N`, never abbreviated; bare `#N` only inside the item's own thread. Applied in skills/repo-qualified-references.md (the handle form is dropped; the older form is kept in a section marked SUPERSEDED).",
+    "C2": "as C1. Applied in skills/repo-qualified-references.md and skills/issue-authoring.md (anti-pattern redirect says 'repo-qualified reference').",
+    "C3": "the CLAUDE.md gate wins ('resolved'); the 'or explicitly deferred by beekeeper' clause is not carried. Applied in skills/housekeeping-label.md and wisdoms/qbp-architecture.md.",
+    "C4": "§I4 means the named-reviewer review of record (the ADR-003 §I4 lineage). Applied in skills/issue-authoring.md.",
+    "C5": "github §7.2.1 wins: sign-off is the §I4 comment; vocabulary APPROVE / APPROVE-WITH-CONCERN / CHANGES REQUESTED / DEFER. Applied in skills/code-review.md.",
+    "C6": "the 'no bidirectional arrows' rule stands; the source's examples are fixed in a source-doc follow-up. The skill keeps the examples as written and says not to copy their notation.",
+    "C7": "per-document legends are required; the 'consistent across all workspace docs' claim is dropped. Applied in skills/architecture-diagrams.md and skills/roadmap-authoring.md.",
+    "C8": "CI is the contract (github §4.1: `mypy`, `uv lock` with no diff); the guide's preferences become optional. Stated in skills/ci-workflows.md and skills/python-coding.md; the skill's local lists keep the guide's wording.",
+    "C9": "guard clauses + early return; 'one return path' is dropped. Applied in skills/go-coding.md.",
+    "C10": "CLAUDE.md wins; `--cpus` is dropped from the BMA note. Applied in wisdoms/bma-implementor.md.",
+    "C11": "CLAUDE.md wins: every force-push is confirm-first. Applied in skills/pr-authoring.md.",
+    "C12": "prose intent wins; the §6 JSON is fixed in a source-doc follow-up. The skill carries the prose table and the JSON as written.",
+    "C13": "one marker vocabulary, fixed in a source-doc follow-up. The skills carry both as written.",
+    "C14": "the template follows the §4 order (source-doc follow-up). skills/roadmap-authoring.md says the §4 order governs.",
+}
+
 RETIRES = {
     "R1": "github §2.3 — the literal trailer model string `Claude Opus 4.7 (1M context)`: stale model name. The rule (always add AI co-author trailers) is kept in skills/pr-authoring.md; the trailer to use is the one the running session supplies.",
     "R2": "github §7.3 — `addendum-18-walk` channel bullet: historical meeting channel cited as the doc's own provenance; not a practice.",
     "R3": "roadmap §8.2 — '(the Opus 4.7 architect-side instance)': stale model descriptor of qbp-architecture. The ownership rule itself is kept (persona-local, qbp-architecture).",
-    "R4": "architecture-diagrams §11 — Workspace Diagram Inventory: point-in-time to-do list, not a practice (two rows already done 2026-05-13). Ruling needed: convert the four open re-render rows to `housekeeping` issues, or drop.",
-    "E1": "issue-authoring §2.2.2.f — private-repo identifiers and file:line references: not propagated into public skills (inter is PUBLIC); the concept is carried; detail stays in the source.",
+    "R4": "architecture-diagrams §11 — Workspace Diagram Inventory: point-in-time to-do list, not a practice (two rows done 2026-05-13). Ruled RETIRED by qbp-architecture in the inter#61 AC2 round (2026-12-09), no issues filed: the four open re-render rows were checked and not yet done; point-in-time inventory; re-render on next touch per the skill's rule (skills/architecture-diagrams.md, 'Legacy diagrams re-render on next touch').",
+    "E1": "issue-authoring §2.2.2.f — private-repo file paths and file:line references: not propagated into public skills (inter is PUBLIC); the concept is carried; detail stays in the source. Issue and PR numbers (e.g. bma-systema#90) are references, not content, and are kept.",
     "E2": "Feedback-memory pointers (code-review §11/§12 `feedback_delegation_policy.md`, `feedback_code_review_policy.md`; issue-authoring §2.2.2.e/§3/§6.3/§6a.4 `feedback_antifragility`, `feedback_repo_prefixed_refs`, `feedback_housekeeping_before_sprint`; github §1.5 YubiKey memory): the memory corpus is out of scope for this PR.",
 }
 
@@ -229,12 +251,18 @@ def main():
                         lfail.append("row %s: missing skill file %s" % (r[0], f))
                     elif s not in skill_slugs[f]:
                         lfail.append("row %s: missing anchor %s#%s" % (r[0], f, s))
+                for wf, s in re.findall(r"wisdoms/([\w.-]+\.md)#([\w-]+)", p):
+                    wpath = os.path.join(REPO, "wisdoms", wf)
+                    if wf == "_federation.md" or not os.path.isfile(wpath):
+                        lfail.append("row %s: missing wisdoms file %s" % (r[0], wf))
+                    elif s not in {slug(h) for _, h in headings(wpath, 1)}:
+                        lfail.append("row %s: missing anchor wisdoms/%s#%s" % (r[0], wf, s))
                 for g in re.findall(r"gate:([\w-]+)", p):
                     if g not in gates:
                         lfail.append("row %s: unknown gate %s" % (r[0], g))
             if first:
                 primary[first] += 1
-            conflicts |= set(re.findall(r"\bC(\d+)\b", " ".join(re.findall(r"CONFLICT C\d+(?:/C\d+)*", dest + " " + note))))
+            conflicts |= set(re.findall(r"\bC(\d+)\b", " ".join(re.findall(r"(?:CONFLICT|RULED) C\d+(?:/C\d+)*", dest + " " + note))))
             retires |= set(re.findall(r"\b([RE]\d)\b", note + " " + dest))
         words = len(open(src, encoding="utf-8").read().split())
         totals.update(primary)
@@ -258,9 +286,9 @@ def main():
             for t in TYPES:
                 if primary[t] or refs[t]:
                     summ.append("| %s | %d | %d |" % (t, primary[t], refs[t]))
-            summ += ["", "**CONFLICTs needing a human ruling** (not resolved here):", ""]
-            summ += ["- **C%s** — %s" % (c, CONFLICTS["C" + c]) for c in sorted(conflicts, key=int)] or ["- none"]
-            summ += ["", "**RETIRE / EXCLUDE items needing a human ruling:**", ""]
+            summ += ["", "**CONFLICTs and their rulings** (all ruled by qbp-architecture in inter#202; rows say `RULED Cn`):", ""]
+            summ += ["- **C%s** — %s **Ruling:** %s" % (c, CONFLICTS["C" + c], RULINGS["C" + c]) for c in sorted(conflicts, key=int)] or ["- none"]
+            summ += ["", "**RETIRE / EXCLUDE items** (R1–R3 approved in inter#202; R4 ruled in the AC2 round; E1/E2 are this transcription's stated scope):", ""]
             summ += ["- **%s** — %s" % (k, RETIRES[k]) for k in sorted(retires)] or ["- none"]
             summ.append("<!-- SUMMARY:END -->")
             text = open(lpath, encoding="utf-8").read()

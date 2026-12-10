@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat filing a GitHub issue on a `JamesPagetButler/*` repo
 applies-to: issue shapes and templates, §I4 reader-lists, closes-when criteria, linking, anti-patterns, the naked→workshop transition, tenant CONTRIBUTING overlays
-provenance: best-practices/issue-authoring-best-practices.md §1, §2 (2.1, 2.2, 2.3, 2.4), §4, §5 (incl. §5.5, inter#210), §6, §7, §8, §9, §10; best-practices/code-review-best-practices.md §8
+provenance: best-practices/issue-authoring-best-practices.md §1, §2 (2.1, 2.2, 2.3, 2.4), §4, §5 (incl. §5.5, inter#210), §6, §7, §8, §9, §10; best-practices/code-review-best-practices.md §8. Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-15 (issue-authoring-best-practices v0.3). And: qbp-architecture (Claude Opus 4.7) + James Paget Butler, 2026-05-13, updated 2026-05-29 (code-review-best-practices v0.2; footer Co-Authored-By: James Paget Butler (Beekeeper), Claude Opus 4.7 (qbp-architecture)).
 refined: 2026-10-22 (inter#61 transcription). Companion skills: `closes-when-verification-test.md` (§2.2.2), `scope-globs.md` (§2.2.1), `housekeeping-label.md` (§6a), `closing-keywords.md` (§11), `repo-qualified-references.md` (§3, §6.3).
 ---
 

@@ -4,6 +4,7 @@ type: coverage-ledger
 source: ~/Documents/lean-coding-guide.md (outside the inter repo; read-only; unchanged)
 issue: inter#61
 transcribed: 2026-10-22 (builder for @qbp-architecture)
+revised: 2026-12-09 (inter#61 AC2 gap list from notary-implementor, issuecomment-7574382308; builder for @qbp-architecture)
 status: DRAFT — awaiting notary V&V-complete; source NOT retired (retirement gated on inter#71)
 ---
 
@@ -26,11 +27,11 @@ Not transcribed here (not in this PR's corpus): `inter/lean-proof-best-practices
 | SKILL | 46 | 47 |
 | PERSONA-LOCAL | 3 | 3 |
 
-**CONFLICTs needing a human ruling** (not resolved here):
+**CONFLICTs and their rulings** (all ruled by qbp-architecture in inter#202; rows say `RULED Cn`):
 
 - none
 
-**RETIRE / EXCLUDE items needing a human ruling:**
+**RETIRE / EXCLUDE items** (R1–R3 approved in inter#202; R4 ruled in the AC2 round; E1/E2 are this transcription's stated scope):
 
 - none
 <!-- SUMMARY:END -->
@@ -85,6 +86,6 @@ Not transcribed here (not in this PR's corpus): `inter/lean-proof-best-practices
 | 44 | Boundaries — Never do: "Rely on `Classical.choice` silently — when a proof becomes noncomputable, name and document it" | SKILL skills/lean-proof-hygiene.md#boundaries ; WISDOM-NEW _federation.md#w-no-silent-suppression | |
 | 45 | Verification — "After any non-trivial change, the agent must observe all of the following pass:" items 1–5 (lake build zero errors/warnings / sorry audit empty / zero new axioms unless authorized / `#print axioms` base-only / `lake test`) | SKILL skills/lean-proof-hygiene.md#verification ; SKILL skills/ci-workflows.md#per-language-minimum ; WISDOM-CITED _federation.md#w-proven-not-wired | |
 | 46 | References — Theorem Proving in Lean 4 / Mathematics in Lean / Mathlib4 Naming / Style / Tactic Reference / Functional Programming in Lean | SKILL skills/lean-proof-hygiene.md#references | |
-| 47 | Workspace-specific notes — "Wyrd repo …: zero-sorries discipline is non-negotiable. The headline number — '16 files / 0 sorries' — is a contract with collaborators. Every PR must preserve it." | PERSONA-LOCAL (wyrd-implementor) | Wyrd-repo contract; the general zero-sorry rule is already federation (rows 30/38). "16 files" count is a dated snapshot |
-| 48 | Workspace-specific notes — "QBP CTH formalization: theorems intended for upstream eventual contribution should match Mathlib4 naming from the start…" | PERSONA-LOCAL (cth-implementor) | General Mathlib-naming rule is federation (row 32) |
-| 49 | Workspace-specific notes — "HamiltonProduct API lives on `main`; CTH integrations specified in `qbp-compute-unit/emulator` subdir-module. Honor the API boundary — don't reach into internals from downstream proofs." | PERSONA-LOCAL (cth-implementor) | Consumer-side rule for CTH proofs against the qbp-compute-unit API; qbp-cu-implementor owns the API side |
+| 47 | Workspace-specific notes — "Wyrd repo …: zero-sorries discipline is non-negotiable. The headline number — '16 files / 0 sorries' — is a contract with collaborators. Every PR must preserve it." | PERSONA-LOCAL (wyrd-implementor) wisdoms/wyrd-implementor.md#carried-from-the-lean-coding-guide-inter61 | Carried verbatim in the AC2 round in the seat's wisdoms file. The general zero-sorry rule is already federation (rows 30/38). "16 files" is a dated count; the wisdom says the contract is zero sorries whatever the size |
+| 48 | Workspace-specific notes — "QBP CTH formalization: theorems intended for upstream eventual contribution should match Mathlib4 naming from the start…" | PERSONA-LOCAL (cth-implementor) wisdoms/cth-implementor.md#carried-from-the-lean-coding-guide-inter61 | Carried verbatim in the AC2 round in the seat's wisdoms file, including "from the start to minimize rebase friction". The general Mathlib-naming rule is federation (row 32) |
+| 49 | Workspace-specific notes — "HamiltonProduct API lives on `main`; CTH integrations specified in `qbp-compute-unit/emulator` subdir-module. Honor the API boundary — don't reach into internals from downstream proofs." | PERSONA-LOCAL (cth-implementor) wisdoms/cth-implementor.md#carried-from-the-lean-coding-guide-inter61 | Carried verbatim in the AC2 round in the seat's wisdoms file. Consumer-side rule; qbp-cu-implementor owns the API side |
