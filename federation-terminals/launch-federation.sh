@@ -624,9 +624,11 @@ build_launch_plan() {
   done
 }
 
-# bus_mcp_state <workdir> -> "ok" | "missing" | "unknown" (no ~/.claude.json, or no jq)
+# bus_mcp_state <workdir> -> "ok" | "missing" | "unknown" (no ~/.claude.json, no jq, or a file
+# jq can't parse: never write into a file we can't read; §I4 on inter#359)
 bus_mcp_state() {
   [ -r "$CLAUDE_JSON" ] && command -v jq >/dev/null 2>&1 || { echo unknown; return; }
+  jq empty "$CLAUDE_JSON" >/dev/null 2>&1 || { echo unknown; return; }
   if jq -e --arg wd "$1" '.projects[$wd].mcpServers.sessionbridge // empty' "$CLAUDE_JSON" >/dev/null 2>&1; then
     echo ok
   else
@@ -645,11 +647,46 @@ ensure_bus_mcp() {
     return 1
   fi
   json="$(jq -cn --arg py "$SB_PYTHON" --arg srv "$SB_SERVER" '{type:"stdio",command:$py,args:[$srv]}')"
-  if (cd "$wd" && "$CLAUDE_BIN" mcp add-json -s local sessionbridge "$json" >/dev/null 2>&1) \
-     && [ "$(bus_mcp_state "$wd")" = "ok" ]; then
+  # Running seats rewrite ~/.claude.json too, and a lost update could drop other seats' project
+  # entries (§I4 on inter#359). So: back the file up, add, then check every project key that
+  # existed before still exists after. If some are gone, merge ONLY those keys back from the
+  # backup into the CURRENT file (temp + mv), so any other seat's legitimate write since the
+  # backup survives. Only if the file no longer parses at all is the whole backup restored:
+  # there is nothing current left to merge into. Either way the backup is kept and it's loud.
+  local bak keys_before missing_after lost tmp
+  bak="$CLAUDE_JSON.pre-bus-mcp.$$"
+  cp -p "$CLAUDE_JSON" "$bak" || { echo "  ⚠ $persona: could not back up $CLAUDE_JSON — not adding the bus MCP"; return 1; }
+  keys_before="$(jq -r '.projects // {} | keys[]' "$bak" 2>/dev/null)"
+  if ! (cd "$wd" && "$CLAUDE_BIN" mcp add-json -s local sessionbridge "$json" >/dev/null 2>&1); then
+    rm -f "$bak"
+    echo "  ⚠ $persona: could not add the sessionbridge MCP for $wd — the seat will boot without the bus; add it by hand: cd $wd && claude mcp add-json -s local sessionbridge '$json'"
+    return 1
+  fi
+  if ! jq empty "$CLAUDE_JSON" >/dev/null 2>&1; then
+    cp -p "$bak" "$CLAUDE_JSON"
+    echo "  ⛔ $persona: $CLAUDE_JSON no longer parses after adding the bus MCP — restored the WHOLE backup (nothing current to merge into; $bak kept). Add it by hand once no other seat is starting: cd $wd && claude mcp add-json -s local sessionbridge '$json'"
+    return 1
+  fi
+  lost="$(comm -23 <(printf '%s\n' "$keys_before" | sed '/^$/d' | sort -u) <(jq -r '.projects // {} | keys[]' "$CLAUDE_JSON" | sort -u))"
+  missing_after="$(printf '%s' "$lost" | grep -c . || true)"
+  if [ "$missing_after" != "0" ]; then
+    tmp="$(mktemp "$CLAUDE_JSON.merge.XXXXXX")"
+    if jq --slurpfile b "$bak" --argjson missing "$(printf '%s\n' "$lost" | jq -R . | jq -s .)" \
+         '.projects = ((.projects // {}) + ($b[0].projects | with_entries(select(.key as $k | $missing | index($k)))))' \
+         "$CLAUDE_JSON" > "$tmp" && jq empty "$tmp" >/dev/null 2>&1; then
+      mv "$tmp" "$CLAUDE_JSON"
+      echo "  ⛔ $persona: adding the bus MCP dropped $missing_after other project key(s) from $CLAUDE_JSON (a concurrent writer) — merged ONLY those back from the backup; other changes kept ($bak kept for audit)"
+    else
+      rm -f "$tmp"
+      echo "  ⛔ $persona: adding the bus MCP dropped $missing_after other project key(s) from $CLAUDE_JSON and the merge-back FAILED — restore them by hand from $bak (kept)"
+    fi
+    return 1
+  fi
+  rm -f "$bak"
+  if [ "$(bus_mcp_state "$wd")" = "ok" ]; then
     echo "  + $persona: added the sessionbridge MCP for $wd (it had none; inter#228)"
   else
-    echo "  ⚠ $persona: could not add the sessionbridge MCP for $wd — the seat will boot without the bus; add it by hand: cd $wd && claude mcp add-json -s local sessionbridge '$json'"
+    echo "  ⚠ $persona: the add reported success but $wd still has no sessionbridge MCP — the seat will boot without the bus"
     return 1
   fi
 }
