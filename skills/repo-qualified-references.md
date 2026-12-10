@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat writing a PR body, issue, review comment, sessionbridge post, status table or report
 applies-to: any citation of a GitHub issue, PR or handle
-provenance: best-practices/github-best-practices.md §2.6, §7.5; best-practices/issue-authoring-best-practices.md §3, §6.3, §7 (bare-#N row)
+provenance: best-practices/github-best-practices.md §2.6, §7.5; best-practices/issue-authoring-best-practices.md §3, §6.3, §7 (bare-#N row). Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-07 (github-best-practices). And: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-15 (issue-authoring-best-practices v0.3).
 refined: 2026-10-22 (inter#61 transcription). Rulings C1/C2 (inter#202): github-best-practices §7.5 wins.
 ---
 

@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat writing Go (bma-implementor, wyrd-implementor, cth-implementor, qbp-cu-implementor, qbp-implementor, edda-implementor, …)
 applies-to: Go code in any federation repo
-provenance: ~/Documents/go-coding-guide.md (outside the repo; whole doc). Workspace-specific notes routed persona-local — see ledger.
+provenance: ~/Documents/go-coding-guide.md (outside the repo; whole doc). The BMA workspace note (Plan 9 assembly, container budget) is carried in `wisdoms/bma-implementor.md`.
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
@@ -15,7 +15,7 @@ Reference for any Go work in this workspace. Load at session start or `@`-import
 
 ## Stack & versions
 - Go 1.23+ (use `go.mod` `go` directive to pin)
-- Module path uses full repo URL; `GOPRIVATE` set for any private orgs (`GOPRIVATE=github.com/JamesPagetButler/*` — private modules need this set, plus your private-module auth config, for module fetch)
+- Module path uses full repo URL; `GOPRIVATE` set for any private orgs (`GOPRIVATE=github.com/JamesPagetButler/*` — private modules need this set in shell or `~/.netrc` for module fetch)
 - Tooling: `gofmt`, `go vet`, `staticcheck`, `golangci-lint`, `goimports`
 - Testing: stdlib `testing`; `testify` only when assertion ergonomics genuinely matter
 - Concurrency primitives: stdlib `sync`, `context`, `golang.org/x/sync/errgroup`
