@@ -1,6 +1,6 @@
 # Architecture Diagrams — Best Practices
 
-**Retired (inter#61 AC3, 2026-12-10).** This doc was transcribed losslessly into skills and wisdoms (ledger [`wisdoms/transcription-ledger/architecture-diagrams-best-practices.md`](../wisdoms/transcription-ledger/architecture-diagrams-best-practices.md), notary VERIFIED, inter#61). The frozen original is at [`wisdoms/transcription-ledger/sources/architecture-diagrams-best-practices.md`](../wisdoms/transcription-ledger/sources/architecture-diagrams-best-practices.md). Edit the skills, not this file.
+**Retired (inter#61 AC3, 2026-12-10).** This doc was transcribed into skills and wisdoms (ledger [`wisdoms/transcription-ledger/architecture-diagrams-best-practices.md`](../wisdoms/transcription-ledger/architecture-diagrams-best-practices.md), notary VERIFIED-WITH-CAVEAT, inter#61 AC2 (issuecomment-7574632294)). The frozen original is at [`wisdoms/transcription-ledger/sources/architecture-diagrams-best-practices.md`](../wisdoms/transcription-ledger/sources/architecture-diagrams-best-practices.md). Edit the skills, not this file.
 
 Its content now lives in: [skills/architecture-diagrams.md](../skills/architecture-diagrams.md).
 

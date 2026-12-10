@@ -1,6 +1,6 @@
 # Code Review — Best Practices
 
-**Retired (inter#61 AC3, 2026-12-10).** This doc was transcribed losslessly into skills and wisdoms (ledger [`wisdoms/transcription-ledger/code-review-best-practices.md`](../wisdoms/transcription-ledger/code-review-best-practices.md), notary VERIFIED, inter#61). The frozen original is at [`wisdoms/transcription-ledger/sources/code-review-best-practices.md`](../wisdoms/transcription-ledger/sources/code-review-best-practices.md). Edit the skills, not this file.
+**Retired (inter#61 AC3, 2026-12-10).** This doc was transcribed into skills and wisdoms (ledger [`wisdoms/transcription-ledger/code-review-best-practices.md`](../wisdoms/transcription-ledger/code-review-best-practices.md), notary VERIFIED-WITH-CAVEAT, inter#61 AC2 (issuecomment-7574632294)). The frozen original is at [`wisdoms/transcription-ledger/sources/code-review-best-practices.md`](../wisdoms/transcription-ledger/sources/code-review-best-practices.md). Edit the skills, not this file.
 
 Its content now lives in: [skills/code-review.md](../skills/code-review.md), [skills/gograph.md](../skills/gograph.md), [skills/go-testing.md](../skills/go-testing.md), [skills/lean-proof-hygiene.md](../skills/lean-proof-hygiene.md), [skills/issue-authoring.md](../skills/issue-authoring.md).
 
