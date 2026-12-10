@@ -15,11 +15,13 @@
 #   T5  full onboard run, prompt pane, expected cmd = bash -> exit 0, "onboarded"
 #   T6  full onboard run, prompt pane, expected cmd = claude (default) but pane runs bash
 #                                                          -> exit 1, "NOT onboarded"
+#   T7  launch resume re-anchor into a pane that is not running claude -> rc 1, "NOT re-anchored"
 # Mutants (each must make at least one case FAIL):
 #   M1  onboard: the trust check removed from wait_ready
 #   M2  onboard: the post-send pane_current_command check removed
 #   M3  launch:  the trust check removed from wait_ready
 #   M4  onboard: pane_for_cwd back to the active window only (no -s): T4 finds no pane
+#   M5  launch:  the post-send pane_current_command check removed from the re-anchor
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -87,6 +89,14 @@ run_cases() {  # $1 onboard script, $2 launch script; prints one line per case, 
   else
     echo "  FAIL T6 full run, pane not running claude (exit $rc)"; printf '%s\n' "$out" | sed 's/^/       /' | tail -3; f=$((f+1))
   fi
+  new_panes; rp="$(pane_of "$TMP/ready")"
+  out="$(source "$lf" >/dev/null 2>&1; resolve_persona_file() { return 0; }; SESSION="$S"; READY_TIMEOUT=3; ONBOARD_VERIFY_DELAY=1
+         send_resume_reanchor zz-ready "$TMP/ready" prompt/x.md 2>&1; echo "rc=$?")"
+  if [[ "$out" == *"NOT re-anchored"* ]] && [[ "$out" == *"rc=1"* ]]; then
+    echo "  ok   T7 launch re-anchor, pane not running claude: NOT re-anchored, rc 1"
+  else
+    echo "  FAIL T7 launch re-anchor, pane not running claude"; printf '%s\n' "$out" | sed 's/^/       /' | tail -3; f=$((f+1))
+  fi
   return "$f"
 }
 
@@ -112,6 +122,7 @@ mutant M1 onboard "$TRUST_LINE" "" || fails=$((fails+1))
 mutant M2 onboard '  if [ "$cmd" != "$ONBOARD_EXPECT_CMD" ]; then' '  if false; then' || fails=$((fails+1))
 mutant M3 launch "$TRUST_LINE" "" || fails=$((fails+1))
 mutant M4 onboard "list-panes -s -t" "list-panes -t" || fails=$((fails+1))
+mutant M5 launch '  if [ "$cmd" != "${ONBOARD_EXPECT_CMD:-claude}" ]; then' '  if false; then' || fails=$((fails+1))
 
 if [ "$fails" -eq 0 ]; then echo "RESULT: all passed"; exit 0; fi
 echo "RESULT: $fails FAILED"; exit 1
