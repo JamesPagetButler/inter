@@ -155,19 +155,29 @@ resolve_persona_file() {
 # (mirrors onboard-federation.sh's helper of the same name)
 pane_for_cwd() {
   local want="$1" p path
-  for p in $(tmux list-panes -t "$SESSION" -F '#{pane_id}' 2>/dev/null); do
+  # -s: every pane in the session. Without it tmux lists only the ACTIVE window's panes, so a
+  # seat in any other window was "not found" (one window per seat; inter#339).
+  for p in $(tmux list-panes -s -t "$SESSION" -F '#{pane_id}' 2>/dev/null); do
     path="$(tmux display -p -t "$p" '#{pane_current_path}' 2>/dev/null)"
     [ "$path" = "$want" ] && { printf '%s' "$p"; return; }
   done
   printf ''
 }
 
-# wait until a pane shows a chat input prompt (❯) or timeout; best-effort
-# (mirrors onboard-federation.sh's helper of the same name)
+# The folder-trust dialog (Claude Code's first boot in an untrusted dir). Its option
+# list uses the same '❯' marker as the chat prompt, so '❯' alone is not "ready" (inter#339).
+TRUST_RE="${TRUST_RE:-trust this folder|trust the files in this folder|Do you trust}"
+
+# wait until a pane shows a chat input prompt (❯) or timeout
+# (mirrors onboard-federation.sh's helper of the same name).
+# rc 0 ready; rc 1 timeout (best-effort: caller may send anyway); rc 2 the pane is on the
+# folder-trust dialog: the caller must NOT send keys into it (inter#339).
 wait_ready() {
-  local p="$1" end=$(( SECONDS + READY_TIMEOUT ))
+  local p="$1" end=$(( SECONDS + READY_TIMEOUT )) out
   while [ "$SECONDS" -lt "$end" ]; do
-    tmux capture-pane -p -t "$p" 2>/dev/null | grep -q '❯' && return 0
+    out="$(tmux capture-pane -p -t "$p" 2>/dev/null)"
+    printf '%s' "$out" | grep -qiE "$TRUST_RE" && return 2
+    printf '%s' "$out" | grep -q '❯' && return 0
     sleep 1
   done
   return 1
@@ -194,7 +204,12 @@ send_resume_reanchor() {  # $1=persona $2=workdir $3=persona_file
     echo "  ⚠ $persona: no pane found for cwd $wd — skipping resume re-anchor"
     return 1
   fi
-  wait_ready "$pane" || echo "  (⚠ $persona pane $pane not showing a prompt after ${READY_TIMEOUT}s — sending anyway)"
+  local wr; wait_ready "$pane"; wr=$?
+  if [ "$wr" -eq 2 ]; then
+    echo "  ✗ $persona: pane $pane is on the folder-trust dialog — NOT sending the re-anchor (inter#339). Accept it by hand, then re-anchor."
+    return 1
+  fi
+  [ "$wr" -ne 0 ] && echo "  (⚠ $persona pane $pane not showing a prompt after ${READY_TIMEOUT}s — sending anyway)"
   local msg; msg="$(render_reanchor "$persona" "$wd" "$pfile")"
   tmux send-keys -t "$pane" -l "$msg"
   sleep 0.4
