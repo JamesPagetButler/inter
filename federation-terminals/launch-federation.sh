@@ -95,6 +95,13 @@ RESUME_EXCEPTIONS="${RESUME_EXCEPTIONS:-$HERE/resume-exceptions.conf}"
 # Sessions that may NEVER be resumed by any mode (beekeeper, Nidavellir#65): 4f3fa045 is the
 # contextus session quarantined after the 2026-10-27 stop. Extend via QUARANTINED_SIDS_EXTRA.
 QUARANTINED_SIDS="4f3fa045-30ee-4ee3-8fcd-0eadf0d92d68 ${QUARANTINED_SIDS_EXTRA:-}"
+# inter#228 dry-run finding 1: sessionbridge is configured PER PROJECT DIR (local scope) in
+# ~/.claude.json, so a seat workdir that has never hosted Claude Code boots with no bus tools and
+# its §0 stops at step 1. ensure_bus_mcp adds it before the seat's first boot. BUS_MCP=0 skips it.
+BUS_MCP="${BUS_MCP:-1}"
+CLAUDE_JSON="${CLAUDE_JSON:-$HOME/.claude.json}"
+SB_SERVER="${SB_SERVER:-$HOME/.claude/mcp-servers/sessionbridge/server.py}"
+SB_PYTHON="${SB_PYTHON:-$HOME/.claude/mcp-servers/sessionbridge/venv/bin/python}"
 MODE="${1:-launch}"
 case "$LAUNCH_POLICY" in fresh|auto) ;; *) echo "ERROR: LAUNCH_POLICY must be fresh or auto (got '$LAUNCH_POLICY')" >&2; exit 2 ;; esac
 
@@ -617,16 +624,46 @@ build_launch_plan() {
   done
 }
 
+# bus_mcp_state <workdir> -> "ok" | "missing" | "unknown" (no ~/.claude.json, or no jq)
+bus_mcp_state() {
+  [ -r "$CLAUDE_JSON" ] && command -v jq >/dev/null 2>&1 || { echo unknown; return; }
+  if jq -e --arg wd "$1" '.projects[$wd].mcpServers.sessionbridge // empty' "$CLAUDE_JSON" >/dev/null 2>&1; then
+    echo ok
+  else
+    echo missing
+  fi
+}
+# ensure_bus_mcp <persona> <workdir> <flags>: idempotent; never for a no-onboard (off-bus) seat.
+ensure_bus_mcp() {
+  local persona="$1" wd="$2" flags="${3:-}" st json
+  [ "$BUS_MCP" = "1" ] || return 0
+  has_flag "$flags" no-onboard && return 0
+  st="$(bus_mcp_state "$wd")"
+  [ "$st" = "missing" ] || return 0
+  if [ ! -r "$SB_SERVER" ] || [ ! -x "$SB_PYTHON" ]; then
+    echo "  ⚠ $persona: no sessionbridge MCP for $wd, and the server ($SB_SERVER) is not installed — the seat will boot without the bus"
+    return 1
+  fi
+  json="$(jq -cn --arg py "$SB_PYTHON" --arg srv "$SB_SERVER" '{type:"stdio",command:$py,args:[$srv]}')"
+  if (cd "$wd" && "$CLAUDE_BIN" mcp add-json -s local sessionbridge "$json" >/dev/null 2>&1) \
+     && [ "$(bus_mcp_state "$wd")" = "ok" ]; then
+    echo "  + $persona: added the sessionbridge MCP for $wd (it had none; inter#228)"
+  else
+    echo "  ⚠ $persona: could not add the sessionbridge MCP for $wd — the seat will boot without the bus; add it by hand: cd $wd && claude mcp add-json -s local sessionbridge '$json'"
+    return 1
+  fi
+}
+
 # inter#262: the loud per-seat summary. Never silent about a gap: a missing persona file,
 # wisdoms file, RESUME handoff or unmapped model is printed as MISSING and counted.
 origin_has() {  # $1=path in the inter repo at origin/main
   git -C "$INTER_REPO" cat-file -e "origin/main:$1" 2>/dev/null
 }
 print_launch_summary() {
-  local i gaps=0 persona wd pfile model pf wis res
+  local i gaps=0 persona wd pfile model pf wis res bus
   echo ""
   echo "Launch plan (LAUNCH_POLICY=$LAUNCH_POLICY):"
-  printf '  %-20s %-24s %-17s %-10s %-8s %-8s %s\n' SEAT MODE MODEL PERSONA WISDOMS RESUME NOTE
+  printf '  %-20s %-24s %-17s %-10s %-8s %-8s %-6s %s\n' SEAT MODE MODEL PERSONA WISDOMS RESUME BUS NOTE
   for i in "${!P_PERSONA[@]}"; do
     [ "${P_MODE[$i]:-}" = "SKIP" ] && continue
     persona="${P_PERSONA[$i]}"; wd="${P_WORKDIR[$i]}"; pfile="${P_PFILE[$i]}"
@@ -642,9 +679,12 @@ print_launch_summary() {
       origin_has "wisdoms/$persona.md" && wis="ok" || { wis="MISSING"; gaps=$((gaps+1)); }
     fi
     [ -f "$wd/RESUME.md" ] && res="ok" || { res="MISSING"; gaps=$((gaps+1)); }
-    printf '  %-20s %-24s %-17s %-10s %-8s %-8s %s\n' "$persona" "${P_MODE[$i]:-?}" "$model" "$pf" "$wis" "$res" "${P_NOTE[$i]:-}"
+    if has_flag "${P_FLAGS[$i]:-}" no-onboard; then bus="n/a"
+    else case "$(bus_mcp_state "$wd")" in ok) bus="ok" ;; missing) bus="add" ;; *) bus="?" ;; esac; fi
+    printf '  %-20s %-24s %-17s %-10s %-8s %-8s %-6s %s\n' "$persona" "${P_MODE[$i]:-?}" "$model" "$pf" "$wis" "$res" "$bus" "${P_NOTE[$i]:-}"
   done
   echo "  PERSONA: file = persona_file column resolved at origin/main; generic* = personas/<seat>.md exists but is not wired in personas.conf."
+  echo "  BUS: sessionbridge MCP for the workdir; add = none yet, the launch adds it before boot (inter#228); n/a = no-onboard seat."
   if [ "$gaps" -gt 0 ]; then echo "  ⚠ $gaps gap(s) marked MISSING above — fix before relying on this launch."
   else echo "  ✓ no gaps."; fi
 }
@@ -672,6 +712,7 @@ cmd_start_deferred() {
       echo "… $persona already has a pane in '$SESSION' — not starting a second one"; continue
     fi
     local run; run="$(resume_cmd "$sid" "$persona")"
+    ensure_bus_mcp "$persona" "$wd" "${P_FLAGS[$i]:-}"
     if [ "$LAYOUT" = "windows" ]; then
       tmux new-window -t "$SESSION" -n "$persona" -c "$wd"
       tmux send-keys -t "$SESSION:$persona" "$run" C-m
@@ -726,6 +767,7 @@ cmd_launch() {
     local persona="${P_PERSONA[$i]}" wd="${P_WORKDIR[$i]}" sid="${P_SID[$i]}"
     if [ "${P_MODE[$i]:-}" = "DEFERRED" ]; then ndeferred=$((ndeferred+1)); continue; fi
     local run; run="$(resume_cmd "$sid" "$persona")"
+    ensure_bus_mcp "$persona" "$wd" "${P_FLAGS[$i]:-}"
 
     # crash-recovery R4 (inter#92): stagger pane starts so ~12 resumes don't
     # storm the API at once. Skip the wait before the first pane (nothing to
