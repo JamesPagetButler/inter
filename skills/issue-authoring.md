@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat filing a GitHub issue on a `JamesPagetButler/*` repo
 applies-to: issue shapes and templates, §I4 reader-lists, closes-when criteria, linking, anti-patterns, the naked→workshop transition, tenant CONTRIBUTING overlays
-provenance: best-practices/issue-authoring-best-practices.md §1, §2 (2.1, 2.2, 2.3, 2.4), §4, §5, §6, §7, §8, §9, §10; best-practices/code-review-best-practices.md §8
+provenance: best-practices/issue-authoring-best-practices.md §1, §2 (2.1, 2.2, 2.3, 2.4), §4, §5 (incl. §5.5, inter#210), §6, §7, §8, §9, §10; best-practices/code-review-best-practices.md §8
 refined: 2026-10-22 (inter#61 transcription). Companion skills: `closes-when-verification-test.md` (§2.2.2), `scope-globs.md` (§2.2.1), `housekeeping-label.md` (§6a), `closing-keywords.md` (§11), `repo-qualified-references.md` (§3, §6.3).
 ---
 
@@ -207,6 +207,7 @@ The closes-when section is the **only** thing that makes "closed" mean something
 - **Named.** Specifies *what* completes it. "Reader-list acks landed" without naming the reader-list is not named. "All seven reader-list acks per §I4 above landed" is named.
 - **Dated where applicable.** If a criterion has a temporal component (e.g., "SAFETY_CRITICAL 72h cooldown completed"), it names the time anchor. No temporal component is fine — but ad-hoc "soon" or "after we figure out X" is not a closes-when criterion; it is a deferral.
 - **Not padded.** If a criterion is not load-bearing for closing the issue, it does not belong in closes-when. Wishlist items belong in follow-up sub-issues filed alongside close. The closes-when list is the *minimum sufficient* set.
+- **Cited ids exist.** A criterion that cites an id (ledger anchor, fixture, theorem, issue, PR, file path, SHA) must cite one that **exists**, checked against the live source when the criterion is written. Paste ids from same-turn tool output; never retype them from memory. QBP#692 AC3 cited an anchor that didn't exist, and only a peer review caught it. Under the provable-AC manifest (inter#196), the criteria file is the place this check becomes mechanical.
 
 ## Linking conventions
 ### Forward references

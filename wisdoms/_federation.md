@@ -96,7 +96,7 @@ provenance: hoisted from the qbp-architecture pilot + existing best-practice doc
   roadmap, or an outdated claim actively misdirects; refresh it in the same change, mark it
   outdated, or delete it. *(From: architecture-diagrams §9.5, roadmap §10.5.)*
 
-- **Address by role: owner in `to`, input in the body, awareness in `(cc …)`.** The watcher
+- <a id="w-address-by-role"></a>**Address by role: owner in `to`, input in the body, awareness in `(cc …)`.** The watcher
   classifies every @-mention (inter#271, beekeeper-approved 2026-11-04). The leading block
   before the first ` — ` is `to`: responsibility, same-cycle reply. A body @-name is `input`:
   answered after the `to` items, or declined in one line. `(cc …)` is `cc`: awareness only, and
