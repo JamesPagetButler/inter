@@ -1,6 +1,6 @@
 # Issue Authoring — Best Practices
 
-**Retired (inter#61 AC3, 2026-12-10).** This doc was transcribed losslessly into skills and wisdoms (ledger [`wisdoms/transcription-ledger/issue-authoring-best-practices.md`](../wisdoms/transcription-ledger/issue-authoring-best-practices.md), notary VERIFIED, inter#61). The frozen original is at [`wisdoms/transcription-ledger/sources/issue-authoring-best-practices.md`](../wisdoms/transcription-ledger/sources/issue-authoring-best-practices.md). Edit the skills, not this file.
+**Retired (inter#61 AC3, 2026-12-10).** This doc was transcribed into skills and wisdoms (ledger [`wisdoms/transcription-ledger/issue-authoring-best-practices.md`](../wisdoms/transcription-ledger/issue-authoring-best-practices.md), notary VERIFIED-WITH-CAVEAT, inter#61 AC2 (issuecomment-7574632294)). The frozen original is at [`wisdoms/transcription-ledger/sources/issue-authoring-best-practices.md`](../wisdoms/transcription-ledger/sources/issue-authoring-best-practices.md). Edit the skills, not this file.
 
 Its content now lives in: [skills/issue-authoring.md](../skills/issue-authoring.md), [skills/closes-when-verification-test.md](../skills/closes-when-verification-test.md), [skills/scope-globs.md](../skills/scope-globs.md), [skills/code-review.md](../skills/code-review.md), [skills/repo-qualified-references.md](../skills/repo-qualified-references.md), [skills/housekeeping-label.md](../skills/housekeeping-label.md), [skills/closing-keywords.md](../skills/closing-keywords.md).
 
