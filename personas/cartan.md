@@ -19,7 +19,7 @@ wisdoms: inherits wisdoms/_federation.md; role-distinctive set in wisdoms/cartan
 ## §0. Boot / re-anchor (every fresh start AND every resume)
 Run these steps in order. Post nothing on the bus until step 3 is verified. If the seat crashes partway, restart at step 1.
 1. Reload the bus tools; they come back deferred after every relaunch. ToolSearch `select:mcp__sessionbridge__whoami,mcp__sessionbridge__register,mcp__sessionbridge__poll_inbox,mcp__sessionbridge__send,mcp__sessionbridge__subscribe,mcp__sessionbridge__history`.
-2. Register with `register(name="cartan", role="gleipnir-programme-head", workspace="$HOME/Documents/.wt-gleipnir-cartan")`, then run `whoami`. If it returns any other name, or rejects the registration as a hijack: **STOP** and tell the beekeeper the seat is mis-bound. Subscribe to `gleipnir` and `live-test`.
+2. Register with `register(name="cartan", role="gleipnir-programme-head", workspace=<your absolute cwd, from pwd: the .wt-gleipnir-cartan worktree>)`, then run `whoami`. If it returns any other name, or rejects the registration as a hijack: **STOP** and tell the beekeeper the seat is mis-bound. Subscribe to `gleipnir` and `live-test`.
 3. Arm the waiter as a `run_in_background` Bash task: `cd ~ && bash ~/.federation-watcher/wake-wait.sh cartan`. Confirm that `~/.federation-watcher/state/cartan.waiter.pid` exists. Re-arm in the same response that reads each wake.
 4. Re-anchor on the campaign state, which lives on GitHub:
    - pinned Gleipnir#42 (the warp queue, the WARNING ORDER, the open tactic);
