@@ -28,15 +28,18 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 DOCS = os.path.expanduser("~/Documents")
 CLAUDE_MD = os.path.join(DOCS, "CLAUDE.md")
 
+# inter#61 AC3: the originals (best-practices/*.md in this repo and ~/Documents/*-coding-guide.md)
+# are now retired pointer indexes, so the ledgers are verified against frozen copies of the
+# transcribed text: the 5 inter docs as at bb6061c, the 3 guides as copied from ~/Documents.
 SOURCES = {
-    "github-best-practices.md": os.path.join(REPO, "best-practices", "github-best-practices.md"),
-    "issue-authoring-best-practices.md": os.path.join(REPO, "best-practices", "issue-authoring-best-practices.md"),
-    "code-review-best-practices.md": os.path.join(REPO, "best-practices", "code-review-best-practices.md"),
-    "architecture-diagrams-best-practices.md": os.path.join(REPO, "best-practices", "architecture-diagrams-best-practices.md"),
-    "roadmap-best-practices.md": os.path.join(REPO, "best-practices", "roadmap-best-practices.md"),
-    "go-coding-guide.md": os.path.join(DOCS, "go-coding-guide.md"),
-    "python-coding-guide.md": os.path.join(DOCS, "python-coding-guide.md"),
-    "lean-coding-guide.md": os.path.join(DOCS, "lean-coding-guide.md"),
+    "github-best-practices.md": os.path.join(HERE, "sources", "github-best-practices.md"),
+    "issue-authoring-best-practices.md": os.path.join(HERE, "sources", "issue-authoring-best-practices.md"),
+    "code-review-best-practices.md": os.path.join(HERE, "sources", "code-review-best-practices.md"),
+    "architecture-diagrams-best-practices.md": os.path.join(HERE, "sources", "architecture-diagrams-best-practices.md"),
+    "roadmap-best-practices.md": os.path.join(HERE, "sources", "roadmap-best-practices.md"),
+    "go-coding-guide.md": os.path.join(HERE, "sources", "go-coding-guide.md"),
+    "python-coding-guide.md": os.path.join(HERE, "sources", "python-coding-guide.md"),
+    "lean-coding-guide.md": os.path.join(HERE, "sources", "lean-coding-guide.md"),
 }
 
 # Atoms that existed in wisdoms/_federation.md before this PR (anchored by this PR).
