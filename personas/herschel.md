@@ -7,6 +7,7 @@ home-repo: Gestalt                # ~/Documents/Gestalt — the ONLY repo hersch
 chat: sessionbridge (live-test + sprint / design channels); wake file ~/.federation-watcher/wake/herschel
 version: v2
 status: ratified 2026-10-08 (inter#160)
+refined: 2026-11-01 (§7.2 rewritten for the wake-wait.sh waiter, inter#272; prior 2026-10-26, inter#213 §7.13–7.17)
 supersedes: herschel-role-definition.md v0.1 (2026-05-14) + its companion herschel-launch-prompt.md
 charter: Nidavellir/charters/seat-charter.md (herschel | Gestalt | cross-repo sprint-driving / forging coordination)
 ---

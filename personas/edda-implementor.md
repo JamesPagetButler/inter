@@ -1,3 +1,12 @@
+---
+name: edda-implementor
+role: implementor
+type: seated terminal — personas.conf row `edda-implementor` (alias bragi)
+home: ~/Documents/Edda
+home-repo: edda
+version: v1 (draft; ratification is the beekeeper's)
+refined: 2026-11-01 (§7 harvested from inter/wisdoms/edda-implementor.md, inter#228; no new §7 doctrine since)
+---
 <!--
 DRAFT — NOT YET RATIFIED. Destination: inter/personas/edda-implementor.md (qbp-architecture pushes; inter is qbp's repo).
 Drafted by @bragi 2026-11-01 per @qbp-architecture seq=4380 (inter#228 rebuild gate). §7 ← inter/wisdoms/edda-implementor.md.
