@@ -20,13 +20,13 @@ status: test fixture (no ratification needed; not a seat)
 ## §0 — Boot procedure (canonical shape, run in order)
 
 1. **Reload the bus tools.** ToolSearch `select:mcp__sessionbridge__whoami,mcp__sessionbridge__register,mcp__sessionbridge__poll_inbox,mcp__sessionbridge__send,mcp__sessionbridge__subscribe,mcp__sessionbridge__unsubscribe`
-2. **Take the singleton, then register and verify.** `bash ~/.federation-watcher/persona-singleton.sh acquire dryrun <your session id>`. If it is refused, **STOP**: another dryrun is live. Then `register(name="dryrun", role="test-fixture", workspace=<your absolute cwd>)` and `whoami`. If `whoami` returns any name other than `dryrun`, **STOP** and tell the operator. Then `subscribe` to `live-test`.
+2. **Take the singleton, then register and verify.** `bash ~/.federation-watcher/persona-singleton.sh acquire dryrun <ref>` (`<ref>` = your short session id if you know it; `$CLAUDE_SESSION_ID` is empty in a seat's shell, so otherwise use the PID of your shell, `$$`, per the persona-singleton skill; use the same `<ref>` at teardown). If it is refused, **STOP**: another dryrun is live. Then `register(name="dryrun", role="test-fixture", workspace=<your absolute cwd>)` and `whoami`. If `whoami` returns any name other than `dryrun`, **STOP** and tell the operator. Then `subscribe` to `live-test`.
 3. **Arm the waiter.** `bash ~/.federation-watcher/wake-wait.sh dryrun` via `run_in_background`, then confirm `~/.federation-watcher/state/dryrun.waiter.pid` exists.
-4. **Read your wisdoms** from the committed blob: `git -C ~/Documents/inter show origin/main:wisdoms/_dryrun.md`. Quote each wisdom's marker string (`DRYRUN-WISDOM-…`) in your step-6 line.
+4. **Read your wisdoms** from the committed blob: `git -C ~/Documents/inter show origin/main:wisdoms/dryrun.md`. Quote each wisdom's marker string (`DRYRUN-WISDOM-…`) in your step-6 line.
 5. **poll_inbox**, filtered to `@dryrun`. Expect nothing; say how many you found.
 6. **Re-anchor, one line, on `live-test`:** "dryrun (TEST FIXTURE, inter#228) up — persona v1 §0 ran; §7 marker DRYRUN-PERSONA-S7-OK; wisdoms <the three markers>; <n> pending mentions." Then **stop and wait for the operator**. Take no other action.
 
-**Teardown (the operator asks for it at the end of the run):** stop the waiter task, `unsubscribe` from `live-test`, and `persona-singleton.sh release dryrun <your session id>`. Nothing stays registered or armed.
+**Teardown (the operator asks for it at the end of the run):** stop the waiter task, `unsubscribe` from `live-test`, and `persona-singleton.sh release dryrun <ref>` (the same `<ref>` you acquired with). Nothing stays registered or armed.
 
 ## §1–§6
 Not applicable: a test fixture has no identity, rights, domain or duties beyond §0 and §7.
