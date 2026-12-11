@@ -1,0 +1,164 @@
+== batch l3-s2 HEAD b08dc81 2026-12-11T18:15:03Z
+== tests
+boxrun: queued as q3386 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3386: starting after 0s in the queue
+.........................................                                [100%]
+41 passed in 1.49s
+tests boxrun exit 0
+-- L1 boxrun exit 0 (try 1)
+boxrun: queued as q3387 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3387: starting after 0s in the queue
+L1 input-pin-check-off: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L2 boxrun exit 0 (try 1)
+boxrun: queued as q3388 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3388: starting after 0s in the queue
+L2 different-assembly: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L3 boxrun exit 0 (try 1)
+boxrun: queued as q3389 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3389: starting after 0s in the queue
+L3 unpinned-assembly: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L4 boxrun exit 0 (try 1)
+boxrun: queued as q3390 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3390: starting after 0s in the queue
+L4 bound-W-not-0.9W: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L5 boxrun exit 0 (try 1)
+boxrun: queued as q3391 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3391: starting after 0s in the queue
+L5 allow-list-bypassed-doubt-p4-in-call: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L6 boxrun exit 0 (try 1)
+boxrun: queued as q3392 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3392: starting after 0s in the queue
+L6 markers-from-other-bytes: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L7 boxrun exit 0 (try 1)
+boxrun: queued as q3393 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3393: starting after 0s in the queue
+L7 group-boundary-unrecorded: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L8 boxrun exit 0 (try 1)
+boxrun: queued as q3394 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3394: starting after 0s in the queue
+L8 shared-state-leak: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L9 boxrun exit 0 (try 1)
+boxrun: queued as q3395 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3395: starting after 0s in the queue
+L9 over-window-claim-dropped: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L10 boxrun exit 0 (try 1)
+boxrun: queued as q3396 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3396: starting after 1s in the queue
+L10 group-over-the-bound: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L11 boxrun exit 0 (try 1)
+boxrun: queued as q3397 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3397: starting after 0s in the queue
+L11 claim-dropped-at-split: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L12 boxrun exit 0 (try 1)
+boxrun: queued as q3398 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3398: starting after 0s in the queue
+L12 text-as-argument: KILLED (20 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L13 boxrun exit 0 (try 1)
+boxrun: queued as q3399 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3399: starting after 0s in the queue
+L13 span-check-as-evidence: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L14 boxrun exit 0 (try 1)
+boxrun: queued as q3400 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3400: starting after 0s in the queue
+L14 marker-alters-grade: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L15 boxrun exit 0 (try 1)
+boxrun: queued as q3401 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3401: starting after 0s in the queue
+L15 doubt-in-call: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L16 boxrun exit 0 (try 1)
+boxrun: queued as q3402 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3402: starting after 0s in the queue
+L16 extra-key-accepted: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L17 boxrun exit 0 (try 1)
+boxrun: queued as q3403 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3403: starting after 0s in the queue
+L17 invalid-grade-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L18 boxrun exit 0 (try 1)
+boxrun: queued as q3404 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3404: starting after 0s in the queue
+L18 grades-end-count-unchecked: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L19 boxrun exit 0 (try 1)
+boxrun: queued as q3405 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3405: starting after 0s in the queue
+L19 unparseable-line-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L20 boxrun exit 0 (try 1)
+boxrun: queued as q3406 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3406: starting after 0s in the queue
+L20 p4-count-other-than-1-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L21 boxrun exit 0 (try 1)
+boxrun: queued as q3407 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3407: starting after 0s in the queue
+L21 rubric-id-mismatch-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L22 boxrun exit 0 (try 1)
+boxrun: queued as q3408 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3408: starting after 0s in the queue
+L22 n-not-in-call-ignored: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L23 boxrun exit 0 (try 1)
+boxrun: queued as q3409 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3409: starting after 0s in the queue
+L23 missing-claim-defaulted: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L24 boxrun exit 0 (try 1)
+boxrun: queued as q3410 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3410: starting after 0s in the queue
+L24 duplicate-n-merged: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L25 boxrun exit 0 (try 1)
+boxrun: queued as q3411 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3411: starting after 0s in the queue
+L25 p4-reaches-grade-row: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L26 boxrun exit 0 (try 1)
+boxrun: queued as q3412 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3412: starting after 0s in the queue
+L26 p4-reaches-other-grader: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L27 boxrun exit 0 (try 1)
+boxrun: queued as q3413 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3413: starting after 0s in the queue
+L27 uncovered-claim-not-incomplete: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L28 boxrun exit 0 (try 1)
+boxrun: queued as q3414 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3414: starting after 0s in the queue
+L28 invalid-counted-graded: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L29 boxrun exit 0 (try 1)
+boxrun: queued as q3415 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3415: starting after 0s in the queue
+L29 stratum-dropped: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L30 boxrun exit 0 (try 1)
+boxrun: queued as q3416 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3416: starting after 0s in the queue
+L30 claim-silently-skipped: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+-- L31 boxrun exit 0 (try 1)
+boxrun: queued as q3417 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3417: starting after 0s in the queue
+L31 strata-pooled: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+== mutants 31/31 KILLED
+batch exit 0
