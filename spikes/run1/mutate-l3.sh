@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mutation run for line L3 seat 1 (packet #29; spec L3 rev2 items 1-5): r1.2a_l3_*.py.
+# Mutation run for line L3 seats 1-2 (packets #29, #31; spec L3 rev2 items 1-5): r1.2a_l3_*.py.
 # Run ONLY under boxrun, ONE mutant per boxrun call:
 #   boxrun --wait --priority P3 --label l3-s1 --timeout 600 -- bash spikes/run1/mutate-l3.sh ID
 # Each mutant: copy the WHOLE spikes/run1 tree (everything the code and tests load from) to a
@@ -11,8 +11,8 @@
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
-TESTS=(test_r1.2a_l3_call.py)
-FILES=(r1.2a_l3_call.py fake_grader_l3.py r1.2a_markers.py r1.2a_s3.py)
+TESTS=(test_r1.2a_l3_call.py test_r1.2a_l3_parse.py)
+FILES=(r1.2a_l3_call.py r1.2a_l3_parse.py fake_grader_l3.py r1.2a_markers.py r1.2a_s3.py)
 orig_shas() { for f in "${FILES[@]}"; do [ -f "$D/$f" ] && sha256sum "$D/$f"; done; }
 BEFORE=$(orig_shas)
 TMP=$(mktemp -d)
@@ -35,6 +35,22 @@ MUTANTS=(
   "L13|r1.2a_l3_call.py|return {\"citation_markers\": call_line.get(\"citation_markers\", []), \"span_check\": call_line[\"span_check\"]}|span-check-as-evidence"
   "L14|r1.2a_l3_call.py|grade = \"faithful\" if ev[\"citation_markers\"] else parsed[\"grade\"]|marker-alters-grade"
   "L15|r1.2a_l3_call.py|line = {k: claim[k] for k in CLAIM_FIELDS + (\"doubt\", \"doubt_reason\") if k in claim}|doubt-in-call"
+  "L16|r1.2a_l3_parse.py|if False:|extra-key-accepted"
+  "L17|r1.2a_l3_parse.py|if False:|invalid-grade-accepted"
+  "L18|r1.2a_l3_parse.py|if False:|grades-end-count-unchecked"
+  "L19|r1.2a_l3_parse.py|if False:|unparseable-line-accepted"
+  "L20|r1.2a_l3_parse.py|if len(p4s) == 0:|p4-count-other-than-1-accepted"
+  "L21|r1.2a_l3_parse.py|if False:|rubric-id-mismatch-accepted"
+  "L22|r1.2a_l3_parse.py|if isinstance(n, bool):|n-not-in-call-ignored"
+  "L23|r1.2a_l3_parse.py|rows.append({\"n\": n, \"status\": \"graded\", \"grade\": \"faithful\", \"reason\": \"\", \"move_up\": False, \"move_up_reason\": \"\"})|missing-claim-defaulted"
+  "L24|r1.2a_l3_parse.py|rows.append(dict(got[-1], status=\"graded\"))|duplicate-n-merged"
+  "L25|r1.2a_l3_parse.py|row = {k: o[k] for k in (\"n\", \"grade\", \"reason\", \"move_up\", \"move_up_reason\")}; row[\"p4\"] = p4|p4-reaches-grade-row"
+  "L26|r1.2a_l3_parse.py|return [dict(n=r[\"n\"], grade=r.get(\"grade\"), p4=parsed[\"p4\"]) for r in parsed[\"rows\"]]|p4-reaches-other-grader"
+  "L27|r1.2a_l3_parse.py|if False:|uncovered-claim-not-incomplete"
+  "L28|r1.2a_l3_parse.py|if False:|invalid-counted-graded"
+  "L29|r1.2a_l3_parse.py|row = {\"paper\": paper_id, \"n\": r[\"id\"], \"stratum\": \"ladder\"}|stratum-dropped"
+  "L30|r1.2a_l3_parse.py|rows.append(row) if row[\"status\"] != \"incomplete\" else None|claim-silently-skipped"
+  "L31|r1.2a_l3_parse.py|key = \"all\"|strata-pooled"
 )
 
 want=("$@")

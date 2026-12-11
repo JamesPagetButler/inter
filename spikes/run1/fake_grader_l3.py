@@ -6,7 +6,8 @@ one grade line per claim, the rubric_id echo, GRADES-END, one p4 line.
 The grade is a pure function of that claim's own line (sha256 of the line, mod the six grades),
 so a change to claim B can move claim A's grade only if B's bytes leak into A's line.
 FAKE_L3_RUBRIC_ID sets the echoed rubric line. FAKE_L3_MODE (optional) makes a defective output
-for parser tests: dup, missing, badgrade, badline, badrubric.
+for parser tests: dup, missing, badgrade, badline, badrubric, extrakey, extran, noend,
+twoend, twop4, nop4.
 """
 import hashlib
 import json
@@ -35,6 +36,10 @@ def main():
         ctx = c["context"]
         out.append({"n": c["n"], "grade": g, "reason": f"The context says \"{ctx[:40]}\".",
                     "move_up": False, "move_up_reason": ""})
+    if mode == "extrakey" and out:
+        out[0]["confidence"] = 0.9
+    if mode == "extran" and out:
+        out.append(dict(out[0], n=max(o["n"] for o in out) + 100))
     if mode == "dup" and out:
         out.append(dict(out[0]))
     if mode == "missing" and out:
@@ -47,6 +52,14 @@ def main():
         rid = rid + " (edited)"
     lines += [json.dumps({"rubric_id": rid}), "GRADES-END",
               json.dumps({"p4": {"friction": "FAKE-P4-SENTINEL"}})]
+    if mode == "noend":
+        lines.remove("GRADES-END")
+    if mode == "twoend":
+        lines.insert(len(lines) - 1, "GRADES-END")
+    if mode == "twop4":
+        lines.insert(len(lines) - 3, json.dumps({"p4": {"friction": "FAKE-P4-SENTINEL"}}))
+    if mode == "nop4":
+        lines.pop()
     sys.stdout.write("\n".join(lines) + "\n")
     return 0
 
