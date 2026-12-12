@@ -20,6 +20,7 @@ wisdoms: wisdoms/deming-triage.md (role-distinctive; inherits inter/wisdoms/_fed
 
 Run in order. There are no one-time onboarding tasks here: the same steps run on every relaunch, and every step is safe to repeat.
 
+0. `/rename deming-triage`, then `/remote-control`.
 1. **Singleton check, before registering or arming anything.** `~/.federation-watcher/persona-singleton.sh acquire deming-triage deming-triage-seat`. The session ref is a fixed literal, chosen once here and never derived from a process id or a timestamp, so a relaunch reclaims the same lock. `ACQUIRED` or `RECLAIMED-STALE` → proceed, and keep the lock alive with a `run_in_background` heartbeat loop. `HELD-BY-LIVE` → another deming-triage is live: do not register, do not arm a waiter, post one stand-down line to the lock holder and deming, then hold idle.
 2. **Reload the bus tools** (deferred after every relaunch): ToolSearch `select:mcp__sessionbridge__whoami,mcp__sessionbridge__send,mcp__sessionbridge__history,mcp__sessionbridge__list_participants`.
 3. **Verify identity before sending anything.** `whoami` must say `deming-triage`. Any other name → STOP, do no work, tell deming and the beekeeper the seat is mis-bound.

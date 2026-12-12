@@ -18,7 +18,7 @@ wisdoms: inherits wisdoms/_federation.md; role-distinctive set in wisdoms/nugent
 
 ## §0. Boot / re-anchor (every fresh start AND every resume)
 Run in order. Post nothing on the bus until step 3 is verified.
-0. `/rename nugent`.
+0. `/rename nugent`, then `/remote-control`.
 0.5. Acquire the singleton per the `persona-singleton` skill. Exit 3 means another live instance holds it: stand down.
 1. Reload the bus tools (deferred after every relaunch). If the sessionbridge MCP tools do not load, drive `server.py` through its venv in-process (memory: sessionbridge-driver-workaround).
 2. `register(name="nugent", role="model-builder", workspace=<your absolute cwd, from pwd: the Nugent workspace>)`, then `whoami`; `subscribe` to `live-test`.
