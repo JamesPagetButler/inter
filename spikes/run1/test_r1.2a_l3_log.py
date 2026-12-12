@@ -110,3 +110,16 @@ def test_g4_two_runs_byte_identical(monkeypatch, tmp_path):
     assert outs[0][1] == hashlib.sha256(outs[0][0]).hexdigest()
     assert (tmp_path / "a.json.sha256").read_text().split()[0] == outs[0][1]
     assert (tmp_path / "a.jsonl").read_bytes() == (tmp_path / "b.jsonl").read_bytes()
+
+
+def test_g4_halt_after_s1_marks_every_claim_incomplete(monkeypatch, tmp_path):
+    # L54: halt AFTER s1 is revealed, so parsed rows exist and status_of alone
+    # would say graded; the halted overlay must mark every claim incomplete.
+    r, rn = go(monkeypatch, tmp_path / "h.jsonl", stop=300)
+    assert r["halted"] is True and len(rn.calls) == 3
+    assert [x["key"] for x in logged(tmp_path / "h.jsonl")][:2] == ["s1/opus/0", "s1/gemini/0"]
+    statuses = [c["status"] for c in r["census"]]
+    assert len(r["census"]) == 4  # the fixture's 4 extraction claims, none dropped by the halt
+    assert statuses == ["incomplete"] * 4
+    assert "graded" not in statuses
+    assert r["strata"]["p1"]["by_status"]["incomplete"] == 4
