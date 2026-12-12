@@ -1,0 +1,186 @@
+== io pressure: some avg10=0.00 avg60=0.05 avg300=0.39 total=2962403942
+== tests
+boxrun: queued as q3421 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3421: starting after 0s in the queue
+...................................................................      [100%]
+67 passed in 6.07s
+tests exit 0
+L1 input-pin-check-off: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+L1 exit 0
+L2 different-assembly: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L2 exit 0
+L3 unpinned-assembly: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L3 exit 0
+L4 bound-W-not-0.9W: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+L4 exit 0
+L5 allow-list-bypassed-doubt-p4-in-call: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+L5 exit 0
+L6 markers-from-other-bytes: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L6 exit 0
+L7 group-boundary-unrecorded: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L7 exit 0
+L8 shared-state-leak: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+L8 exit 0
+L9 over-window-claim-dropped: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L9 exit 0
+L10 group-over-the-bound: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L10 exit 0
+L11 claim-dropped-at-split: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L11 exit 0
+L12 text-as-argument: KILLED (29 failed, 0 errors)
+mutants: 1/1 KILLED
+L12 exit 0
+L13 span-check-as-evidence: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L13 exit 0
+L14 marker-alters-grade: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L14 exit 0
+L15 doubt-in-call: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+L15 exit 0
+L16 extra-key-accepted: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L16 exit 0
+L17 invalid-grade-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L17 exit 0
+L18 grades-end-count-unchecked: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L18 exit 0
+L19 unparseable-line-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L19 exit 0
+L20 p4-count-other-than-1-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L20 exit 0
+L21 rubric-id-mismatch-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L21 exit 0
+L22 n-not-in-call-ignored: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L22 exit 0
+L23 missing-claim-defaulted: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L23 exit 0
+L24 duplicate-n-merged: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L24 exit 0
+L25 p4-reaches-grade-row: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L25 exit 0
+L26 p4-reaches-other-grader: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L26 exit 0
+L27 uncovered-claim-not-incomplete: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+L27 exit 0
+L28 invalid-counted-graded: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L28 exit 0
+L29: exit 88, retry 1 after 300 s
+L29 stratum-dropped: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L29 exit 0
+L30 claim-silently-skipped: KILLED (5 failed, 0 errors)
+mutants: 1/1 KILLED
+L30 exit 0
+L31 strata-pooled: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L31 exit 0
+L32 g2-sees-g1-output: KILLED (11 failed, 0 errors)
+mutants: 1/1 KILLED
+L32 exit 0
+L33 s2-skipped: KILLED (9 failed, 0 errors)
+mutants: 1/1 KILLED
+L33 exit 0
+L34 only-one-grader-moves: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L34 exit 0
+L35 move-without-stated-reason: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L35 exit 0
+L36 nesting-unchecked: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L36 exit 0
+L37 reveal-before-both-in: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L37 exit 0
+L38 revealed-sha-unchecked: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L38 exit 0
+L39 second-resolution-round: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L39 exit 0
+L40 grader-shown-revised-grade: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L40 exit 0
+L41 change-without-span-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L41 exit 0
+L42 span-not-in-context-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L42 exit 0
+L43 swap-counted-resolved: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L43 exit 0
+L44 span-check-fail-not-logged: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L44 exit 0
+L45 changed-true-same-grade-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L45 exit 0
+L46 changed-false-other-grade-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L46 exit 0
+L47 unresolved-without-reason-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L47 exit 0
+L48 provisional-dropped: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L48 exit 0
+L49 resolution-extra-key-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L49 exit 0
+L50 resolution-rubric-mismatch-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L50 exit 0
+L51 weighted-drops-cache-creation: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L51 exit 0
+L52 rc-not-logged: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L52 exit 0
+L53 stop-gate-off: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L53 exit 0
+L54 halt-leaves-claims-graded: SURVIVED
+mutants: 0/1 KILLED
+L54 exit 1
+L55 halted-claim-skipped: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L55 exit 0
+L56 seal-overwritten: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L56 exit 0
+L57 sealed-step-regraded-on-resume: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L57 exit 0
+L58 nondeterministic-output: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L58 exit 0
+L59 halt-tops-up: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L59 exit 0
+mutants: 58/59 KILLED; not killed: L54
