@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mutation run for line L3 seats 1-2 (packets #29, #31; spec L3 rev2 items 1-5): r1.2a_l3_*.py.
+# Mutation run for line L3 seats 1-3b (packets #29, #31, #33; spec L3 rev2 items 1-10): r1.2a_l3_*.py.
 # Run ONLY under boxrun, ONE mutant per boxrun call:
 #   boxrun --wait --priority P3 --label l3-s1 --timeout 600 -- bash spikes/run1/mutate-l3.sh ID
 # Each mutant: copy the WHOLE spikes/run1 tree (everything the code and tests load from) to a
@@ -11,8 +11,8 @@
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
-TESTS=(test_r1.2a_l3_call.py test_r1.2a_l3_parse.py)
-FILES=(r1.2a_l3_call.py r1.2a_l3_parse.py fake_grader_l3.py r1.2a_markers.py r1.2a_s3.py)
+TESTS=(test_r1.2a_l3_call.py test_r1.2a_l3_parse.py test_r1.2a_l3_flow.py test_r1.2a_l3_log.py)
+FILES=(r1.2a_l3_call.py r1.2a_l3_parse.py r1.2a_l3_flow.py r1.2a_l3_log.py fake_grader_l3.py r1.2a_markers.py r1.2a_s3.py r1.2a_quote_norm.py)
 orig_shas() { for f in "${FILES[@]}"; do [ -f "$D/$f" ] && sha256sum "$D/$f"; done; }
 BEFORE=$(orig_shas)
 TMP=$(mktemp -d)
@@ -51,6 +51,34 @@ MUTANTS=(
   "L29|r1.2a_l3_parse.py|row = {\"paper\": paper_id, \"n\": r[\"id\"], \"stratum\": \"ladder\"}|stratum-dropped"
   "L30|r1.2a_l3_parse.py|rows.append(row) if row[\"status\"] != \"incomplete\" else None|claim-silently-skipped"
   "L31|r1.2a_l3_parse.py|key = \"all\"|strata-pooled"
+  "L32|r1.2a_l3_flow.py|text = call[\"text\"] + b\"\".join(cx.state._vault.values())|g2-sees-g1-output"
+  "L33|r1.2a_l3_flow.py|LADDER = (\"s1\",)|s2-skipped"
+  "L34|r1.2a_l3_flow.py|return [n for n in ns if any(moves(rows[g].get(n, {})) for g in names[:1])]|only-one-grader-moves"
+  "L35|r1.2a_l3_flow.py|return row.get(\"status\") == \"graded\" and row[\"move_up\"] is True|move-without-stated-reason"
+  "L36|r1.2a_l3_flow.py|if False:|nesting-unchecked"
+  "L37|r1.2a_l3_flow.py|if False:|reveal-before-both-in"
+  "L38|r1.2a_l3_flow.py|if False:|revealed-sha-unchecked"
+  "L39|r1.2a_l3_flow.py|ROUNDS = 2|second-resolution-round"
+  "L40|r1.2a_l3_flow.py|view = parse_resolution(cx.state._vault[f\"res{rnd}/{step}/{other}\"], ns, cx.rid, sealed[other], ctx, cx.normalise, [], other, step)[\"rows\"] if cx.state.sealed(f\"res{rnd}/{step}/{other}\") else sealed[other]|grader-shown-revised-grade"
+  "L41|r1.2a_l3_flow.py|if False:|change-without-span-accepted"
+  "L42|r1.2a_l3_flow.py|elif False:|span-not-in-context-accepted"
+  "L43|r1.2a_l3_flow.py|if bad or ua or ub or (ga != gb and not (ga == sealed[b][n][\"grade\"] and gb == sealed[a][n][\"grade\"])):|swap-counted-resolved"
+  "L44|r1.2a_l3_flow.py|pass|span-check-fail-not-logged"
+  "L45|r1.2a_l3_flow.py|if False:|changed-true-same-grade-accepted"
+  "L46|r1.2a_l3_flow.py|if False:|changed-false-other-grade-accepted"
+  "L47|r1.2a_l3_flow.py|if False:|unresolved-without-reason-accepted"
+  "L48|r1.2a_l3_flow.py|pass|provisional-dropped"
+  "L49|r1.2a_l3_flow.py|if False:|resolution-extra-key-accepted"
+  "L50|r1.2a_l3_flow.py|if False:|resolution-rubric-mismatch-accepted"
+  "L51|r1.2a_l3_log.py|w10 = 10 * (u[\"input_tokens\"] + u[\"output_tokens\"]) + u[\"cache_read_input_tokens\"]|weighted-drops-cache-creation"
+  "L52|r1.2a_l3_log.py|pass|rc-not-logged"
+  "L53|r1.2a_l3_log.py|if False:|stop-gate-off"
+  "L54|r1.2a_l3_flow.py|pass|halt-leaves-claims-graded"
+  "L55|r1.2a_l3_flow.py|kept = [r for r in census if r[\"status\"] != \"incomplete\"]|halted-claim-skipped"
+  "L56|r1.2a_l3_flow.py|if False:|seal-overwritten"
+  "L57|r1.2a_l3_flow.py|if False:|sealed-step-regraded-on-resume"
+  "L58|r1.2a_l3_log.py|body = dict(result, emitted_at=time.time())|nondeterministic-output"
+  "L59|r1.2a_l3_log.py|self.stop += self.stop; return|halt-tops-up"
 )
 
 want=("$@")
