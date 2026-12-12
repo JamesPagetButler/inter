@@ -1,0 +1,282 @@
+"""Tests for line L3 seat 3b, G3 (packet #33; spec L3 rev2 items 6-8): r1.2a_l3_flow.py on the
+fake grader's real output for seat 1's built calls. Run ONLY under boxrun. L3_REPO names the git
+repo holding the pinned blobs and the pinned normalise (default: this checkout)."""
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parent
+
+
+def _load(fname, name):
+    spec = importlib.util.spec_from_file_location(name, HERE / fname)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+H = _load("test_r1.2a_l3_call.py", "test_r1_2a_l3_call_hf")
+L3 = H.L3
+PT = _load("test_r1.2a_l3_parse.py", "test_r1_2a_l3_parse_hf")
+P = PT.P
+F = _load("r1.2a_l3_flow.py", "r1_2a_l3_flow_t")
+RID = PT.RID
+NORM = F.load_normalise(H.REPO)
+SPAN1 = "Let X be a zorbic lattice."  # verbatim in claim 1's S2 context (P0 + P1)
+
+
+def gem(w=10 ** 7):
+    return L3.grader("gemini", "gemini-test", w, fixed=12028, milli_per_char=454, out_per_claim=1000)
+
+
+class Runner:
+    """Records (grader, call text) for every call; per-grader fake env via `env K=V`."""
+
+    def __init__(self, env=None, usage=None):
+        self.env, self.usage, self.calls = env or {}, usage, []
+
+    def __call__(self, g, text):
+        self.calls.append((g["name"], text))
+        e = self.env.get(g["name"], {})
+        argv = ["env"] + [f"{k}={json.dumps(v)}" for k, v in sorted(e.items())] + H.FAKE
+        rc, out = L3.run_grader(argv, text)
+        return (rc, out) if self.usage is None else (rc, out, dict(self.usage))
+
+
+def run(monkeypatch, env=None, rs=None, state=None, hooks=None, runner=None):
+    monkeypatch.setenv("FAKE_L3_RUBRIC_ID", RID)
+    monkeypatch.delenv("FAKE_L3_MODE", raising=False)
+    runner = runner or Runner(env)
+    r = F.run_paper("p1", H.Paper(H.TEXT), H.claims(), rs or H.recs(), [H.opus(), gem()], runner,
+                    state if state is not None else F.State(), RID, NORM, hooks)
+    return r, runner
+
+
+def rows_at(r, step, g):
+    return {x["n"]: x for x in r["rows"][step][g]}
+
+
+def res_calls(rn):
+    return [(g, [json.loads(s) for s in t.decode("utf-8").splitlines()])
+            for g, t in rn.calls if b'"own":' in t]
+
+
+def grade_calls(rn):
+    return [(g, t) for g, t in rn.calls if b'"own":' not in t]
+
+
+def fin(r):
+    return {x["n"]: x for x in r["final"]}
+
+
+def disagree(monkeypatch):
+    """claim 1's default S2 grade (both graders agree on it) and a different grade."""
+    base, _ = run(monkeypatch)
+    d = rows_at(base, "s2", "gemini")[1]["grade"]
+    return d, next(x for x in P.GRADES if x != d)
+
+
+# ---- item 6: independence, S1 and S2 ----
+def test_g3_both_graders_every_placed_claim_s1_and_s2(monkeypatch):
+    r, rn = run(monkeypatch)
+    for s in ("s1", "s2"):
+        for g in ("opus", "gemini"):
+            got = rows_at(r, s, g)
+            assert sorted(got) == [1, 2, 3] and all(x["status"] == "graded" for x in got.values())
+            assert f"{s}/{g}/0" in r["seals"]
+    assert [g for g, _ in grade_calls(rn)] == ["opus", "gemini"] * 3  # s1, s2, s4 (claim 4 direct)
+    assert not res_calls(rn) and r["tiebreak"] == []
+
+
+def test_g3_grader2_never_sees_grader1_output(monkeypatch):
+    r, rn = run(monkeypatch)
+    want = [H.build(s, ns=ns)["calls"][0]["text"] for s, ns in (("s1", [1, 2, 3]), ("s2", [1, 2, 3]), ("s4", [4]))]
+    assert [t for _, t in rn.calls] == [want[0], want[0], want[1], want[1], want[2], want[2]]
+    for _, t in rn.calls:
+        assert b"GRADES-END" not in t and b"SENTINEL" not in t and b"rubric_id" not in t
+
+
+# ---- item 7: move-up together, nesting ----
+def test_g3_either_grader_moves_both(monkeypatch):
+    r, _ = run(monkeypatch, {"gemini": {"FAKE_L3_MOVEUP": {"2": "The proof is outside this paragraph."}}})
+    for g in ("opus", "gemini"):
+        assert sorted(rows_at(r, "s4", g)) == [2, 4]
+    f = fin(r)
+    assert f[2]["step"] == "s4" and f[1]["step"] == "s2" and f[4]["step"] == "s4"
+    assert {(p["n"], p["step"], p["grader"]) for p in r["provisional"]} == {(2, "s1", "gemini"), (2, "s2", "gemini")}
+    assert all(p["provisional"] is True for p in r["provisional"])
+
+
+def test_g3_move_needs_a_stated_reason(monkeypatch):
+    r, _ = run(monkeypatch, {"gemini": {"FAKE_L3_MOVEUP": {"2": "  "}}})
+    assert rows_at(r, "s2", "gemini")[2]["move_up"] is True
+    for g in ("opus", "gemini"):
+        assert sorted(rows_at(r, "s4", g)) == [4]
+    assert fin(r)[2]["step"] == "s2"
+
+
+def test_g3_s3_then_s4_same_step_for_both(monkeypatch):
+    rs = H.recs()
+    p0, p2 = H.span(H.P0), H.span(H.P2)
+    rs[1]["s3"] = [[p0[0], p2[1]]]
+    r, _ = run(monkeypatch, {"gemini": {"FAKE_L3_MOVEUP": {"2": "Needs the lattice definition."}}}, rs=rs)
+    for g in ("opus", "gemini"):
+        assert sorted(rows_at(r, "s3", g)) == [2] and sorted(rows_at(r, "s4", g)) == [2, 4]
+    assert fin(r)[2]["step"] == "s4"
+    assert (2, "s3", "gemini") in {(p["n"], p["step"], p["grader"]) for p in r["provisional"]}
+
+
+def test_g3_nesting_asserted(monkeypatch):
+    for rec in H.recs():
+        F.check_nesting(rec)
+    rs = H.recs()
+    rs[0]["s1"] = [H.span(H.P3)]
+    with pytest.raises(F.Refusal):
+        run(monkeypatch, rs=rs)
+
+
+# ---- item 8: seal, reveal ----
+def test_g3_reveal_only_when_all_sealed():
+    st = F.State()
+    st.seal("a", b"x")
+    with pytest.raises(F.Refusal):
+        st.reveal(["a", "b"])
+    assert st.reveal(["a"]) == {"a": b"x"}
+
+
+def test_g3_revealed_bytes_must_match_seal():
+    st = F.State()
+    st.seal("a", b"x")
+    st._vault["a"] = b"y"
+    with pytest.raises(F.Refusal):
+        st.reveal(["a"])
+
+
+# ---- item 8: resolution, through the flow ----
+def test_g3_one_simultaneous_round_on_sealed_grades(monkeypatch):
+    d, other = disagree(monkeypatch)
+    env = {"opus": {"FAKE_L3_GRADE": {"1": other},
+                    "FAKE_L3_RES": {"1": {"grade": d, "changed": True, "span": SPAN1, "reason": "The span decides it."}}}}
+    r, rn = run(monkeypatch, env)
+    rc = res_calls(rn)
+    assert [g for g, _ in rc] == ["opus", "gemini"]  # one round, once, at the highest step only
+    ls = dict(rc)
+    assert [x["n"] for x in ls["opus"]] == [1] == [x["n"] for x in ls["gemini"]]
+    o2 = rows_at(r, "s2", "opus")[1]
+    assert ls["gemini"][0]["other"] == {"grade": other, "reason": o2["reason"]}  # sealed, not revised
+    assert ls["opus"][0]["other"]["grade"] == d and ls["opus"][0]["own"]["grade"] == other
+    for _, t in rn.calls:
+        assert b"SENTINEL" not in t
+    f = fin(r)
+    assert f[1]["outcome"] == "resolved" and f[1]["grade"] == d and r["tiebreak"] == []
+
+
+def test_g3_kept_grades_go_to_tiebreak(monkeypatch):
+    d, other = disagree(monkeypatch)
+    r, _ = run(monkeypatch, {"opus": {"FAKE_L3_GRADE": {"1": other}}})
+    assert fin(r)[1]["outcome"] == "unresolved" and fin(r)[1]["grade"] is None and r["tiebreak"] == [1]
+
+
+def test_g3_swap_is_unresolved(monkeypatch):
+    d, other = disagree(monkeypatch)
+    env = {"opus": {"FAKE_L3_GRADE": {"1": other},
+                    "FAKE_L3_RES": {"1": {"grade": d, "changed": True, "span": SPAN1, "reason": "r"}}},
+           "gemini": {"FAKE_L3_RES": {"1": {"grade": other, "changed": True, "span": SPAN1, "reason": "r"}}}}
+    r, _ = run(monkeypatch, env)
+    f = fin(r)
+    assert f[1]["outcome"] == "unresolved" and f[1]["revised"] == {"opus": d, "gemini": other}
+    assert r["tiebreak"] == [1]
+
+
+def test_g3_unresolved_flag_goes_to_tiebreak(monkeypatch):
+    d, other = disagree(monkeypatch)
+    env = {"opus": {"FAKE_L3_GRADE": {"1": other},
+                    "FAKE_L3_RES": {"1": {"grade": d, "changed": True, "span": SPAN1, "reason": "r"}}},
+           "gemini": {"FAKE_L3_RES": {"1": {"unresolved": True, "reason": "The proof text is missing."}}}}
+    r, _ = run(monkeypatch, env)
+    assert fin(r)[1]["outcome"] == "unresolved" and r["tiebreak"] == [1]
+
+
+# ---- item 8: resolution parser, binding to the pinned resolution format ----
+OWN = {1: {"grade": "faithful", "reason": "r"}}
+CTX = {1: H.P0 + H.P1}
+
+
+def rrow(**kw):
+    o = {"n": 1, "grade": "faithful", "changed": False, "span": "", "reason": "I keep it.", "unresolved": False}
+    o.update(kw)
+    return o
+
+
+def res_bytes(rows, rid=None, end=1, p4=1):
+    ls = [json.dumps(x, sort_keys=True) for x in rows] + [json.dumps({"rubric_id": rid or RID})]
+    ls += ["RESOLUTION-END"] * end + [json.dumps({"p4": {"friction": ""}})] * p4
+    return ("\n".join(ls) + "\n").encode("utf-8")
+
+
+def pr(rows, **kw):
+    log = []
+    p = F.parse_resolution(res_bytes(rows, **kw), [1], RID, OWN, CTX, NORM, log, "opus", "s2")
+    return p, log
+
+
+def test_g3_res_keep_is_graded():
+    p, log = pr([rrow()])
+    assert p["call_error"] is None and p["rows"][1]["status"] == "graded"
+    assert p["rows"][1]["grade"] == "faithful" and p["rows"][1]["span_check_fail"] is False and log == []
+
+
+def test_g3_res_valid_change_accepted():
+    p, log = pr([rrow(grade="wrong-modality", changed=True, span=SPAN1)])
+    assert p["rows"][1]["grade"] == "wrong-modality" and p["rows"][1]["changed"] is True and log == []
+
+
+def test_g3_res_changed_true_same_grade_invalid():
+    p, _ = pr([rrow(changed=True, span=SPAN1)])
+    assert p["rows"][1]["status"] == "grade-invalid" and p["rows"][1]["error"] == "changed-contradicts-grade"
+
+
+def test_g3_res_changed_false_other_grade_invalid():
+    p, _ = pr([rrow(grade="wrong-locator")])
+    assert p["rows"][1]["status"] == "grade-invalid" and p["rows"][1]["error"] == "changed-contradicts-grade"
+
+
+def test_g3_res_unresolved_needs_reason():
+    p, _ = pr([rrow(unresolved=True, reason=" ")])
+    assert p["rows"][1]["status"] == "grade-invalid" and p["rows"][1]["error"] == "unresolved-without-reason"
+    p, _ = pr([rrow(unresolved=True, reason="The proof is missing.")])
+    assert p["rows"][1]["status"] == "graded" and p["rows"][1]["unresolved"] is True
+
+
+def test_g3_res_change_without_span_unchanged_and_logged():
+    p, log = pr([rrow(grade="wrong-modality", changed=True, span="")])
+    r = p["rows"][1]
+    assert r["status"] == "graded" and r["grade"] == "faithful" and r["changed"] is False and r["span_check_fail"] is True
+    assert log == [{"event": "span_check_fail", "step": "s2", "grader": "opus", "n": 1, "why": "empty-span"}]
+
+
+def test_g3_res_span_not_in_context_unchanged_and_logged():
+    p, log = pr([rrow(grade="wrong-modality", changed=True, span="induction on the rank")])
+    r = p["rows"][1]
+    assert r["grade"] == "faithful" and r["span_check_fail"] is True
+    assert [x["why"] for x in log] == ["span-not-in-context"]
+
+
+def test_g3_res_strict_contract():
+    p, _ = pr([dict(rrow(), confidence=0.9)])
+    assert p["rows"][1]["error"] == "keys-not-pinned"
+    assert pr([rrow()], rid=RID + " (edited)")[0]["call_error"] == "rubric-id-mismatch"
+    assert pr([rrow()], end=0)[0]["call_error"] == "resolution-end-count"
+    assert pr([rrow()], end=2)[0]["call_error"] == "resolution-end-count"
+    assert pr([rrow()], p4=2)[0]["call_error"] == "p4-count"
+    assert pr([rrow()], p4=0)[0]["call_error"] == "p4-count"
+    assert pr([rrow(), rrow()])[0]["rows"][1]["error"] == "duplicate-n"
+    assert pr([])[0]["rows"][1]["error"] == "missing"
+    assert pr([rrow(n=7)])[0]["call_error"] == "n-not-in-call"
+    assert pr([rrow(grade="mostly-faithful")])[0]["rows"][1]["error"] == "unknown-grade"
+    bad = F.parse_resolution(b"{not json\nRESOLUTION-END\n{}\n", [1], RID, OWN, CTX, NORM, [], "opus", "s2")
+    assert bad["call_error"] == "unparseable-line"
+    for row in (p, ):
+        assert "p4" not in row["rows"][1]
