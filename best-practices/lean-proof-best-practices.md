@@ -103,7 +103,7 @@ For QBP's operations-complete matrix, every **✗ cell** (loss-of-structure) is 
 
 ## 9. Use Mathlib's algebra; build only what's missing
 
-Checked against QBP's pinned Mathlib on 2026-05-31; re-check the list against the current pin before relying on it. This section names no version on purpose: the pin is whatever QBP's lockstep files say on `main` (§12), and the bump cadence is QBP `docs/lean-version-cadence.md`:
+Checked against QBP's pinned Mathlib on 2026-05-31; re-check the list against the current pin before relying on it. This section names no version on purpose: the pin is whatever QBP's lockstep files say on `master` (§12), and the bump cadence is QBP `docs/lean-version-cadence.md`:
 
 - **Have:** `Quaternion` / `QuaternionAlgebra` (rich — exp, basis, analysis), `CliffordAlgebra`, `StarRing`, the full `Ring`/`Algebra` hierarchy. Reuse these for the ℝ→ℂ→ℍ rungs and for the Cl(6) spinor work.
 - **Do NOT have:** octonions, the Cayley–Dickson construction. QBP must define these itself (already started in `Foundations/CayleyDickson.lean`).
