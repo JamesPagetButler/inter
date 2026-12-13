@@ -103,7 +103,7 @@ For QBP's operations-complete matrix, every **✗ cell** (loss-of-structure) is 
 
 ## 9. Use Mathlib's algebra; build only what's missing
 
-Verified against the pinned Mathlib (`v4.30.0-rc2`, SHA `215c5f44…` on 2026-05-31; **as of 2026-10-24 the QBP pin is `leanprover/lean4:v4.30.0` stable with Mathlib `c5ea00351c28e24afc9f0f84379aa41082b1188f`** — `proofs/lean-toolchain`, `proofs/lakefile.lean`; cadence per QBP#489, PR #719; **as of 2026-12-04 QBP `main` pins `leanprover/lean4:v4.36.0`**, Mathlib per the lockstep files in §12):
+Checked against QBP's pinned Mathlib on 2026-05-31; re-check the list against the current pin before relying on it. This section names no version on purpose: the pin is whatever QBP's lockstep files say on `main` (§12), and the bump cadence is QBP `docs/lean-version-cadence.md`:
 
 - **Have:** `Quaternion` / `QuaternionAlgebra` (rich — exp, basis, analysis), `CliffordAlgebra`, `StarRing`, the full `Ring`/`Algebra` hierarchy. Reuse these for the ℝ→ℂ→ℍ rungs and for the Cl(6) spinor work.
 - **Do NOT have:** octonions, the Cayley–Dickson construction. QBP must define these itself (already started in `Foundations/CayleyDickson.lean`).
@@ -122,7 +122,7 @@ Verified against the pinned Mathlib (`v4.30.0-rc2`, SHA `215c5f44…` on 2026-05
 
 ## 12. Toolchain-pin discipline (reproducibility)
 
-- Keep `lean-toolchain`, the Mathlib SHA in `lakefile.lean`, and `lake-manifest.json` in **lockstep** (`v4.30.0-rc2` / `215c5f44…` on 2026-05-31; `v4.30.0` / `c5ea0035…` as of 2026-10-24; `v4.36.0` as of 2026-12-04 — see §9). The current pin is always what these three files say on `main`.
+- Keep `lean-toolchain`, the Mathlib SHA in `lakefile.lean`, and `lake-manifest.json` in **lockstep**. **The current pin is always what these three files say on `main`; this document names no version or SHA, so it can't go stale on a bump** (inter#187). For QBP, read `proofs/lean-toolchain` and `proofs/lakefile.lean` on `master`; when and how QBP moves the pin is QBP `docs/lean-version-cadence.md` (the cadence policy that implements this rule).
 - To bump: edit SHA → `lake update` (`--keep-toolchain` to avoid an unwanted auto-bump) → **`lake exe cache get` before `lake build`** (or Mathlib rebuilds for hours) → re-run the zero-`sorry` + `#print axioms` audit.
 - Cross-version breakage is **expected**, not exceptional — log it (as `Sprint12-Inherited-Reconciliation.md` does): `let mut` outside `do` → wrap in `Id.run do`; `List.get?` → `xs[i]?`; orphan doc-comments → `/- -/`. Don't silently patch; record the migration.
 - **A toolchain bump re-opens every pin.** This follows Gleipnir's lock invariant I3, under which a bump re-opens LOCK-0 legs L2–L5. The bump PR itself re-runs the full pin, trusted-statements and axiom audit from §13. Passing these checks on the old toolchain carries nothing over to the new one.
