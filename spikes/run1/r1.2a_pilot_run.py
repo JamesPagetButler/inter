@@ -12,8 +12,10 @@ every check stops with RunRefusal('run path not built'). Reuses r1.2a_probe_run'
     Opus grading call s3.grader_estimate(chars, S4_PLAN_MAX_CLAIMS) + reserve, 2 calls at s2, 4 at s4.
 BUILD ONLY: the tests use the stub binaries and fakes; no model call, no network."""
 import argparse
+import hashlib
 import importlib.util
 import json
+import stat
 import sys
 import time
 from pathlib import Path
@@ -147,23 +149,37 @@ def main(argv=None, out=None):
 def s4_make(a, ctx, sysdir, log):
     """S4 on the file route, one runner per (grader, system) as L3's flow caches them, each behind Wrap."""
     def make(g, system, system_sha):
-        if g["name"] == "gemini":
-            inner = PR.R.gemini_runner(a.gemini_python, a.gemini_model, system.decode("utf-8") if isinstance(system, bytes) else system,
+        if g["name"] == "gemini":  # r80 (cartan 1956): no file route; the sha is of the EXACT str handed to the runner
+            gst = system.decode("utf-8") if isinstance(system, bytes) else system
+            inner = PR.R.gemini_runner(a.gemini_python, a.gemini_model, gst,
                                        a.gemini_temperature, a.gemini_thinking_budget, a.timeout, a.gemini_server_dir)
+            inner.meta = dict(inner.meta, system_route="gemini-text", system_file_sha256=hashlib.sha256(gst.encode("utf-8")).hexdigest())  # Y8-anchor
         else:
-            inner = SF.opus_file_runner(a.claude_bin, sysdir, system, system_sha, a.grader_opus_model, a.timeout, log)
+            inner = SF.opus_file_runner(a.claude_bin, sysdir, system, system_sha, a.grader_opus_model, a.timeout, log)  # Y1-anchor
         gem = g["name"] == "gemini"  # r76 F1: Gemini S4 carries the paper in its system text; Claude S4 takes L3's projection
         st = system.decode("utf-8") if isinstance(system, bytes) else system
         return LOOP.Wrap(g["name"], PR.P.PROVIDERS[g["name"]], inner, ctx, "C", sys_chars=len(st) if gem else 0, s4=not gem)
     return make
 
 
+def make_sysdir(rd):
+    """r79: the per-run S4 system-file directory, created in the REAL run only (mode 0o700) before any runner;
+    one that already exists looser than 0o700 is REFUSED, never chmodded (cartan 1947). check_run_dir is unchanged."""
+    sd = rd / "s4-system"
+    if sd.is_dir() and stat.S_IMODE(sd.stat().st_mode) & 0o077:  # Y7-anchor
+        raise RunRefusal(f"the per-run system-file directory {sd} exists with mode {oct(stat.S_IMODE(sd.stat().st_mode))}, "
+                         "looser than 0o700: refused, never chmodded (fix or remove it by hand)")
+    sd.mkdir(mode=0o700, exist_ok=True)  # Y6-anchor
+    return sd
+
+
 def real_run(a, v, psha, pred):
     """The loop over the list with the real runners; a resume reuses --out-dir (sealed papers skipped)."""
     P = PR.P
-    inp = PR.load_inputs(argparse.Namespace(**dict(vars(a), paper_id=v["ids"][0])), v)
     rd = Path(a.out_dir)
     rd.mkdir(parents=True, exist_ok=True)
+    sysdir = make_sysdir(rd)  # r79: before any runner; the dry run never reaches here
+    inp = PR.load_inputs(argparse.Namespace(**dict(vars(a), paper_id=v["ids"][0])), v)
     cost = P.PC.PilotCost(rd / "cost.jsonl", a.stop, P.PROVIDERS)
     ctx = LOOP.Ctx(cost=cost, gate=ceiling_gate, projected=lambda n: G.projected(n, G.RATE_DEFAULT, a.max_output_reserve),
                    ceiling=a.run_ceiling, gemini_cap=a.gemini_dollar_cap, price_in=a.gemini_price_in,
@@ -171,7 +187,7 @@ def real_run(a, v, psha, pred):
                    calls_path=rd / "calls.jsonl", clock=time.monotonic, halt_cls=P.PC.Halt)
     ns = len(inp["system"].decode("utf-8"))  # r76 F1: the grader system goes with every grading call
     runners = LOOP.wrap_all(PR.make_runners(a, inp), ctx, P.PROVIDERS, sys_chars={"opus": ns, "gemini": ns})
-    grading = dict(PR.grading(a, v, inp), s4={"assembled": inp["system"], "make_runner": s4_make(a, ctx, rd / "s4-system", [])})
+    grading = dict(PR.grading(a, v, inp), s4={"assembled": inp["system"], "make_runner": s4_make(a, ctx, sysdir, [])})
     check = P.make_check(inp["rubric_id"], PR.X.load_validator(inp["x1"]["validator"]),
                          json.loads(inp["x1"]["registry"].decode("utf-8")), inp["normalise"])
     ents = {e["arxiv"]: (d, e) for d, e in TS.manifest_entries(v["data_dir"])}

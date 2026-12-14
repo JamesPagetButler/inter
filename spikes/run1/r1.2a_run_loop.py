@@ -67,6 +67,7 @@ class Wrap:
         row = {"paper": c.paper, "grader": self.name, "provider": self.provider, "n": c.n, "stop_reason": sr,
                "cache_read": u.get("cache_read_input_tokens"), "cache_created": u.get("cache_creation_input_tokens")}
         row["gap_s"] = None if prev is None else round(t0 - prev, 6)  # V3-anchor
+        row["system_route"] = (getattr(self.inner, "meta", None) or {}).get("system_route")  # Y9-anchor
         with c.calls_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row, sort_keys=True) + "\n")
         if sr == "max_tokens": c.halt = c.halt or f"{key}: stop_reason max_tokens (a result, never repaired)"  # V5-anchor
@@ -89,7 +90,7 @@ def run_loop(ids, *, run_dir, ctx, per_paper, report, meta):
     rd = Path(run_dir)
     rd.mkdir(parents=True, exist_ok=True)
     sp, rows = rd / "sealed.jsonl", []
-    done = sealed(sp)
+    done = sealed(sp)  # Y4-anchor
     for pid in ids:
         if pid in done:  # V2-anchor
             rows.append({"paper": pid, "sealed_before": True})

@@ -34,3 +34,12 @@ W1|r1.2a_run_loop.py|n = len(t)|claude-system-term-dropped|test_r1.2a_r76.py::te
 W2|r1.2a_run_loop.py|g = len(t)|gemini-system-term-dropped|test_r1.2a_r76.py::test_gemini_dollar_check_counts_system_text
 W3|r1.2a_l3_flow.py|pass|s4-projection-not-handed-to-wrap|test_r1.2a_r76.py::test_cold_s4_call_over_ceiling_refused_before_stub
 W4|r1.2a_pilot_run.py|pass|ceiling-below-pass-line-accepted|test_r1.2a_r76.py::test_plan_prints_prediction_and_refuses_ceiling_below_pass_line
+Y1|r1.2a_pilot_run.py|inner = PR.R.opus_runner(a.claude_bin, system.decode("utf-8") if isinstance(system, bytes) else system, a.grader_opus_model, a.timeout)|s4-file-route-not-used|test_r1.2a_r77.py::test_e2e_s4_file_route_reaches_stub_with_logged_sha
+Y2|r1.2a_runners.py|old = os.environ.get(MAX_OUTPUT_ENV); os.environ = dict(os.environ)|cap-not-exported-to-child|test_r1.2a_r77.py::test_e2e_child_env_carries_32000
+Y3|r1.2a_run_logs.py|elif False:|gemini-report-rows-missing|test_r1.2a_r77.py::test_e2e_report_has_gemini_rows_and_prediction
+Y4|r1.2a_run_loop.py|done = set()|resume-recalls-sealed-paper|test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
+Y5|r1.2a_runners.py|run.last = {"stop_reason": None}|max-tokens-not-halting|test_r1.2a_r77.py::test_e2e_max_tokens_halts_and_seals
+Y6|r1.2a_pilot_run.py|sd.mkdir(exist_ok=True)|sysdir-not-0700|test_r1.2a_r79.py::test_e2e_real_run_creates_sysdir_0700
+Y7|r1.2a_pilot_run.py|if False:|loose-sysdir-accepted|test_r1.2a_r79.py::test_e2e_resume_loose_sysdir_refused_before_any_runner
+Y8|r1.2a_pilot_run.py|inner.meta = dict(inner.meta, system_route="gemini-text", system_file_sha256=system_sha)|gemini-meta-sha-copied-from-key|test_r1.2a_r80.py::test_gemini_s4_built_with_other_system_refused
+Y9|r1.2a_run_loop.py|row["system_route"] = None|calls-row-route-dropped|test_r1.2a_r80.py::test_e2e_reaches_gemini_s4_call_with_route

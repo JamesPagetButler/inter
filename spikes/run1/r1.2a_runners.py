@@ -113,14 +113,14 @@ def claude_argv_runner(argv, model, timeout, max_output=MAX_OUTPUT_TOKENS):
     val = check_max_output(max_output)
 
     def run(text):
-        old = os.environ.get(MAX_OUTPUT_ENV)
+        old = os.environ.get(MAX_OUTPUT_ENV)  # Y2-anchor
         os.environ[MAX_OUTPUT_ENV] = val  # U4-anchor
         try:
             proc, dur = X.invoke(argv, text, timeout)  # R1-anchor
         finally:
             os.environ.pop(MAX_OUTPUT_ENV, None) if old is None else os.environ.__setitem__(MAX_OUTPUT_ENV, old)
         env, result_text, outcome, _err, fields = X.after_call(proc, dur)
-        run.last = {"stop_reason": fields.get("stop_reason")}
+        run.last = {"stop_reason": fields.get("stop_reason")}  # Y5-anchor
         rc = RC_TIMEOUT if proc["timeout"] else proc["returncode"]
         if rc == 0 and outcome != "ok":
             rc = 1

@@ -5,3 +5,6 @@ test_r1.2a_pilot_run.py
 test_r1.2a_r73.py
 test_r1.2a_r75.py
 test_r1.2a_r76.py
+test_r1.2a_r77.py
+test_r1.2a_r79.py
+test_r1.2a_r80.py

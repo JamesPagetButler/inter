@@ -75,7 +75,7 @@ def paper_report(pid, pdir, *, cost_path, calls_path, pred, price_in, price_out)
             s = claude.setdefault(b, {"weighted_x10": 0, "calls": []})
             s["weighted_x10"] += r.get("weighted_x10") or 0
             s["calls"].append({"key": r["key"], "weighted_x10": r.get("weighted_x10"), "stop_reason": r.get("stop_reason")})
-        elif r.get("gemini_units") is not None:
+        elif r.get("gemini_units") is not None:  # Y3-anchor
             s = gem.setdefault(b, {"units": 0, "in": 0, "out": 0})
             pin = int(r["usage"].get("prompt_token_count") or 0)
             s["units"] += r["gemini_units"]; s["in"] += pin; s["out"] += r["gemini_units"] - pin
