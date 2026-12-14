@@ -1,0 +1,269 @@
+== io pressure: some avg10=0.00 avg60=0.02 avg300=1.15 total=4331807353
+== tests
+L4 DETERMINISM 4c3e62584b20d34212b2c8497294fcd323d1daefaf0f2905f310ea9ef378afbc  audit-preselection.json
+L4 DETERMINISM 891380f3e6dc9d440a61a7edb211a7a374f3e517621a1976ba74c03927279661  dispatch.jsonl
+L4 DETERMINISM c811a56a0027c2af409b49170c1b52214700e1179c9aca5d29be887e82233d67  pk/item-2252a55d8fe3.json
+L4 DETERMINISM 61ac5dc365a14a6d85da7cdeea17067408fae8f912ee66d810c1eea8fbf8fb31  pk/item-39751c22c8d4.json
+L4 DETERMINISM c811a56a0027c2af409b49170c1b52214700e1179c9aca5d29be887e82233d67  pk/item-900da37ea422.json
+L4 DETERMINISM 0485688b0864acc23348b930613f81250b1e7f3522ac9f8cdc833f5f820bd4c9  pk/item-ab7973832446.json
+L4 DETERMINISM fca87c6cb76c185a0c1c3a768616887eafd7dcd73956b1a60e9923b7b0e6d23e  pk/item-da909a2acdfb.json
+L4 DETERMINISM 0485688b0864acc23348b930613f81250b1e7f3522ac9f8cdc833f5f820bd4c9  pk/item-fe931f3e7468.json
+L4 DETERMINISM 188ca317fe05f97dd06c1380cf7af08da076b209f98a4f7bdf4b24e016bd1c69  pk/manifest.json
+L4 DETERMINISM e1dcf0e2c469cde0a7b73b672158d441925a5f3a67672ba64dbe395544c388c2  verdicts.json
+L4 DETERMINISM 6c306eb8291598865b0df32dfafbada5cb32ad94d15ec995979a060853f4c8a4  verdicts.sha256
+32 passed in 0.55s
+tests exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_audit.py::test_g1_preselection_rule_independent_oracle
+FAILED ../../../..spikes/run1/test_r1.2a_l4_audit.py::test_g1_reproducible
+E   AssertionError: assert ['p2/96', 'p2... 'p2/53', ...] == ['p0/17', 'p0... 'p0/82', ...]
+spikes/run1/test_r1.2a_l4_audit.py:49: AssertionError: assert ['p2/96', 'p2... 'p2/53', ...] == ['p0/17', 'p0... 'p0/82', ...]
+E   AssertionError: assert '508272600acc...16688e271e064' == 'dafe8d4cb431...209717f99f581'
+spikes/run1/test_r1.2a_l4_audit.py:98: AssertionError: assert '508272600acc...16688e271e064' == 'dafe8d4cb431...209717f99f581'
+A1 unsorted-ids: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+A1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_audit.py::test_g1_preselection_rule_independent_oracle
+FAILED ../../../..spikes/run1/test_r1.2a_l4_audit.py::test_g1_threshold_is_a_tenth
+E   AssertionError: assert ['p0/1', 'p0/... 'p1/21', ...] == ['p0/17', 'p0... 'p0/82', ...]
+spikes/run1/test_r1.2a_l4_audit.py:49: AssertionError: assert ['p0/1', 'p0/... 'p1/21', ...] == ['p0/17', 'p0... 'p0/82', ...]
+E   AssertionError: assert not ({'p0/1', 'p0/15', 'p0/45', 'p0/49', 'p0/51', 'p1/21', ...} & {'p0/16', 'p0/18', 'p0/30', 'p0/60', 'p0/76', 'p0/95', ...})
+spikes/run1/test_r1.2a_l4_audit.py:60: AssertionError: assert not ({'p0/1', 'p0/15', 'p0/45', 'p0/49', 'p0/51', 'p1/21', ...} & {'p0/16', 'p0/18', 'p0/30', 'p0/60', 'p0/76', 'p0/95', ...})
+A2 wrong-domain-tag: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+A2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_audit.py::test_g1_audit_set_only_preselected_and_agreed
+E   AssertionError: assert ['pA/1', 'pA/...pA/3', 'pA/4'] == ['pA/1', 'pA/4']
+spikes/run1/test_r1.2a_l4_audit.py:89: AssertionError: assert ['pA/1', 'pA/...pA/3', 'pA/4'] == ['pA/1', 'pA/4']
+A3 disagreed-claim-in-audit-set: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+A3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_audit.py::test_g1_preselection_refused_once_grading_output_exists
+E   Failed: DID NOT RAISE <class 'FileExistsError'>
+spikes/run1/test_r1.2a_l4_audit.py:78: Failed: DID NOT RAISE <class 'FileExistsError'>
+A4 preselection-computed-after-grading: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+A4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_audit.py::test_g1_preselection_rule_independent_oracle
+FAILED ../../../..spikes/run1/test_r1.2a_l4_audit.py::test_g1_threshold_is_a_tenth
+E   AssertionError: assert ['p0/16', 'p0... 'p0/58', ...] == ['p0/17', 'p0... 'p0/82', ...]
+spikes/run1/test_r1.2a_l4_audit.py:49: AssertionError: assert ['p0/16', 'p0... 'p0/58', ...] == ['p0/17', 'p0... 'p0/82', ...]
+E   assert 0.2 == 0.1
+spikes/run1/test_r1.2a_l4_audit.py:56: assert 0.2 == 0.1
+A5 threshold-changed: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+A5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_one_file_per_item_opaque_ids
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_manifest_sha_asserted_at_dispatch
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_context_at_the_step_never_more
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_candidates_post_resolution_seeded_order_no_identity
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g3_no_route_field_audit_items_carry_no_grades
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_grade_stands_claim_mapped_dispatch_recorded
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_refused_and_logged_never_defaulted[no-reason-over0]
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_refused_and_logged_never_defaulted[no-reason-over1]
+E   json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 642)
+/usr/lib/python3.10/json/decoder.py:340: json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 642)
+E   AssertionError: assert '0485688b0864...33f5f820bd4c9' == '3218f646e64c...93d43e64bd77b'
+spikes/run1/test_r1.2a_l4_packet.py:79: AssertionError: assert '0485688b0864...33f5f820bd4c9' == '3218f646e64c...93d43e64bd77b'
+E   json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 642)
+/usr/lib/python3.10/json/decoder.py:340: json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 642)
+P1 two-items-in-one-file: KILLED (20 failed, 0 errors)
+mutants: 1/1 KILLED
+P1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_manifest_sha_asserted_at_dispatch
+E   Failed: DID NOT RAISE <class 'ValueError'>
+spikes/run1/test_r1.2a_l4_packet.py:82: Failed: DID NOT RAISE <class 'ValueError'>
+P2 packet-sha-not-asserted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+P2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_graders_stopped_at_different_steps_larger_context[opus]
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_graders_stopped_at_different_steps_larger_context[gemini]
+E   AssertionError: assert 's1' == 's2'
+spikes/run1/test_r1.2a_l4_packet.py:108: AssertionError: assert 's1' == 's2'
+E   AssertionError: assert 's1' == 's2'
+spikes/run1/test_r1.2a_l4_packet.py:108: AssertionError: assert 's1' == 's2'
+P3 smaller-context: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+P3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_context_at_the_step_never_more
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_graders_stopped_at_different_steps_larger_context[opus]
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_graders_stopped_at_different_steps_larger_context[gemini]
+E   AssertionError: assert 'Let X be a z...on the rank. ' == 'Theorem 2. E... an integer. '
+spikes/run1/test_r1.2a_l4_packet.py:97: AssertionError: assert 'Let X be a z...on the rank. ' == 'Theorem 2. E... an integer. '
+E   AssertionError: assert 'Let X be a z...on the rank. ' == 'Theorem 2. E... an integer. '
+spikes/run1/test_r1.2a_l4_packet.py:109: AssertionError: assert 'Let X be a z...on the rank. ' == 'Theorem 2. E... an integer. '
+E   AssertionError: assert 'Let X be a z...on the rank. ' == 'Theorem 2. E... an integer. '
+spikes/run1/test_r1.2a_l4_packet.py:109: AssertionError: assert 'Let X be a z...on the rank. ' == 'Theorem 2. E... an integer. '
+P4 whole-paper-context: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+P4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_candidates_post_resolution_seeded_order_no_identity
+E   AssertionError: assert [{'grade': 'f... definition'}] == [{'grade': 'w...tated at S2'}]
+spikes/run1/test_r1.2a_l4_packet.py:121: AssertionError: assert [{'grade': 'f... definition'}] == [{'grade': 'w...tated at S2'}]
+P5 fixed-grade-order: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+P5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_candidates_post_resolution_seeded_order_no_identity
+E   AssertionError: assert [{'grade': 'w...tated at S2'}] == [{'grade': 'w...tated at S2'}]
+spikes/run1/test_r1.2a_l4_packet.py:121: AssertionError: assert [{'grade': 'w...tated at S2'}] == [{'grade': 'w...tated at S2'}]
+P6 grader-identity-present: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+P6 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_seed_logged
+E   KeyError: 'seed'
+spikes/run1/test_r1.2a_l4_packet.py:133: KeyError: 'seed'
+P7 seed-not-logged: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+P7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g3_no_route_field_audit_items_carry_no_grades
+E   AssertionError: {'route'}
+spikes/run1/test_r1.2a_l4_packet.py:140: AssertionError: {'route'}
+R1 route-field-present: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+R1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_one_file_per_item_opaque_ids
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_context_at_the_step_never_more
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_graders_stopped_at_different_steps_larger_context[opus]
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_graders_stopped_at_different_steps_larger_context[gemini]
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_candidates_post_resolution_seeded_order_no_identity
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g3_listing_by_seeded_hash_not_route_and_disclosed
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_grade_stands_claim_mapped_dispatch_recorded
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_refused_and_logged_never_defaulted[no-reason-over0]
+E   AssertionError: assert ['item-2469fa...8602354.json'] == ['item-2469fa...8602354.json']
+spikes/run1/test_r1.2a_l4_packet.py:68: AssertionError: assert ['item-2469fa...8602354.json'] == ['item-2469fa...8602354.json']
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-635/test_g2_context_at_the_step_ne0/packets/item-acbab55381c3.json'
+/usr/lib/python3.10/pathlib.py:1119: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-635/test_g2_context_at_the_step_ne0/packets/item-acbab55381c3.json'
+E   KeyError: 'acbab55381c3'
+spikes/run1/test_r1.2a_l4_packet.py:107: KeyError: 'acbab55381c3'
+R2 id-encodes-route: KILLED (21 failed, 0 errors)
+mutants: 1/1 KILLED
+R2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g3_listing_by_seeded_hash_not_route_and_disclosed
+E   AssertionError: assert ['2469faec255...f13038602354'] == ['46abaddb631...cc0631425b6e']
+spikes/run1/test_r1.2a_l4_packet.py:150: AssertionError: assert ['2469faec255...f13038602354'] == ['46abaddb631...cc0631425b6e']
+R3 listed-by-route: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+R3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_refused_and_logged_never_defaulted[no-reason-over0]
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_refused_and_logged_never_defaulted[no-reason-over1]
+E   AssertionError: assert [] == [{'id': '900d... 'no-reason'}]
+spikes/run1/test_r1.2a_l4_ingest.py:83: AssertionError: assert [] == [{'id': '900d... 'no-reason'}]
+E   AssertionError: assert [{'id': '900d...ield:reason'}] == [{'id': '900d... 'no-reason'}]
+spikes/run1/test_r1.2a_l4_ingest.py:83: AssertionError: assert [{'id': '900d...ield:reason'}] == [{'id': '900d... 'no-reason'}]
+I1 missing-reason-accepted: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+I1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_evidence_missing_field_counted_never_lost
+E   KeyError: '900da37ea422'
+spikes/run1/test_r1.2a_l4_ingest.py:118: KeyError: '900da37ea422'
+I2 evidence-missing-dropped-not-counted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_span_check_fail_counted_grade_stands
+E   AssertionError: assert 2 == 3
+spikes/run1/test_r1.2a_l4_ingest.py:131: AssertionError: assert 2 == 3
+I3 span-check-fail-dropped: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_verdicts_committed_check
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-640/test_g4_verdicts_committed_che0/v/verdicts.sha256'
+/usr/lib/python3.10/pathlib.py:1119: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-640/test_g4_verdicts_committed_che0/v/verdicts.sha256'
+I4 verdict-hash-not-committed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_grade_stands_claim_mapped_dispatch_recorded
+E   AssertionError: assert 'pA/1' == 'pA/2'
+spikes/run1/test_r1.2a_l4_ingest.py:66: AssertionError: assert 'pA/1' == 'pA/2'
+I5 verdict-applied-to-wrong-item: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_grade_stands_claim_mapped_dispatch_recorded
+E   AssertionError: assert None == '0000000000000000000000000000000000000000000000000000000000000000'
+spikes/run1/test_r1.2a_l4_ingest.py:68: AssertionError: assert None == '0000000000000000000000000000000000000000000000000000000000000000'
+I6 dispatch-sha-not-recorded: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I6 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_unknown_id_refused
+E   KeyError: '000000000000'
+spikes/run1/r1.2a_l4_ingest.py:85: KeyError: '000000000000'
+I7 unknown-id-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_refused_and_logged_never_defaulted[grade-outside-six-over2]
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_grade_evidence_missing_refused_never_mapped_to_flag
+E   AssertionError: assert [] == [{'id': '900d...outside-six'}]
+spikes/run1/test_r1.2a_l4_ingest.py:83: AssertionError: assert [] == [{'id': '900d...outside-six'}]
+E   AssertionError: assert [] == [{'id': '900d...outside-six'}]
+spikes/run1/test_r1.2a_l4_ingest.py:106: AssertionError: assert [] == [{'id': '900d...outside-six'}]
+I8 grade-outside-six-accepted: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+I8 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_refused_and_logged_never_defaulted[packet-sha-mismatch-over3]
+E   AssertionError: assert [] == [{'id': '900d...ha-mismatch'}]
+spikes/run1/test_r1.2a_l4_ingest.py:83: AssertionError: assert [] == [{'id': '900d...ha-mismatch'}]
+I9 packet-sha-mismatch-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I9 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_refused_and_logged_never_defaulted[no-dispatch-sha-over4]
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_refused_and_logged_never_defaulted[no-dispatch-sha-over5]
+E   AssertionError: assert [] == [{'id': '900d...ispatch-sha'}]
+spikes/run1/test_r1.2a_l4_ingest.py:83: AssertionError: assert [] == [{'id': '900d...ispatch-sha'}]
+E   AssertionError: assert [{'id': '900d...atch_sha256'}] == [{'id': '900d...ispatch-sha'}]
+spikes/run1/test_r1.2a_l4_ingest.py:83: AssertionError: assert [{'id': '900d...atch_sha256'}] == [{'id': '900d...ispatch-sha'}]
+I10 missing-dispatch-sha-accepted: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+I10 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_duplicate_id_every_record_refused
+E   AssertionError: assert [] == [(1, 'duplica...uplicate-id')]
+spikes/run1/test_r1.2a_l4_ingest.py:97: AssertionError: assert [] == [(1, 'duplica...uplicate-id')]
+I11 duplicate-id-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I11 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_verdicts_committed_check
+E   AssertionError: assert True is False
+spikes/run1/test_r1.2a_l4_ingest.py:160: AssertionError: assert True is False
+I12 verdicts-committed-unchecked: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I12 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_span_check_fail_counted_grade_stands
+E   AssertionError: assert 'not-in-paper' == 'wrong-modality'
+spikes/run1/test_r1.2a_l4_ingest.py:135: AssertionError: assert 'not-in-paper' == 'wrong-modality'
+I13 span-check-fail-regraded: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I13 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g5_rule_questions_logged_never_block_proves_predicts_apart
+E   AssertionError: assert (3 == 3 and False)
+spikes/run1/test_r1.2a_l4_ingest.py:147: AssertionError: assert (3 == 3 and False)
+Q1 rule-question-blocks-grade: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+Q1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g5_rule_questions_logged_never_block_proves_predicts_apart
+E   assert [] == [{'id': '900d...definition?'}]
+spikes/run1/test_r1.2a_l4_ingest.py:148: assert [] == [{'id': '900d...definition?'}]
+Q2 rule-question-resolved-silently: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+Q2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g5_rule_questions_logged_never_block_proves_predicts_apart
+E   assert 0 == 1
+spikes/run1/test_r1.2a_l4_ingest.py:152: assert 0 == 1
+Q3 proves-predicts-count-missing: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+Q3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g7_no_statistic_threshold_or_exit_code_in_modules
+E   AssertionError: r1.2a_l4_ingest.py
+spikes/run1/test_r1.2a_l4_ingest.py:174: AssertionError: r1.2a_l4_ingest.py
+K1 threshold-on-a-kappa: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+K1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_audit.py::test_g1_reproducible
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g3_no_route_field_audit_items_carry_no_grades
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g8_two_runs_byte_identical
+E   AssertionError: assert 'd36af943351c...62e65b55b55ad' == '915d0da14d27...a28f7a5dad998'
+spikes/run1/test_r1.2a_l4_audit.py:98: AssertionError: assert 'd36af943351c...62e65b55b55ad' == '915d0da14d27...a28f7a5dad998'
+E   AssertionError: {'written_at'}
+spikes/run1/test_r1.2a_l4_packet.py:140: AssertionError: {'written_at'}
+E   assert {'audit-prese...1430}\n', ...} == {'audit-prese...4935}\n', ...}
+spikes/run1/test_r1.2a_l4_ingest.py:192: assert {'audit-prese...1430}\n', ...} == {'audit-prese...4935}\n', ...}
+D1 nondeterministic-output: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+D1 exit 0
+mutants: 33/33 KILLED
