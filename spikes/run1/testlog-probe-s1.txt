@@ -1,0 +1,73 @@
+== io pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=4343609421
+== tests
+57 passed in 1.86s
+tests exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_missing_required_argument_refuses
+E   TypeError: '<=' not supported between instances of 'int' and 'NoneType'
+E   Failed: NAMED missing-stop: raised TypeError: '<=' not supported between instances of 'int' and 'NoneType'
+spikes/run1/test_r1.2a_probe_run.py:44: Failed: NAMED missing-stop: raised TypeError: '<=' not supported between instances of 'int' and 'NoneType'
+PR0 required-arg-defaulted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+PR0 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_purpose_other_than_probe_refuses
+E   Failed: purpose property: not refused
+spikes/run1/test_r1.2a_probe_run.py:53: Failed: purpose property: not refused
+PR1 purpose-unchecked: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+PR1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_max_step_other_than_s2_refuses
+E   Failed: max-step property: not refused
+spikes/run1/test_r1.2a_probe_run.py:53: Failed: max-step property: not refused
+PR2 max-step-unchecked: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+PR2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_window_unknown_refuses
+E   ValueError: invalid literal for int() with base 10: 'unknown'
+E   AssertionError: window property: refused with the wrong message: invalid literal for int() with base 10: 'unknown'
+spikes/run1/test_r1.2a_probe_run.py:51: AssertionError: window property: refused with the wrong message: invalid literal for int() with base 10: 'unknown'
+PR3 window-unknown-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+PR3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_pin_mismatch_refuses
+E   Failed: pin property: not refused
+spikes/run1/test_r1.2a_probe_run.py:53: Failed: pin property: not refused
+PR4 pin-check-skipped: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+PR4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_assembled_system_sha_logged_and_checked
+E   Failed: assembled property: not refused
+spikes/run1/test_r1.2a_probe_run.py:53: Failed: assembled property: not refused
+PR5 assembled-sha-unchecked: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+PR5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_real_run_wrong_or_missing_dry_run_sha_refuses
+E   Failed: dry-run-sha property: not refused
+spikes/run1/test_r1.2a_probe_run.py:53: Failed: dry-run-sha property: not refused
+PR6 dry-run-sha-unchecked: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+PR6 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_gemini_thoughts_priced_at_output_rate
+E   AssertionError: thoughts property: thoughts not priced at the output rate ({'ceiling_dollars_upper': '24', 'ceiling_tokens': 2000000, 'estimate': [12028, 454, 1000], 'max_output': 20000, 'per_call_output_dollars_max': '13/50', 'price_in_per_mtok': '2', 'price_out_per_mtok': '12', 'pricing': 'prompt at the input rate; thoughts and candidates at the output rate; ceiling_dollars_upper prices every ceiling token at the output rate', 'temperature': '0.0', 'thinking_budget': 10000})
+spikes/run1/test_r1.2a_probe_run.py:168: AssertionError: thoughts property: thoughts not priced at the output rate ({'ceiling_dollars_upper': '24', 'ceiling_tokens': 2000000, 'estimate': [12028, 454, 1000], 'max_output': 20000, 'per_call_output_dollars_max': '13/50', 'price_in_per_mtok': '2', 'price_out_per_mtok': '12', 'pricing': 'prompt at the input rate; thoughts and candidates at the output rate; ceiling_dollars_upper prices every ceiling token at the output rate', 'temperature': '0.0', 'thinking_budget': 10000})
+PR7 thoughts-priced-as-input: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+PR7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_gemini_thoughts_priced_at_output_rate
+E   AssertionError: thoughts property: thoughts not priced at the output rate ({'ceiling_dollars_upper': '24', 'ceiling_tokens': 2000000, 'estimate': [12028, 454, 1000], 'max_output': 20000, 'per_call_output_dollars_max': '6/25', 'price_in_per_mtok': '2', 'price_out_per_mtok': '12', 'pricing': 'prompt at the input rate; thoughts and candidates at the output rate; ceiling_dollars_upper prices every ceiling token at the output rate', 'temperature': '0.0', 'thinking_budget': 10000})
+spikes/run1/test_r1.2a_probe_run.py:168: AssertionError: thoughts property: thoughts not priced at the output rate ({'ceiling_dollars_upper': '24', 'ceiling_tokens': 2000000, 'estimate': [12028, 454, 1000], 'max_output': 20000, 'per_call_output_dollars_max': '6/25', 'price_in_per_mtok': '2', 'price_out_per_mtok': '12', 'pricing': 'prompt at the input rate; thoughts and candidates at the output rate; ceiling_dollars_upper prices every ceiling token at the output rate', 'temperature': '0.0', 'thinking_budget': 10000})
+PR10 thoughts-dropped: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+PR10 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_assembled_system_sha_logged_and_checked
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_dry_run_writes_nothing_creates_no_runner
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_gemini_thoughts_priced_at_output_rate
+FAILED ../../../..spikes/run1/test_r1.2a_probe_run.py::test_end_to_end_stub_run_writes_probe_manifest
+E   r1_2a_probe_run_t.ProbeRefusal: --dry-run-sha256 None != this plan's c904f1539fced11297fdcf18d3c5bff0ff9af1769d5f2f649270c84a64a07549: run --dry-run first and pass its sha
+E   Failed: NAMED dry-run: raised ProbeRefusal: --dry-run-sha256 None != this plan's c904f1539fced11297fdcf18d3c5bff0ff9af1769d5f2f649270c84a64a07549: run --dry-run first and pass its sha
+spikes/run1/test_r1.2a_probe_run.py:44: Failed: NAMED dry-run: raised ProbeRefusal: --dry-run-sha256 None != this plan's c904f1539fced11297fdcf18d3c5bff0ff9af1769d5f2f649270c84a64a07549: run --dry-run first and pass its sha
+E   r1_2a_probe_run_t.ProbeRefusal: --dry-run-sha256 None != this plan's c904f1539fced11297fdcf18d3c5bff0ff9af1769d5f2f649270c84a64a07549: run --dry-run first and pass its sha
+E   Failed: NAMED dry-run: raised ProbeRefusal: --dry-run-sha256 None != this plan's c904f1539fced11297fdcf18d3c5bff0ff9af1769d5f2f649270c84a64a07549: run --dry-run first and pass its sha
+spikes/run1/test_r1.2a_probe_run.py:44: Failed: NAMED dry-run: raised ProbeRefusal: --dry-run-sha256 None != this plan's c904f1539fced11297fdcf18d3c5bff0ff9af1769d5f2f649270c84a64a07549: run --dry-run first and pass its sha
+PR8 dry-run-falls-through: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+PR8 exit 0
