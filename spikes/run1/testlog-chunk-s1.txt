@@ -1,0 +1,216 @@
+== io pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=4334335522
+== tests
+CHUNK DETERMINISM log_sha256=b42d013a3b89750906b66f6a0c8cb91de3dc80e56c440b9badbac754c4c0ab49
+24 passed in 0.45s
+tests exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g1_short_paper_is_one_part_whole
+E   AssertionError: C1 property: a paper whose estimate is at most S was chunked or wrapped
+spikes/run1/test_r1.2a_chunk.py:137: AssertionError: C1 property: a paper whose estimate is at most S was chunked or wrapped
+C1 whole-paper-chunked: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+C1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_cut_at_last_section_heading_that_fits
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g3_each_seam_repeats_exactly_one_paragraph
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g4_statement_index_of_earlier_parts_cut_to_first_sentence_over_10pct
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g6_log_offsets_shas_rules_two_runs_byte_identical
+E   AssertionError: C2 property: not cut at the last section heading that fits
+spikes/run1/test_r1.2a_chunk.py:155: AssertionError: C2 property: not cut at the last section heading that fits
+E   AssertionError: assert 'This is sent...2.\n3 Results' == 'This is sent...nce 37 of b2.'
+spikes/run1/test_r1.2a_chunk.py:215: AssertionError: assert 'This is sent...2.\n3 Results' == 'This is sent...nce 37 of b2.'
+E   AssertionError: assert (2 == 2 and [{'at': 4573,... 'paragraph'}] == [{'at': 4566,...ion-heading'}]
+spikes/run1/test_r1.2a_chunk.py:231: AssertionError: assert (2 == 2 and [{'at': 4573,... 'paragraph'}] == [{'at': 4566,...ion-heading'}]
+C2 heading-rule-off: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+C2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_never_cut_inside_an_environment
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_environment_larger_than_budget_refused_over_window_never_cut
+E   AssertionError: C3 property: a cut fell inside an environment
+spikes/run1/test_r1.2a_chunk.py:186: AssertionError: C3 property: a cut fell inside an environment
+E   Failed: C14 property: an environment larger than the part budget was cut, not refused
+spikes/run1/test_r1.2a_chunk.py:205: Failed: C14 property: an environment larger than the part budget was cut, not refused
+C3 cut-inside-environment: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+C3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g3_each_seam_repeats_exactly_one_paragraph
+E   AssertionError: C4 property: the next part does not start at the overlap paragraph
+spikes/run1/test_r1.2a_chunk.py:213: AssertionError: C4 property: the next part does not start at the overlap paragraph
+C4 no-overlap-paragraph: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+C4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g1_S_is_an_argument_longer_paper_k_at_least_2
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_cut_at_last_section_heading_that_fits
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_fixed_context_counts_in_the_estimate
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g3_each_seam_repeats_exactly_one_paragraph
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g5_prefix_line_fixed_context_then_part
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g6_log_offsets_shas_rules_two_runs_byte_identical
+E   AssertionError: C13 property: S was not taken from the argument
+spikes/run1/test_r1.2a_chunk.py:146: AssertionError: C13 property: S was not taken from the argument
+E   AssertionError: C2 property: not cut at the last section heading that fits
+spikes/run1/test_r1.2a_chunk.py:155: AssertionError: C2 property: not cut at the last section heading that fits
+E   r1_2a_chunk_t.ChunkRefusal: over-window: no cut fits in part 2
+spikes/run1/r1.2a_chunk.py:181: r1_2a_chunk_t.ChunkRefusal: over-window: no cut fits in part 2
+C5 two-paragraph-overlap: KILLED (6 failed, 0 errors)
+mutants: 1/1 KILLED
+C5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g4_statement_index_of_earlier_parts_cut_to_first_sentence_over_10pct
+E   r1_2a_chunk_t.ChunkRefusal: over-window: no cut fits in part 2
+spikes/run1/r1.2a_chunk.py:181: r1_2a_chunk_t.ChunkRefusal: over-window: no cut fits in part 2
+C6 index-never-cut: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+C6 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_never_cut_inside_an_environment
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g4_statement_index_of_earlier_parts_cut_to_first_sentence_over_10pct
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g9_never_truncates
+E   r1_2a_chunk_t.ChunkRefusal: over-window: environment [1724, 2956) is larger than the part budget and is never cut
+spikes/run1/r1.2a_chunk.py:181: r1_2a_chunk_t.ChunkRefusal: over-window: environment [1724, 2956) is larger than the part budget and is never cut
+E   AssertionError: C7 property: part 1's index holds statements of its own or later parts
+spikes/run1/test_r1.2a_chunk.py:233: AssertionError: C7 property: part 1's index holds statements of its own or later parts
+E   r1_2a_chunk_t.ChunkRefusal: over-window: environment [1724, 2956) is larger than the part budget and is never cut
+spikes/run1/r1.2a_chunk.py:181: r1_2a_chunk_t.ChunkRefusal: over-window: environment [1724, 2956) is larger than the part budget and is never cut
+C7 index-from-own-or-later-parts: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+C7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g5_prefix_line_fixed_context_then_part
+E   AssertionError: C8 property: the prefix line is not the pinned one
+spikes/run1/test_r1.2a_chunk.py:261: AssertionError: C8 property: the prefix line is not the pinned one
+C8 prefix-changed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+C8 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_cut_at_last_section_heading_that_fits
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_paragraph_cut_only_inside_a_section_larger_than_the_budget
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_never_cut_inside_an_environment
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g4_statement_index_of_earlier_parts_cut_to_first_sentence_over_10pct
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g6_log_offsets_shas_rules_two_runs_byte_identical
+E   AssertionError: C2 property: not cut at the last section heading that fits
+spikes/run1/test_r1.2a_chunk.py:155: AssertionError: C2 property: not cut at the last section heading that fits
+E   AssertionError: C15 property: a section larger than the part budget was cut at its heading, not at a paragraph
+spikes/run1/test_r1.2a_chunk.py:166: AssertionError: C15 property: a section larger than the part budget was cut at its heading, not at a paragraph
+E   AssertionError: C3 property: a cut fell inside an environment
+spikes/run1/test_r1.2a_chunk.py:186: AssertionError: C3 property: a cut fell inside an environment
+C9 cut-rule-not-logged: KILLED (5 failed, 0 errors)
+mutants: 1/1 KILLED
+C9 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g6_log_offsets_shas_rules_two_runs_byte_identical
+E   AssertionError: C10 property: two runs are not byte-identical
+spikes/run1/test_r1.2a_chunk.py:272: AssertionError: C10 property: two runs are not byte-identical
+C10 nondeterministic-log: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+C10 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g9_over_window_refused_with_no_output
+E   Failed: C11 property: a call over 0.9 x W was not refused (k=2)
+spikes/run1/test_r1.2a_chunk.py:292: Failed: C11 property: a call over 0.9 x W was not refused (k=2)
+C11 over-window-not-refused: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+C11 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_cut_at_last_section_heading_that_fits
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_paragraph_cut_only_inside_a_section_larger_than_the_budget
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_never_cut_inside_an_environment
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g9_never_truncates
+E   AssertionError: C12 property: the parts do not run from 0 to the end of the text (truncated)
+spikes/run1/test_r1.2a_chunk.py:84: AssertionError: C12 property: the parts do not run from 0 to the end of the text (truncated)
+E   AssertionError: C12 property: the parts do not run from 0 to the end of the text (truncated)
+spikes/run1/test_r1.2a_chunk.py:84: AssertionError: C12 property: the parts do not run from 0 to the end of the text (truncated)
+E   AssertionError: C12 property: the parts do not run from 0 to the end of the text (truncated)
+spikes/run1/test_r1.2a_chunk.py:84: AssertionError: C12 property: the parts do not run from 0 to the end of the text (truncated)
+C12 last-part-truncated: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+C12 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g1_S_is_an_argument_longer_paper_k_at_least_2
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_cut_at_last_section_heading_that_fits
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_paragraph_cut_only_inside_a_section_larger_than_the_budget
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_fixed_context_counts_in_the_estimate
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_never_cut_inside_an_environment
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_environment_larger_than_budget_refused_over_window_never_cut
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g3_each_seam_repeats_exactly_one_paragraph
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g4_statement_index_of_earlier_parts_cut_to_first_sentence_over_10pct
+E   AssertionError: C13 property: S was not taken from the argument
+spikes/run1/test_r1.2a_chunk.py:146: AssertionError: C13 property: S was not taken from the argument
+E   AssertionError: C2 property: not cut at the last section heading that fits
+spikes/run1/test_r1.2a_chunk.py:155: AssertionError: C2 property: not cut at the last section heading that fits
+E   IndexError: list index out of range
+spikes/run1/test_r1.2a_chunk.py:166: IndexError: list index out of range
+C13 S-not-an-argument: KILLED (11 failed, 0 errors)
+mutants: 1/1 KILLED
+C13 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_environment_larger_than_budget_refused_over_window_never_cut
+E   Failed: C14 property: an environment larger than the part budget was cut, not refused
+spikes/run1/test_r1.2a_chunk.py:205: Failed: C14 property: an environment larger than the part budget was cut, not refused
+C14 oversize-environment-force-cut: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+C14 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_paragraph_cut_only_inside_a_section_larger_than_the_budget
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_fixed_context_counts_in_the_estimate
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_never_cut_inside_an_environment
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g3_each_seam_repeats_exactly_one_paragraph
+E   AssertionError: C15 property: a section larger than the part budget was cut at its heading, not at a paragraph
+spikes/run1/test_r1.2a_chunk.py:166: AssertionError: C15 property: a section larger than the part budget was cut at its heading, not at a paragraph
+E   AssertionError: C16 property: the fixed context (prefix, abstract, map, index) was not counted against S
+spikes/run1/test_r1.2a_chunk.py:177: AssertionError: C16 property: the fixed context (prefix, abstract, map, index) was not counted against S
+E   AssertionError: C3 property: a cut fell inside an environment
+spikes/run1/test_r1.2a_chunk.py:186: AssertionError: C3 property: a cut fell inside an environment
+C15 heading-cut-before-oversize-section: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+C15 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g2_fixed_context_counts_in_the_estimate
+E   AssertionError: C16 property: the fixed context (prefix, abstract, map, index) was not counted against S
+spikes/run1/test_r1.2a_chunk.py:177: AssertionError: C16 property: the fixed context (prefix, abstract, map, index) was not counted against S
+C16 fixed-context-not-counted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+C16 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_overlap_pair_kept_once_confirmation_logged_locator_not_keyed
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_merged_in_order_and_renumbered
+E   AssertionError: D1 property: a cross-part pair inside the overlap was not kept once
+spikes/run1/test_r1.2a_chunk.py:342: AssertionError: D1 property: a cross-part pair inside the overlap was not kept once
+E   AssertionError: D12 property: the merged claims are not renumbered
+spikes/run1/test_r1.2a_chunk.py:397: AssertionError: D12 property: the merged claims are not renumbered
+D1 overlap-pair-both-kept: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+D1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_overlap_pair_kept_once_confirmation_logged_locator_not_keyed
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_seam_disagreement_counted_both_kept
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_merged_in_order_and_renumbered
+E   AssertionError: D2 property: the overlap match was keyed on the locator
+spikes/run1/test_r1.2a_chunk.py:341: AssertionError: D2 property: the overlap match was keyed on the locator
+E   AssertionError: D3 property: a same-span different-relation_type pair was not counted with both copies kept
+spikes/run1/test_r1.2a_chunk.py:350: AssertionError: D3 property: a same-span different-relation_type pair was not counted with both copies kept
+E   AssertionError: D12 property: the merged claims are not renumbered
+spikes/run1/test_r1.2a_chunk.py:397: AssertionError: D12 property: the merged claims are not renumbered
+D2 match-keyed-on-locator: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+D2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_seam_disagreement_counted_both_kept
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_merged_in_order_and_renumbered
+E   AssertionError: D3 property: a same-span different-relation_type pair was not counted with both copies kept
+spikes/run1/test_r1.2a_chunk.py:350: AssertionError: D3 property: a same-span different-relation_type pair was not counted with both copies kept
+E   AssertionError: D12 property: the merged claims are not renumbered
+spikes/run1/test_r1.2a_chunk.py:397: AssertionError: D12 property: the merged claims are not renumbered
+D3 seam-disagreement-deduped: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+D3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_unplaceable_quote_kept_and_counted
+E   AssertionError: D4 property: an unplaceable quote was not counted
+spikes/run1/test_r1.2a_chunk.py:357: AssertionError: D4 property: an unplaceable quote was not counted
+D4 unlocated-not-counted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+D4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_repeated_quote_takes_in_part_occurrence_ambiguous_counted
+E   AssertionError: D5 property: a repeated quote did not take the occurrence inside its own part
+spikes/run1/test_r1.2a_chunk.py:365: AssertionError: D5 property: a repeated quote did not take the occurrence inside its own part
+D5 first-occurrence-not-in-part: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+D5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_repeated_quote_takes_in_part_occurrence_ambiguous_counted
+E   AssertionError: D6 property: a quote still ambiguous inside its part was not counted ambiguous-offset
+spikes/run1/test_r1.2a_chunk.py:367: AssertionError: D6 property: a quote still ambiguous inside its part was not counted ambiguous-offset
+D6 ambiguous-not-counted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+D6 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_exact_duplicate_dropped_near_duplicate_kept
+FAILED ../../../..spikes/run1/test_r1.2a_chunk.py::test_g7_merged_in_order_and_renumbered
+E   AssertionError: D7 property: an exact duplicate (relation_type, subject, object, locator) was not dropped
+spikes/run1/test_r1.2a_chunk.py:373: AssertionError: D7 property: an exact duplicate (relation_type, subject, object, locator) was not dropped
+E   AssertionError: D12 property: the merged claims are not renumbered
+spikes/run1/test_r1.2a_chunk.py:397: AssertionError: D12 property: the merged claims are not renumbered
+D7 exact-duplicate-kept: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+D7 exit 0
