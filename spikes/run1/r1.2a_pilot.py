@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Round 1.2a line L5 seat 1 (packet #46; spec L5 rev3 items 1, 2, 3, 6, 7, 11): the pilot driver's
+stages A (extraction) and B (ladder records) and run_probe.
+
+BUILD ONLY: no model call, no network. The runners are INJECTED:
+  runners = {"extract": f, "opus": f, "gemini": f}, each f(text_bytes) -> (rc, out_bytes, usage).
+Seat 2 writes the real ones; fake_pilot.py has the fakes.
+  * Item 1: strictly sequential, never a retry. A failed call (rc != 0) is logged with its exit code
+    and the stage halts; a call whose usage cannot be read halts the stage (a stop, not a zero).
+    The projection gate (r1.2a_pilot_gate.Gate) runs BEFORE every call.
+  * Item 2: a paper at most S tokens is one call; over S the chunker's parts (r1.2a_chunk.plan),
+    one call each, then r1.2a_chunk.merge. Each part's output is checked by `check` against THAT
+    part's text; make_check wraps r1.2a_x1_extract.check_output with the pinned blobs.
+  * Item 3: ladder_s1_s2 per claim, S3 where defined (r1.2a_s3.s3_build), S4 the whole text for
+    every claim, strata per claim; the record count must equal the extraction count.
+  * Item 6: extraction.json, ladder.json, cost.jsonl (r1.2a_l3_log.CostLog, the L3 hook interface:
+    after(paper, rec)), manifest.json; canonical bytes, byte-identical on the same inputs.
+  * Item 7: audit-preselection.json (r1.2a_l4_audit.write_preselection) is written BEFORE grading
+    and grading refuses without it. Stage C itself is seat 2's.
+  * Item 11: purpose ("probe" | "pilot") is required and recorded in the manifest.
+"""
+import importlib.util
+import json
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def _load(fname, name):
+    spec = importlib.util.spec_from_file_location(name, HERE / fname)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+CK = _load("r1.2a_chunk.py", "r1_2a_chunk_pl")
+X = CK.X
+L = _load("r1.2a_ladder.py", "r1_2a_ladder_pl")
+S3 = _load("r1.2a_s3.py", "r1_2a_s3_pl")
+A = _load("r1.2a_l4_audit.py", "r1_2a_l4_audit_pl")
+LOG = _load("r1.2a_l3_log.py", "r1_2a_l3_log_pl")
+G = _load("r1.2a_pilot_gate.py", "r1_2a_pilot_gate_pl")
+
+STAGE_C_MSG = ("stage C (grading) is not built here: it is seat 2's (packet #47: the L3 max_step "
+               "wiring and the real opus/gemini runners)")
+
+
+def make_check(rubric_first_line, validator, registry, normalise):
+    """The real per-part check: r1.2a_x1_extract.check_output with the pinned blobs."""
+    def check(result_text, part_text):
+        return X.check_output(result_text, part_text, rubric_first_line, validator, registry, normalise)
+    return check
+
+
+def _call(runner, text, clock):
+    t0 = clock()
+    rc, out, usage = runner(text.encode("utf-8"))
+    return rc, out, usage, clock() - t0
+
+
+def stage_a(pid, bm, *, runner, gate, cost, check, normalise, W, W_source, S, model, clock):
+    text = bm["text"]
+    pl = CK.plan(bm, W, W_source, S)
+    parts, calls = pl["log"]["parts"], pl["calls"]
+    rec = {"paper": pid, "plan_log_sha256": pl["log_sha256"], "chunked": pl["log"]["chunked"],
+           "k": len(parts), "S": S, "parts": [], "claims": None, "merge": None, "halted": None}
+    claim_lists = []
+    try:
+        for i, (p, call) in enumerate(zip(parts, calls), 1):  # P4-anchor
+            key = f"A/part-{i}"
+            gate.check("A", key, len(call))
+            rc, out, usage, wall = _call(runner, call, clock)
+            prec = {"i": i, "call_sha256": CK.sha256(call), "rc": rc, "usage_read": usage is not None,
+                    "checks": None, "n_claims": None}
+            rec["parts"].append(prec)
+            if usage is None: raise G.StageHalt("A", f"{key}: usage unreadable (a stop, not a zero)", key=key)  # P1-anchor
+            cost.after(pid, {"key": key, "grader": "extractor", "model": model, "step": "extract",
+                             "call_sha256": prec["call_sha256"], "usage": usage, "wall": wall, "rc": rc})
+            if rc != 0: raise G.StageHalt("A", f"{key}: exit {rc}, never retried", key=key, rc=rc)  # P2-anchor
+            part_text = text[p["start"]:p["end"]]
+            checks, lines = check(out.decode("utf-8"), part_text)  # P3-anchor # P9-anchor
+            claims = [json.loads(s) for s in lines]
+            prec["checks"], prec["n_claims"] = checks, len(claims)
+            claim_lists.append(claims)
+    except G.StageHalt as h:
+        rec["halted"] = {"stage": "A", "reason": h.reason}
+        return rec
+    if rec["chunked"]:
+        m = CK.merge(text, parts, claim_lists, normalise)
+        claims = m["claims"]
+        for c in claims:
+            p = parts[c["part"] - 1]
+            c["part_span"] = [p["start"], p["end"]]
+        rec["merge"] = {"counts": m["counts"], "seam_recall": m["seam_recall"],
+                        "confirmations": len(m["confirmations"]),
+                        "seam_disagreements": len(m["seam_disagreements"])}
+    else:
+        claims = [dict(c, orig_n=c.get("n"), n=j) for j, c in enumerate(claim_lists[0], 1)]
+    rec["claims"] = claims
+    return rec
+
+
+def stage_b(pid, bm, claims, normalise):
+    paper = L.Paper(bm, normalise)
+    n = len(paper.text)
+    recs = []
+    for c in claims:  # P5-anchor
+        span = c.get("part_span")
+        r = L.ladder_s1_s2(paper, {"id": c["n"], "quote": c.get("quote") or "",
+                                   "part_span": tuple(span) if span else None})
+        S3.s3_build(paper, r, c.get("locator") or "")
+        r["s4"] = [[0, n]]
+        recs.append(r)
+    if len(recs) != len(claims): raise G.PilotRefusal(f"paper {pid}: census {len(recs)} ladder records != {len(claims)} extracted claims")  # P6-anchor
+    strata = []
+    for r in recs:
+        st = {"id": r["id"], "stratum": r["stratum"], "span_check": r["span_check"], "reason": r.get("reason"), "s3_stratum": r.get("s3_stratum")}  # P7-anchor
+        strata.append(st)
+    counts = sorted([list(k) + [v] for k, v in L.stratum_counts(recs).items()])
+    return {"paper": pid, "records": recs, "strata": strata,
+            "census": {"n_claims": len(claims), "n_records": len(recs), "stratum_counts": counts}}
+
+
+def run_probe(paper_id, paper, *, out_dir, runners, stop, purpose, normalise, check, W, W_source,
+              head, inputs_sha256, seed, S=CK.S_DEFAULT, rate=G.RATE_DEFAULT, reserve=X.OUTPUT_RESERVE,
+              model=X.DEFAULT_MODEL, stages=("A", "B", "C"), stage_c=None, cost=None, clock=None):
+    """One paper, strictly sequential: A, B, then (seat 2) C. `paper` is the block map {text, elems}."""
+    purpose = G.check_purpose(purpose)
+    if set(runners) != {"extract", "opus", "gemini"}:
+        raise G.PilotRefusal("runners must be exactly {extract, opus, gemini}")
+    if not head:
+        raise G.PilotRefusal("the git HEAD is a required argument")
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    clock = clock or time.monotonic
+    cost = cost or LOG.CostLog(out / "cost.jsonl", stop)
+    gate = G.Gate(cost, paper_id, stop, rate, reserve)
+    run, halted, lad, outs = [], None, None, {}
+    ext = stage_a(paper_id, paper, runner=runners["extract"], gate=gate, cost=cost, check=check,
+                  normalise=normalise, W=W, W_source=W_source, S=S, model=model, clock=clock)
+    outs["extraction.json"] = G.write_canonical(out / "extraction.json", ext)
+    run.append("A")
+    halted = ext["halted"]
+    if halted is None and "B" in stages:
+        lad = stage_b(paper_id, paper, ext["claims"], normalise)
+        outs["ladder.json"] = G.write_canonical(out / "ladder.json", lad)
+        run.append("B")
+    if halted is None and "C" in stages:
+        census = [{"paper": paper_id, "n": c["n"]} for c in ext["claims"]]
+        pre = out / "audit-preselection.json"
+        A.write_preselection(pre, seed, census, [out / "l3-result.json"])  # P8-anchor
+        outs["audit-preselection.json"] = G.require_preselection(pre)
+        if stage_c is None:
+            raise NotImplementedError(STAGE_C_MSG)
+        stage_c({"paper_id": paper_id, "paper": paper, "extraction": ext, "ladder": lad,
+                 "runners": runners, "cost": cost, "gate": gate, "out_dir": out,
+                 "preselection_sha256": outs["audit-preselection.json"]})
+        run.append("C")
+    cpath = out / "cost.jsonl"
+    if cpath.exists():
+        outs["cost.jsonl"] = G.sha256(cpath.read_bytes())
+    _, result_sha = G.canonical({"extraction": ext, "ladder": lad})
+    ins = dict(inputs_sha256, paper_text=G.sha256(paper["text"]))
+    man = G.manifest(paper_id=paper_id, purpose=purpose, head=head, stop=stop, rate=rate, reserve=reserve,
+                     S=S, W=W, W_source=W_source, model=model, inputs_sha256=ins, stages=stages,
+                     stages_run=run, halted=halted, gate_checks=gate.checks, outputs_sha256=outs,
+                     result_sha256=result_sha)
+    G.write_canonical(out / "manifest.json", man)
+    return man

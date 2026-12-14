@@ -71,6 +71,7 @@ def _check_papers(papers):
         if p.get("half") is None: raise RSRefusal(f"paper {pid}: has no half")  # RM3-anchor
         if p.get("half") not in K.HALVES: raise RSRefusal(f"paper {pid}: half {p.get('half')!r} outside {K.HALVES}")  # RM4-anchor
         if pid in seen: raise RSRefusal(f"duplicate paper id {pid}")  # RM5-anchor
+        if p.get("purpose") == "probe" or (p.get("manifest") or {}).get("purpose") == "probe": raise RSRefusal(f"paper {pid}: a probe result is measurement only (purpose probe), never assembled")  # RM11-anchor
         seen.add(pid)
         nc, ne = len(p["result"]["census"]), len(p["claims"])
         if nc != ne: raise RSRefusal(f"paper {pid}: census count {nc} differs from extraction count {ne}")  # RM6-anchor

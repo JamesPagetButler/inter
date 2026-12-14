@@ -238,3 +238,16 @@ def test_named_outputs_and_build_cost_copied():
 def test_cost_paper_outside_set_refused():
     with pytest.raises(R, match="not in the paper set"):
         C.cost(LINES, CARRIED, ["P1"])
+
+
+def test_probe_result_refused_by_assemble(tmp_path):
+    """L5 item 11 (packet #46): a result whose purpose is "probe" is never assembled."""
+    M = [v for v in list(globals().values()) if hasattr(v, "assemble") and hasattr(v, "RSRefusal")][0]
+    inp = _inputs(tmp_path)
+    inp["papers"][0]["purpose"] = "probe"
+    try:
+        M.assemble(inp)
+    except M.RSRefusal as e:
+        assert "probe" in str(e), "NAMED probe-refusal-message"
+    else:
+        pytest.fail("NAMED probe-result-assembled: a purpose-probe result was accepted into assemble")
