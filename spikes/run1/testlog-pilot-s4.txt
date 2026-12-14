@@ -1,0 +1,217 @@
+== io pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=4342723883
+== tests
+176 passed in 14.20s
+tests exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_failed_call_never_retried_and_stage_halts
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_cost_log_one_record_per_call_weighted_exact
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_manifest_fields_and_two_runs_byte_identical
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_one_record_per_call_both_providers_written_before_next_call
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_claude_weighted_exact_all_four_terms
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_gemini_usage_as_returned_never_folded_into_weighted
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_usage_null_logged_then_halts
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_resume_recounts_both_ledgers
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_ceiling_checked_before_the_call_with_projection
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_summary_dollars_from_the_log
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_stage_a_usage_null_logged_before_halt
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_end_to_end_s2_probe
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_stage_c_usage_null_logged_and_halts
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_gemini_ceiling_stops_before_the_first_gemini_call
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-745/test_a_failed_call_never_retri0/cost.jsonl'
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-745/test_cost_log_one_record_per_c0/cost.jsonl'
+E   AssertionError: NAMED outputs
+E   AssertionError: C6 property: 0 records on disk after call 1 (written before the next call)
+E   KeyError: 'P1'
+E   AssertionError: C7 property: units 6300
+E   IndexError: list index out of range
+E   AssertionError: item9 property: resume recount ({}, 0, 0)
+C1 cost-line-not-logged: KILLED (14 failing)
+mutants: 1/1 KILLED
+C1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_cost_log_one_record_per_call_weighted_exact
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_claude_weighted_exact_all_four_terms
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_claude_weighted_each_term_counts
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_resume_recounts_both_ledgers
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_end_to_end_s2_probe
+E   AssertionError: NAMED weighted: input + cache_creation + output + 0.1 x cache_read
+E   AssertionError: C2 C3 property: weighted_x10 18500 != 21500
+E   AssertionError: C2 C3 property: cache_creation_input_tokens term weighs 0, want 70
+E   AssertionError: item9 property: resume recount ({'P1': 18500}, 6300, 2)
+E   AssertionError: item9 property: opus weighted {'call_sha256': 'c4e1b8f6da4abc09794f479178a8b773bb04cb482a02399f39b2178bdcbe4735', 'grader': 'opus', 'key': 's1/opus/0', 'model': 'claude-opus-5-5', 'paper': 'P1', 'provider': 'claude', 'rc': 0, 'stage': 'grade', 'step': 's1', 'usage': {'cache_creation_input_tokens': 100, 'cache_read_input_tokens': 40, 'input_tokens': 900, 'output_tokens': 120}, 'wall': 0.5, 'weighted': 1024.0, 'weighted_x10': 10240}
+C2 cache-creation-unweighted: KILLED (5 failing)
+mutants: 1/1 KILLED
+C2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_cost_log_one_record_per_call_weighted_exact
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_claude_weighted_exact_all_four_terms
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_claude_weighted_each_term_counts
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_resume_recounts_both_ledgers
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_end_to_end_s2_probe
+E   AssertionError: NAMED weighted: input + cache_creation + output + 0.1 x cache_read
+E   AssertionError: C2 C3 property: weighted_x10 57500 != 21500
+E   AssertionError: C2 C3 property: cache_read_input_tokens term weighs 70, want 7
+E   AssertionError: item9 property: resume recount ({'P1': 57500}, 6300, 2)
+E   AssertionError: item9 property: opus weighted {'call_sha256': 'c4e1b8f6da4abc09794f479178a8b773bb04cb482a02399f39b2178bdcbe4735', 'grader': 'opus', 'key': 's1/opus/0', 'model': 'claude-opus-5-5', 'paper': 'P1', 'provider': 'claude', 'rc': 0, 'stage': 'grade', 'step': 's1', 'usage': {'cache_creation_input_tokens': 100, 'cache_read_input_tokens': 40, 'input_tokens': 900, 'output_tokens': 120}, 'wall': 0.5, 'weighted': 1160.0, 'weighted_x10': 11600}
+C3 cache-read-full-weight: KILLED (5 failing)
+mutants: 1/1 KILLED
+C3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_gemini_usage_as_returned_never_folded_into_weighted
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_resume_recounts_both_ledgers
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_ceiling_checked_before_the_call_with_projection
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_summary_dollars_from_the_log
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_end_to_end_s2_probe
+E   AssertionError: C7 property: units 0
+E   AssertionError: item9 property: resume recount ({'P1': 21500}, 0, 2)
+E   Failed: D1 property: a call whose projected spend passes the ceiling was not stopped
+spikes/run1/test_r1.2a_pilot_cost.py:181: Failed: D1 property: a call whose projected spend passes the ceiling was not stopped
+E   AssertionError: D3 property: summary {'gemini_token_ceiling': 1000000, 'gemini_price_per_mtok_in': '2', 'gemini_price_per_mtok_out': '12', 'max_output': 1000, 'rate': '0.454', 'spent_units': 0, 'spent_usd': '-1/20', 'ceiling_usd_at_out_price': '12', 'checks': []}
+E   AssertionError: item9 property: gemini {'call_sha256': 'c4e1b8f6da4abc09794f479178a8b773bb04cb482a02399f39b2178bdcbe4735', 'gemini_units': 0, 'grader': 'gemini', 'key': 's1/gemini/0', 'model': 'gemini-test', 'paper': 'P1', 'provider': 'gemini', 'rc': 0, 'stage': 'grade', 'step': 's1', 'usage': {'cached_content_token_count': 0, 'candidates_token_count': 60, 'prompt_token_count': 800, 'thoughts_token_count': 90, 'total_token_count': 950}, 'wall': 0.5}
+C4 gemini-units-zero: KILLED (5 failing)
+mutants: 1/1 KILLED
+C4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_usage_null_logged_then_halts
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_stage_c_usage_null_logged_and_halts
+E   Failed: C5 property: a usage-null opus call did not halt
+spikes/run1/test_r1.2a_pilot_cost.py:112: Failed: C5 property: a usage-null opus call did not halt
+E   AssertionError: item9 property: last record {'call_sha256': '6ac5f04f9b6eeb1fd10b9da388ca3e4da9a22cbcdfc42cbb1c3190e85d8bbc5d', 'gemini_units': 950, 'grader': 'gemini', 'key': 's2/gemini/0', 'model': 'gemini-test', 'paper': 'P1', 'provider': 'gemini', 'rc': 0, 'stage': 'grade', 'step': 's2', 'usage': {'cached_content_token_count': 0, 'candidates_token_count': 60, 'prompt_token_count': 800, 'thoughts_token_count': 90, 'total_token_count': 950}, 'wall': 0.5}
+C5 usage-null-not-a-stop: KILLED (2 failing)
+mutants: 1/1 KILLED
+C5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_claude_weighted_exact_all_four_terms
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_gemini_usage_as_returned_never_folded_into_weighted
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_ceiling_checked_before_the_call_with_projection
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_summary_dollars_from_the_log
+E   KeyError: 'P1'
+E   AssertionError: C7 property: units 6300
+E   Failed: D1 property: a call whose projected spend passes the ceiling was not stopped
+spikes/run1/test_r1.2a_pilot_cost.py:181: Failed: D1 property: a call whose projected spend passes the ceiling was not stopped
+E   AssertionError: D3 property: summary {'gemini_token_ceiling': 1000000, 'gemini_price_per_mtok_in': '2', 'gemini_price_per_mtok_out': '12', 'max_output': 1000, 'rate': '0.454', 'spent_units': 0, 'spent_usd': '0', 'ceiling_usd_at_out_price': '12', 'checks': []}
+C6 logged-not-counted: KILLED (4 failing)
+mutants: 1/1 KILLED
+C6 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_gemini_usage_as_returned_never_folded_into_weighted
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_gemini_units_rule
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_resume_recounts_both_ledgers
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_ceiling_checked_before_the_call_with_projection
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_summary_dollars_from_the_log
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_end_to_end_s2_probe
+E   AssertionError: C7 property: units 5400
+E   AssertionError: C7 property: gemini_units 5400 != 6300
+E   AssertionError: item9 property: resume recount ({'P1': 21500}, 5400, 2)
+E   Failed: D1 property: a call whose projected spend passes the ceiling was not stopped
+spikes/run1/test_r1.2a_pilot_cost.py:181: Failed: D1 property: a call whose projected spend passes the ceiling was not stopped
+E   AssertionError: D3 property: summary {'gemini_token_ceiling': 1000000, 'gemini_price_per_mtok_in': '2', 'gemini_price_per_mtok_out': '12', 'max_output': 1000, 'rate': '0.454', 'spent_units': 5400, 'spent_usd': '37/2500', 'ceiling_usd_at_out_price': '12', 'checks': []}
+E   AssertionError: item9 property: gemini {'call_sha256': 'c4e1b8f6da4abc09794f479178a8b773bb04cb482a02399f39b2178bdcbe4735', 'gemini_units': 860, 'grader': 'gemini', 'key': 's1/gemini/0', 'model': 'gemini-test', 'paper': 'P1', 'provider': 'gemini', 'rc': 0, 'stage': 'grade', 'step': 's1', 'usage': {'cached_content_token_count': 0, 'candidates_token_count': 60, 'prompt_token_count': 800, 'thoughts_token_count': 90, 'total_token_count': 950}, 'wall': 0.5}
+C7 thoughts-uncounted: KILLED (6 failing)
+mutants: 1/1 KILLED
+C7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_ceiling_checked_before_the_call_with_projection
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_projection_alone_stops_on_empty_log
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_gemini_ceiling_stops_before_the_first_gemini_call
+E   Failed: D1 property: a call whose projected spend passes the ceiling was not stopped
+spikes/run1/test_r1.2a_pilot_cost.py:181: Failed: D1 property: a call whose projected spend passes the ceiling was not stopped
+E   Failed: DID NOT RAISE <class 'r1_2a_pilot_cost_t.Halt'>
+spikes/run1/test_r1.2a_pilot_cost.py:188: Failed: DID NOT RAISE <class 'r1_2a_pilot_cost_t.Halt'>
+E   AssertionError: item10 property: 1 gemini calls past the ceiling
+D1 ceiling-ignores-projection: KILLED (3 failing)
+mutants: 1/1 KILLED
+D1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_projection_chars_x_rate_plus_max_output
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_projection_uses_count_tokens_when_present
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_ceiling_checked_before_the_call_with_projection
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_projection_alone_stops_on_empty_log
+E   AssertionError: D2 property: projection 455 (chars_x_rate) != 1455
+E   AssertionError: D2 property: (777, 'count_tokens')
+E   AssertionError: D1 property: a call landing on the ceiling refused
+E   Failed: DID NOT RAISE <class 'r1_2a_pilot_cost_t.Halt'>
+spikes/run1/test_r1.2a_pilot_cost.py:188: Failed: DID NOT RAISE <class 'r1_2a_pilot_cost_t.Halt'>
+D2 projection-without-max-output: KILLED (4 failing)
+mutants: 1/1 KILLED
+D2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_dollars_use_both_prices
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_summary_dollars_from_the_log
+E   AssertionError: D3 property: 0.5M in + 0.25M out gave 13/2
+E   AssertionError: D3 property: summary {'gemini_token_ceiling': 1000000, 'gemini_price_per_mtok_in': '2', 'gemini_price_per_mtok_out': '12', 'max_output': 1000, 'rate': '0.454', 'spent_units': 6300, 'spent_usd': '313/5000', 'ceiling_usd_at_out_price': '2', 'checks': []}
+D3 prices-swapped: KILLED (2 failing)
+mutants: 1/1 KILLED
+D3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_cost.py::test_required_arguments_refused
+E   TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+E   Failed: D4 property: missing argument 0 raised TypeError, not PilotRefusal
+spikes/run1/test_r1.2a_pilot_cost.py:152: Failed: D4 property: missing argument 0 raised TypeError, not PilotRefusal
+D4 ceiling-or-price-not-required: KILLED (1 failing)
+mutants: 1/1 KILLED
+D4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_failed_call_never_retried_and_stage_halts
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_cost_log_one_record_per_call_weighted_exact
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_manifest_fields_and_two_runs_byte_identical
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_stage_a_usage_null_logged_before_halt
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_end_to_end_s2_probe
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_stage_c_usage_null_logged_and_halts
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-756/test_a_failed_call_never_retri0/cost.jsonl'
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-756/test_cost_log_one_record_per_c0/cost.jsonl'
+E   AssertionError: NAMED outputs
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-756/test_stage_a_usage_null_logged0/cost.jsonl'
+E   AssertionError: itemD property: 4 records for the calls
+E   AssertionError: itemD property: a call not logged
+P10 usage-null-not-logged-before-halt: KILLED (6 failing)
+mutants: 1/1 KILLED
+P10 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_runners.py::test_opus_timeout_is_rc_124
+E   AssertionError: item5 property: timeout gave rc 0, usage {'input_tokens': 1200, 'cache_creation_input_tokens': 300, 'cache_read_input_tokens': 4000, 'output_tokens': 250}
+R1 timeout-dropped: KILLED (1 failing)
+mutants: 1/1 KILLED
+R1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_runners.py::test_opus_usage_is_the_four_anthropic_fields
+E   AssertionError: R2 property: usage {'input_tokens': 0, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 0, 'output_tokens': 0} != the stub's four fields {'input_tokens': 1200, 'cache_creation_input_tokens': 300, 'cache_read_input_tokens': 4000, 'output_tokens': 250}
+R2 usage-read-as-zero: KILLED (1 failing)
+mutants: 1/1 KILLED
+R2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_runners.py::test_gemini_missing_interpreter_refused_never_fallback
+E   Failed: R3 property: a missing gemini interpreter was accepted (a fallback interpreter)
+spikes/run1/test_r1.2a_runners.py:131: Failed: R3 property: a missing gemini interpreter was accepted (a fallback interpreter)
+R3 fallback-interpreter-allowed: KILLED (1 failing)
+mutants: 1/1 KILLED
+R3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_runners.py::test_gemini_meta_records_model_temperature_budget
+E   AssertionError: R4 property: temperature not recorded in meta {'provider': 'gemini', 'model': 'gemini-3.1-pro-preview'}
+R4 sampling-not-recorded: KILLED (1 failing)
+mutants: 1/1 KILLED
+R4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l3_flow.py::test_s4_s3_strata_graded_at_s1_and_s2
+FAILED ../../../..spikes/run1/test_r1.2a_l3_flow.py::test_s4_s3_stratum_label_survives_to_census
+FAILED ../../../..spikes/run1/test_r1.2a_l3_flow.py::test_s4_s3_oversize_span_never_graded_at_s3
+FAILED ../../../..spikes/run1/test_r1.2a_l3_flow.py::test_s4_s3_mover_s4_grade_in_rule_counts_not_kappa_pool
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_part_span_absent_from_stage_c_calls
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_end_to_end_s2_probe
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_stage_c_usage_null_logged_and_halts
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_grade.py::test_gemini_ceiling_stops_before_the_first_gemini_call
+E   AssertionError: NAMED s3-strata-not-graded: s1/opus graded [1]
+E   KeyError: 2
+E   KeyError: 2
+E   AssertionError: NAMED s3-mover-not-sent-to-s4: opus s4 graded [1, 4]
+E   AssertionError: fixture: stage C made grader calls
+E   AssertionError: itemD property: moved claim 2 status incomplete
+E   AssertionError: item9 property: last record {'call_sha256': 'd29c43bd7fc1422db9b62b7c41bf91bdcdb44aecf3f932baf2a7551c90682820', 'grader': 'extractor', 'key': 'A/part-1', 'model': 'claude-opus-5-5', 'paper': 'P1', 'provider': 'claude', 'rc': 0, 'stage': 'extract', 'step': 'extract', 'usage': {'cache_creation_input_tokens': 200, 'cache_read_input_tokens': 50, 'input_tokens': 1721, 'output_tokens': 300}, 'wall': 0.5, 'weighted': 2226.0, 'weighted_x10': 22260}
+E   TypeError: 'NoneType' object is not subscriptable
+L67 s3-strata-not-graded: KILLED (8 failing)
+mutants: 1/1 KILLED
+L67 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l3_flow.py::test_s4_s3_stratum_label_survives_to_census
+FAILED ../../../..spikes/run1/test_r1.2a_l3_flow.py::test_s4_s3_mover_s4_grade_in_rule_counts_not_kappa_pool
+E   AssertionError: NAMED s3-label-lost: census {1: 'ladder', 2: 'ladder', 3: 'ladder', 4: 's4-direct'}
+E   AssertionError: NAMED s3-label-lost: by-rule {'s4-direct': 1, 's3-none': 0, 's3-oversize': 0}
+L68 s3-label-lost: KILLED (2 failing)
+mutants: 1/1 KILLED
+L68 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l3_flow.py::test_s4_s3_oversize_span_never_graded_at_s3
+E   AssertionError: NAMED s3-oversize-graded-at-s3: {'opus': [{'n': 2, 'grade': 'wrong-locator', 'reason': 'The context says "Let X be a zorbic lattice. See [Smi99] f".', 'move_up': False, 'move_up_reason': '', 'status': 'graded'}], 'gemini': [{'n': 2, 'grade': 'wrong-locator', 'reason': 'The context says "Let X be a zorbic lattice. See [Smi99] f".', 'move_up': True, 'move_up_reason': 'The proof is outside this paragraph.', 'status': 'graded'}]}
+L69 s3-oversize-span-kept: KILLED (1 failing)
+mutants: 1/1 KILLED
+L69 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l3_flow.py::test_s4_s3_oversize_span_never_graded_at_s3
+FAILED ../../../..spikes/run1/test_r1.2a_l3_flow.py::test_s4_s3_mover_s4_grade_in_rule_counts_not_kappa_pool
+E   AssertionError: NAMED s3-mover-not-sent-to-s4: final {'n': 2, 'step': 's2', 'stratum': 's3-oversize', 'grade': 'wrong-relation', 'outcome': 'agreed'}
+E   AssertionError: NAMED s3-mover-not-sent-to-s4: opus s4 graded [1, 4]
+L70 s3-mover-not-sent-to-s4: KILLED (2 failing)
+mutants: 1/1 KILLED
+L70 exit 0
+mutants: 20/20 KILLED
