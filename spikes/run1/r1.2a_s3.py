@@ -257,6 +257,14 @@ def grader_estimate(chars, n_claims):
     return EST_FIXED + (EST_MILLI_PER_CHAR * chars + 999) // 1000 + GRADER_OUT_PER_CLAIM * n_claims
 
 
+def s4_mode(chars, n_claims, grader_w):
+    """packet #71: `s4-whole` iff the grader's batched call fits 0.9 x grader_w, else `s4-part`
+    (the one decision s4_assign and the probe plan both use)."""
+    n = chars  # the name mutate-l2.sh M42 replaces in
+    est = grader_estimate(n, n_claims)  # M42-anchor
+    return "s4-whole" if FIT_DEN * est <= FIT_NUM * grader_w else "s4-part"  # T3-anchor
+
+
 def s4_assign(paper, recs, grader_w, parts=None, fixed=(), kept_parts=None):
     """S4 for all of one paper's records. `s4-whole` (the whole text) when the grader's batched
     call fits 0.9 x grader_w (W = the GRADER model's window, always an argument). Otherwise
@@ -266,8 +274,7 @@ def s4_assign(paper, recs, grader_w, parts=None, fixed=(), kept_parts=None):
     the quote for s4-direct), merged, so S1 within S2 within S3 within S4 still holds. s3-none / s3-oversize (S3 sent to S4) get S3 = S4. The stratum label is never
     changed: a claim at S4 by rule stays counted at S4, apart (stratum_counts)."""
     n = len(paper.text)
-    est = grader_estimate(n, len(recs))  # M42-anchor
-    if FIT_DEN * est <= FIT_NUM * grader_w:
+    if s4_mode(n, len(recs), grader_w) == "s4-whole":
         for r in recs:
             r["s4"], r["s4_mode"], r["s4_part"] = [[0, n]], "s4-whole", None
         return recs

@@ -39,6 +39,11 @@ mapfile -t -O "${#MUTANTS[@]}" MUTANTS < "$D/mutants-r61-g2.txt"
 [ -f "$D/mutants-r63-g4.txt" ] && mapfile -t -O "${#MUTANTS[@]}" MUTANTS < "$D/mutants-r63-g4.txt"
 [ -f "$D/tests-r63-g4.txt" ] && mapfile -t -O "${#TESTS[@]}" TESTS < "$D/tests-r63-g4.txt"
 
+# packet #71 (cartan 1863): REFUSE TO START if any row's own-test file is not in the run set (TESTS
+# plus tests-r63-g4.txt); a row outside it can never fail, which is what hid F8.
+bad=""; for m in "${MUTANTS[@]}"; do IFS='|' read -r mi _ _ _ mo <<<"$m"; mf=${mo%%::*}; hit=0
+  for t in "${TESTS[@]}"; do [ "$t" = "$mf" ] && hit=1; done; [ "$hit" -eq 1 ] || bad+=" $mi:$mf"; done
+[ -z "$bad" ] || { echo "REFUSED: own-test file not in the run set (row:file):$bad"; exit 5; }  # H1-anchor
 id=${1:?usage: mutate-r61.sh ID|BASE}
 W="$TMP/repo/$D"
 mkdir -p "$W" && cp -r "$D/." "$W/" || exit 2

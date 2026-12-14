@@ -41,6 +41,9 @@ G, CK, X, L3 = P.G, P.CK, P.X, P.FLOW.L3
 TS = CK.TS
 R = _load("r1.2a_runners.py", "r1_2a_runners_pr")
 
+# The S4 plan-stop claims bound (contextus-impl seq 1874): a PLANNING bound, not a measurement; claims are
+# unknown before extraction. About twice the pilot average of ~206 claims a paper; the probe paper had 57.
+S4_PLAN_MAX_CLAIMS = 400
 WINDOW_SOURCE_PREFIX = "Anthropic model documentation (pointer), "
 # (flag, type); every one required
 ARGS = (("paper-id", str), ("out-dir", str), ("repo", str), ("purpose", str), ("head", str),
@@ -124,7 +127,7 @@ def plan(a, v, inp):
     proj = [G.projected(len(c), G.RATE_DEFAULT, a.max_output_reserve) for c in pl["calls"]]
     per_call = gemini_dollars(0, a.gemini_thinking_budget, a.gemini_max_output, a.gemini_price_in, a.gemini_price_out)
     ceiling = gemini_dollars(0, 0, a.gemini_token_ceiling, a.gemini_price_in, a.gemini_price_out)
-    return {"paper": a.paper_id, "purpose": a.purpose, "head": a.head, "seed": a.seed, "S": a.S,
+    d = {"paper": a.paper_id, "purpose": a.purpose, "head": a.head, "seed": a.seed, "S": a.S,
             "W": v["W"], "W_source": a.window_source, "k": len(pl["calls"]), "plan_log_sha256": pl["log_sha256"],
             "inputs_sha256": dict(sorted(inp["shas"].items())), "paper_text_sha256": G.sha256(inp["paper"]["text"]),
             "models": {"extract": a.extract_model, "grader_opus": a.grader_opus_model, "gemini": a.gemini_model},
@@ -143,6 +146,19 @@ def plan(a, v, inp):
                        "pricing": "prompt at the input rate; thoughts and candidates at the output rate; "
                                   "ceiling_dollars_upper prices every ceiling token at the output rate"},
             "reserve": a.max_output_reserve, "rate": G.RATE_DEFAULT}
+    d["s4"] = {"max_claims": S4_PLAN_MAX_CLAIMS, "modes": s4_modes(grading(a, v, inp)["graders"], len(inp["paper"]["text"]), S4_PLAN_MAX_CLAIMS)}  # T2-anchor
+    return d
+
+
+def s4_modes(graders, chars, n_claims):
+    """packet #71 (cartan 1846): each grader's S4 mode for the paper, from ITS OWN window."""
+    return {g["name"]: L3.s3.s4_mode(chars, n_claims, g["window"]) for g in graders}  # T4-anchor
+
+
+def s4_refusal(modes):
+    part = sorted(g for g, m in modes.items() if m == "s4-part")
+    return (f"S4 plan-stop: s4-part for {', '.join(part)} at {S4_PLAN_MAX_CLAIMS} claims; the cached-paper "
+            "layout cannot build s4-part (build_s4 raises), so this paper cannot run") if part else None
 
 
 def make_runners(a, inp):
@@ -169,10 +185,15 @@ def main(argv=None, out=None):
     v = validate(a)
     inp = load_inputs(a, v)
     pbytes, psha = G.canonical(plan(a, v, inp))
+    bad = s4_refusal(s4_modes(grading(a, v, inp)["graders"], len(inp["paper"]["text"]), S4_PLAN_MAX_CLAIMS))  # T1-anchor
     if a.dry_run:
         text = pbytes.decode("utf-8") if isinstance(pbytes, bytes) else pbytes
         out.write(text.rstrip("\n") + "\n" + f"dry-run-sha256 {psha}\n")
+        if bad:
+            out.write(f"REFUSED: {bad}\n")
+            return 3
         return 0  # PR8-anchor
+    if bad: raise ProbeRefusal(bad)
     if a.dry_run_sha256 != psha: raise ProbeRefusal(f"--dry-run-sha256 {a.dry_run_sha256!r} != this plan's {psha}: run --dry-run first and pass its sha")  # PR6-anchor
     od = Path(a.out_dir)
     if od.exists():

@@ -7,3 +7,8 @@ F6|r1.2a_l3_flow.py|out = cx.call(g, key, "s4", text, run=lambda _g, t: inner(cx
 F7|r1.2a_l3_flow.py|key = f"s4/{g['name']}/0"|s4-key-group-index-collides|test_r1.2a_l3_s4flow.py::test_s4flow_two_s4_claims_two_keys_two_seals
 F8|r1.2a_runners.py|over = n > ARG_MAX_SYSTEM|e2big-guard-off-by-one|test_r1.2a_runners.py::test_r69_e2big_boundary_131071_allowed_131072_refused
 F9|r1.2a_l3_flow.py|return 10 * line + (est - line) if warm else 10 * est|s4-uncached-per-call-dropped|test_r1.2a_l3_s4flow.py::test_r69_warm_projection_carries_uncached_per_call
+T1|r1.2a_probe_run.py|bad = None|s4-part-refusal-removed|test_r1.2a_s4plan.py::test_s4_part_dry_run_nonzero_real_run_refuses_before_runner
+T2|r1.2a_probe_run.py|pass|s4-mode-line-absent-from-plan|test_r1.2a_s4plan.py::test_fit_paper_plan_prints_s4_whole_for_both
+T3|r1.2a_s3.py|return "s4-whole" if FIT_DEN * est < FIT_NUM * grader_w else "s4-part"|s4-boundary-strict|test_r1.2a_s4plan.py::test_s4_mode_boundary_table_agrees_with_s4_assign
+T4|r1.2a_probe_run.py|return {g["name"]: L3.s3.s4_mode(chars, n_claims, graders[1 - i]["window"]) for i, g in enumerate(graders)}|s4-mode-other-graders-window|test_r1.2a_s4plan.py::test_s4_modes_use_each_graders_own_window
+H1|mutate-r61.sh|true|harness-refusal-removed|test_r1.2a_s4plan.py::test_harness_refuses_row_with_test_outside_run_set
