@@ -19,6 +19,6 @@ If more than one error applies, give the first in this order: not-in-paper, wron
 **Output.** Output exactly these lines, in this order, and nothing else:
 1. One JSON line per claim, in claim order:
    `{"n": <claim number>, "grade": "<grade>", "reason": "<one sentence that quotes, verbatim, a span of THIS claim's context>", "move_up": <true|false>, "move_up_reason": "<text or empty>"}`
-2. One line echoing the rubric's first line, whole, including the `RUBRIC-ID: ` prefix: `{"rubric_id": "<the whole first line of the rubric>"}`
+2. One line echoing the rubric's first line, whole, including the `RUBRIC-ID: ` prefix, inside the JSON string. If the first line is `RUBRIC-ID: relation-types-v3 source_sha256=AAA registry_sha256=BBB`, write `{"rubric_id": "RUBRIC-ID: relation-types-v3 source_sha256=AAA registry_sha256=BBB"}`. (AAA and BBB stand for the real values in the rubric's first line; copy those.) The string must begin with `RUBRIC-ID: `.
 3. One line exactly: `GRADES-END`
 4. One JSON line, your close-out report on your own process. Your grades above are final, and this report cannot change them: `{"p4": {"friction": "<where the rubric or vocabulary did not fit, quoting the passage, or empty>", "doubt": "<what you were unsure of and why, or empty>", "missing_context": "<what you needed and did not have, or empty>", "proposed_change": "<one concrete edit to your instructions or the rubric, or \"none\">", "process_observation": "<anything about the pipeline, or empty>"}}`
