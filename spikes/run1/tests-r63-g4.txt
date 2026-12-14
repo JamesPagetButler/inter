@@ -4,3 +4,4 @@ test_r1.2a_s4plan.py
 test_r1.2a_pilot_run.py
 test_r1.2a_r73.py
 test_r1.2a_r75.py
+test_r1.2a_r76.py

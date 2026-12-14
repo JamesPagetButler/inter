@@ -32,8 +32,12 @@ class Ctx:
 
 
 class Wrap:
-    def __init__(self, name, provider, inner, ctx, stage):
+    def __init__(self, name, provider, inner, ctx, stage, sys_chars=0, s4=False):
+        """r76 F1 (cartan 1918): sys_chars = the system text the inner runner sends (counted in every
+        projection); s4 = a Claude S4 file-route runner, projected ONLY by L3's _s4_projection, which
+        L3 hands over as pending_x10 just before the call (cold or warm, S4_UNCACHED_PER_CALL in)."""
         self.inner, self.name, self.provider, self.ctx, self.stage = inner, name, provider, ctx, stage
+        self.sys_chars, self.s4, self.pending_x10 = int(sys_chars), bool(s4), None
         self.last = {"stop_reason": None}
 
     def __getattr__(self, k):  # meta, count_tokens: the inner runner's
@@ -44,11 +48,15 @@ class Wrap:
         t = text.decode("utf-8") if isinstance(text, bytes) else text
         key = f"{c.paper}/{self.name}/{c.n + 1}"
         if c.halt: c.stop(self.stage, f"run halted ({c.halt}); {key} not called", key)
+        pend, self.pending_x10 = self.pending_x10, None
         if self.provider == "claude":
-            spent, proj = sum(c.cost.spent.values()), 10 * c.projected(len(t))
+            if self.s4 and pend is None: c.stop(self.stage, f"S4 call {key} without L3's projection: refused", key)
+            n = len(t) + self.sys_chars  # W1-anchor
+            spent, proj = sum(c.cost.spent.values()), pend if self.s4 else 10 * c.projected(n)
             if not c.gate(spent, proj, c.ceiling): c.stop(self.stage, f"run ceiling: spent_x10 {spent} + projected_x10 {proj} > 10 x {c.ceiling} before {key}", key)  # V1-anchor
         else:
-            proj = int(Fraction(c.gemini_rate) * len(t)) + c.gemini_max_output
+            g = len(t) + self.sys_chars  # W2-anchor
+            proj = int(Fraction(c.gemini_rate) * g) + c.gemini_max_output
             usd = (c.cost.gemini_in * Fraction(c.price_in) + (c.cost.gemini_out + proj) * Fraction(c.price_out)) / 10 ** 6
             if usd > Fraction(c.gemini_cap): c.stop(self.stage, f"gemini dollar cap: {float(usd):.4f} > {c.gemini_cap} before {key}", key)
         prev, t0 = c.prev.get((c.paper, self.name)), c.clock()
@@ -65,8 +73,9 @@ class Wrap:
         return got
 
 
-def wrap_all(runners, ctx, providers):
-    return {n: Wrap(n, providers[{"extract": "extractor"}.get(n, n)], r, ctx, "A" if n == "extract" else "C")
+def wrap_all(runners, ctx, providers, sys_chars=None):
+    return {n: Wrap(n, providers[{"extract": "extractor"}.get(n, n)], r, ctx, "A" if n == "extract" else "C",
+                    sys_chars=(sys_chars or {}).get(n, 0))
             for n, r in runners.items()}
 
 

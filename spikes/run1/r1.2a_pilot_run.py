@@ -108,6 +108,11 @@ def plan(a, v):
                      "C_gemini": STEPS[a.max_step]}, "projected": proj, "grading_projected": grade,
                      "projected_sum": sum(proj) + sum(grade), "stop": a.stop, "s4_modes": modes,
                      "part_chars": plen, "part_out_high": [part_out_high(n) for n in plen]})
+    pt = None
+    if a.prediction or a.prediction_sha256:  # r76 F2 (cartan 1918): the plan prints the prediction beside the ceiling
+        pt = LOGS.read_prediction(a.prediction, a.prediction_sha256)["total"]
+        if not pt: raise RunRefusal(f"prediction {a.prediction}: no TOTAL line (central, high, pass line)")
+        if a.run_ceiling < pt["pass_line"]: bad.append(f"--run-ceiling {a.run_ceiling} below the prediction's pass line {pt['pass_line']}")  # W4-anchor
     if total > a.run_ceiling: bad.append(f"projected Claude total {total} over the run-wide ceiling {a.run_ceiling}")  # Q2-anchor
     gem = PR.gemini_dollars(0, 0, a.gemini_token_ceiling, a.gemini_price_in, a.gemini_price_out)
     d = {"purpose": a.purpose, "head": a.head, "seed": a.seed, "max_step": a.max_step, "S": a.S, "W": v["W"],
@@ -115,7 +120,7 @@ def plan(a, v):
          "claude_env": {PR.R.MAX_OUTPUT_ENV: PR.R.check_max_output(PR.R.MAX_OUTPUT_TOKENS)}, "s4_max_claims": PR.S4_PLAN_MAX_CLAIMS,
          "inputs_sha256": dict(sorted(inp["shas"].items())), "reserve": a.max_output_reserve, "rate": G.RATE_DEFAULT,
          "models": {"extract": a.extract_model, "grader_opus": a.grader_opus_model, "gemini": a.gemini_model},
-         "totals": {"claude_projected": total, "run_ceiling": a.run_ceiling, "within": total <= a.run_ceiling,
+         "totals": {"claude_projected": total, "run_ceiling": a.run_ceiling, "prediction": pt, "within": total <= a.run_ceiling,
                     "gemini_ceiling_tokens": a.gemini_token_ceiling, "gemini_dollars_upper": str(gem),
                     "gemini_dollar_cap": a.gemini_dollar_cap, "gemini_prices": [a.gemini_price_in, a.gemini_price_out]}}
     return d, bad
@@ -147,7 +152,9 @@ def s4_make(a, ctx, sysdir, log):
                                        a.gemini_temperature, a.gemini_thinking_budget, a.timeout, a.gemini_server_dir)
         else:
             inner = SF.opus_file_runner(a.claude_bin, sysdir, system, system_sha, a.grader_opus_model, a.timeout, log)
-        return LOOP.Wrap(g["name"], PR.P.PROVIDERS[g["name"]], inner, ctx, "C")
+        gem = g["name"] == "gemini"  # r76 F1: Gemini S4 carries the paper in its system text; Claude S4 takes L3's projection
+        st = system.decode("utf-8") if isinstance(system, bytes) else system
+        return LOOP.Wrap(g["name"], PR.P.PROVIDERS[g["name"]], inner, ctx, "C", sys_chars=len(st) if gem else 0, s4=not gem)
     return make
 
 
@@ -162,7 +169,8 @@ def real_run(a, v, psha, pred):
                    ceiling=a.run_ceiling, gemini_cap=a.gemini_dollar_cap, price_in=a.gemini_price_in,
                    price_out=a.gemini_price_out, gemini_rate=G.RATE_DEFAULT, gemini_max_output=a.gemini_max_output,
                    calls_path=rd / "calls.jsonl", clock=time.monotonic, halt_cls=P.PC.Halt)
-    runners = LOOP.wrap_all(PR.make_runners(a, inp), ctx, P.PROVIDERS)
+    ns = len(inp["system"].decode("utf-8"))  # r76 F1: the grader system goes with every grading call
+    runners = LOOP.wrap_all(PR.make_runners(a, inp), ctx, P.PROVIDERS, sys_chars={"opus": ns, "gemini": ns})
     grading = dict(PR.grading(a, v, inp), s4={"assembled": inp["system"], "make_runner": s4_make(a, ctx, rd / "s4-system", [])})
     check = P.make_check(inp["rubric_id"], PR.X.load_validator(inp["x1"]["validator"]),
                          json.loads(inp["x1"]["registry"].decode("utf-8")), inp["normalise"])

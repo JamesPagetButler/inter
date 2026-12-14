@@ -101,6 +101,6 @@ def opus_file_runner(claude_bin, run_dir, system, expected_sha, model, timeout, 
         run.last = getattr(inner, "last", None)  # r75: stop_reason reaches the S4 row
         return got
 
-    run.meta = {"provider": "claude", "model": model, "system_route": "file",
-                "system_file_sha256": sha}
+    run.meta = {"provider": "claude", "model": model, "system_route": "file", "system_file_sha256": sha,
+                "system_bytes": len(system), "system_tokens_est": -(-len(system) * 454 // 1000)}  # r76 F1
     return run

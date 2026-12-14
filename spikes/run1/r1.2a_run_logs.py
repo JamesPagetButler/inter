@@ -28,6 +28,10 @@ def _k(s):
     return int(Fraction(s.replace(",", "")) * 1000)
 
 
+TOTAL_RE = re.compile(r"TOTAL Claude weighted: central ([\d,.]+)k; low [\d,.]+k; high ([\d,.]+)k\. "
+                      r"Upper bound \(the pass line\): ([\d,]+)")
+
+
 def read_prediction(path, sha):
     b = Path(path).read_bytes()
     got = hashlib.sha256(b).hexdigest()
@@ -37,7 +41,9 @@ def read_prediction(path, sha):
         m = PRED_RE.match(line)
         if m:
             stages[m[1].lower()] = {"central": _k(m[2]), "high": _k(m[3])}
-    return {"sha256": got, "stages": stages}
+    m = TOTAL_RE.search(b.decode("utf-8"))  # r76 F2: the TOTAL line's central, high and pass line
+    total = {"central": _k(m[1]), "high": _k(m[2]), "pass_line": int(m[3].replace(",", ""))} if m else None
+    return {"sha256": got, "stages": stages, "total": total}
 
 
 def _jsonl(path):
