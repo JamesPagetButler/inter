@@ -1,0 +1,6 @@
+S12|r1.2a_s4layout.py|elif False:|paper-block-differs-accepted
+S13|r1.2a_s4layout.py|system = assembled + SEP + block + text|claim-leaks-into-system
+S14|r1.2a_s4layout.py|chars = 2 * len(block.decode("utf-8")) + len(text.decode("utf-8"))|paper-block-counted-twice
+S16|r1.2a_s4layout.py|ln, ctx = s4_line(paper, c, by_id[order[0]["n"]])|shared-state-leak
+S17|r1.2a_s4layout.py|return list(calls)|papers-interleaved
+S18|r1.2a_s4layout.py|pass|system-file-sha-not-in-cost-log

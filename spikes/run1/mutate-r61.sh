@@ -10,6 +10,7 @@ set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
 TESTS=(test_r1.2a_sysfile.py)
+TESTS+=(test_r1.2a_sysfile_run.py)
 [ -f "$D/test_r1.2a_s4layout.py" ] && TESTS+=(test_r1.2a_s4layout.py)
 orig_shas() { sha256sum "$D"/*.py "$D"/*.sh; }
 BEFORE=$(orig_shas)
