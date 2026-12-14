@@ -161,7 +161,7 @@ def stage_c_l3(ctx, grading):
     recs = ctx["ladder"]["records"]
     res = FLOW.run_paper(pid, L.Paper(ctx["paper"], ctx["normalise"]), claims, recs,
                          grading["graders"], run, FLOW.State(), grading["rid"], ctx["normalise"], cost,
-                         max_step=grading["max_step"], check_call=grading.get("check_call"))
+                         max_step=grading["max_step"], check_call=grading.get("check_call"), s4=grading.get("s4"))
     sha = LOG.write_output(res, ctx["out_dir"] / "l3-result.json")
     summary = {"max_step": grading["max_step"], "check_call": grading.get("check_call"),
                "graders": [{"name": g["name"], "model": g["model"]} for g in grading["graders"]],

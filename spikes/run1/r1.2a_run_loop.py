@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Round 1.2a packet #75 (R73 G3, Commit 2): THE RUN LOOP of the real-run entry r1.2a_pilot_run.py.
+  * Papers in LIST ORDER (the first paper runs first); each paper is the library's run_probe (stage A,
+    stage B, the L3 ladder through --max-step, S4 on the file route grouped by paper) with every runner,
+    S4's inner runners included, wrapped in Wrap; one PilotCost is shared by the whole run.
+  * Wrap: before EVERY Claude call ceiling_gate(run-wide spent, projection, ceiling); before every
+    Gemini call the dollar cap (the token ceiling is GeminiGate's, on the shared cost). The per-paper
+    Claude stop stays the library's Gate. A max_tokens stop on ANY call sets the run halt: no later
+    call of any stage goes out. Every call writes one calls.jsonl row: stop_reason, S4 cache reads and
+    created, the wall-clock gap from the previous call of the same paper and grader (cartan 1879).
+  * A paper is SEALED (sealed.jsonl) once it has run, halted or not; a sealed paper is never re-called
+    on resume. A halt is a result: run.json records it and the run stops.
+BUILD ONLY: the tests use fakes; no model call, no network."""
+import json
+from fractions import Fraction
+from pathlib import Path
+
+
+class Ctx:
+    """Run-wide state shared by every Wrap."""
+    def __init__(self, *, cost, gate, projected, ceiling, gemini_cap, price_in, price_out, gemini_rate,
+                 gemini_max_output, calls_path, clock, halt_cls):
+        self.cost, self.gate, self.projected, self.ceiling = cost, gate, projected, ceiling
+        self.gemini_cap, self.price_in, self.price_out = str(gemini_cap), str(price_in), str(price_out)
+        self.gemini_rate, self.gemini_max_output = str(gemini_rate), int(gemini_max_output)
+        self.calls_path, self.clock, self.halt_cls = Path(calls_path), clock, halt_cls
+        self.paper, self.halt, self.prev, self.n = None, None, {}, 0
+
+    def stop(self, stage, reason, key):
+        self.halt = self.halt or reason
+        raise self.halt_cls(stage, reason, key=key)
+
+
+class Wrap:
+    def __init__(self, name, provider, inner, ctx, stage):
+        self.inner, self.name, self.provider, self.ctx, self.stage = inner, name, provider, ctx, stage
+        self.last = {"stop_reason": None}
+
+    def __getattr__(self, k):  # meta, count_tokens: the inner runner's
+        return getattr(self.__dict__["inner"], k)
+
+    def __call__(self, text):
+        c = self.ctx
+        t = text.decode("utf-8") if isinstance(text, bytes) else text
+        key = f"{c.paper}/{self.name}/{c.n + 1}"
+        if c.halt: c.stop(self.stage, f"run halted ({c.halt}); {key} not called", key)
+        if self.provider == "claude":
+            spent, proj = sum(c.cost.spent.values()), 10 * c.projected(len(t))
+            if not c.gate(spent, proj, c.ceiling): c.stop(self.stage, f"run ceiling: spent_x10 {spent} + projected_x10 {proj} > 10 x {c.ceiling} before {key}", key)  # V1-anchor
+        else:
+            proj = int(Fraction(c.gemini_rate) * len(t)) + c.gemini_max_output
+            usd = (c.cost.gemini_in * Fraction(c.price_in) + (c.cost.gemini_out + proj) * Fraction(c.price_out)) / 10 ** 6
+            if usd > Fraction(c.gemini_cap): c.stop(self.stage, f"gemini dollar cap: {float(usd):.4f} > {c.gemini_cap} before {key}", key)
+        prev, t0 = c.prev.get((c.paper, self.name)), c.clock()
+        got = self.inner(text)
+        c.prev[(c.paper, self.name)], c.n = c.clock(), c.n + 1
+        self.last = dict(getattr(self.inner, "last", None) or {"stop_reason": None})
+        sr, u = self.last.get("stop_reason"), (got[2] if len(got) > 2 else None) or {}
+        row = {"paper": c.paper, "grader": self.name, "provider": self.provider, "n": c.n, "stop_reason": sr,
+               "cache_read": u.get("cache_read_input_tokens"), "cache_created": u.get("cache_creation_input_tokens")}
+        row["gap_s"] = None if prev is None else round(t0 - prev, 6)  # V3-anchor
+        with c.calls_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(row, sort_keys=True) + "\n")
+        if sr == "max_tokens": c.halt = c.halt or f"{key}: stop_reason max_tokens (a result, never repaired)"  # V5-anchor
+        return got
+
+
+def wrap_all(runners, ctx, providers):
+    return {n: Wrap(n, providers[{"extract": "extractor"}.get(n, n)], r, ctx, "A" if n == "extract" else "C")
+            for n, r in runners.items()}
+
+
+def sealed(path):
+    p = Path(path)
+    return {json.loads(s)["paper"] for s in p.read_text(encoding="utf-8").splitlines() if s.strip()} if p.exists() else set()
+
+
+def run_loop(ids, *, run_dir, ctx, per_paper, report, meta):
+    """per_paper(pid, out_dir) -> the paper's manifest; report(pid, out_dir) -> the report's sha256."""
+    rd = Path(run_dir)
+    rd.mkdir(parents=True, exist_ok=True)
+    sp, rows = rd / "sealed.jsonl", []
+    done = sealed(sp)
+    for pid in ids:
+        if pid in done:  # V2-anchor
+            rows.append({"paper": pid, "sealed_before": True})
+            continue
+        if ctx.halt:
+            rows.append({"paper": pid, "not_run": ctx.halt})
+            continue
+        ctx.paper = pid
+        man = per_paper(pid, rd / pid)
+        with sp.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"paper": pid, "halted": man.get("halted")}, sort_keys=True) + "\n")
+        rows.append({"paper": pid, "halted": man.get("halted"), "report_sha256": report(pid, rd / pid)})
+    out = dict(meta, papers=rows, run_halt=ctx.halt)
+    (rd / "run.json").write_text(json.dumps(out, sort_keys=True, indent=1) + "\n", encoding="utf-8")
+    return out

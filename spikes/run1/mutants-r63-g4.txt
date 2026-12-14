@@ -25,3 +25,8 @@ U2|r1.2a_pilot_run.py|PART_OUT_MAX_HIGH = 26001|part-bound-constant-changed|test
 U3|r1.2a_runners.py|pass|max-output-other-value-accepted|test_r1.2a_r73.py::test_max_output_value_other_than_32000_refused
 U4|r1.2a_runners.py|pass|max-output-env-not-set|test_r1.2a_r73.py::test_child_env_carries_32000
 U5|r1.2a_pilot.py|pass|max-tokens-halt-removed|test_r1.2a_r73.py::test_max_tokens_stop_halts_stage_a
+V1|r1.2a_run_loop.py|pass|ceiling-gate-bypassed|test_r1.2a_r75.py::test_ceiling_gate_halts_the_run
+V2|r1.2a_run_loop.py|if False:|sealed-key-recalled|test_r1.2a_r75.py::test_sealed_paper_never_recalled_on_resume
+V3|r1.2a_run_loop.py|row["gap_s"] = None|gap-not-logged|test_r1.2a_r75.py::test_gap_from_previous_call_of_same_paper_and_grader
+V4|r1.2a_run_logs.py|pass|prediction-sha-not-checked|test_r1.2a_r75.py::test_prediction_sha_checked_and_real_file_parsed
+V5|r1.2a_run_loop.py|pass|max-tokens-halt-removed|test_r1.2a_r75.py::test_max_tokens_on_a_grading_call_halts_the_run

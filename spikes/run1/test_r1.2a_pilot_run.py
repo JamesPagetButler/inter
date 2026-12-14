@@ -100,7 +100,7 @@ def test_missing_paper_list_refused(env):
 def test_sha_mismatch_refused_and_match_reaches_g2_stop(env):
     s = dry(env)[2]
     refused("--dry-run-sha256", args(env, dry_run_sha256="0" * 64))
-    refused("run path not built", args(env, dry_run_sha256=s))
+    refused("--prediction", args(env, dry_run_sha256=s))  # r75: the run path is built; it needs the pinned prediction
 
 
 def test_ceiling_gate_boundary():

@@ -13,7 +13,9 @@ every check stops with RunRefusal('run path not built'). Reuses r1.2a_probe_run'
 BUILD ONLY: the tests use the stub binaries and fakes; no model call, no network."""
 import argparse
 import importlib.util
+import json
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -21,6 +23,9 @@ _spec = importlib.util.spec_from_file_location("r1_2a_probe_run_pl", HERE / "r1.
 PR = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(PR)
 G, CK, L3, TS = PR.G, PR.CK, PR.L3, PR.TS
+LOOP = PR._load("r1.2a_run_loop.py", "r1_2a_run_loop_pl")  # r75: the run loop
+LOGS = PR._load("r1.2a_run_logs.py", "r1_2a_run_logs_pl")  # r75: the beekeeper's logs
+SF = PR._load("r1.2a_sysfile.py", "r1_2a_sysfile_pl")
 STEPS = {"extract": 0, "s2": 2, "s4": 4}  # Opus grading calls per paper
 EXTRA = (("papers", str), ("run-ceiling", int), ("gemini-dollar-cap", str))
 # r62 (packet #73 item 1, cartan 1897): a part's projected extraction output at the HIGH claim density
@@ -50,6 +55,8 @@ def parse_args(argv):
     p.add_argument("--data-dir", default=None)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--dry-run-sha256", default=None)
+    p.add_argument("--prediction", default=None)
+    p.add_argument("--prediction-sha256", default=None)
     return p.parse_args(argv)
 
 
@@ -126,12 +133,55 @@ def main(argv=None, out=None):
         return 3 if bad else 0
     if bad: raise RunRefusal("; ".join(bad))
     if a.dry_run_sha256 != psha: raise RunRefusal(f"--dry-run-sha256 {a.dry_run_sha256!r} != this plan's {psha}: run --dry-run first")  # Q7-anchor
-    raise RunRefusal("run path not built (Group 2, packet #73)")
+    if not (a.prediction and a.prediction_sha256): raise RunRefusal("--prediction and --prediction-sha256 are required for a real run")
+    res = real_run(a, v, psha, LOGS.read_prediction(a.prediction, a.prediction_sha256))
+    out.write(json.dumps({"run_halt": res["run_halt"], "papers": res["papers"]}, sort_keys=True) + "\n")
+    return 0
+
+
+def s4_make(a, ctx, sysdir, log):
+    """S4 on the file route, one runner per (grader, system) as L3's flow caches them, each behind Wrap."""
+    def make(g, system, system_sha):
+        if g["name"] == "gemini":
+            inner = PR.R.gemini_runner(a.gemini_python, a.gemini_model, system.decode("utf-8") if isinstance(system, bytes) else system,
+                                       a.gemini_temperature, a.gemini_thinking_budget, a.timeout, a.gemini_server_dir)
+        else:
+            inner = SF.opus_file_runner(a.claude_bin, sysdir, system, system_sha, a.grader_opus_model, a.timeout, log)
+        return LOOP.Wrap(g["name"], PR.P.PROVIDERS[g["name"]], inner, ctx, "C")
+    return make
+
+
+def real_run(a, v, psha, pred):
+    """The loop over the list with the real runners; a resume reuses --out-dir (sealed papers skipped)."""
+    P = PR.P
+    inp = PR.load_inputs(argparse.Namespace(**dict(vars(a), paper_id=v["ids"][0])), v)
+    rd = Path(a.out_dir)
+    rd.mkdir(parents=True, exist_ok=True)
+    cost = P.PC.PilotCost(rd / "cost.jsonl", a.stop, P.PROVIDERS)
+    ctx = LOOP.Ctx(cost=cost, gate=ceiling_gate, projected=lambda n: G.projected(n, G.RATE_DEFAULT, a.max_output_reserve),
+                   ceiling=a.run_ceiling, gemini_cap=a.gemini_dollar_cap, price_in=a.gemini_price_in,
+                   price_out=a.gemini_price_out, gemini_rate=G.RATE_DEFAULT, gemini_max_output=a.gemini_max_output,
+                   calls_path=rd / "calls.jsonl", clock=time.monotonic, halt_cls=P.PC.Halt)
+    runners = LOOP.wrap_all(PR.make_runners(a, inp), ctx, P.PROVIDERS)
+    grading = dict(PR.grading(a, v, inp), s4={"assembled": inp["system"], "make_runner": s4_make(a, ctx, rd / "s4-system", [])})
+    check = P.make_check(inp["rubric_id"], PR.X.load_validator(inp["x1"]["validator"]),
+                         json.loads(inp["x1"]["registry"].decode("utf-8")), inp["normalise"])
+    ents = {e["arxiv"]: (d, e) for d, e in TS.manifest_entries(v["data_dir"])}
+    per = lambda pid, od: P.run_probe(pid, TS.load_paper(*ents[pid]), out_dir=od, runners=runners, stop=a.stop,  # noqa: E731
+                                      purpose=a.purpose, normalise=inp["normalise"], check=check, W=v["W"],
+                                      W_source=a.window_source, head=a.head, inputs_sha256=inp["shas"], seed=a.seed,
+                                      S=a.S, reserve=a.max_output_reserve, model=a.extract_model, cost=cost, grading=grading)
+    rep = lambda pid, od: LOGS.paper_report(pid, od, cost_path=rd / "cost.jsonl", calls_path=rd / "calls.jsonl",  # noqa: E731
+                                            pred=pred, price_in=a.gemini_price_in, price_out=a.gemini_price_out)
+    meta = {"dry_run_sha256": psha, "prediction_sha256": pred["sha256"], "head": a.head, "max_step": a.max_step,
+            "claude_env": {PR.R.MAX_OUTPUT_ENV: PR.R.check_max_output(PR.R.MAX_OUTPUT_TOKENS)},
+            "run_ceiling": a.run_ceiling, "gemini_dollar_cap": a.gemini_dollar_cap, "papers_list": v["ids"]}
+    return LOOP.run_loop(v["ids"], run_dir=rd, ctx=ctx, per_paper=per, report=rep, meta=meta)
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (RunRefusal, PR.ProbeRefusal, G.PilotRefusal, L3.Refusal, PR.X.Refusal, TS.TextStructRefusal) as e:
+    except (RunRefusal, PR.ProbeRefusal, G.PilotRefusal, L3.Refusal, PR.X.Refusal, TS.TextStructRefusal, LOGS.PredictionRefusal) as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         sys.exit(2)

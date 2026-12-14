@@ -231,7 +231,11 @@ def _s4_maker(cx, g):
             proj = _s4_projection(g, call, warm)
             cx.log.append({"event": "s4-projection", "key": key, "grader": g["name"], "n": call["ns"][0],
                            "phase": "cached" if warm else "cold", "projected_x10": proj})
-            out = cx.call(g, key, "s4", text, run=lambda _g, t: inner(t), projected_x10=proj,  # F6-anchor
+            def s4call(_g, t):  # r75: S4 rows carry the inner runner's stop_reason
+                got = inner(t)
+                s4call.stop_reason = (getattr(inner, "last", None) or {}).get("stop_reason")
+                return got
+            out = cx.call(g, key, "s4", text, run=s4call, projected_x10=proj,  # F6-anchor
                           extra={"system_file_sha256": meta.get("system_file_sha256")})
             cx.s4_warm.add((cx.paper_id, g["name"]))
             cx.state.seal(key, out)

@@ -97,7 +97,9 @@ def opus_file_runner(claude_bin, run_dir, system, expected_sha, model, timeout, 
     def run(text):
         log.append({"event": "call", "call_sha256": sha256(text),
                     "system_file_sha256": sha})  # S8-anchor
-        return inner(text)
+        got = inner(text)
+        run.last = getattr(inner, "last", None)  # r75: stop_reason reaches the S4 row
+        return got
 
     run.meta = {"provider": "claude", "model": model, "system_route": "file",
                 "system_file_sha256": sha}
