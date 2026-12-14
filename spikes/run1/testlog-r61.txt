@@ -1,0 +1,89 @@
+== tests
+211 passed in 14.87s
+tests exit 0
+== baseline (unmutated copy)
+originals unchanged: yes
+BASELINE: PASS (18 passed in 0.69s)
+== mutants
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused
+S1 two-texts-one-path-accepted: NOT KILLED (own test test_two_texts_get_two_files_each_its_own_bytes passes; 1 unrelated failing)
+S1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_mode_wider_than_600_refused
+S2 mode-wider-than-600-accepted: KILLED (own test test_mode_wider_than_600_refused fails; 1 failing in all)
+S2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_write_once_never_overwrites
+S4 overwrite-accepted: KILLED (own test test_write_once_never_overwrites fails; 1 failing in all)
+S4 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_file_differing_from_pinned_assembly_refused
+S5 file-differs-from-pinned-assembly: KILLED (own test test_file_differing_from_pinned_assembly_refused fails; 1 failing in all)
+S5 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4layout.py::test_cost_log_carries_system_file_sha_via_file_route
+  failing test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused
+  failing test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600
+  failing test_r1.2a_sysfile.py::test_mode_wider_than_600_refused
+  failing test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes
+  failing test_r1.2a_sysfile_run.py::test_runner_passes_file_and_logs_both_shas
+S6 one-path-for-every-text: KILLED (own test test_two_texts_get_two_files_each_its_own_bytes fails; 6 failing in all)
+S6 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4layout.py::test_cost_log_carries_system_file_sha_via_file_route
+  failing test_r1.2a_sysfile.py::test_argv_file_route_other_flags_unchanged
+  failing test_r1.2a_sysfile_run.py::test_runner_passes_file_and_logs_both_shas
+S7 path-passed-as-string-prompt: KILLED (own test test_argv_file_route_other_flags_unchanged fails; 3 failing in all)
+S7 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile_run.py::test_runner_passes_file_and_logs_both_shas
+S8 system-file-sha-not-logged: KILLED (own test test_runner_passes_file_and_logs_both_shas fails; 1 failing in all)
+S8 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_run_dir_inside_repo_refused
+S9 run-dir-inside-repo: KILLED (own test test_run_dir_inside_repo_refused fails; 1 failing in all)
+S9 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile_run.py::test_string_route_refuses_over_131072_bytes
+S10 string-route-over-131072: KILLED (own test test_string_route_refuses_over_131072_bytes fails; 1 failing in all)
+S10 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4layout.py::test_paper_block_differing_between_claims_refused
+S12 paper-block-differs-accepted: KILLED (own test test_paper_block_differing_between_claims_refused fails; 1 failing in all)
+S12 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4layout.py::test_cost_log_carries_system_file_sha_via_file_route
+  failing test_r1.2a_s4layout.py::test_driver_groups_by_paper_strictly
+  failing test_r1.2a_s4layout.py::test_s4_shape_one_claim_paper_in_system
+S13 claim-leaks-into-system: KILLED (own test test_s4_shape_one_claim_paper_in_system fails; 3 failing in all)
+S13 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4layout.py::test_estimate_counts_paper_block_once
+S14 paper-block-counted-twice: KILLED (own test test_estimate_counts_paper_block_once fails; 1 failing in all)
+S14 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4layout.py::test_no_leak_each_line_from_its_own_record
+  failing test_r1.2a_s4layout.py::test_paper_block_differing_between_claims_refused
+S16 shared-state-leak: KILLED (own test test_no_leak_each_line_from_its_own_record fails; 2 failing in all)
+S16 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4layout.py::test_driver_groups_by_paper_strictly
+S17 papers-interleaved: KILLED (own test test_driver_groups_by_paper_strictly fails; 1 failing in all)
+S17 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4layout.py::test_cost_log_carries_system_file_sha_via_file_route
+S18 system-file-sha-not-in-cost-log: KILLED (own test test_cost_log_carries_system_file_sha_via_file_route fails; 1 failing in all)
+S18 exit 0
+mutants: 14/15 KILLED; not killed: S1
+== S1 own-test mapping CHANGED AFTER the result above, by director ruling (contextus-impl seq 1803):
+   S1 disables the 'exists with different bytes' guard; its own test is test_existing_path_with_different_bytes_refused
+   (was test_two_texts_get_two_files_each_its_own_bytes, a different property). Cartan may overrule.
+== baseline-gated re-run of S1 under the ruled mapping
+originals unchanged: yes
+BASELINE: PASS (18 passed in 0.68s)
+BASE exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused
+S1 two-texts-one-path-accepted: KILLED (own test test_existing_path_with_different_bytes_refused fails; 1 failing in all)
+S1 exit 0

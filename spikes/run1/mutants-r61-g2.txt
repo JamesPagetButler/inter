@@ -1,6 +1,6 @@
-S12|r1.2a_s4layout.py|elif False:|paper-block-differs-accepted
-S13|r1.2a_s4layout.py|system = assembled + SEP + block + text|claim-leaks-into-system
-S14|r1.2a_s4layout.py|chars = 2 * len(block.decode("utf-8")) + len(text.decode("utf-8"))|paper-block-counted-twice
-S16|r1.2a_s4layout.py|ln, ctx = s4_line(paper, c, by_id[order[0]["n"]])|shared-state-leak
-S17|r1.2a_s4layout.py|return list(calls)|papers-interleaved
-S18|r1.2a_s4layout.py|pass|system-file-sha-not-in-cost-log
+S12|r1.2a_s4layout.py|elif False:|paper-block-differs-accepted|test_r1.2a_s4layout.py::test_paper_block_differing_between_claims_refused
+S13|r1.2a_s4layout.py|system = assembled + SEP + block + text|claim-leaks-into-system|test_r1.2a_s4layout.py::test_s4_shape_one_claim_paper_in_system
+S14|r1.2a_s4layout.py|chars = 2 * len(block.decode("utf-8")) + len(text.decode("utf-8"))|paper-block-counted-twice|test_r1.2a_s4layout.py::test_estimate_counts_paper_block_once
+S16|r1.2a_s4layout.py|ln, ctx = s4_line(paper, c, by_id[order[0]["n"]])|shared-state-leak|test_r1.2a_s4layout.py::test_no_leak_each_line_from_its_own_record
+S17|r1.2a_s4layout.py|return list(calls)|papers-interleaved|test_r1.2a_s4layout.py::test_driver_groups_by_paper_strictly
+S18|r1.2a_s4layout.py|pass|system-file-sha-not-in-cost-log|test_r1.2a_s4layout.py::test_cost_log_carries_system_file_sha_via_file_route

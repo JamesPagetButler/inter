@@ -1,0 +1,49 @@
+== tests
+211 passed in 14.90s
+tests exit 0
+originals unchanged: yes
+S1 two-texts-one-path-accepted: KILLED (pytest exit 1; 7 failing: FAILED ../../../../tmp/tmp.cpgtUR9rLg/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.cpgtUR9rLg/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.cpgtUR9rLg/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S1 exit 0
+originals unchanged: yes
+S2 mode-wider-than-600-accepted: KILLED (pytest exit 1; 7 failing: FAILED ../../../../tmp/tmp.toYJHDvhEP/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.toYJHDvhEP/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.toYJHDvhEP/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S2 exit 0
+originals unchanged: yes
+S4 overwrite-accepted: KILLED (pytest exit 1; 8 failing: FAILED ../../../../tmp/tmp.7dhE2acZTE/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.7dhE2acZTE/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.7dhE2acZTE/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S4 exit 0
+originals unchanged: yes
+S5 file-differs-from-pinned-assembly: KILLED (pytest exit 1; 8 failing: FAILED ../../../../tmp/tmp.S1Gydbx1E9/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.S1Gydbx1E9/run1/test_r1.2a_sysfile.py::test_file_differing_from_pinned_assembly_refused FAILED ../../../../tmp/tmp.S1Gydbx1E9/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes )
+S5 exit 0
+originals unchanged: yes
+S6 one-path-for-every-text: KILLED (pytest exit 1; 7 failing: FAILED ../../../../tmp/tmp.nJBdLF5wwQ/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.nJBdLF5wwQ/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.nJBdLF5wwQ/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S6 exit 0
+originals unchanged: yes
+S7 path-passed-as-string-prompt: KILLED (pytest exit 1; 8 failing: FAILED ../../../../tmp/tmp.epIEmLgwgx/run1/test_r1.2a_sysfile.py::test_argv_file_route_other_flags_unchanged FAILED ../../../../tmp/tmp.epIEmLgwgx/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.epIEmLgwgx/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes )
+S7 exit 0
+originals unchanged: yes
+S8 system-file-sha-not-logged: KILLED (pytest exit 1; 7 failing: FAILED ../../../../tmp/tmp.MQEs4ClKlF/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.MQEs4ClKlF/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.MQEs4ClKlF/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S8 exit 0
+originals unchanged: yes
+S9 run-dir-inside-repo: KILLED (pytest exit 1; 1 failing: FAILED ../../../../tmp/tmp.4ay8htyNWn/run1/test_r1.2a_sysfile.py::test_run_dir_inside_repo_refused )
+S9 exit 0
+originals unchanged: yes
+S10 string-route-over-131072: KILLED (pytest exit 1; 8 failing: FAILED ../../../../tmp/tmp.nw5ADyrFfa/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.nw5ADyrFfa/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.nw5ADyrFfa/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S10 exit 0
+originals unchanged: yes
+S12 paper-block-differs-accepted: KILLED (pytest exit 1; 8 failing: FAILED ../../../../tmp/tmp.df1d9CIKIZ/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.df1d9CIKIZ/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.df1d9CIKIZ/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S12 exit 0
+originals unchanged: yes
+S13 claim-leaks-into-system: KILLED (pytest exit 1; 9 failing: FAILED ../../../../tmp/tmp.Kw1sWx1JUO/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.Kw1sWx1JUO/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.Kw1sWx1JUO/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S13 exit 0
+originals unchanged: yes
+S14 paper-block-counted-twice: KILLED (pytest exit 1; 8 failing: FAILED ../../../../tmp/tmp.b8Le0EYjrE/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.b8Le0EYjrE/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.b8Le0EYjrE/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S14 exit 0
+originals unchanged: yes
+S16 shared-state-leak: KILLED (pytest exit 1; 9 failing: FAILED ../../../../tmp/tmp.ciM3Ra60iy/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.ciM3Ra60iy/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.ciM3Ra60iy/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S16 exit 0
+originals unchanged: yes
+S17 papers-interleaved: KILLED (pytest exit 1; 8 failing: FAILED ../../../../tmp/tmp.h1cv4aUSv7/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.h1cv4aUSv7/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.h1cv4aUSv7/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S17 exit 0
+originals unchanged: yes
+S18 system-file-sha-not-in-cost-log: KILLED (pytest exit 1; 7 failing: FAILED ../../../../tmp/tmp.2jUgBlajJh/run1/test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600 FAILED ../../../../tmp/tmp.2jUgBlajJh/run1/test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes FAILED ../../../../tmp/tmp.2jUgBlajJh/run1/test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused )
+S18 exit 0
+mutants: 15/15 KILLED
