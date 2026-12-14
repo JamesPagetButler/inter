@@ -1,0 +1,44 @@
+== tests
+179 passed in 12.06s
+tests exit 0
+E   Failed: DID NOT RAISE <class 'r1_2a_l3_call_t.Refusal'>
+E   r1_2a_l3_call_t.Refusal: assembled system message for gemini: expected 8cc1c9b5aaeeaa358311374746bf4fd1770ae59bb60ba8a435d194232106a56d, got 338a3dc6b03ce1b5ef67f9c5c297e0ddf39183f8586f3621442ca422b895d870
+E   AssertionError: Regex pattern did not match.
+E   Failed: DID NOT RAISE <class 'r1_2a_l3_call_t.Refusal'>
+E   r1_2a_l3_call_t.Refusal: assembled system message for gemini: expected 8cc1c9b5aaeeaa358311374746bf4fd1770ae59bb60ba8a435d194232106a56d, got 80a49d27a42c1221f0611616dc451a49c95ab5a4ede94563dc59580a86048554
+E   AssertionError: Regex pattern did not match.
+FAILED ../../../..spikes/run1/test_r1.2a_l3_call.py::test_g1_doctored_input_refused[adjudicator]
+FAILED ../../../..spikes/run1/test_r1.2a_l3_call.py::test_g1_doctored_input_refused[grader]
+L1 input-pin-check-off: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+L1 exit 0
+E   r1_2a_l3_call_t.Refusal: assembled system message for gemini: expected 8cc1c9b5aaeeaa358311374746bf4fd1770ae59bb60ba8a435d194232106a56d, got b5ba217cacd6e124caeaef7777948692bde7b84fb23601e43cd3de88d8b07737
+E   r1_2a_l3_call_t.Refusal: assembled system message for gemini: expected 8cc1c9b5aaeeaa358311374746bf4fd1770ae59bb60ba8a435d194232106a56d, got b5ba217cacd6e124caeaef7777948692bde7b84fb23601e43cd3de88d8b07737
+FAILED ../../../..spikes/run1/test_r1.2a_l3_call.py::test_g1_real_inputs_assemble_to_pin
+FAILED ../../../..spikes/run1/test_r1.2a_l3_call.py::test_g1_sampling_and_data_dir
+L2 different-assembly: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L2 exit 0
+E   Failed: DID NOT RAISE <class 'r1_2a_l3_call_t.Refusal'>
+FAILED ../../../..spikes/run1/test_r1.2a_l3_call.py::test_g1_unpinned_assembly_refused
+L3 unpinned-assembly: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L3 exit 0
+E   AssertionError: assert None == 'rubric-id-mismatch'
+E   AssertionError: assert None == 'rubric-id-mismatch'
+FAILED ../../../..spikes/run1/test_r1.2a_l3_parse.py::test_g2_whole_call_invalid[badrubric-rubric-id-mismatch]
+FAILED ../../../..spikes/run1/test_r1.2a_l3_parse.py::test_echo_label_strict
+L21 rubric-id-mismatch-accepted: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+L21 exit 0
+E   AssertionError: assert None == 'rubric-id-mismatch'
+FAILED ../../../..spikes/run1/test_r1.2a_l3_parse.py::test_echo_label_strict
+L71 label-less-echo-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L71 exit 0
+E   AssertionError: grader: example lacks the label
+FAILED ../../../..spikes/run1/test_r1.2a_l3_call.py::test_echo_example_carries_label
+L72 echo-example-reverted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+L72 exit 0
+mutants: 6/6 KILLED

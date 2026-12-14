@@ -217,3 +217,21 @@ def test_g6_census_never_skips_a_claim_uncovered_all_incomplete():
     got = [r["n"] for r in rows]
     assert sorted(got) == sorted(want) and len(got) == 4, f"claims missing from census: {got}"
     assert all(r["status"] == "incomplete" for r in rows), f"not all incomplete: {rows}"
+
+
+def test_echo_label_strict():
+    """packet #56 (r60): the parser stays strict. An echo without the `RUBRIC-ID: ` label (the
+    probe's Gemini shape: 11 characters short, every other character equal) is still
+    rubric-id-mismatch; the whole line, label inside the string, parses."""
+    assert RID.startswith("RUBRIC-ID: ")
+    good = {"n": 1, "grade": "faithful", "reason": "r", "move_up": False, "move_up_reason": ""}
+
+    def run(echo):
+        out = "\n".join([json.dumps(good), json.dumps({"rubric_id": echo}), "GRADES-END",
+                         json.dumps({"p4": {}})]) + "\n"
+        return P.parse(out.encode("utf-8"), [1], RID)
+    bare = run(RID[len("RUBRIC-ID: "):])
+    assert bare["call_error"] == "rubric-id-mismatch"
+    assert all(r["status"] == "grade-invalid" for r in bare["rows"])
+    ok = run(RID)
+    assert not ok.get("call_error") and ok["rows"][0]["status"] == "graded"

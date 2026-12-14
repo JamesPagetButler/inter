@@ -79,7 +79,7 @@ def parse(stdout, call_ns, rubric_id):
     p4 = p4s[0]["p4"]
     if not head or set(_obj(head[-1])) != {"rubric_id"}:
         return _invalid_call(call_ns, "rubric-id-missing", p4)
-    if _obj(head[-1])["rubric_id"] != rubric_id:  # L21-anchor
+    if _obj(head[-1])["rubric_id"] != rubric_id:  # L21-anchor # L71-anchor
         return _invalid_call(call_ns, "rubric-id-mismatch", p4)
     seen = {}
     for s in head[:-1]:

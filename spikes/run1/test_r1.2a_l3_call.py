@@ -17,9 +17,9 @@ import pytest
 HERE = Path(__file__).resolve().parent
 REPO = os.environ.get("L3_REPO", str(HERE.parent.parent))
 FAKE = [sys.executable, str(HERE / "fake_grader_l3.py")]
-BLOBS = {"grader": "19e18fe7c9225af1363f2ab262243c0b4c47b5f9",
-         "resolution": "fbdd097c6f9607902d54468fcc687ca2a07bd82a",
-         "adjudicator": "1ac16ec05bf9632631a99e7a4de80a5a6709c8ee",
+BLOBS = {"grader": "5ab2c3803b575aacb8a48bfe98d8c44f3263f3ae",
+         "resolution": "a57b4071e92263ff4cd853135848d481cd14edcc",
+         "adjudicator": "24027b81d8909fee67ef03a2832732e700f632fa",
          "rubric": "876de00e6e335dd2b1837468872a2a66dddcbaac"}
 
 
@@ -289,3 +289,19 @@ def test_g1_marker_never_a_grade():
         row = L3.attach({"n": 1, "grade": g}, lines[1])
         assert row["grade"] == g
         assert row["evidence"]["citation_markers"] == lines[1]["citation_markers"]
+
+
+# packet #56 (r60): each of the three pinned L3 prompts shows the `RUBRIC-ID: ` label INSIDE the
+# JSON string of its worked echo example. L72 reverts the blobs to the r48 prompts: this must fail.
+OLD_PROMPT_BLOBS = {'grader': '19e18fe7c9225af1363f2ab262243c0b4c47b5f9', 'resolution': 'fbdd097c6f9607902d54468fcc687ca2a07bd82a', 'adjudicator': '1ac16ec05bf9632631a99e7a4de80a5a6709c8ee'}
+
+
+def test_echo_example_carries_label():
+    blobs = BLOBS  # L72-anchor
+    for name in ("grader", "resolution", "adjudicator"):
+        text = subprocess.run(["git", "-C", REPO, "cat-file", "blob", blobs[name]], check=True,
+                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE).stdout.decode("utf-8")
+        at = [i for i in range(len(text)) if text.startswith('{"rubric_id": "', i)]
+        assert at, f"{name}: no worked echo example"
+        for i in at:
+            assert text.startswith('{"rubric_id": "RUBRIC-ID: ', i), f"{name}: example lacks the label"

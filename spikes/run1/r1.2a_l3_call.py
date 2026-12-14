@@ -42,15 +42,15 @@ markers = _load("r1.2a_markers.py", "r1_2a_markers_l3")
 s3 = _load("r1.2a_s3.py", "r1_2a_s3_l3")
 
 PINS = {
-    "grader": "479ab6974303766415831b6300ab4f96d2279794cde982e23b8ad93900baaf73",
-    "resolution": "0e8e4104eaa841f36313e1fdf8989cea074088af8b041610f2ace2166fa5193d",
-    "adjudicator": "98ef09ff7a846bb4584e3c718232c8dbd61963b1c0e48c9020ade6186bed781a",
+    "grader": "cde64b411202f44c508ca853e8b0e1a662ec424b84dd8e6ad4893cdf81dbf5a8",
+    "resolution": "8db36fdbe489ee21ce6910d937569321115c20dba6e241b50aacf4b2d1c6b15f",
+    "adjudicator": "0735ab89b7a13fdf4f41d3ab6e1d8b24cc63e53ca7628b3bb18fe90ca926d41e",
     "rubric": "8f9f25b6da7af4c02c268c7844ceaedebc40313a25c387c8a38866ded6a293cd",
 }
 # grader prompt + "---" line + rubric; the same bytes for both graders, each pinned
 ASSEMBLED_SHA = {
-    "opus": "47075088a4019fd548cfea3540b35d43947e4772be5f03c1902f07d35b9d4d5b",
-    "gemini": "47075088a4019fd548cfea3540b35d43947e4772be5f03c1902f07d35b9d4d5b",
+    "opus": "8cc1c9b5aaeeaa358311374746bf4fd1770ae59bb60ba8a435d194232106a56d",
+    "gemini": "8cc1c9b5aaeeaa358311374746bf4fd1770ae59bb60ba8a435d194232106a56d",
 }
 SEP_LINE = b"---\n"
 OPUS_SAMPLING = "not settable"

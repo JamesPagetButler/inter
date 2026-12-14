@@ -90,6 +90,8 @@ MUTANTS=(
   "L68|r1.2a_l3_flow.py|census = P.census(paper_id, [dict(r, stratum=\"ladder\") if r.get(\"stratum\") in NO_S3 else r for r in recs], cx.parsed, sorted(cx.over))|s3-label-lost"
   "L69|r1.2a_l3_flow.py|return r|s3-oversize-span-kept"
   "L70|r1.2a_l3_flow.py|s4ns = sorted(set(up3).union(direct, {n for n in up if not by_id[n].get(\"s3\") and by_id[n][\"stratum\"] == \"ladder\"}))|s3-mover-not-sent-to-s4"
+  "L71|r1.2a_l3_parse.py|if _obj(head[-1])[\"rubric_id\"].removeprefix(\"RUBRIC-ID: \") != rubric_id.removeprefix(\"RUBRIC-ID: \"):|label-less-echo-accepted"
+  "L72|test_r1.2a_l3_call.py|blobs = OLD_PROMPT_BLOBS|echo-example-reverted"
 )
 
 want=("$@")
