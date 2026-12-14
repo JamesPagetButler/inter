@@ -160,3 +160,11 @@ def test_gemini_count_tokens_on_the_same_path(stub):
     n = named("gemini-count", gem(stub).count_tokens, TEXT.encode("utf-8"))
     c = calls(stub["rec"])
     assert n == 777 and c[-1]["argv"][3] == "count", f"item10 property: count_tokens ({n}, {c[-1]['argv'][3:4]})"
+
+
+def test_r69_e2big_boundary_131071_allowed_131072_refused(monkeypatch):  # packet #69 item 1, mutant F8
+    monkeypatch.setattr(R, "claude_argv_runner", lambda argv, model, timeout: "string-route")
+    monkeypatch.setattr(R.X, "build_argv", lambda *a: ["claude"])
+    assert R.opus_runner("claude", "a" * 131071, MODEL, 5) == "string-route"
+    with pytest.raises(R.RunnerRefusal, match="131072 bytes"):
+        R.opus_runner("claude", "a" * 131072, MODEL, 5)

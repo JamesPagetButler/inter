@@ -200,12 +200,19 @@ def _reveal_parse(cx, step, keys):
     return rows
 
 
+# r69 (packet #69, cartan 1844): the uncached per-call block of every warm S4 call. Measured
+# [M, n=1, synthetic: packet #60 cache test B, only the question changed: created 6,918, read
+# 73,478]. Created tokens are charged at weight 1.0, so +10 x 6918 in x10 units per warm call.
+S4_UNCACHED_PER_CALL = 6918
+
+
 def _s4_projection(g, call, warm):
     """Weighted x10 projection of one S4 call: cold = the whole estimate at full weight; cached =
-    the paper block at the read rate (1/10), the rest at full weight."""
+    the paper block at the read rate (1/10), the rest at full weight, plus S4_UNCACHED_PER_CALL
+    (the per-call block the cache still creates, r69) at full weight."""
     est = call["estimate"]
     line = L3.estimate(g, len(call["text"].decode("utf-8")), 1)
-    return 10 * line + (est - line) if warm else 10 * est
+    return 10 * line + (est - line) + 10 * S4_UNCACHED_PER_CALL if warm else 10 * est  # F9-anchor
 
 
 def _s4_maker(cx, g):

@@ -51,7 +51,10 @@ def test_runner_passes_file_and_logs_both_shas(stub):
 
 
 def test_string_route_refuses_over_131072_bytes(stub):
-    R.opus_runner(stub["claude"], "x" * 131072, MODEL, 60)  # at the limit: built, never run here
+    # r70 old-shape update: MAX_ARG_STRLEN counts the trailing NUL, so the guard is >= (packet #69 item 1)
+    R.opus_runner(stub["claude"], "x" * 131071, MODEL, 60)  # last allowed: built, never run here
+    with pytest.raises(R.RunnerRefusal, match="E2BIG"):
+        R.opus_runner(stub["claude"], "x" * 131072, MODEL, 60)  # at the limit: refused
     with pytest.raises(R.RunnerRefusal, match="E2BIG"):
         R.opus_runner(stub["claude"], "x" * 131073, MODEL, 60)
     assert not stub["rec"].exists()

@@ -69,7 +69,7 @@ def test_s4flow_first_call_cold_then_cached(monkeypatch):
     for e, (_, t) in zip(proj, rn.s4calls):
         g, total = gs[e["grader"]], est[e["grader"], e["n"]]
         line = g["fixed"] + (g["milli_per_char"] * len(t.decode("utf-8")) + 999) // 1000 + g["out_per_claim"]
-        assert e["projected_x10"] == (10 * total if e["phase"] == "cold" else 10 * line + total - line)
+        assert e["projected_x10"] == (10 * total if e["phase"] == "cold" else 10 * line + total - line + 10 * 6918)  # r69: + S4_UNCACHED_PER_CALL
     assert [p for k, p in hk.seen if k.startswith("s4/")] == [e["projected_x10"] for e in proj]
 
 
@@ -137,3 +137,17 @@ def test_s4flow_two_s4_claims_two_keys_two_seals(monkeypatch):  # packets #65-#6
 
 def rows_at_ns(r, g):
     return sorted(TF.rows_at(r, "s4", g))
+
+
+FL69 = _load("r1.2a_l3_flow.py", "r1_2a_l3_flow_r69")
+
+
+def test_r69_warm_projection_carries_uncached_per_call(monkeypatch):  # packet #69 item 2, mutant F9
+    monkeypatch.setattr(FL69.L3, "estimate", lambda g, chars, k: 1000)
+    call = {"estimate": 50000, "text": b"claim"}
+    assert FL69._s4_projection({}, call, True) == 10 * 1000 + 49000 + 10 * 6918  # old figure + n=1 constant
+
+
+def test_r69_cold_projection_unchanged(monkeypatch):  # packet #69 item 2: the first call stays cold
+    monkeypatch.setattr(FL69.L3, "estimate", lambda g, chars, k: 1000)
+    assert FL69._s4_projection({}, {"estimate": 50000, "text": b"claim"}, False) == 500000

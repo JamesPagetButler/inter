@@ -118,3 +118,27 @@ def test_cost_log_carries_system_file_sha_via_file_route(asm, stub):
     assert [p.name for p in stub["run"].iterdir()] == [want]
     recs = [json.loads(x) for x in stub["rec"].read_text(encoding="utf-8").splitlines()]
     assert all("--system-prompt-file" in r["argv"] and T.P1 not in r["stdin"] for r in recs)
+
+
+S3 = _load("r1.2a_s3.py", "r1_2a_s3_r69")
+
+
+def _r69_assign(w):
+    rs, n = T.recs(), len(T.TEXT)
+    for r in rs:
+        r.setdefault("log", [])
+    parts = [[0, n // 3], [n // 3, 2 * n // 3], [2 * n // 3, n]]  # a chunked paper: three parts
+    return S3.s4_assign(T.Paper(T.TEXT), rs, w, parts=parts, kept_parts=[i % 3 for i in range(len(rs))]), n
+
+
+def test_r69_chunked_paper_fitting_grader_window_is_whole(asm):  # packet #69 item 3a
+    rs, n = _r69_assign(1_000_000)
+    assert rs and all(r["s4"] == [[0, n]] and r["s4_mode"] == "s4-whole" for r in rs)
+    assert S4.build_s4("p69", T.Paper(T.TEXT), T.claims(), rs, T.opus(), asm)
+
+
+def test_r69_s4_part_refused_naming_the_mode(asm):  # packet #69 item 3b: the known limit, pinned
+    rs, _ = _r69_assign(10)
+    assert all(r["s4_mode"] == "s4-part" for r in rs)
+    with pytest.raises(S4.Refusal, match="s4-part"):
+        S4.build_s4("p69", T.Paper(T.TEXT), T.claims(), rs, T.opus(), asm)

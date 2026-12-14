@@ -50,6 +50,8 @@ def build_s4(paper_id, paper, claims, recs, g, assembled, ns=None):
     """One paper's S4 calls for grader g -> {calls, over_window, log}."""
     if sha256(assembled) not in L3.ASSEMBLED_SHA.values():
         raise Refusal("the S4 system head is not the pinned assembled grader system")
+    if any(r.get("s4_mode") == "s4-part" for r in recs):  # r69 item 3: a known limit, pinned
+        raise Refusal(f"paper {paper_id}: S4 mode s4-part is not supported by the cached-paper layout")
     by_id = {r["id"]: r for r in recs}
     order = L3.doc_order(paper, claims, by_id, "s4", ns)
     block, calls, over, log = None, [], [], []

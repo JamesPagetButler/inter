@@ -88,7 +88,9 @@ def opus_runner(claude_bin, system_prompt, model, timeout):
     if not system_prompt:
         raise RunnerRefusal("the system prompt is required")
     n = len(system_prompt.encode("utf-8"))
-    if n > ARG_MAX_SYSTEM:  # S10-anchor
+    # r69: MAX_ARG_STRLEN counts the trailing NUL, so a string of ARG_MAX_SYSTEM bytes already fails
+    over = n >= ARG_MAX_SYSTEM  # F8-anchor
+    if over:  # S10-anchor
         raise RunnerRefusal(f"system prompt is {n} bytes, over {ARG_MAX_SYSTEM}: --system-prompt "
                             "<string> fails with E2BIG; use the system-file route (r1.2a_sysfile.py)")
     return claude_argv_runner(X.build_argv(claude_bin, system_prompt, model), model, timeout)
