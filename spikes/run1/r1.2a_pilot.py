@@ -153,10 +153,8 @@ def stage_c_l3(ctx, grading):
         return runners[g["name"]](text)
 
     claims = [{k: v for k, v in c.items() if k != "part_span"} for c in ctx["extraction"]["claims"]]
-    # seat 3 fix: stage B's s3_build relabels a placed claim's stratum s3-none / s3-oversize; L3
-    # grades S1/S2 only for stratum "ladder", so those claims would never be graded.
-    recs = [dict(r, stratum="ladder") if r.get("stratum") in ("s3-none", "s3-oversize") else r
-            for r in ctx["ladder"]["records"]]
+    # seat 4 (cartan 1682): L3 grades s3-none / s3-oversize at S1/S2 itself; records as stage B made them.
+    recs = ctx["ladder"]["records"]
     res = FLOW.run_paper(pid, L.Paper(ctx["paper"], ctx["normalise"]), claims, recs,
                          grading["graders"], run, FLOW.State(), grading["rid"], ctx["normalise"], cost,
                          max_step=grading["max_step"], check_call=grading.get("check_call"))

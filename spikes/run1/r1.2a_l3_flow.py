@@ -194,6 +194,18 @@ def _inside(seg, segs):
     return any(s <= seg[0] and seg[1] <= e for s, e in segs)
 
 
+NO_S3 = ("s3-none", "s3-oversize")
+LADDER_STRATA = ("ladder",) + NO_S3
+
+
+def ladder_view(r):
+    """cartan seq 1682: for stratum s3-none / s3-oversize the S3 step is ABSENT (any span the record
+    carries is ignored), so a mover goes to S4 by rule and nesting skips S3; the label is kept."""
+    if r.get("stratum") in NO_S3:
+        return dict(r, s3=None)  # L69-anchor
+    return r
+
+
 def check_nesting(rec):
     """Each present step's segments lie inside the next present step's (S1 in S2 in S3 in S4)."""
     present = [s for s in L3.STEPS if rec.get(s)]
@@ -398,11 +410,12 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
         raise Refusal(f"max_step must be one of {MAX_STEPS}, got {max_step!r}")
     if check_call is not None and max_step != "s2":
         raise Refusal("check_call is only for max_step s2")
-    cx = _Run(paper_id, paper, claims, recs, graders, run, state, rid, normalise,
+    views = [ladder_view(r) for r in recs]
+    cx = _Run(paper_id, paper, claims, views, graders, run, state, rid, normalise,
               hooks or NullHooks())
     names = [g["name"] for g in graders]
-    by_id = {r["id"]: r for r in recs}
-    ladder = [r["id"] for r in recs if r.get("stratum") == "ladder" and r.get("s1")]
+    by_id = {r["id"]: r for r in views}
+    ladder = [r["id"] for r in views if r.get("stratum") in LADDER_STRATA and r.get("s1")]  # L67-anchor
     for n in ladder:
         check_nesting(by_id[n])
     direct = [r["id"] for r in recs if r.get("stratum") == "s4-direct" and r.get("s4")]
@@ -425,7 +438,7 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
             for n in s3ns:
                 highest[n] = "s3"
             up3 = moved(cx.rows["s3"], s3ns, names)
-        s4ns = sorted({n for n in up if not by_id[n].get("s3")} | set(up3) | set(direct))
+        s4ns = sorted({n for n in up if not by_id[n].get("s3")} | set(up3) | set(direct))  # L70-anchor
         s4ns = [n for n in s4ns if by_id[n].get("s4")]
         if s4ns:
             grade_step(cx, "s4", s4ns)
@@ -462,7 +475,7 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
                            revised_reasons=resolution[n]["revised_reasons"],
                            revised_changed=resolution[n]["revised_changed"])
             final.append(row)
-    census = P.census(paper_id, recs, cx.parsed, sorted(cx.over))
+    census = P.census(paper_id, recs, cx.parsed, sorted(cx.over))  # L68-anchor
     if halted:
         for r in census:
             if r["status"] != "over-window":

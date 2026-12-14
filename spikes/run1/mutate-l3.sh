@@ -86,6 +86,10 @@ MUTANTS=(
   "L64|r1.2a_l3_flow.py|ns = sorted(r[\"id\"] for r in cx.recs if r.get(step))[:2]|check-runs-second-claim"
   "L65|r1.2a_l3_flow.py|out = cx.call(g, key, step, call[\"text\"], stage=\"grade\")|check-logged-as-grade"
   "L66|r1.2a_l3_flow.py|pass|check-without-own-stop"
+  "L67|r1.2a_l3_flow.py|ladder = [r[\"id\"] for r in views if r.get(\"stratum\") == \"ladder\" and r.get(\"s1\")]|s3-strata-not-graded"
+  "L68|r1.2a_l3_flow.py|census = P.census(paper_id, [dict(r, stratum=\"ladder\") if r.get(\"stratum\") in NO_S3 else r for r in recs], cx.parsed, sorted(cx.over))|s3-label-lost"
+  "L69|r1.2a_l3_flow.py|return r|s3-oversize-span-kept"
+  "L70|r1.2a_l3_flow.py|s4ns = sorted(set(up3).union(direct, {n for n in up if not by_id[n].get(\"s3\") and by_id[n][\"stratum\"] == \"ladder\"}))|s3-mover-not-sent-to-s4"
 )
 
 want=("$@")

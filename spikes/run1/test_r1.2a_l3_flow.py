@@ -405,3 +405,52 @@ def test_l5_check_call_needs_its_own_stop(monkeypatch):
     r, rn = run_s2(monkeypatch, check_call={"n": 1, "step": "s4", "stop": 5})
     assert r["check"]["halted"] and not [k for k in r["check"]["keys"]], "NAMED check-own-stop-ignored"
     assert len(rn.calls) == 4
+
+
+# ---- L5 seat 4 (packet #50, cartan seq 1682): s3-none / s3-oversize graded, S3 absent ----
+RK = _load("r1.2a_rs_kappa.py", "r1_2a_rs_kappa_l3s4")
+MOVE12 = {"gemini": {"FAKE_L3_MOVEUP": {"1": "The proof is outside this paragraph.",
+                                        "2": "The proof is outside this paragraph."}}}
+
+
+def _s3x_recs():
+    """claim 2 s3-oversize carrying an S3 span (it must be ignored); claim 3 s3-none."""
+    rs = H.recs()
+    p0, p2 = H.span(H.P0), H.span(H.P2)
+    rs[1].update(stratum="s3-oversize", s3=[[p0[0], p2[1]]])
+    rs[2]["stratum"] = "s3-none"
+    return rs
+
+
+def test_s4_s3_strata_graded_at_s1_and_s2(monkeypatch):
+    r, _ = run(monkeypatch, MOVE12, rs=_s3x_recs())
+    for s in ("s1", "s2"):
+        for g in ("opus", "gemini"):
+            got = rows_at(r, s, g)
+            assert 2 in got and 3 in got, f"NAMED s3-strata-not-graded: {s}/{g} graded {sorted(got)}"
+
+
+def test_s4_s3_stratum_label_survives_to_census(monkeypatch):
+    r, _ = run(monkeypatch, MOVE12, rs=_s3x_recs())
+    st = {c["n"]: c["stratum"] for c in r["census"]}
+    assert st[2] == "s3-oversize" and st[3] == "s3-none", f"NAMED s3-label-lost: census {st}"
+    assert fin(r)[2]["stratum"] == "s3-oversize" and fin(r)[3]["stratum"] == "s3-none"
+
+
+def test_s4_s3_oversize_span_never_graded_at_s3(monkeypatch):
+    r, rn = run(monkeypatch, MOVE12, rs=_s3x_recs())
+    assert "s3" not in r["rows"], f"NAMED s3-oversize-graded-at-s3: {r['rows'].get('s3')}"
+    assert all(2 not in rows_at(r, "s3", g) for g in r["rows"].get("s3", {}))
+    assert fin(r)[2]["step"] == "s4", f"NAMED s3-mover-not-sent-to-s4: final {fin(r)[2]}"
+
+
+def test_s4_s3_mover_s4_grade_in_rule_counts_not_kappa_pool(monkeypatch):
+    r, _ = run(monkeypatch, MOVE12, rs=_s3x_recs())
+    for g in ("opus", "gemini"):
+        assert 2 in rows_at(r, "s4", g), f"NAMED s3-mover-not-sent-to-s4: {g} s4 graded {sorted(rows_at(r, 's4', g))}"
+    pp = [{"paper": "p1", "half": "in-sample", "chunked": False, "result": r}]
+    c = RK.by_rule_counts(pp)["counts"]
+    assert c["s3-oversize"] == 1 and c["s3-none"] == 1, f"NAMED s3-label-lost: by-rule {c}"
+    cm = RK.conditional_move_up(pp, "s4")["halves"]["in-sample"]["unchunked"]
+    assert cm["n"] == 1, f"NAMED s3-mover-pooled-in-kappa: conditional n {cm['n']}, want 1 (claim 1 only)"
+    assert cm["by_rule"]["counts"]["s3-oversize"] == 1
