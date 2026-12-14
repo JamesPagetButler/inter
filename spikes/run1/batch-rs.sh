@@ -4,22 +4,22 @@
 # wait 300 s and retry that mutant, up to 6 retries. stderr and the exit code of every run are
 # logged; a mutant with no result counts NOT killed. Stops before starting if /proc/pressure/io
 # "some avg10" is 20 or more.
-#   bash spikes/run1/batch-rs.sh [log]     (default log: spikes/run1/testlog-rs-s1.txt, tee)
+#   [RS_IDS=regex] [RS_LABEL=label] bash spikes/run1/batch-rs.sh [log]   (RS_IDS: run only the matching mutant ids)     (default log: spikes/run1/testlog-rs-s1.txt, tee)
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
 LOG=${1:-$D/testlog-rs-s1.txt}
-BR=(boxrun --wait --priority P3 --label rs2-s1 --timeout 600 --)
+BR=(boxrun --wait --priority P3 --label ${RS_LABEL:-rs2-s1} --timeout 600 --)
 {
   echo "== io pressure: $(head -1 /proc/pressure/io)"
   avg=$(awk '/^some/{split($2,a,"="); print a[2]}' /proc/pressure/io)
   if awk -v a="$avg" 'BEGIN{exit !(a >= 20)}'; then echo "io pressure some avg10=$avg >= 20: NOT STARTED"; exit 3; fi
   echo "== tests"
   "${BR[@]}" env L3_REPO="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider \
-    --import-mode=importlib -rf --tb=line $D/test_r1.2a_rs_kappa.py $D/test_r1.2a_rs_tables.py 2>&1 | grep -E 'passed|failed|error|^FAILED|^E  '
+    --import-mode=importlib -rf --tb=line $D/test_r1.2a_rs_kappa.py $D/test_r1.2a_rs_tables.py $D/test_r1.2a_rs_main.py 2>&1 | grep -E 'passed|failed|error|^FAILED|^E  '
   trc=${PIPESTATUS[0]}
   echo "tests exit $trc"
-  ids=$(grep -oE '^  "[A-Z]+[0-9]+\|' $D/mutate-rs.sh | tr -d ' "|')
+  ids=$(grep -oE '^  "[A-Z]+[0-9]+\|' $D/mutate-rs.sh | tr -d ' "|' | grep -E "${RS_IDS:-.}")
   killed=0; total=0; notk=()
   for id in $ids; do
     total=$((total+1)); rc=88; try=0; out=""

@@ -11,8 +11,8 @@
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
-TESTS=(test_r1.2a_rs_kappa.py test_r1.2a_rs_tables.py)
-FILES=(r1.2a_rs_kappa.py r1.2a_rs_tables.py)
+TESTS=(test_r1.2a_rs_kappa.py test_r1.2a_rs_tables.py test_r1.2a_rs_main.py)
+FILES=(r1.2a_rs_kappa.py r1.2a_rs_tables.py r1.2a_rs_main.py r1.2a_rs_cost.py)
 orig_shas() { for f in "${FILES[@]}"; do [ -f "$D/$f" ] && sha256sum "$D/$f"; done; }
 BEFORE=$(orig_shas)
 TMP=$(mktemp -d)
@@ -45,6 +45,20 @@ MUTANTS=(
   "RT11|r1.2a_rs_tables.py|d[\"weighted_per_claim\"] = d[\"weighted\"] / d[\"calls\"]|cost-per-call"
   "RT12|r1.2a_rs_tables.py|\"n_placed\": s[\"n_claims\"],|n-placed-from-all-claims"
   "RT13|r1.2a_rs_tables.py|ps = list(papers)|halves-pooled-in-tables"
+  "RM1|r1.2a_rs_main.py|pass|verdict-hash-refusal-removed"
+  "RM2|r1.2a_rs_main.py|pass|preselection-refusal-removed"
+  "RM3|r1.2a_rs_main.py|pass|no-half-refusal-removed"
+  "RM4|r1.2a_rs_main.py|pass|half-outside-refusal-removed"
+  "RM5|r1.2a_rs_main.py|pass|duplicate-id-refusal-removed"
+  "RM6|r1.2a_rs_main.py|pass|census-extraction-refusal-removed"
+  "RM7|r1.2a_rs_main.py|_kappas(papers, B, seed); vsha = _check_verdicts(d)|kappa-before-verdict-hash"
+  "RM8|r1.2a_rs_main.py|out[\"by_rule\"] = {h: K.by_rule_counts(papers) for h in K.HALVES}|figure-once-for-both-halves"
+  "RM9|r1.2a_rs_main.py|out.update({k: T.with_without(lambda ps, au, ex, fn=fn: fn(ps, au, set()), papers, audit) for k, fn in TABLES})|without-equals-with"
+  "RM10|r1.2a_rs_main.py|out[\"determinism\"] = __import__(\"time\").time()|timestamp-nondeterminism"
+  "RC1|r1.2a_rs_cost.py|w = 10 * (ln[\"usage\"][\"input_tokens\"] + ln[\"usage\"][\"output_tokens\"]) + ln[\"usage\"][\"cache_read_input_tokens\"]|weighted-without-cache-creation"
+  "RC2|r1.2a_rs_cost.py|return 10 * (ln[\"usage\"][\"input_tokens\"] + ln[\"usage\"][\"cache_creation_input_tokens\"]) + ln[\"usage\"][\"cache_read_input_tokens\"]|weighted-without-output"
+  "RC3|r1.2a_rs_cost.py|lines = [ln for ln in lines if ln[\"rc\"] == 0]|rc-nonzero-dropped"
+  "RC4|r1.2a_rs_cost.py|n = len(lines)|per-100-wrong-n"
 )
 
 want=("$@")

@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Round 1.2a report statistics, part 2: the token section `cost` (packet #45). VALUES ONLY (R8):
+no function returns a pass/fail, a bool verdict or an exit code.
+
+Input: the cost log JSONL lines written by r1.2a_l3_log (fields used: weighted_x10, step, grader,
+model, paper, rc, call_sha256, usage). Every weighted figure is sum(weighted_x10) / 10 exactly (the
+logged integer, never recomputed from usage here). A call with rc != 0 is counted, never dropped.
+The harness's one-time build cost is NOT computed here: deming's transcript tally is the only cost
+of record, supplied as `build_cost_weighted` and copied through, labelled.
+
+Choices recorded (the packet is silent): the stage of a step: extraction = a step starting
+"extract"; S1/S2 grading = s1, s2; move-ups = s3, s4; tiebreak and audit = a step starting
+"tiebreak" or "audit"; any other step is its own bucket "unmapped" (counted, never folded in).
+Cache-read share = cache_read / (input + cache_creation + cache_read). Cold = the first call of
+each (paper, model) in log order, warm = every later one. n for per_100_papers = the assembled
+paper set (a paper with no call counts as 0); median and p90 (nearest rank) are over the same set.
+"""
+import importlib.util
+import math
+import statistics
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def _load(fname, name):
+    spec = importlib.util.spec_from_file_location(name, HERE / fname)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+T = _load("r1.2a_rs_tables.py", "r1_2a_rs_tables_for_cost")
+RSRefusal = T.RSRefusal
+STAGES = ("extraction", "s1_s2_grading", "move_ups", "tiebreak_and_audit", "unmapped")
+LABEL = "descriptive, not a forecast"
+BUILD_LABEL = ("harness one-time build cost: deming's transcript tally, the only cost of record; "
+               "copied through, not computed here")
+CACHE_DEF = ("cache-read share = cache_read_input_tokens / (input_tokens + cache_creation_input_tokens"
+             " + cache_read_input_tokens)")
+COLD_DEF = "cold = the first call of each (paper, model) in log order; warm = every later call"
+WEIGHT_DEF = "weighted = sum(weighted_x10) / 10, the logged integer (r1.2a_l3_log), never recomputed"
+
+
+def stage_of(step):
+    if step.startswith("extract"):
+        return "extraction"
+    if step in ("s1", "s2"):
+        return "s1_s2_grading"
+    if step in ("s3", "s4"):
+        return "move_ups"
+    if step.startswith(("tiebreak", "audit")):
+        return "tiebreak_and_audit"
+    return "unmapped"
+
+
+def read_cost_logs(paths):
+    return [ln for p in sorted(map(str, paths)) for ln in T.read_cost_log(p)]
+
+
+def _w10(ln):
+    w = ln["weighted_x10"]  # RC1-anchor
+    return w  # RC2-anchor
+
+
+def _sum(lines):
+    return sum(_w10(ln) for ln in lines) / 10
+
+
+def _share(lines):
+    u = [ln["usage"] for ln in lines]
+    rd = sum(x["cache_read_input_tokens"] for x in u)
+    tot = sum(x["input_tokens"] + x["cache_creation_input_tokens"] + x["cache_read_input_tokens"] for x in u)
+    return rd / tot if tot else None
+
+
+def _group(lines, key):
+    g = {}
+    for ln in lines:
+        g.setdefault(key(ln), []).append(ln)
+    return {k: {"calls": len(v), "nonzero_rc": sum(x["rc"] != 0 for x in v), "weighted": _sum(v)}
+            for k, v in sorted(g.items())}
+
+
+def _p90(vals):
+    s = sorted(vals)
+    return s[math.ceil(0.9 * len(s)) - 1] if s else None
+
+
+def _per_paper(lines, ids):
+    return [_sum([ln for ln in lines if ln["paper"] == p]) for p in ids]
+
+
+def cost(lines, claims_carried, paper_ids, build_cost_weighted=None):
+    lines = list(lines)  # RC3-anchor
+    ids = sorted(paper_ids)
+    unknown = sorted({ln["paper"] for ln in lines} - set(ids))
+    if unknown:
+        raise RSRefusal(f"cost log papers not in the paper set: {unknown}")
+    n = len(ids)  # RC4-anchor
+    by_stage = {}
+    for s in STAGES:
+        sl = [ln for ln in lines if stage_of(ln["step"]) == s]
+        pp = _per_paper(sl, ids)
+        by_stage[s] = {"calls": len(sl), "nonzero_rc": sum(x["rc"] != 0 for x in sl), "weighted": _sum(sl),
+                       "cache_read_share": _share(sl),
+                       "per_100_papers": sum(pp) / n * 100 if n else None,
+                       "per_paper_median": statistics.median(pp) if pp else None, "per_paper_p90": _p90(pp)}
+    pp = _per_paper(lines, ids)
+    seen, cold, warm = set(), [], []
+    for ln in lines:
+        k = (ln["paper"], ln["model"])
+        (warm if k in seen else cold).append(ln)
+        seen.add(k)
+    batched = {}
+    for s in ("s1", "s2"):
+        sl = [ln for ln in lines if ln["step"] == s]
+        out_t = sum(ln["usage"]["output_tokens"] for ln in sl)
+        grades = sum(claims_carried.get(ln["call_sha256"], 0) for ln in sl)
+        batched[s] = {"calls": len(sl), "output_tokens": out_t, "grades_carried": grades,
+                      "output_tokens_per_grade": out_t / grades if grades else None}
+    return {
+        "total_weighted": _sum(lines), "calls": len(lines),
+        "nonzero_rc": sum(ln["rc"] != 0 for ln in lines),
+        "by_step": _group(lines, lambda x: x["step"]), "by_grader": _group(lines, lambda x: x["grader"]),
+        "by_paper": _group(lines, lambda x: x["paper"]), "by_model": _group(lines, lambda x: x["model"]),
+        "per_claim_by_step": T.cost_per_claim(lines, claims_carried),
+        "per_100_papers": {"value": sum(pp) / n * 100 if n else None, "n_papers": n, "label": LABEL,
+                           "per_paper_median": statistics.median(pp) if pp else None,
+                           "per_paper_p90": _p90(pp), "by_stage": by_stage},
+        "named_outputs_r46": {
+            "b_batched_s1_s2_output_tokens_per_grade": batched,
+            "c_move_up_rate": "the report's `move_up` key (S1/S2 rows, per grader, per half, with/without)",
+            "d_cache_read_share_cold_warm": {"cold": {"calls": len(cold), "cache_read_share": _share(cold)},
+                                             "warm": {"calls": len(warm), "cache_read_share": _share(warm)},
+                                             "definition": COLD_DEF},
+            "forecast_unit": "per_100_papers.by_stage (cost per 100 papers by stage; cache_read_share its own column)"},
+        "definitions": {"weighted": WEIGHT_DEF, "cache_read_share": CACHE_DEF},
+        "build_cost_weighted": {"value": build_cost_weighted, "label": BUILD_LABEL},
+    }
