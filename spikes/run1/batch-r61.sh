@@ -10,7 +10,7 @@ set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
 LOG=${1:-$D/testlog-r61.txt}
-BR=(boxrun --wait --priority P3 --label r69-s1 --timeout 600 --)
+BR=(boxrun --wait --priority P3 --label "${R_LABEL:-r69-s1}" --timeout 600 --)
 run88() { local rc=88 try=0; OUT=""
   while [ "$rc" -eq 88 ] && [ "$try" -le 6 ]; do
     if [ "$try" -gt 0 ]; then echo "exit 88, retry $try after 300 s"; sleep 300; fi

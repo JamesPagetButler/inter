@@ -12,3 +12,11 @@ T2|r1.2a_probe_run.py|pass|s4-mode-line-absent-from-plan|test_r1.2a_s4plan.py::t
 T3|r1.2a_s3.py|return "s4-whole" if FIT_DEN * est < FIT_NUM * grader_w else "s4-part"|s4-boundary-strict|test_r1.2a_s4plan.py::test_s4_mode_boundary_table_agrees_with_s4_assign
 T4|r1.2a_probe_run.py|return {g["name"]: L3.s3.s4_mode(chars, n_claims, graders[1 - i]["window"]) for i, g in enumerate(graders)}|s4-mode-other-graders-window|test_r1.2a_s4plan.py::test_s4_modes_use_each_graders_own_window
 H1|mutate-r61.sh|true|harness-refusal-removed|test_r1.2a_s4plan.py::test_harness_refuses_row_with_test_outside_run_set
+Q1|r1.2a_pilot_run.py|pass|s4-part-paper-not-refused|test_r1.2a_pilot_run.py::test_s4_part_paper_refused
+Q2|r1.2a_pilot_run.py|pass|run-ceiling-refusal-removed|test_r1.2a_pilot_run.py::test_projected_total_over_run_ceiling_refused
+Q3|r1.2a_pilot_run.py|pass|first-call-over-stop-accepted|test_r1.2a_pilot_run.py::test_first_extraction_call_over_stop_refused
+Q4|r1.2a_pilot_run.py|pass|duplicate-id-accepted|test_r1.2a_pilot_run.py::test_duplicate_paper_id_refused
+Q5|r1.2a_pilot_run.py|pass|purpose-other-than-pilot-accepted|test_r1.2a_pilot_run.py::test_purpose_other_than_pilot_refused
+Q6|r1.2a_pilot_run.py|pass|empty-list-accepted|test_r1.2a_pilot_run.py::test_empty_paper_list_refused
+Q7|r1.2a_pilot_run.py|pass|sha-mismatch-accepted|test_r1.2a_pilot_run.py::test_sha_mismatch_refused_and_match_reaches_g2_stop
+Q8|r1.2a_pilot_run.py|return True|ceiling-gate-always-open|test_r1.2a_pilot_run.py::test_ceiling_gate_boundary

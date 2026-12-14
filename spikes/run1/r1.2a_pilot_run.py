@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Round 1.2a packet #72 (R72 G1): THE REAL-RUN ENTRY, its SAFE FRONT. Everything before any call: the
+arguments, the all-paper dry-run plan and its sha, the refusals, and the run-wide ceiling gate. The run
+path that binds the runners to many papers is Group 2 (packet #73); until then a real run that passes
+every check stops with RunRefusal('run path not built'). Reuses r1.2a_probe_run's helpers by import.
+  * Every argument required, none defaulted for anything that spends. The papers are a FILE, one id a
+    line, in RUN ORDER; line 1 is the chunked sentinel / Opus echo check (recorded in the plan). Scope
+    is the list: nothing about E, S, M or F here. --purpose must be pilot; --max-step extract|s2|s4.
+  * --dry-run creates no runner, writes nothing, calls nothing; prints the plan and its sha256 and exits
+    0, or 3 with REFUSED lines. A real run needs --dry-run-sha256 equal to that sha.
+  * Claude projections (weighted tokens): each extraction call G.projected(chars, RATE, reserve); each
+    Opus grading call s3.grader_estimate(chars, S4_PLAN_MAX_CLAIMS) + reserve, 2 calls at s2, 4 at s4.
+BUILD ONLY: the tests use the stub binaries and fakes; no model call, no network."""
+import argparse
+import importlib.util
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+_spec = importlib.util.spec_from_file_location("r1_2a_probe_run_pl", HERE / "r1.2a_probe_run.py")
+PR = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(PR)
+G, CK, L3, TS = PR.G, PR.CK, PR.L3, PR.TS
+STEPS = {"extract": 0, "s2": 2, "s4": 4}  # Opus grading calls per paper
+EXTRA = (("papers", str), ("run-ceiling", int), ("gemini-dollar-cap", str))
+
+
+class RunRefusal(Exception):
+    pass
+
+
+def parse_args(argv):
+    p = argparse.ArgumentParser(prog="r1.2a_pilot_run.py")
+    for name, t in tuple(x for x in PR.ARGS if x[0] != "paper-id") + EXTRA:
+        p.add_argument(f"--{name}", type=t, required=True)
+    p.add_argument("--data-dir", default=None)
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--dry-run-sha256", default=None)
+    return p.parse_args(argv)
+
+
+def read_papers(path):
+    try:
+        ids = [x.strip() for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
+    except (OSError, UnicodeDecodeError) as e:
+        raise RunRefusal(f"paper list {path!r} missing or unreadable: {e}")
+    if not ids: raise RunRefusal(f"paper list {path!r} is empty")  # Q6-anchor
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup: raise RunRefusal(f"duplicate paper id(s) in the list: {', '.join(dup)}")  # Q4-anchor
+    return ids
+
+
+def validate(a):
+    if a.purpose != "pilot": raise RunRefusal(f"--purpose must be pilot (this entry runs only the pilot), got {a.purpose!r}")  # Q5-anchor
+    if a.max_step not in STEPS: raise RunRefusal(f"--max-step must be one of {sorted(STEPS)}, got {a.max_step!r}")
+    ids = read_papers(a.papers)
+    v = PR.validate(argparse.Namespace(**dict(vars(a), purpose="probe", max_step="s2", check_call=None)))
+    return dict(v, ids=ids)
+
+
+def ceiling_gate(spent_x10, projected_x10, ceiling):
+    """The run-wide pre-call gate: True iff the call may go (spent + projection within the ceiling)."""
+    return spent_x10 + projected_x10 <= 10 * ceiling  # Q8-anchor
+
+
+def plan(a, v):
+    inp = PR.load_inputs(argparse.Namespace(**dict(vars(a), paper_id=v["ids"][0])), v)
+    ents = {e["arxiv"]: (d, e) for d, e in TS.manifest_entries(v["data_dir"])}
+    gr = PR.grading(a, v, inp)
+    rows, bad, total = [], [], 0
+    for pid in v["ids"]:
+        if pid not in ents: raise RunRefusal(f"paper {pid}: no manifest entry")
+        bm = TS.load_paper(*ents[pid])
+        text = bm["text"]
+        pl = CK.plan(bm, v["W"], a.window_source, a.S)
+        proj = [G.projected(len(c), G.RATE_DEFAULT, a.max_output_reserve) for c in pl["calls"]]
+        grade = [L3.s3.grader_estimate(len(text), PR.S4_PLAN_MAX_CLAIMS) + a.max_output_reserve] * STEPS[a.max_step]
+        modes = PR.s4_modes(gr["graders"], len(text), PR.S4_PLAN_MAX_CLAIMS)
+        total += sum(proj) + sum(grade)
+        if proj[0] > a.stop: bad.append(f"{pid}: first extraction call {proj[0]} over its stop {a.stop}")  # Q3-anchor
+        if PR.s4_refusal(modes): bad.append(f"{pid}: {PR.s4_refusal(modes)}")  # Q1-anchor
+        rows.append({"paper": pid, "k": len(pl["calls"]), "plan_log_sha256": pl["log_sha256"],
+                     "paper_text_sha256": G.sha256(text), "calls": {"A": len(proj), "C_opus": len(grade),
+                     "C_gemini": STEPS[a.max_step]}, "projected": proj, "grading_projected": grade,
+                     "projected_sum": sum(proj) + sum(grade), "stop": a.stop, "s4_modes": modes})
+    if total > a.run_ceiling: bad.append(f"projected Claude total {total} over the run-wide ceiling {a.run_ceiling}")  # Q2-anchor
+    gem = PR.gemini_dollars(0, 0, a.gemini_token_ceiling, a.gemini_price_in, a.gemini_price_out)
+    d = {"purpose": a.purpose, "head": a.head, "seed": a.seed, "max_step": a.max_step, "S": a.S, "W": v["W"],
+         "W_source": a.window_source, "sentinel": v["ids"][0], "papers": rows, "s4_max_claims": PR.S4_PLAN_MAX_CLAIMS,
+         "inputs_sha256": dict(sorted(inp["shas"].items())), "reserve": a.max_output_reserve, "rate": G.RATE_DEFAULT,
+         "models": {"extract": a.extract_model, "grader_opus": a.grader_opus_model, "gemini": a.gemini_model},
+         "totals": {"claude_projected": total, "run_ceiling": a.run_ceiling, "within": total <= a.run_ceiling,
+                    "gemini_ceiling_tokens": a.gemini_token_ceiling, "gemini_dollars_upper": str(gem),
+                    "gemini_dollar_cap": a.gemini_dollar_cap, "gemini_prices": [a.gemini_price_in, a.gemini_price_out]}}
+    return d, bad
+
+
+def main(argv=None, out=None):
+    out = out or sys.stdout
+    a = parse_args(argv)
+    v = validate(a)
+    d, bad = plan(a, v)
+    pbytes, psha = G.canonical(d)
+    if a.dry_run:
+        text = pbytes.decode("utf-8") if isinstance(pbytes, bytes) else pbytes
+        out.write(text.rstrip("\n") + "\n" + f"dry-run-sha256 {psha}\n" + "".join(f"REFUSED: {b}\n" for b in bad))
+        return 3 if bad else 0
+    if bad: raise RunRefusal("; ".join(bad))
+    if a.dry_run_sha256 != psha: raise RunRefusal(f"--dry-run-sha256 {a.dry_run_sha256!r} != this plan's {psha}: run --dry-run first")  # Q7-anchor
+    raise RunRefusal("run path not built (Group 2, packet #73)")
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (RunRefusal, PR.ProbeRefusal, G.PilotRefusal, L3.Refusal, PR.X.Refusal, TS.TextStructRefusal) as e:
+        print(f"REFUSED: {e}", file=sys.stderr)
+        sys.exit(2)
