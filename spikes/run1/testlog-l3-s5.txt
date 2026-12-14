@@ -1,0 +1,64 @@
+== L3 G6 (packet #38) HEAD af077c2f; io pressure: some avg10=0.00 avg60=0.00 avg300=0.14 total=4315245914
+== (a) full L3 tests
+boxrun: queued as q3979 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3979: starting after 0s in the queue
+......................................................................   [100%]
+70 passed in 6.06s
+tests exit 0
+== (L19) mutate-l3.sh L19
+boxrun: queued as q3980 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3980: starting after 0s in the queue
+L19 unparseable-line-accepted: KILLED (2 failed, 0 errors)
+originals unchanged:
+50a128b332622e99ea501624913348916a61088ed29092e818bd9c1a05577c9f  r1.2a_l3_call.py
+637dd0ba72388fe55ba3083b9552b86d76258fabb68eddd2bc361401a3b6263b  r1.2a_l3_parse.py
+eef62e46931834979ec8ba600b5d53d1fb6d2244cca4d2193c7b06bb176c0fbe  r1.2a_l3_flow.py
+3b9a03fb5eb33c7c5c69eb10a0b3f3345f6b908ffae95502173ec046740761b2  r1.2a_l3_log.py
+18297de4208b8a2df90413b21c1e17e537f22d9666e12d7d89a948d5533c75b1  fake_grader_l3.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f  r1.2a_quote_norm.py
+mutants: 1/1 KILLED
+L19 exit 0
+== (L30) mutate-l3.sh L30
+boxrun: queued as q3981 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3981: starting after 0s in the queue
+L30 claim-silently-skipped: KILLED (7 failed, 0 errors)
+originals unchanged:
+50a128b332622e99ea501624913348916a61088ed29092e818bd9c1a05577c9f  r1.2a_l3_call.py
+637dd0ba72388fe55ba3083b9552b86d76258fabb68eddd2bc361401a3b6263b  r1.2a_l3_parse.py
+eef62e46931834979ec8ba600b5d53d1fb6d2244cca4d2193c7b06bb176c0fbe  r1.2a_l3_flow.py
+3b9a03fb5eb33c7c5c69eb10a0b3f3345f6b908ffae95502173ec046740761b2  r1.2a_l3_log.py
+18297de4208b8a2df90413b21c1e17e537f22d9666e12d7d89a948d5533c75b1  fake_grader_l3.py
+e4dffbdefbbd365a798351ebb80ae1610d36c5292a820ef3c921a8427ce2c4bb  r1.2a_markers.py
+3a0ceacf05dabe1905b6c65a4c2702c82156fdcc3bbe4be784ff5c3decb93f73  r1.2a_s3.py
+3b9738c765abb60fa07925d2135d26eaed4aa808a771b3e908a24eec18e3d39f  r1.2a_quote_norm.py
+mutants: 1/1 KILLED
+L30 exit 0
+== item0 rerun L19 (l4s1, -rf --tb=line)
+boxrun: queued as q3982 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3982: starting after 0s in the queue
+E   TypeError: argument of type 'NoneType' is not iterable
+E   TypeError: argument of type 'NoneType' is not iterable
+E   Failed: L19 property: unparseable line not refused as 'unparseable-line'; parser read past it and raised TypeError: argument of type 'NoneType' is not iterable
+FAILED ../../../..spikes/run1/test_r1.2a_l3_parse.py::test_g2_whole_call_invalid[badline-unparseable-line]
+FAILED ../../../..spikes/run1/test_r1.2a_l3_parse.py::test_g6_unparseable_line_is_whole_call_invalid_never_repaired
+L19 unparseable-line-accepted: KILLED (2 failed, 0 errors)
+originals unchanged:
+mutants: 1/1 KILLED
+L19 exit 0
+== item0 rerun L30 (l4s1, -rf --tb=line)
+boxrun: queued as q3983 (P3, seat contextus-spike) — waits for head of queue + box lease + cool start (Tctl <= 60C); poll 5s
+boxrun: queue q3983: starting after 0s in the queue
+E   r1_2a_l3_parse_t.Refusal: paper paperA: census 4 != extraction 8
+E   r1_2a_l3_parse_t.Refusal: paper paperA: census 3 != extraction 4
+E   r1_2a_l3_parse_t.Refusal: paper paperA: census 4 != extraction 8
+E   r1_2a_l3_parse_t.Refusal: paper paperA: census 0 != extraction 4
+E   Failed: L30 property: a claim was skipped from the census rows; census refused on its own length check instead: paper paperA: census 0 != extraction 4
+E   r1_2a_l3_parse_f.Refusal: paper p1: census 0 != extraction 4
+E   r1_2a_l3_parse_f.Refusal: paper p1: census 3 != extraction 4
+E   r1_2a_l3_parse_f.Refusal: paper p1: census 3 != extraction 4
+L30 claim-silently-skipped: KILLED (7 failed, 0 errors)
+originals unchanged:
+mutants: 1/1 KILLED
+L30 exit 0

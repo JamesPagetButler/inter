@@ -182,3 +182,38 @@ def test_g2_strata_counted_per_paper_never_pooled(monkeypatch):
     assert c["paperA"]["by_status"] == {"graded": 3, "over-window": 1, "incomplete": 4,
                                         "grade-invalid": 0}
     assert c["paperB"]["n_claims"] == 2 and c["paperB"]["by_status"]["incomplete"] == 2
+
+
+# ---- L3 G6 (packet #36): named assertions for mutants L19 and L30 ----
+def test_g6_unparseable_line_is_whole_call_invalid_never_repaired(monkeypatch):
+    """L19: a grade line followed by a non-JSON garbage line is `unparseable-line`: every row
+    grade-invalid, no grade repaired, the claim count unchanged. The parser must refuse the
+    call itself; raising past the check is a violation of the same property."""
+    call, out, _ = graded(monkeypatch)
+    assert out.split(b"\n")[0].startswith(b"{"), "fixture: first line is a grade line"
+    bad = out.replace(b"GRADES-END", b"{not json\nGRADES-END", 1)
+    try:
+        p = P.parse(bad, call["ns"], RID)
+    except Exception as e:  # noqa: BLE001
+        pytest.fail(f"L19 property: unparseable line not refused as 'unparseable-line'; "
+                    f"parser read past it and raised {type(e).__name__}: {e}")
+    assert p["call_error"] == "unparseable-line", "unparseable line must fail the whole call"
+    assert [r["n"] for r in p["rows"]] == call["ns"], "claim count must be unchanged"
+    for r in p["rows"]:
+        assert r["status"] == "grade-invalid", f"claim {r['n']} not grade-invalid"
+        assert r.get("grade") not in P.GRADES, f"claim {r['n']} grade repaired: {r.get('grade')}"
+
+
+def test_g6_census_never_skips_a_claim_uncovered_all_incomplete():
+    """L30: with no call covering anything, the census has exactly one row per extracted claim,
+    every one `incomplete`; a claim is never silently skipped."""
+    want = [r["id"] for r in H.recs()]
+    assert len(want) == 4, "fixture: 4-claim extraction"
+    try:
+        rows = P.census("paperA", H.recs(), [])
+    except P.Refusal as e:
+        pytest.fail(f"L30 property: a claim was skipped from the census rows; "
+                    f"census refused on its own length check instead: {e}")
+    got = [r["n"] for r in rows]
+    assert sorted(got) == sorted(want) and len(got) == 4, f"claims missing from census: {got}"
+    assert all(r["status"] == "incomplete" for r in rows), f"not all incomplete: {rows}"

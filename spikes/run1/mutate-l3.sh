@@ -99,11 +99,12 @@ for m in "${MUTANTS[@]}"; do
   if [ "$before" = "$after" ]; then echo "$id $name: COPY UNCHANGED -- ERROR"; fails+=("$id"); continue; fi
   targets=(); for t in "${TESTS[@]}"; do targets+=("$W/$t"); done
   out=$(L3_REPO="$PWD" PYTHONDONTWRITEBYTECODE=1 \
-        python3 -m pytest -q -p no:cacheprovider --import-mode=importlib ${L3_K:+-k "$L3_K"} "${targets[@]}" 2>&1)
+        python3 -m pytest -q -rf --tb=line -p no:cacheprovider --import-mode=importlib ${L3_K:+-k "$L3_K"} "${targets[@]}" 2>&1)
   rm -rf "$TMP/$id"
   nfail=$(printf '%s\n' "$out" | grep -Eo '[0-9]+ failed' | tail -1 | cut -d' ' -f1)
   nerr=$(printf '%s\n' "$out" | grep -Eo '[0-9]+ error' | tail -1 | cut -d' ' -f1)
   nfail=${nfail:-0}; nerr=${nerr:-0}
+  printf '%s\n' "$out" | grep -E '^(FAILED|ERROR) |^E  ' | sed "s|$TMP/$id/||g" | head -8
   if [ "$nfail" -gt 0 ] || [ "$nerr" -gt 0 ]; then
     killed=$((killed+1)); echo "$id $name: KILLED ($nfail failed, $nerr errors)"
   else
