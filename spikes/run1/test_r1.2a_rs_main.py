@@ -162,6 +162,7 @@ def test_refuse_half_outside(tmp_path):
 def test_refuse_duplicate_paper(tmp_path):
     inp = _inputs(tmp_path)
     inp["papers"][3]["paper"] = "P3"
+    inp["papers"][3]["result"]["strata"] = {"P3": inp["papers"][3]["result"]["strata"]["P4"]}
     with pytest.raises(R, match="duplicate paper id P3"):
         M.assemble(inp)
 

@@ -1,0 +1,124 @@
+== io pressure: some avg10=0.03 avg60=0.07 avg300=0.02 total=4335655016
+== tests
+41 passed in 1.23s
+tests exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_refuse_no_verdict_sha
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_refuse_verdict_sha_mismatch
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_order_verdict_hash_before_any_kappa
+E   Failed: DID NOT RAISE <class 'r1_2a_rs_kappa_for_tables.RSRefusal'>
+spikes/run1/test_r1.2a_rs_main.py:124: Failed: DID NOT RAISE <class 'r1_2a_rs_kappa_for_tables.RSRefusal'>
+E   Failed: DID NOT RAISE <class 'r1_2a_rs_kappa_for_tables.RSRefusal'>
+spikes/run1/test_r1.2a_rs_main.py:129: Failed: DID NOT RAISE <class 'r1_2a_rs_kappa_for_tables.RSRefusal'>
+E   r1_2a_rs_kappa_for_tables.RSRefusal: paper P1: half 'pilot' outside ('in-sample', 'out-of-sample')
+E   AssertionError: Regex pattern did not match.
+RM1 verdict-hash-refusal-removed: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+RM1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_refuse_no_preselection
+E   Failed: DID NOT RAISE <class 'r1_2a_rs_kappa_for_tables.RSRefusal'>
+spikes/run1/test_r1.2a_rs_main.py:144: Failed: DID NOT RAISE <class 'r1_2a_rs_kappa_for_tables.RSRefusal'>
+RM2 preselection-refusal-removed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RM2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_refuse_no_half
+E   r1_2a_rs_kappa_for_tables.RSRefusal: paper P2: half None outside ('in-sample', 'out-of-sample')
+E   AssertionError: Regex pattern did not match.
+spikes/run1/test_r1.2a_rs_main.py:151: AssertionError: Regex pattern did not match.
+RM3 no-half-refusal-removed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RM3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_refuse_half_outside
+E   r1_2a_rs_kappa_for_tables.RSRefusal: paper P2: half 'pilot' not in ('in-sample', 'out-of-sample')
+E   AssertionError: Regex pattern did not match.
+spikes/run1/test_r1.2a_rs_main.py:158: AssertionError: Regex pattern did not match.
+RM4 half-outside-refusal-removed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RM4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_refuse_duplicate_paper
+E   KeyError: 'P3'
+spikes/run1/r1.2a_rs_tables.py:218: KeyError: 'P3'
+RM5 duplicate-id-refusal-removed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RM5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_refuse_census_vs_extraction
+E   Failed: DID NOT RAISE <class 'r1_2a_rs_kappa_for_tables.RSRefusal'>
+spikes/run1/test_r1.2a_rs_main.py:172: Failed: DID NOT RAISE <class 'r1_2a_rs_kappa_for_tables.RSRefusal'>
+RM6 census-extraction-refusal-removed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RM6 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_order_verdict_hash_before_any_kappa
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_refuse_no_half
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_refuse_half_outside
+E   AssertionError: kappa computed before the verdict hash check (condition 5)
+spikes/run1/test_r1.2a_rs_main.py:140: AssertionError: kappa computed before the verdict hash check (condition 5)
+E   r1_2a_rs_kappa_for_tables.RSRefusal: paper P2: half None not in ('in-sample', 'out-of-sample')
+E   AssertionError: Regex pattern did not match.
+spikes/run1/test_r1.2a_rs_main.py:151: AssertionError: Regex pattern did not match.
+E   r1_2a_rs_kappa_for_tables.RSRefusal: paper P2: half 'pilot' not in ('in-sample', 'out-of-sample')
+RM7 kappa-before-verdict-hash: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+RM7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_by_rule_per_half_never_pooled
+E   AssertionError: by-rule counts computed over both halves
+spikes/run1/test_r1.2a_rs_main.py:178: AssertionError: by-rule counts computed over both halves
+RM8 figure-once-for-both-halves: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RM8 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_with_and_without_span_check_fail_differ
+E   AssertionError: without figure equals the with figure
+spikes/run1/test_r1.2a_rs_main.py:185: AssertionError: without figure equals the with figure
+RM9 without-equals-with: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RM9 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_two_runs_byte_identical_and_sha_recorded
+E   AssertionError: two runs not byte-identical
+spikes/run1/test_r1.2a_rs_main.py:190: AssertionError: two runs not byte-identical
+RM10 timestamp-nondeterminism: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RM10 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_cost_weighted_exact_from_weighted_x10
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_per_100_papers_over_n_papers
+E   AssertionError: total weighted not sum(weighted_x10)/10 (a usage term dropped)
+spikes/run1/test_r1.2a_rs_main.py:208: AssertionError: total weighted not sum(weighted_x10)/10 (a usage term dropped)
+E   AssertionError: per_100_papers over the wrong n
+spikes/run1/test_r1.2a_rs_main.py:221: AssertionError: per_100_papers over the wrong n
+RC1 weighted-without-cache-creation: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+RC1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_cost_weighted_exact_from_weighted_x10
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_per_100_papers_over_n_papers
+E   AssertionError: total weighted not sum(weighted_x10)/10 (a usage term dropped)
+spikes/run1/test_r1.2a_rs_main.py:208: AssertionError: total weighted not sum(weighted_x10)/10 (a usage term dropped)
+E   AssertionError: per_100_papers over the wrong n
+spikes/run1/test_r1.2a_rs_main.py:221: AssertionError: per_100_papers over the wrong n
+RC2 weighted-without-output: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+RC2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_cost_weighted_exact_from_weighted_x10
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_cost_rc_nonzero_counted_not_dropped
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_per_100_papers_over_n_papers
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_named_outputs_and_build_cost_copied
+E   AssertionError: total weighted not sum(weighted_x10)/10 (a usage term dropped)
+spikes/run1/test_r1.2a_rs_main.py:208: AssertionError: total weighted not sum(weighted_x10)/10 (a usage term dropped)
+E   AssertionError: a call with rc != 0 was dropped from the count
+spikes/run1/test_r1.2a_rs_main.py:215: AssertionError: a call with rc != 0 was dropped from the count
+E   AssertionError: per_100_papers over the wrong n
+spikes/run1/test_r1.2a_rs_main.py:221: AssertionError: per_100_papers over the wrong n
+RC3 rc-nonzero-dropped: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+RC3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_per_100_papers_over_n_papers
+E   AssertionError: per_100_papers over the wrong n
+spikes/run1/test_r1.2a_rs_main.py:221: AssertionError: per_100_papers over the wrong n
+RC4 per-100-wrong-n: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RC4 exit 0
+mutants: 14/14 KILLED
+== RM5 fix round (named finding: RM5 died on KeyError 'P3' only; fixture strata re-keyed so the test reaches its named assertion)
+18 passed in 0.55s
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_refuse_duplicate_paper
+E   Failed: DID NOT RAISE <class 'r1_2a_rs_kappa_for_tables.RSRefusal'>
+spikes/run1/test_r1.2a_rs_main.py:166: Failed: DID NOT RAISE <class 'r1_2a_rs_kappa_for_tables.RSRefusal'>
+RM5 duplicate-id-refusal-removed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RM5 rerun exit 0
