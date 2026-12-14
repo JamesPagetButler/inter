@@ -46,10 +46,11 @@ class CostLog:
     def clock(self):
         return self.clock_fn()
 
-    def before(self, paper_id, key):
-        """The stop gate, before every call: halt, never top up."""
+    def before(self, paper_id, key, projected_x10=0):
+        """The stop gate, before every call: halt, never top up. r61 G4: an S4 call brings its
+        projection (cold or cached); it halts when spend + projection would pass the stop."""
         spent = self.spent.get(paper_id, 0)
-        if spent >= 10 * self.stop:  # L53-anchor
+        if spent >= 10 * self.stop or (projected_x10 and spent + projected_x10 > 10 * self.stop):  # L53-anchor
             self.halted.add(paper_id)  # L59-anchor
             raise Halt(f"paper {paper_id}: weighted spend {spent / 10} >= stop {self.stop} before {key}")
 
@@ -60,6 +61,8 @@ class CostLog:
                 "step": rec["step"], "call_sha256": rec["call_sha256"], "usage": u,
                 "weighted_x10": w10, "weighted": w10 / 10, "wall": round(rec["wall"], 6)}
         line["rc"] = rec["rc"]  # L52-anchor
+        if "system_file_sha256" in rec:
+            line["system_file_sha256"] = rec["system_file_sha256"]
         self.spent[paper_id] = self.spent.get(paper_id, 0) + w10
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(line, sort_keys=True) + "\n")

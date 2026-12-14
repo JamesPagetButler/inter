@@ -1,8 +1,10 @@
 """Tests for line L3 seat 3b, G3 (packet #33; spec L3 rev2 items 6-8): r1.2a_l3_flow.py on the
 fake grader's real output for seat 1's built calls. Run ONLY under boxrun. L3_REPO names the git
 repo holding the pinned blobs and the pinned normalise (default: this checkout)."""
+import hashlib
 import importlib.util
 import json
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -24,6 +26,7 @@ P = PT.P
 F = _load("r1.2a_l3_flow.py", "r1_2a_l3_flow_t")
 RID = PT.RID
 NORM = F.load_normalise(H.REPO)
+ASM = L3.load_system(H._blobs(Path(tempfile.mkdtemp(prefix="r64-asm-"))), "temperature=default")["system"]
 SPAN1 = "Let X be a zorbic lattice."  # verbatim in claim 1's S2 context (P0 + P1)
 
 
@@ -36,6 +39,20 @@ class Runner:
 
     def __init__(self, env=None, usage=None):
         self.env, self.usage, self.calls = env or {}, usage, []
+        self.systems, self.s4calls = [], []
+
+    def make_runner(self, g, system, sha):
+        """r61 G4: the S4 system-file runner (a fake: meta = the sha of the bytes it was given)."""
+        self.systems.append((g["name"], system))
+
+        def r(text):
+            self.s4calls.append((g["name"], text))
+            return self(g, text)
+        r.meta = {"system_file_sha256": hashlib.sha256(system).hexdigest()}
+        return r
+
+    def s4(self):
+        return {"assembled": ASM, "make_runner": self.make_runner}
 
     def __call__(self, g, text):
         self.calls.append((g["name"], text))
@@ -50,7 +67,8 @@ def run(monkeypatch, env=None, rs=None, state=None, hooks=None, runner=None):
     monkeypatch.delenv("FAKE_L3_MODE", raising=False)
     runner = runner or Runner(env)
     r = F.run_paper("p1", H.Paper(H.TEXT), H.claims(), rs or H.recs(), [H.opus(), gem()], runner,
-                    state if state is not None else F.State(), RID, NORM, hooks)
+                    state if state is not None else F.State(), RID, NORM, hooks,
+                    s4=runner.s4() if hasattr(runner, "s4") else None)
     return r, runner
 
 
@@ -92,7 +110,8 @@ def test_g3_both_graders_every_placed_claim_s1_and_s2(monkeypatch):
 
 def test_g3_grader2_never_sees_grader1_output(monkeypatch):
     r, rn = run(monkeypatch)
-    want = [H.build(s, ns=ns)["calls"][0]["text"] for s, ns in (("s1", [1, 2, 3]), ("s2", [1, 2, 3]), ("s4", [4]))]
+    want = [H.build(s, ns=ns)["calls"][0]["text"] for s, ns in (("s1", [1, 2, 3]), ("s2", [1, 2, 3]))]
+    want.append(F.S4L.build_s4("p1", H.Paper(H.TEXT), H.claims(), H.recs(), H.opus(), ASM, [4])["calls"][0]["text"])  # r61 G4 shape
     assert [t for _, t in rn.calls] == [want[0], want[0], want[1], want[1], want[2], want[2]]
     for _, t in rn.calls:
         assert b"GRADES-END" not in t and b"SENTINEL" not in t and b"rubric_id" not in t

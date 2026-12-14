@@ -53,7 +53,7 @@ def main():
         g = over.get(k, g)
         if mode == "badgrade":
             g = "mostly-faithful"
-        ctx = c["context"]
+        ctx = c.get("context", "")  # r61 G4: an S4 line carries no context (it is in the system file)
         out.append({"n": c["n"], "grade": g, "reason": f"The context says \"{ctx[:40]}\".",
                     "move_up": k in moveup, "move_up_reason": moveup.get(k, "")})
     if mode == "extrakey" and out:

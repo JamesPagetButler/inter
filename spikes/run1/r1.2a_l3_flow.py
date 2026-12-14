@@ -23,6 +23,13 @@ run(grader, text) -> (rc, stdout) or (rc, stdout, usage).
     rows with move_up true are kept and marked provisional.
   * Halts (item 9) come from a hooks object (r1.2a_l3_log.CostLog); a halted paper keeps a
     census record per claim, marked incomplete. A sealed key is never re-called on resume.
+  * r61 G4 (packet #64): S4 goes by the one-claim layout (r1.2a_s4layout build_s4 / run_s4):
+    system = the assembled grader system + the paper block (the system-file route, through the
+    injected s4["make_runner"](g, system, system_sha) -> run(text), run.meta system_file_sha256),
+    user = the ONE claim. Per grader, the paper's S4 calls run back to back, one runner per
+    (grader, system). The stop gate gets a projection: the first S4 call of a paper (per grader,
+    in this run) is the cold write (10 x estimate); later calls are cached (the paper block at the
+    read rate). The cost log carries the call sha and the system file sha of every S4 call.
 """
 import hashlib
 import importlib.util
@@ -44,6 +51,7 @@ def _load(fname, name):
 L3 = _load("r1.2a_l3_call.py", "r1_2a_l3_call_f")
 P = _load("r1.2a_l3_parse.py", "r1_2a_l3_parse_f")
 QN = _load("r1.2a_quote_norm.py", "r1_2a_quote_norm_f")
+S4L = _load("r1.2a_s4layout.py", "r1_2a_s4layout_f")
 
 LADDER = ("s1", "s2")  # L33-anchor
 MAX_STEPS = ("s2", "s4")
@@ -117,7 +125,7 @@ class _StopAt(Exception):
 
 
 class NullHooks:
-    def before(self, paper_id, key):
+    def before(self, paper_id, key, projected_x10=0):
         pass
 
     def after(self, paper_id, rec):
@@ -128,23 +136,29 @@ class NullHooks:
 
 
 class _Run:
-    def __init__(self, paper_id, paper, claims, recs, graders, run, state, rid, normalise, hooks):
+    def __init__(self, paper_id, paper, claims, recs, graders, run, state, rid, normalise, hooks, s4=None):
         self.paper_id, self.paper, self.claims, self.recs = paper_id, paper, claims, recs
         self.graders, self.run, self.state, self.rid = graders, run, state, rid
-        self.normalise, self.hooks = normalise, hooks
+        self.normalise, self.hooks, self.s4 = normalise, hooks, s4
         self.log, self.p4, self.parsed, self.over, self.rows = [], {}, [], set(), {}
+        self.s4_pending, self.s4_runners, self.s4_warm, self.s4_seq = {}, {}, set(), []
+        self.last = (0, {})
 
-    def call(self, g, key, step, text, stage="grade"):
+    def call(self, g, key, step, text, stage="grade", run=None, projected_x10=0, extra=None):
         """One strictly sequential grader call: stop gate first, then the call, then the record."""
-        self.hooks.before(self.paper_id, key)
+        if projected_x10:
+            self.hooks.before(self.paper_id, key, projected_x10)
+        else:
+            self.hooks.before(self.paper_id, key)
         t0 = self.hooks.clock()
-        got = self.run(g, text)
+        got = (run or self.run)(g, text)
         wall = self.hooks.clock() - t0
         rc, out = got[0], got[1]
         usage = got[2] if len(got) > 2 else {}
+        self.last = (rc, usage)
         self.hooks.after(self.paper_id, {"key": key, "grader": g["name"], "model": g["model"],
                                          "step": step, "stage": stage, "call_sha256": sha256(text), "rc": rc,
-                                         "usage": usage, "wall": wall})
+                                         "usage": usage, "wall": wall, **(extra or {})})
         if rc != 0:
             out = b"GRADER-RC-%d\n" % rc + out  # never parses: the whole call is grade-invalid
         return out
@@ -152,7 +166,9 @@ class _Run:
 
 def grade_step(cx, step, ns):
     """Both graders, every claim of `ns` with a context at `step`: build, call, seal, then reveal
-    and parse. A key already sealed is not called again (resume)."""
+    and parse. A key already sealed is not called again (resume). S4: the r61 layout (_grade_s4)."""
+    if step == "s4":  # F5-anchor
+        return _grade_s4(cx, ns)
     built = {}
     for g in cx.graders:
         b = L3.build_step(cx.paper, cx.claims, cx.recs, step, g, ns)
@@ -168,6 +184,10 @@ def grade_step(cx, step, ns):
                 continue
             text = call["text"]  # L32-anchor
             cx.state.seal(key, cx.call(g, key, step, text))
+    return _reveal_parse(cx, step, keys)
+
+
+def _reveal_parse(cx, step, keys):
     shown = cx.state.reveal([k for k, _, _ in keys])
     rows = {g["name"]: {} for g in cx.graders}
     for key, gname, call in keys:
@@ -178,6 +198,63 @@ def grade_step(cx, step, ns):
             rows[gname][r["n"]] = r
     cx.rows[step] = rows
     return rows
+
+
+def _s4_projection(g, call, warm):
+    """Weighted x10 projection of one S4 call: cold = the whole estimate at full weight; cached =
+    the paper block at the read rate (1/10), the rest at full weight."""
+    est = call["estimate"]
+    line = L3.estimate(g, len(call["text"].decode("utf-8")), 1)
+    return 10 * line + (est - line) if warm else 10 * est
+
+
+def _s4_maker(cx, g):
+    """run_s4's make_runner for grader g: one cached runner per (grader, system); each call goes
+    through cx.call (stop gate with the projection, cost record with the system file sha), sealed."""
+    def make(system, system_sha):
+        if (g["name"], system_sha) in cx.s4_runners:
+            return cx.s4_runners[g["name"], system_sha]
+        inner = cx.s4["make_runner"](g, system, system_sha)  # F1-anchor
+        meta = dict(getattr(inner, "meta", {}))
+
+        def run(text):
+            key, call = cx.s4_pending[g["name"], sha256(text)]
+            warm = (cx.paper_id, g["name"]) in cx.s4_warm  # F4-anchor
+            proj = _s4_projection(g, call, warm)
+            cx.log.append({"event": "s4-projection", "key": key, "grader": g["name"], "n": call["ns"][0],
+                           "phase": "cached" if warm else "cold", "projected_x10": proj})
+            out = cx.call(g, key, "s4", text, run=lambda _g, t: inner(t), projected_x10=proj,  # F6-anchor
+                          extra={"system_file_sha256": meta.get("system_file_sha256")})
+            cx.s4_warm.add((cx.paper_id, g["name"]))
+            cx.state.seal(key, out)
+            return cx.last[0], out, cx.last[1]
+        run.meta = meta
+        cx.s4_runners[g["name"], system_sha] = run
+        return run
+    return make
+
+
+def _grade_s4(cx, ns):
+    """S4 by the r61 layout: build_s4 per grader, then run_s4 per call in strict sequence (each
+    grader's calls of the paper back to back), then the same reveal and parse as S1/S2."""
+    if not cx.s4 or "assembled" not in cx.s4 or "make_runner" not in cx.s4:
+        raise Refusal("S4 needs the r61 layout: run_paper(..., s4={'assembled', 'make_runner'})")
+    keys, todo = [], {}
+    for g in cx.graders:
+        b = S4L.build_s4(cx.paper_id, cx.paper, cx.claims, cx.recs, g, cx.s4["assembled"], ns)
+        cx.log.extend(b["log"])
+        cx.over.update(b["over_window"])
+        todo[g["name"]] = []
+        for c in b["calls"]:
+            key = f"s4/{g['name']}/{c['ns'][0]}"  # F7-anchor
+            keys.append((key, g["name"], c))
+            cx.s4_pending[g["name"], c["sha256"]] = (key, c)
+            if not cx.state.sealed(key):
+                todo[g["name"]].append(c)
+    cx.s4_seq = [(g, c) for g in cx.graders for c in todo[g["name"]]]  # F3-anchor
+    for g, c in cx.s4_seq:
+        S4L.run_s4([c], _s4_maker(cx, g), cx.log)
+    return _reveal_parse(cx, "s4", keys)
 
 
 def moves(row):
@@ -399,7 +476,7 @@ def run_check(cx, cc):
 
 
 def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise, hooks=None,
-              max_step="s4", check_call=None):
+              max_step="s4", check_call=None, s4=None):
     """One paper through S1/S2, move-up, S3/S4 and resolution -> a deterministic result dict.
     max_step "s2" (L5 item 4): S1 and S2 for both graders, move_up recorded, then STOP (no S3, no
     S4, no resolution); the claims left get census status stage-not-run. check_call (only with
@@ -412,7 +489,7 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
         raise Refusal("check_call is only for max_step s2")
     views = [ladder_view(r) for r in recs]
     cx = _Run(paper_id, paper, claims, views, graders, run, state, rid, normalise,
-              hooks or NullHooks())
+              hooks or NullHooks(), s4)
     names = [g["name"] for g in graders]
     by_id = {r["id"]: r for r in views}
     ladder = [r["id"] for r in views if r.get("stratum") in LADDER_STRATA and r.get("s1")]  # L67-anchor
@@ -448,7 +525,7 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
     except _StopAt:
         cx.log.append({"event": "max-step-stop", "paper": paper_id, "max_step": max_step, "left": left})
     except Exception as e:  # a halt from the stop gate; anything else propagates
-        if not getattr(e, "is_halt", False):
+        if not getattr(e, "is_halt", False):  # F2-anchor
             raise
         halted = True
         cx.log.append({"event": "halt", "paper": paper_id, "why": str(e)})

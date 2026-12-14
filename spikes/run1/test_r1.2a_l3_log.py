@@ -51,13 +51,21 @@ def test_g4_cost_record_per_call(monkeypatch, tmp_path):
     recs = logged(tmp_path / "cost.jsonl")
     assert len(recs) == len(rn.calls) == 6 and not r["halted"]
     for rec, (g, text) in zip(recs, rn.calls):
-        assert set(rec) == KEYS
+        # r61 G4 (packet #64, rulings 1812/1813): an S4 record carries exactly one extra key, system_file_sha256;
+        # a non-S4 record keeps the exact KEYS (it must NOT carry it).
+        assert set(rec) == (KEYS | {"system_file_sha256"} if rec["step"] == "s4" else KEYS)
         assert rec["usage"] == USE and rec["weighted_x10"] == 1300 and rec["weighted"] == 130.0
         assert rec["rc"] == 0 and rec["wall"] == 0.25 and rec["paper"] == "p1"
         assert rec["grader"] == g and rec["call_sha256"] == hashlib.sha256(text).hexdigest()
         assert rec["model"] == {"opus": "claude-opus-5-5", "gemini": "gemini-test"}[g]
-    assert [x["key"] for x in recs] == ["s1/opus/0", "s1/gemini/0", "s2/opus/0", "s2/gemini/0",
-                                        "s4/opus/0", "s4/gemini/0"]
+    # r61 G4 (cartan 1818): S1/S2 keys an exact ordered match; an S4 key is s4/<grader>/<n>, n READ from
+    # the S4 call's own fixture claim (one claim per S4 call), never a literal.
+    ns = [e["n"] for e in r["log"] if e["event"] == "s4-call" and e["grader"] == "opus"]
+    assert len(ns) == 1 and ns[0] in {c["n"] for c in T.H.claims()}
+    keys = [x["key"] for x in recs]
+    assert keys[:4] == ["s1/opus/0", "s1/gemini/0", "s2/opus/0", "s2/gemini/0"]
+    assert keys[4:] == [f"s4/{g}/{ns[0]}" for g in ("opus", "gemini")]
+    assert len(set(keys)) == len(keys)  # every seal key unique (cartan 1818)
 
 
 def test_g4_stop_is_a_required_argument(tmp_path):

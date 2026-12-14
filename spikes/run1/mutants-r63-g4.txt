@@ -1,0 +1,7 @@
+F1|r1.2a_l3_flow.py|inner = cx.s4["make_runner"](g, system + cx.s4_seq[0][1]["text"], system_sha)|claim-leaks-into-system-via-flow|test_r1.2a_l3_s4flow.py::test_s4flow_runner_system_is_assembled_plus_paper_no_claim
+F2|r1.2a_l3_flow.py|if False:|paper-block-differs-swallowed|test_r1.2a_l3_s4flow.py::test_s4flow_paper_block_differing_refused
+F3|r1.2a_l3_flow.py|cx.s4_seq = [(g, c) for i in range(len(ns)) for g in cx.graders for c in todo[g["name"]][i:i + 1]]|s4-calls-interleaved|test_r1.2a_l3_s4flow.py::test_s4flow_one_grader_calls_back_to_back
+F4|r1.2a_l3_flow.py|warm = True|first-s4-call-projected-cached|test_r1.2a_l3_s4flow.py::test_s4flow_first_call_cold_then_cached
+F5|r1.2a_l3_flow.py|if False:|s4-built-the-old-way|test_r1.2a_l3_s4flow.py::test_s4flow_not_old_shape
+F6|r1.2a_l3_flow.py|out = cx.call(g, key, "s4", text, run=lambda _g, t: inner(cx.s4_seq[0][1]["text"] + t), projected_x10=proj,|other-claim-line-leaks|test_r1.2a_l3_s4flow.py::test_s4flow_no_leak_each_line_from_own_record
+F7|r1.2a_l3_flow.py|key = f"s4/{g['name']}/0"|s4-key-group-index-collides|test_r1.2a_l3_s4flow.py::test_s4flow_two_s4_claims_two_keys_two_seals
