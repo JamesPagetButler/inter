@@ -238,17 +238,66 @@ def test_named_outputs_and_build_cost_copied():
 def test_cold_warm_by_observed_cache_read():
     """cartan seq 1669: a paper's FIRST call that reads cache is warm; a LATER call with zero cache read
     is cold; a call with no usable Claude usage is unclassified (never cold or warm)."""
-    gem = {"paper": "P1", "step": "s3", "grader": GB, "model": "gemini-x", "call_sha256": "g1", "rc": 0,
-           "usage": None, "weighted_x10": 0}
+    gem = _gem("P1", "s3", "g1")
     lines = [_line("P1", "extract", "w1", 0, _usage(100, 0, 10, 40)), gem,
-             _line("P1", "s1", "k1", 0, _usage(60, 0, 5, 0))]
-    d = C.cost(lines, {"w1": 1, "k1": 1, "g1": 1}, ["P1"])["named_outputs_r46"]["d_cache_read_share_cold_warm"]
+             _line("P1", "s1", "k1", 0, _usage(60, 0, 5, 0)), _null("P1", "s1", "n1")]
+    d = C.cost(lines, {"w1": 1, "k1": 1}, ["P1"])["named_outputs_r46"]["d_cache_read_share_cold_warm"]
     assert d["warm"]["calls"] == 1 and d["warm"]["cache_read_share"] == 40 / 140, \
         f"coldwarm property: the first call that reads cache is not warm ({d})"
     assert d["cold"]["calls"] == 1 and d["cold"]["cache_read_share"] == 0, \
         f"coldwarm property: the later zero-cache-read call is not cold ({d})"
-    assert d["unclassified"]["calls"] == 1, f"coldwarm property: the usage-null call is not unclassified ({d})"
+    assert d["unclassified"]["calls"] == 2, f"coldwarm property: the Gemini and usage-null calls are not unclassified ({d})"
     assert "observed" in d["definition"], "coldwarm property: the definition is not the observed rule"
+
+
+GU = {"prompt_token_count": 800, "candidates_token_count": 60, "thoughts_token_count": 90,
+      "total_token_count": 950, "cached_content_token_count": 30}
+
+
+def _gem(paper, step, sha):
+    return {"paper": paper, "step": step, "grader": GB, "model": "gemini-x", "provider": "gemini",
+            "call_sha256": sha, "rc": 0, "usage": dict(GU), "gemini_units": 950}
+
+
+def _null(paper, step, sha):
+    return {"paper": paper, "step": step, "grader": GA, "model": "opus", "provider": "claude",
+            "call_sha256": sha, "rc": 0, "usage": None}
+
+
+MIXED = LINES + [_gem("P1", "s1", "g1"), _gem("P2", "s3", "g2"), _null("P2", "s2", "n1")]
+
+
+def test_split_mixed_log_claude_gemini_unreadable():
+    """packet #52 item 0: a mixed log gives the Claude total, the Gemini units and the unreadable count."""
+    c = C.cost(MIXED, CARRIED, ["P1", "P2"])
+    assert c["total_weighted"] == 275.0, "split: Gemini folded into the Claude figure"
+    assert c["claude_calls"] == 4 and c["calls"] == 7, "split: Claude call count or log line count wrong"
+    g = c["gemini"]
+    assert (g["prompt"], g["thoughts"], g["candidates"], g["cached"], g["units"], g["calls"]) == \
+        (1600, 180, 120, 60, 1900, 2), f"split: Gemini block wrong ({g})"
+    assert g["by_step"]["s1"]["units"] == 950 and g["by_step"]["s3"]["calls"] == 1, "split: Gemini per step wrong"
+    assert c["unreadable_calls"] == {"calls": 1, "steps": ["s2"]}, "split: usage-null not counted apart"
+    assert c["per_claim_by_step"]["s1"]["calls"] == 2, "split: Gemini line in the Claude per-claim figure"
+    b = c["named_outputs_r46"]["b_batched_s1_s2_output_tokens_per_grade"]["s1"]
+    assert (b["calls"], b["output_tokens"]) == (2, 35), "split: Gemini line in the batched Claude output sum"
+    assert c["per_100_papers"]["value"] == 13750.0, "split: per_100_papers not Claude-only"
+
+
+def test_split_null_never_zero_claude():
+    c = C.cost(LINES + [_null("P1", "s1", "n9")], CARRIED, ["P1", "P2"])
+    assert c["unreadable_calls"]["calls"] == 1 and c["claude_calls"] == 4, \
+        "split: a usage-null line was counted as a zero Claude call"
+
+
+def test_split_unknown_line_refused():
+    bad = {"paper": "P1", "step": "s1", "call_sha256": "x1", "rc": 0, "usage": {"tokens": 3}}
+    with pytest.raises(R, match="neither Claude"):
+        C.cost(LINES + [bad], CARRIED, ["P1", "P2"])
+
+
+def test_split_claude_claims_unknown_still_refused():
+    with pytest.raises(R, match="claims carried unknown"):
+        C.cost(MIXED, {k: v for k, v in CARRIED.items() if k != "c2"}, ["P1", "P2"])
 
 
 def test_cost_paper_outside_set_refused():

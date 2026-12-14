@@ -226,18 +226,37 @@ def read_cost_log(path):
     return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
+GEMINI_KEYS = ("prompt_token_count", "candidates_token_count")
+
+
+def provider_of(ln):
+    """packet #52 item 0: "claude" (weighted_x10 present), "gemini" (usage metadata, never a Claude
+    weighted), "null" (usage null: unreadable, counted apart, never a zero); anything else refused."""
+    if ln.get("weighted_x10") is not None:
+        return "claude"
+    u = ln.get("usage")
+    if u is None: return "null"  # RC7-anchor
+    if isinstance(u, dict) and all(k in u for k in GEMINI_KEYS) and ln.get("weighted") is None:
+        return "gemini"
+    raise RSRefusal(f"cost line {ln.get('call_sha256')}: neither Claude (weighted_x10), Gemini (usage "
+                    f"metadata) nor usage null")
+
+
 def cost_per_claim(cost_lines, claims_carried):
-    """Per step: weighted tokens / the claims the calls carried. `claims_carried` maps each call's
-    call_sha256 to the number of claims that call carried; a call missing from it is refused."""
+    """Per step: weighted tokens / the claims the calls carried, CLAUDE lines only (Gemini and usage
+    null lines are never in the Claude figure). `claims_carried` maps each call's call_sha256 to the
+    number of claims that call carried; a Claude call missing from it is refused."""
     per = {}
     for ln in cost_lines:
+        if provider_of(ln) != "claude":
+            continue
         k = claims_carried.get(ln["call_sha256"])
         if not k:
             raise RSRefusal(f"call {ln['call_sha256']}: claims carried unknown")
         d = per.setdefault(ln["step"], {"calls": 0, "claims": 0, "weighted": 0.0})
         d["calls"] += 1
         d["claims"] += k
-        d["weighted"] += ln["weighted"]
+        d["weighted"] += ln["weighted_x10"] / 10
     for d in per.values():
         d["weighted_per_claim"] = d["weighted"] / d["claims"]  # RT11-anchor
     return dict(sorted(per.items()))

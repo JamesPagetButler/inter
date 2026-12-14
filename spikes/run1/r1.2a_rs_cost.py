@@ -85,6 +85,29 @@ def _share(lines):
     return rd / tot if tot else None
 
 
+def split(lines):
+    """packet #52 item 0: the log by provider and usage (r1.2a_rs_tables.provider_of)."""
+    out = {"claude": [], "gemini": [], "null": []}
+    for ln in lines:
+        out[T.provider_of(ln)].append(ln)
+    return out
+
+
+def gemini_block(lines):
+    """Gemini usage summed apart, per step; units = prompt + thoughts + candidates. Never Claude weighted."""
+    F = (("prompt", "prompt_token_count"), ("thoughts", "thoughts_token_count"),
+         ("candidates", "candidates_token_count"), ("cached", "cached_content_token_count"))
+    def blk(ls):
+        b = {k: sum(int(ln["usage"].get(f) or 0) for ln in ls) for k, f in F}
+        b["units"] = b["prompt"] + b["thoughts"] + b["candidates"]
+        b["calls"] = len(ls)
+        return b
+    steps = {}
+    for ln in lines:
+        steps.setdefault(ln["step"], []).append(ln)
+    return dict(blk(lines), by_step={s: blk(v) for s, v in sorted(steps.items())})
+
+
 def _group(lines, key):
     g = {}
     for ln in lines:
@@ -104,6 +127,9 @@ def _per_paper(lines, ids):
 
 def cost(lines, claims_carried, paper_ids, build_cost_weighted=None):
     lines = list(lines)  # RC3-anchor
+    parts = split(lines)
+    claude, gem = parts["claude"], gemini_block(parts["gemini"])
+    total = _sum(claude)  # RC6-anchor
     ids = sorted(paper_ids)
     unknown = sorted({ln["paper"] for ln in lines} - set(ids))
     if unknown:
@@ -111,13 +137,13 @@ def cost(lines, claims_carried, paper_ids, build_cost_weighted=None):
     n = len(ids)  # RC4-anchor
     by_stage = {}
     for s in STAGES:
-        sl = [ln for ln in lines if stage_of(ln["step"]) == s]
+        sl = [ln for ln in claude if stage_of(ln["step"]) == s]
         pp = _per_paper(sl, ids)
         by_stage[s] = {"calls": len(sl), "nonzero_rc": sum(x["rc"] != 0 for x in sl), "weighted": _sum(sl),
                        "cache_read_share": _share(sl),
                        "per_100_papers": sum(pp) / n * 100 if n else None,
                        "per_paper_median": statistics.median(pp) if pp else None, "per_paper_p90": _p90(pp)}
-    pp = _per_paper(lines, ids)
+    pp = _per_paper(claude, ids)
     cold, warm, uncl = [], [], []
     for ln in lines:
         cr = _cache_read(ln)
@@ -127,16 +153,18 @@ def cost(lines, claims_carried, paper_ids, build_cost_weighted=None):
         (warm if cr > 0 else cold).append(ln)  # RC5-anchor
     batched = {}
     for s in ("s1", "s2"):
-        sl = [ln for ln in lines if ln["step"] == s]
+        sl = [ln for ln in claude if ln["step"] == s]
         out_t = sum(ln["usage"]["output_tokens"] for ln in sl)
         grades = sum(claims_carried.get(ln["call_sha256"], 0) for ln in sl)
         batched[s] = {"calls": len(sl), "output_tokens": out_t, "grades_carried": grades,
                       "output_tokens_per_grade": out_t / grades if grades else None}
     return {
-        "total_weighted": _sum(lines), "calls": len(lines),
+        "total_weighted": total, "calls": len(lines), "claude_calls": len(claude),
+        "gemini": gem, "unreadable_calls": {"calls": len(parts["null"]),
+                                            "steps": sorted({ln["step"] for ln in parts["null"]})},
         "nonzero_rc": sum(ln["rc"] != 0 for ln in lines),
-        "by_step": _group(lines, lambda x: x["step"]), "by_grader": _group(lines, lambda x: x["grader"]),
-        "by_paper": _group(lines, lambda x: x["paper"]), "by_model": _group(lines, lambda x: x["model"]),
+        "by_step": _group(claude, lambda x: x["step"]), "by_grader": _group(claude, lambda x: x["grader"]),
+        "by_paper": _group(claude, lambda x: x["paper"]), "by_model": _group(claude, lambda x: x["model"]),
         "per_claim_by_step": T.cost_per_claim(lines, claims_carried),
         "per_100_papers": {"value": sum(pp) / n * 100 if n else None, "n_papers": n, "label": LABEL,
                            "per_paper_median": statistics.median(pp) if pp else None,

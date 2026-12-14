@@ -152,9 +152,9 @@ def test_ingest_counts_and_per_paper_strata():
 
 def test_cost_per_claim_by_step(tmp_path):
     p = tmp_path / "cost.jsonl"
-    p.write_text('{"step": "s1", "call_sha256": "a", "weighted": 30.0}\n'
-                 '{"step": "s1", "call_sha256": "b", "weighted": 10.0}\n\n'
-                 '{"step": "s3", "call_sha256": "c", "weighted": 9.0}\n')
+    p.write_text('{"step": "s1", "call_sha256": "a", "weighted_x10": 300, "weighted": 30.0}\n'
+                 '{"step": "s1", "call_sha256": "b", "weighted_x10": 100, "weighted": 10.0}\n\n'
+                 '{"step": "s3", "call_sha256": "c", "weighted_x10": 90, "weighted": 9.0}\n')
     r = T.cost_per_claim(T.read_cost_log(p), {"a": 3, "b": 1, "c": 3})
     # s1: 40 weighted / 4 claims = 10 (2 calls); s3: 9 / 3 = 3
     assert r["s1"]["weighted_per_claim"] == X(10.0) and r["s3"]["weighted_per_claim"] == X(3.0), "cost property: weighted / claims carried"
