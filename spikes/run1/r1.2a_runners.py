@@ -36,6 +36,7 @@ GEMINI_USAGE = ("prompt_token_count", "candidates_token_count", "thoughts_token_
                 "total_token_count", "cached_content_token_count")
 GEMINI_MODEL = "gemini-3.1-pro-preview"
 RC_TIMEOUT = 124
+ARG_MAX_SYSTEM = 131072  # r61: one argv string over this fails with E2BIG (MAX_ARG_STRLEN)
 
 # The child program run by the Gemini venv python: argv = mode server_dir model temperature budget;
 # stdin = JSON {"system", "text"}. It prints ONE JSON envelope and never retries.
@@ -86,8 +87,15 @@ def claude_usage(fields, env):
 def opus_runner(claude_bin, system_prompt, model, timeout):
     if not system_prompt:
         raise RunnerRefusal("the system prompt is required")
-    argv = X.build_argv(claude_bin, system_prompt, model)
+    n = len(system_prompt.encode("utf-8"))
+    if n > ARG_MAX_SYSTEM:  # S10-anchor
+        raise RunnerRefusal(f"system prompt is {n} bytes, over {ARG_MAX_SYSTEM}: --system-prompt "
+                            "<string> fails with E2BIG; use the system-file route (r1.2a_sysfile.py)")
+    return claude_argv_runner(X.build_argv(claude_bin, system_prompt, model), model, timeout)
 
+
+def claude_argv_runner(argv, model, timeout):
+    """The `claude -p` runner for a built argv (string route or the r61 system-file route)."""
     def run(text):
         proc, dur = X.invoke(argv, text, timeout)  # R1-anchor
         env, result_text, outcome, _err, fields = X.after_call(proc, dur)
