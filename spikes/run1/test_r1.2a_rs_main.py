@@ -235,6 +235,22 @@ def test_named_outputs_and_build_cost_copied():
         "build cost not copied through labelled"
 
 
+def test_cold_warm_by_observed_cache_read():
+    """cartan seq 1669: a paper's FIRST call that reads cache is warm; a LATER call with zero cache read
+    is cold; a call with no usable Claude usage is unclassified (never cold or warm)."""
+    gem = {"paper": "P1", "step": "s3", "grader": GB, "model": "gemini-x", "call_sha256": "g1", "rc": 0,
+           "usage": None, "weighted_x10": 0}
+    lines = [_line("P1", "extract", "w1", 0, _usage(100, 0, 10, 40)), gem,
+             _line("P1", "s1", "k1", 0, _usage(60, 0, 5, 0))]
+    d = C.cost(lines, {"w1": 1, "k1": 1, "g1": 1}, ["P1"])["named_outputs_r46"]["d_cache_read_share_cold_warm"]
+    assert d["warm"]["calls"] == 1 and d["warm"]["cache_read_share"] == 40 / 140, \
+        f"coldwarm property: the first call that reads cache is not warm ({d})"
+    assert d["cold"]["calls"] == 1 and d["cold"]["cache_read_share"] == 0, \
+        f"coldwarm property: the later zero-cache-read call is not cold ({d})"
+    assert d["unclassified"]["calls"] == 1, f"coldwarm property: the usage-null call is not unclassified ({d})"
+    assert "observed" in d["definition"], "coldwarm property: the definition is not the observed rule"
+
+
 def test_cost_paper_outside_set_refused():
     with pytest.raises(R, match="not in the paper set"):
         C.cost(LINES, CARRIED, ["P1"])

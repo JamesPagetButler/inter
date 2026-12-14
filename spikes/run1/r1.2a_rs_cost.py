@@ -11,8 +11,11 @@ of record, supplied as `build_cost_weighted` and copied through, labelled.
 Choices recorded (the packet is silent): the stage of a step: extraction = a step starting
 "extract"; S1/S2 grading = s1, s2; move-ups = s3, s4; tiebreak and audit = a step starting
 "tiebreak" or "audit"; any other step is its own bucket "unmapped" (counted, never folded in).
-Cache-read share = cache_read / (input + cache_creation + cache_read). Cold = the first call of
-each (paper, model) in log order, warm = every later one. n for per_100_papers = the assembled
+Cache-read share = cache_read / (input + cache_creation + cache_read), over calls with usable Claude
+usage only. Cold/warm (cartan seq 1669) by the OBSERVED cache read: cache_read_input_tokens > 0 is
+warm, 0 is cold, never by position (the system message is shared across papers, so a paper's first
+call can read cache); a call with no usable Claude usage (Gemini, or usage null) is counted apart as
+`unclassified`. n for per_100_papers = the assembled
 paper set (a paper with no call counts as 0); median and p90 (nearest rank) are over the same set.
 """
 import importlib.util
@@ -38,7 +41,8 @@ BUILD_LABEL = ("harness one-time build cost: deming's transcript tally, the only
                "copied through, not computed here")
 CACHE_DEF = ("cache-read share = cache_read_input_tokens / (input_tokens + cache_creation_input_tokens"
              " + cache_read_input_tokens)")
-COLD_DEF = "cold = the first call of each (paper, model) in log order; warm = every later call"
+COLD_DEF = ("by observed usage: cache_read_input_tokens > 0 = warm, == 0 = cold; a call with no usable "
+            "Claude usage (Gemini, or usage null) = unclassified, counted apart")
 WEIGHT_DEF = "weighted = sum(weighted_x10) / 10, the logged integer (r1.2a_l3_log), never recomputed"
 
 
@@ -67,8 +71,15 @@ def _sum(lines):
     return sum(_w10(ln) for ln in lines) / 10
 
 
+def _cache_read(ln):
+    """The observed cache read of a call with usable Claude usage, else None (Gemini / usage null)."""
+    u = ln.get("usage")
+    cr = u.get("cache_read_input_tokens") if isinstance(u, dict) else None
+    return cr if isinstance(cr, int) and not isinstance(cr, bool) else None
+
+
 def _share(lines):
-    u = [ln["usage"] for ln in lines]
+    u = [ln["usage"] for ln in lines if _cache_read(ln) is not None]
     rd = sum(x["cache_read_input_tokens"] for x in u)
     tot = sum(x["input_tokens"] + x["cache_creation_input_tokens"] + x["cache_read_input_tokens"] for x in u)
     return rd / tot if tot else None
@@ -107,11 +118,13 @@ def cost(lines, claims_carried, paper_ids, build_cost_weighted=None):
                        "per_100_papers": sum(pp) / n * 100 if n else None,
                        "per_paper_median": statistics.median(pp) if pp else None, "per_paper_p90": _p90(pp)}
     pp = _per_paper(lines, ids)
-    seen, cold, warm = set(), [], []
+    cold, warm, uncl = [], [], []
     for ln in lines:
-        k = (ln["paper"], ln["model"])
-        (warm if k in seen else cold).append(ln)
-        seen.add(k)
+        cr = _cache_read(ln)
+        if cr is None:
+            uncl.append(ln)
+            continue
+        (warm if cr > 0 else cold).append(ln)  # RC5-anchor
     batched = {}
     for s in ("s1", "s2"):
         sl = [ln for ln in lines if ln["step"] == s]
@@ -133,6 +146,7 @@ def cost(lines, claims_carried, paper_ids, build_cost_weighted=None):
             "c_move_up_rate": "the report's `move_up` key (S1/S2 rows, per grader, per half, with/without)",
             "d_cache_read_share_cold_warm": {"cold": {"calls": len(cold), "cache_read_share": _share(cold)},
                                              "warm": {"calls": len(warm), "cache_read_share": _share(warm)},
+                                             "unclassified": {"calls": len(uncl)},
                                              "definition": COLD_DEF},
             "forecast_unit": "per_100_papers.by_stage (cost per 100 papers by stage; cache_read_share its own column)"},
         "definitions": {"weighted": WEIGHT_DEF, "cache_read_share": CACHE_DEF},

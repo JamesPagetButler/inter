@@ -58,6 +58,7 @@ MUTANTS=(
   "RC1|r1.2a_rs_cost.py|w = 10 * (ln[\"usage\"][\"input_tokens\"] + ln[\"usage\"][\"output_tokens\"]) + ln[\"usage\"][\"cache_read_input_tokens\"]|weighted-without-cache-creation"
   "RC2|r1.2a_rs_cost.py|return 10 * (ln[\"usage\"][\"input_tokens\"] + ln[\"usage\"][\"cache_creation_input_tokens\"]) + ln[\"usage\"][\"cache_read_input_tokens\"]|weighted-without-output"
   "RC3|r1.2a_rs_cost.py|lines = [ln for ln in lines if ln[\"rc\"] == 0]|rc-nonzero-dropped"
+  "RC5|r1.2a_rs_cost.py|(warm if any((x[\"paper\"], x[\"model\"]) == (ln[\"paper\"], ln[\"model\"]) for x in cold + warm + uncl) else cold).append(ln)|cold-warm-positional"
   "RC4|r1.2a_rs_cost.py|n = len(lines)|per-100-wrong-n"
 )
 
