@@ -267,3 +267,30 @@ D1 nondeterministic-output: KILLED (3 failed, 0 errors)
 mutants: 1/1 KILLED
 D1 exit 0
 mutants: 33/33 KILLED
+== l4s1 fix round: P7 I2 I4 I7 tests given named assertions (they died on exceptions above); tests, then each mutant alone
+32 passed in 0.55s
+FAILED ../../../..spikes/run1/test_r1.2a_l4_packet.py::test_g2_seed_logged
+E   AssertionError: P7 property: the order seed is not logged in the manifest
+spikes/run1/test_r1.2a_l4_packet.py:133: AssertionError: P7 property: the order seed is not logged in the manifest
+P7 seed-not-logged: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+P7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_evidence_missing_field_counted_never_lost
+E   AssertionError: I2 property: a record with evidence_missing set was dropped
+spikes/run1/test_r1.2a_l4_ingest.py:121: AssertionError: I2 property: a record with evidence_missing set was dropped
+I2 evidence-missing-dropped-not-counted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_verdicts_committed_check
+E   AssertionError: I4 property: verdicts.sha256 not written with verdicts.json
+spikes/run1/test_r1.2a_l4_ingest.py:166: AssertionError: I4 property: verdicts.sha256 not written with verdicts.json
+I4 verdict-hash-not-committed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_l4_ingest.py::test_g4_unknown_id_refused
+E   KeyError: '000000000000'
+E   Failed: I7 property: unknown id not refused; ingest read past it and raised KeyError '000000000000'
+spikes/run1/test_r1.2a_l4_ingest.py:92: Failed: I7 property: unknown id not refused; ingest read past it and raised KeyError '000000000000'
+I7 unknown-id-accepted: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+I7 exit 0

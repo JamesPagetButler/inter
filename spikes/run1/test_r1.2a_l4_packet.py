@@ -130,7 +130,7 @@ def test_g2_candidates_post_resolution_seeded_order_no_identity(tmp_path):
 
 def test_g2_seed_logged(tmp_path):
     _, man = built(tmp_path)
-    assert man["seed"] == SEED
+    assert man.get("seed") == SEED, "P7 property: the order seed is not logged in the manifest"
 
 
 def test_g3_no_route_field_audit_items_carry_no_grades(tmp_path):

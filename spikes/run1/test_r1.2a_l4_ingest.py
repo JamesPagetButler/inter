@@ -86,7 +86,10 @@ def test_g4_refused_and_logged_never_defaulted(tmp_path, why, over):
 
 def test_g4_unknown_id_refused(tmp_path):
     d, sha = setup(tmp_path)
-    res = run(tmp_path, d, [FX.record("000000000000", sha[iid("pA/2")]), rec(sha, "pA/3")])
+    try:
+        res = run(tmp_path, d, [FX.record("000000000000", sha[iid("pA/2")]), rec(sha, "pA/3")])
+    except KeyError as e:
+        pytest.fail(f"I7 property: unknown id not refused; ingest read past it and raised KeyError {e}")
     assert res["refused"] == [{"line": 1, "id": "000000000000", "why": "unknown-id"}]
     assert list(by_id(res)) == [iid("pA/3")]
 
@@ -115,6 +118,7 @@ def test_g4_evidence_missing_field_counted_never_lost(tmp_path):
                             rec(sha, "pA/3")])
     assert res["refused"] == []
     v = by_id(res)
+    assert iid("pA/2") in v, "I2 property: a record with evidence_missing set was dropped"
     assert v[iid("pA/2")].get("evidence_missing") == "needs Table 3"
     assert v[iid("pA/2")].get("grade") == "not-in-paper"
     assert res["counts"]["evidence_missing"] == 1
@@ -159,6 +163,7 @@ def test_g4_verdicts_committed_check(tmp_path):
     out.mkdir()
     assert I.verdicts_committed(out) is False
     h = I.write_verdicts(out, res)
+    assert (out / "verdicts.sha256").exists(), "I4 property: verdicts.sha256 not written with verdicts.json"
     assert (out / "verdicts.sha256").read_text() == f"{h}  verdicts.json\n"
     assert h == hashlib.sha256((out / "verdicts.json").read_bytes()).hexdigest()
     assert I.verdicts_committed(out) is True
