@@ -1,0 +1,131 @@
+== io pressure: some avg10=0.00 avg60=0.22 avg300=0.40 total=4340492456
+== tests
+57 passed in 1.62s
+tests exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_gate_halts_before_the_first_call
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_gate_checks_spent_plus_projection
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_gate_uses_this_calls_projection
+E   AssertionError: NAMED gate-ignores-projection: no call when spent + projected > stop
+spikes/run1/test_r1.2a_pilot.py:112: AssertionError: NAMED gate-ignores-projection: no call when spent + projected > stop
+E   Failed: NAMED gate-ignores-projection: spent + projected > stop was not halted
+spikes/run1/test_r1.2a_pilot_gate.py:72: Failed: NAMED gate-ignores-projection: spent + projected > stop was not halted
+E   Failed: NAMED gate-previous-projection: the big call was gated on the previous call's projection
+spikes/run1/test_r1.2a_pilot_gate.py:83: Failed: NAMED gate-previous-projection: the big call was gated on the previous call's projection
+G1 gate-ignores-projection: KILLED (3 failing)
+mutants: 1/1 KILLED
+G1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_gate_uses_this_calls_projection
+E   Failed: NAMED gate-previous-projection: the big call was gated on the previous call's projection
+spikes/run1/test_r1.2a_pilot_gate.py:83: Failed: NAMED gate-previous-projection: the big call was gated on the previous call's projection
+G2 gate-previous-projection: KILLED (1 failing)
+mutants: 1/1 KILLED
+G2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_purpose_required_never_defaulted
+E   Failed: DID NOT RAISE <class 'r1_2a_pilot_gate_pl.PilotRefusal'>
+spikes/run1/test_r1.2a_pilot_gate.py:88: Failed: DID NOT RAISE <class 'r1_2a_pilot_gate_pl.PilotRefusal'>
+G3 purpose-defaulted: KILLED (1 failing)
+mutants: 1/1 KILLED
+G3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_grading_refuses_without_preselection
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-729/test_grading_refuses_without_p0/audit-preselection.json'
+/usr/lib/python3.10/pathlib.py:1119: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-prime/pytest-729/test_grading_refuses_without_p0/audit-preselection.json'
+G4 grading-without-file-guard: KILLED (1 failing)
+mutants: 1/1 KILLED
+G4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_usage_null_halts
+E   AttributeError: 'NoneType' object has no attribute 'get'
+E   Failed: NAMED usage-null-not-halted: raised AttributeError: 'NoneType' object has no attribute 'get'
+spikes/run1/test_r1.2a_pilot.py:37: Failed: NAMED usage-null-not-halted: raised AttributeError: 'NoneType' object has no attribute 'get'
+P1 usage-null-not-halted: KILLED (1 failing)
+mutants: 1/1 KILLED
+P1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_failed_call_never_retried_and_stage_halts
+E   AssertionError: NAMED retry-after-failure: 4 calls after a failed first call
+spikes/run1/test_r1.2a_pilot.py:91: AssertionError: NAMED retry-after-failure: 4 calls after a failed first call
+P2 retry-after-failure: KILLED (1 failing)
+mutants: 1/1 KILLED
+P2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_unchunked_one_call_checked_against_the_paper
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_chunked_every_part_called_and_checked_against_that_part
+E   AssertionError: NAMED unchecked-output: the output is checked against the paper
+spikes/run1/test_r1.2a_pilot.py:64: AssertionError: NAMED unchecked-output: the output is checked against the paper
+E   AssertionError: NAMED unchecked-output: every part's output is checked
+spikes/run1/test_r1.2a_pilot.py:79: AssertionError: NAMED unchecked-output: every part's output is checked
+P3 unchecked-output: KILLED (2 failing)
+mutants: 1/1 KILLED
+P3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_chunked_every_part_called_and_checked_against_that_part
+E   AssertionError: NAMED checked-against-whole: each part is checked against THAT part's text
+spikes/run1/test_r1.2a_pilot.py:80: AssertionError: NAMED checked-against-whole: each part is checked against THAT part's text
+P9 checked-against-whole: KILLED (1 failing)
+mutants: 1/1 KILLED
+P9 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_unchunked_one_call_checked_against_the_paper
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_chunked_every_part_called_and_checked_against_that_part
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_gate_halts_before_the_first_call
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_cost_log_one_record_per_call_weighted_exact
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_b_every_claim_a_record_with_its_stratum
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_preselection_written_before_grading
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_stage_c_default_names_seat_2
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_manifest_fields_and_two_runs_byte_identical
+E   IndexError: list index out of range
+E   Failed: NAMED unchunked-run: raised IndexError: list index out of range
+spikes/run1/test_r1.2a_pilot.py:37: Failed: NAMED unchunked-run: raised IndexError: list index out of range
+E   ValueError: one claim list per part
+E   Failed: NAMED chunked-run: raised ValueError: one claim list per part
+spikes/run1/test_r1.2a_pilot.py:37: Failed: NAMED chunked-run: raised ValueError: one claim list per part
+E   IndexError: list index out of range
+E   Failed: NAMED gate-before-call: raised IndexError: list index out of range
+spikes/run1/test_r1.2a_pilot.py:37: Failed: NAMED gate-before-call: raised IndexError: list index out of range
+E   ValueError: one claim list per part
+E   Failed: NAMED cost-log: raised ValueError: one claim list per part
+spikes/run1/test_r1.2a_pilot.py:37: Failed: NAMED cost-log: raised ValueError: one claim list per part
+P4 part-skipped: KILLED (8 failing)
+mutants: 1/1 KILLED
+P4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_unchunked_one_call_checked_against_the_paper
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_a_chunked_every_part_called_and_checked_against_that_part
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_gate_halts_before_the_first_call
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_cost_log_one_record_per_call_weighted_exact
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_b_every_claim_a_record_with_its_stratum
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_preselection_written_before_grading
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_stage_c_default_names_seat_2
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_manifest_fields_and_two_runs_byte_identical
+E   r1_2a_pilot_gate_pl.PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+E   Failed: NAMED unchunked-run: raised PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+spikes/run1/test_r1.2a_pilot.py:37: Failed: NAMED unchunked-run: raised PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+E   r1_2a_pilot_gate_pl.PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+E   Failed: NAMED chunked-run: raised PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+spikes/run1/test_r1.2a_pilot.py:37: Failed: NAMED chunked-run: raised PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+E   r1_2a_pilot_gate_pl.PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+E   Failed: NAMED gate-equal-sent: raised PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+spikes/run1/test_r1.2a_pilot.py:37: Failed: NAMED gate-equal-sent: raised PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+E   r1_2a_pilot_gate_pl.PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+E   Failed: NAMED cost-log: raised PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+spikes/run1/test_r1.2a_pilot.py:37: Failed: NAMED cost-log: raised PilotRefusal: paper P1: census 8 ladder records != 9 extracted claims
+P5 claim-dropped: KILLED (8 failing)
+mutants: 1/1 KILLED
+P5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot.py::test_b_every_claim_a_record_with_its_stratum
+E   AssertionError: NAMED stratum-lost: every claim carries its stratum
+spikes/run1/test_r1.2a_pilot.py:139: AssertionError: NAMED stratum-lost: every claim carries its stratum
+P7 stratum-lost: KILLED (1 failing)
+mutants: 1/1 KILLED
+P7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_preselection_written_before_grading
+FAILED ../../../..spikes/run1/test_r1.2a_pilot_gate.py::test_stage_c_default_names_seat_2
+E   r1_2a_pilot_gate_pl.PilotRefusal: grading refuses: audit-preselection.json is missing (the preselection precedes grading)
+E   Failed: NAMED grading-without-file: raised PilotRefusal: grading refuses: audit-preselection.json is missing (the preselection precedes grading)
+spikes/run1/test_r1.2a_pilot_gate.py:41: Failed: NAMED grading-without-file: raised PilotRefusal: grading refuses: audit-preselection.json is missing (the preselection precedes grading)
+E   r1_2a_pilot_gate_pl.PilotRefusal: grading refuses: audit-preselection.json is missing (the preselection precedes grading)
+spikes/run1/r1.2a_pilot_gate.py:64: r1_2a_pilot_gate_pl.PilotRefusal: grading refuses: audit-preselection.json is missing (the preselection precedes grading)
+P8 grading-without-file-written: KILLED (2 failing)
+mutants: 1/1 KILLED
+P8 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_main.py::test_probe_result_refused_by_assemble
+E   Failed: NAMED probe-result-assembled: a purpose-probe result was accepted into assemble
+spikes/run1/test_r1.2a_rs_main.py:253: Failed: NAMED probe-result-assembled: a purpose-probe result was accepted into assemble
+RM11 probe-result-assembled: KILLED (1 failing)
+mutants: 1/1 KILLED
+RM11 exit 0
+mutants: 13/13 KILLED
