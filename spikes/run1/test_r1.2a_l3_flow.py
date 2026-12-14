@@ -280,3 +280,27 @@ def test_g3_res_strict_contract():
     assert bad["call_error"] == "unparseable-line"
     for row in (p, ):
         assert "p4" not in row["rows"][1]
+
+
+# ---- G7 (packet #42 item 0b; cartan seq 1610 choice 2): resolution reasons reach the final row ----
+def test_g7_final_row_carries_resolution_reasons_and_changed(monkeypatch):
+    d, other = disagree(monkeypatch)
+    ra = f"Moved to {d}: the span decides it; my sealed reason argued {other} from the wrong sentence."
+    env = {"opus": {"FAKE_L3_GRADE": {"1": other},
+                    "FAKE_L3_RES": {"1": {"grade": d, "changed": True, "span": SPAN1, "reason": ra}}},
+           "gemini": {"FAKE_L3_RES": {"1": {"grade": other, "changed": True,
+                                              "span": "This sentence is nowhere in the paper.",
+                                              "reason": "rb argues the other grade"}}}}
+    r, _ = run(monkeypatch, env)
+    f = fin(r)[1]
+    assert f["revised"] == {"opus": d, "gemini": d}
+    assert (f.get("revised_reasons") or {}).get("opus") == ra, \
+        "L60 property: the final row lost the changed grader's resolution reason"
+    assert f.get("revised_changed") == {"opus": True, "gemini": False}, \
+        "L61 property: a span_check_fail change (or no change) was recorded as a change"
+    K = _load("r1.2a_l4_packet.py", "r1_2a_l4_packet_l3g7")
+    sealed_g = rows_at(r, "s2", "gemini")[1]["reason"]
+    got = sorted(json.dumps(c, sort_keys=True) for c in K.candidates("seed", "p1/1", r, 1))
+    want = sorted(json.dumps(c, sort_keys=True) for c in ({"grade": d, "reason": ra},
+                                                          {"grade": d, "reason": sealed_g}))
+    assert got == want

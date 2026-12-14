@@ -64,7 +64,7 @@ def ingest(log_path, packet_dir, normalise):
         if isinstance(rec, dict):
             dup[rec.get("id")] = dup.get(rec.get("id"), 0) + 1
     verdicts, refused, rqs = [], [], []
-    counts = {"span_check_fail": 0, "evidence_missing": 0, "rule_questions": 0,
+    counts = {"span_check_fail": 0, "span_check_none": 0, "evidence_missing": 0, "rule_questions": 0,
               "rule_questions_proves_predicts": 0}
 
     def refuse(i, rid, why):
@@ -104,6 +104,7 @@ def ingest(log_path, packet_dir, normalise):
         v["span_check"] = "fail" if bad else ("ok" if sp else "none")  # I13-anchor
         if bad:
             counts["span_check_fail"] += 1
+        if v["span_check"] == "none": counts["span_check_none"] += 1  # I14-anchor
         em = rec["evidence_missing"]
         v["evidence_missing"] = em
         rq, rqt = rec["rule_question"], rec["rule_question_text"] or ""

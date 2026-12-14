@@ -154,3 +154,31 @@ def test_g3_listing_by_seeded_hash_not_route_and_disclosed(tmp_path):
 def test_g2_audit_item_must_be_agreed():
     with pytest.raises(ValueError):
         K.build(SEED, FX.papers(("pA",)), ["pA/2"])
+
+
+# ---- G7 (packet #42 item 0b; cartan seq 1610 choice 2) ----
+RES_REASON = ("wrong-relation: the sentence is a definition; my sealed 'defined there' argued "
+              "faithful and does not hold")
+
+
+def test_g7_changed_grader_shows_resolution_reason_unchanged_keeps_sealed_pair():
+    ps = FX.papers(("pA",))
+    f3 = {r["n"]: r for r in ps["pA"]["result"]["final"]}[3]
+    f3["revised"] = {"opus": "wrong-relation", "gemini": "wrong-locator"}  # opus moved faithful -> wrong-relation
+    f3["revised_reasons"] = {"opus": RES_REASON, "gemini": "I keep my grade."}
+    f3["revised_changed"] = {"opus": True, "gemini": False}
+    items = K.build(SEED, ps, [])
+    cands = items[iid("pA/3")][1]["candidates"]
+    flip = int(h("order", "pA/3", SEED), 16) % 2 == 1
+    got = cands[::-1] if flip else cands
+    assert got[0] == {"grade": "wrong-relation", "reason": RES_REASON}, \
+        "P8 property: a changed grader's revised grade is shown beside a reason not its resolution reason"
+    assert got[1] == {"grade": "wrong-locator", "reason": "wrong theorem number"}, \
+        "P9 property: an unchanged grader's sealed grade/reason pair was not kept"
+    assert items.reason_fallback == ["pA/2"]
+
+
+def test_g7_old_result_without_revised_reasons_falls_back_and_manifest_says_so(tmp_path):
+    _, man = built(tmp_path)
+    assert man["reason_fallback"]["claims"] == sorted(TB)
+    assert "sealed reason" in man["reason_fallback"]["note"]

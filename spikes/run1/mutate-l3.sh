@@ -79,6 +79,8 @@ MUTANTS=(
   "L57|r1.2a_l3_flow.py|if False:|sealed-step-regraded-on-resume"
   "L58|r1.2a_l3_log.py|body = dict(result, emitted_at=time.time())|nondeterministic-output"
   "L59|r1.2a_l3_log.py|self.stop += self.stop; return|halt-tops-up"
+  "L60|r1.2a_l3_flow.py|rr = {}|resolution-reasons-dropped"
+  "L61|r1.2a_l3_flow.py|rc = {a: bool(ra.get(\"changed\") or ra.get(\"span_check_fail\")), b: bool(rb.get(\"changed\") or rb.get(\"span_check_fail\"))}|span-check-fail-counted-as-changed"
 )
 
 want=("$@")

@@ -197,3 +197,15 @@ def test_g8_two_runs_byte_identical(tmp_path):
     assert a == b
     for name, data in a.items():
         print(f"L4 DETERMINISM {hashlib.sha256(data).hexdigest()}  {name}")
+
+
+def test_g4_span_check_none_counted_visibly(tmp_path):
+    d, sha = setup(tmp_path)
+    res = run(tmp_path, d, [
+        rec(sha, "pA/2", reason='"Every zorbic lattice is finite" is stated'),
+        rec(sha, "pB/2", reason="no quoted span here"),
+        rec(sha, "pB/3", reason="also no quote at all"),
+    ])
+    assert res["counts"].get("span_check_none") == 2, \
+        "I14 property: adjudicator reasons with no quote are not counted as span_check none"
+    assert res["counts"]["span_check_fail"] == 0

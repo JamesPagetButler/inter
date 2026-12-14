@@ -295,7 +295,7 @@ def parse_resolution(stdout, ns, rid, own_rows, ctx, normalise, log, grader, ste
 
 def resolve(cx, highest):
     """ONE simultaneous round per step, for claims whose highest step it is, both graded, grades
-    differ -> {n: {outcome, grade, revised}}."""
+    differ -> {n: {outcome, grade, revised, revised_reasons, revised_changed}}."""
     a, b = [g["name"] for g in cx.graders]
     by_id = {r["id"]: r for r in cx.recs}
     claims_by = {c["n"]: c for c in cx.claims}
@@ -334,10 +334,15 @@ def resolve(cx, highest):
             bad = ra["status"] != "graded" or rb["status"] != "graded"
             ga, gb = ra.get("grade"), rb.get("grade")
             ua, ub = ra.get("unresolved", False), rb.get("unresolved", False)
+            # cartan seq 1610 choice 2: each grader's RESOLUTION reason and whether it really
+            # changed (a span_check_fail row was already set changed=False: NOT a change).
+            rr = {a: ra.get("reason"), b: rb.get("reason")}  # L60-anchor
+            rc = {a: ra.get("changed") is True, b: rb.get("changed") is True}  # L61-anchor
+            extra = {"revised_reasons": rr, "revised_changed": rc}
             if bad or ua or ub or ga != gb:  # L43-anchor
-                out[n] = {"outcome": "unresolved", "grade": None, "revised": {a: ga, b: gb}}
+                out[n] = {"outcome": "unresolved", "grade": None, "revised": {a: ga, b: gb}, **extra}
             else:
-                out[n] = {"outcome": "resolved", "grade": ga, "revised": {a: ga, b: gb}}
+                out[n] = {"outcome": "resolved", "grade": ga, "revised": {a: ga, b: gb}, **extra}
     return out
 
 
@@ -396,7 +401,9 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
                 row.update(grade=ra["grade"], outcome="agreed")
             else:
                 row.update(grade=resolution[n]["grade"], outcome=resolution[n]["outcome"],
-                           revised=resolution[n]["revised"])
+                           revised=resolution[n]["revised"],
+                           revised_reasons=resolution[n]["revised_reasons"],
+                           revised_changed=resolution[n]["revised_changed"])
             final.append(row)
     census = P.census(paper_id, recs, cx.parsed, sorted(cx.over))
     if halted:

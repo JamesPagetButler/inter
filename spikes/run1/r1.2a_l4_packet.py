@@ -71,15 +71,38 @@ def _base(paper, claim, rec, step):
     return line
 
 
-def candidates(seed, cid, result, n):
-    """The two POST-RESOLUTION grades (revised where the resolution round revised them), each with
-    its grader's reason at that grader's stop step; identity stripped; seeded order."""
+FALLBACK_NOTE = ("tiebreak claims whose L3 result carries no revised_reasons (written before the "
+                 "choice-2 fix, cartan seq 1610): each candidate there shows its grader's sealed reason "
+                 "at its stop step, not a resolution reason")
+
+
+class Items(dict):
+    """build()'s result {id: (claim_id, item)}, plus `reason_fallback`: the tiebreak claims whose
+    L3 result had no revised_reasons (listed in the manifest by write_packets)."""
+
+    def __init__(self):
+        super().__init__()
+        self.reason_fallback = []
+
+
+def candidates(seed, cid, result, n, fallback=None):
+    """The two POST-RESOLUTION grades (revised where the resolution round revised them). Each
+    carries that grader's RESOLUTION reason when its `revised_changed` is True, else its sealed
+    reason at its stop step (cartan seq 1610 choice 2: never a grade Y beside a reason written
+    to argue X). A result with no `revised_reasons` falls back to the sealed reason and the claim
+    is appended to `fallback`. Identity stripped; seeded order."""
     final = {r["n"]: r for r in result["final"]}[n]
+    rr = final.get("revised_reasons")
+    rc = final.get("revised_changed") or {}
+    if rr is None and fallback is not None:
+        fallback.append(cid)
     out = []
     for g in result["graders"]:
         row = {x["n"]: x for x in result["rows"][stop_step(result, g, n)][g]}[n]
         grade = (final.get("revised") or {}).get(g, row["grade"])
-        out.append({"grade": grade, "reason": row["reason"]})  # P6-anchor
+        changed = rc.get(g) is True  # P9-anchor
+        reason = rr[g] if rr is not None and changed else row["reason"]  # P8-anchor
+        out.append({"grade": grade, "reason": reason})  # P6-anchor
     flip = int(A._h(seed, "order", cid), 16) % 2 == 1  # P5-anchor
     return out[::-1] if flip else out
 
@@ -93,7 +116,7 @@ def build(seed, papers, audit):
     -> {id: (claim_id, item)}."""
     if not isinstance(seed, str) or not seed:
         raise ValueError("seed required")
-    audit, items = set(audit), {}
+    audit, items = set(audit), Items()
     for pid in sorted(papers):
         d = papers[pid]
         r = d["result"]
@@ -104,7 +127,7 @@ def build(seed, papers, audit):
             iid = item_id(seed, cid)  # R2-anchor
             it = _base(d["paper"], by_c[n], by_r[n], context_step(r, n))
             it["mode"] = "tiebreak"
-            it["candidates"] = candidates(seed, cid, r, n)
+            it["candidates"] = candidates(seed, cid, r, n, items.reason_fallback)
             if iid in items:
                 raise ValueError(f"id collision {iid}")
             items[iid] = (cid, _finish(it))
@@ -132,6 +155,8 @@ def write_packets(outdir, seed, items):
         (outdir / f"item-{iid}.json").write_bytes(blobs[iid])  # P1-anchor
     man = {"items": [{"id": i, "claim": items[i][0], "sha256": sha256(blobs[i])} for i in order],
            "id_rule": ID_RULE, "order_rule": ORDER_RULE, "list_rule": LIST_RULE, "disclosure": DISCLOSURE}
+    man["reason_fallback"] = {"claims": sorted(getattr(items, "reason_fallback", [])),
+                              "note": FALLBACK_NOTE}
     man["seed"] = seed  # P7-anchor
     mb = A.canonical(man)
     (outdir / "manifest.json").write_bytes(mb)
