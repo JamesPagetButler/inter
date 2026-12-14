@@ -41,9 +41,13 @@ S3 = _load("r1.2a_s3.py", "r1_2a_s3_pl")
 A = _load("r1.2a_l4_audit.py", "r1_2a_l4_audit_pl")
 LOG = _load("r1.2a_l3_log.py", "r1_2a_l3_log_pl")
 G = _load("r1.2a_pilot_gate.py", "r1_2a_pilot_gate_pl")
+PC = _load("r1.2a_pilot_cost.py", "r1_2a_pilot_cost_pl")
+FLOW = _load("r1.2a_l3_flow.py", "r1_2a_l3_flow_pl")
 
-STAGE_C_MSG = ("stage C (grading) is not built here: it is seat 2's (packet #47: the L3 max_step "
-               "wiring and the real opus/gemini runners)")
+PROVIDERS = {"extractor": "claude", "opus": "claude", "gemini": "gemini"}
+GRADING_REQUIRED = ("graders", "rid", "max_step", "gemini_token_ceiling", "gemini_price_per_mtok_in",
+                    "gemini_price_per_mtok_out", "gemini_max_output", "sampling", "thinking_budget")
+STAGE_C_MSG = "stage C needs the grading arguments: " + ", ".join(GRADING_REQUIRED)
 
 
 def make_check(rubric_first_line, validator, registry, normalise):
@@ -74,9 +78,10 @@ def stage_a(pid, bm, *, runner, gate, cost, check, normalise, W, W_source, S, mo
             prec = {"i": i, "call_sha256": CK.sha256(call), "rc": rc, "usage_read": usage is not None,
                     "checks": None, "n_claims": None}
             rec["parts"].append(prec)
-            if usage is None: raise G.StageHalt("A", f"{key}: usage unreadable (a stop, not a zero)", key=key)  # P1-anchor
-            cost.after(pid, {"key": key, "grader": "extractor", "model": model, "step": "extract",
-                             "call_sha256": prec["call_sha256"], "usage": usage, "wall": wall, "rc": rc})
+            crec = {"key": key, "stage": "extract", "grader": "extractor", "model": model, "step": "extract",
+                    "call_sha256": prec["call_sha256"], "usage": usage, "wall": wall, "rc": rc}
+            cost.write(pid, crec)  # P10-anchor
+            if usage is None: raise G.StageHalt("A", f"{key}: usage unreadable, logged usage null (a stop, not a zero)", key=key)  # P1-anchor
             if rc != 0: raise G.StageHalt("A", f"{key}: exit {rc}, never retried", key=key, rc=rc)  # P2-anchor
             part_text = text[p["start"]:p["end"]]
             checks, lines = check(out.decode("utf-8"), part_text)  # P3-anchor # P9-anchor
@@ -122,9 +127,48 @@ def stage_b(pid, bm, claims, normalise):
             "census": {"n_claims": len(claims), "n_records": len(recs), "stratum_counts": counts}}
 
 
+def stage_c_l3(ctx, grading):
+    """Item D (packet #48): L3's run_paper to grading["max_step"] with the two runners behind the
+    Claude projection gate (seat 1) and the Gemini ceiling gate (item 10); every call logged by
+    the PilotCost hooks (item 9). Grader texts carry no part_span (cartan 1665 ii)."""
+    missing = [k for k in GRADING_REQUIRED if grading.get(k) is None]
+    if missing:
+        raise G.PilotRefusal(f"{STAGE_C_MSG} (missing: {', '.join(missing)})")
+    runners, cost, gate, pid = ctx["runners"], ctx["cost"], ctx["gate"], ctx["paper_id"]
+    gg = PC.GeminiGate(cost, grading["gemini_token_ceiling"], grading["gemini_price_per_mtok_in"],
+                       grading["gemini_price_per_mtok_out"], grading["gemini_max_output"],
+                       grading.get("gemini_rate", G.RATE_DEFAULT), getattr(runners["gemini"], "count_tokens", None))
+    seq = []
+
+    def run(g, text):
+        key = f"C/{g['name']}/{len(seq) + 1}"
+        seq.append(key)
+        if g["name"] == "gemini":
+            gg.check(key, text)
+        else:
+            try:
+                gate.check("C", key, len(text))
+            except G.StageHalt as h:
+                raise PC.Halt("C", h.reason, key=key)
+        return runners[g["name"]](text)
+
+    claims = [{k: v for k, v in c.items() if k != "part_span"} for c in ctx["extraction"]["claims"]]
+    res = FLOW.run_paper(pid, L.Paper(ctx["paper"], ctx["normalise"]), claims, ctx["ladder"]["records"],
+                         grading["graders"], run, FLOW.State(), grading["rid"], ctx["normalise"], cost,
+                         max_step=grading["max_step"], check_call=grading.get("check_call"))
+    sha = LOG.write_output(res, ctx["out_dir"] / "l3-result.json")
+    summary = {"max_step": grading["max_step"], "check_call": grading.get("check_call"),
+               "graders": [{"name": g["name"], "model": g["model"]} for g in grading["graders"]],
+               "sampling": grading["sampling"], "thinking_budget": grading["thinking_budget"],
+               "gemini": gg.summary(), "halted": res["halted"],
+               "stage_not_run": res.get("stage_not_run"), "l3_result_sha256": sha}
+    return summary
+
+
 def run_probe(paper_id, paper, *, out_dir, runners, stop, purpose, normalise, check, W, W_source,
               head, inputs_sha256, seed, S=CK.S_DEFAULT, rate=G.RATE_DEFAULT, reserve=X.OUTPUT_RESERVE,
-              model=X.DEFAULT_MODEL, stages=("A", "B", "C"), stage_c=None, cost=None, clock=None):
+              model=X.DEFAULT_MODEL, stages=("A", "B", "C"), stage_c=None, cost=None, clock=None,
+              grading=None):
     """One paper, strictly sequential: A, B, then (seat 2) C. `paper` is the block map {text, elems}."""
     purpose = G.check_purpose(purpose)
     if set(runners) != {"extract", "opus", "gemini"}:
@@ -134,9 +178,9 @@ def run_probe(paper_id, paper, *, out_dir, runners, stop, purpose, normalise, ch
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     clock = clock or time.monotonic
-    cost = cost or LOG.CostLog(out / "cost.jsonl", stop)
+    cost = cost or PC.PilotCost(out / "cost.jsonl", stop, PROVIDERS, clock)
     gate = G.Gate(cost, paper_id, stop, rate, reserve)
-    run, halted, lad, outs = [], None, None, {}
+    run, halted, lad, outs, cres = [], None, None, {}, None
     ext = stage_a(paper_id, paper, runner=runners["extract"], gate=gate, cost=cost, check=check,
                   normalise=normalise, W=W, W_source=W_source, S=S, model=model, clock=clock)
     outs["extraction.json"] = G.write_canonical(out / "extraction.json", ext)
@@ -152,19 +196,28 @@ def run_probe(paper_id, paper, *, out_dir, runners, stop, purpose, normalise, ch
         A.write_preselection(pre, seed, census, [out / "l3-result.json"])  # P8-anchor
         outs["audit-preselection.json"] = G.require_preselection(pre)
         if stage_c is None:
-            raise NotImplementedError(STAGE_C_MSG)
-        stage_c({"paper_id": paper_id, "paper": paper, "extraction": ext, "ladder": lad,
-                 "runners": runners, "cost": cost, "gate": gate, "out_dir": out,
-                 "preselection_sha256": outs["audit-preselection.json"]})
+            if grading is None:
+                raise G.PilotRefusal(STAGE_C_MSG)
+            stage_c = lambda ctx: stage_c_l3(ctx, grading)  # noqa: E731
+        cres = stage_c({"paper_id": paper_id, "paper": paper, "extraction": ext, "ladder": lad,
+                        "runners": runners, "cost": cost, "gate": gate, "out_dir": out, "normalise": normalise,
+                        "preselection_sha256": outs["audit-preselection.json"]})
         run.append("C")
+        if cres:
+            outs["l3-result.json"] = cres["l3_result_sha256"]
+            if cres["halted"]:
+                halted = {"stage": "C", "reason": "L3 halted (see l3-result.json log)"}
     cpath = out / "cost.jsonl"
     if cpath.exists():
         outs["cost.jsonl"] = G.sha256(cpath.read_bytes())
-    _, result_sha = G.canonical({"extraction": ext, "ladder": lad})
+    cres = cres if "C" in run else None
+    _, result_sha = G.canonical({"extraction": ext, "ladder": lad, **({"l3_sha256": cres["l3_result_sha256"]} if cres else {})})
     ins = dict(inputs_sha256, paper_text=G.sha256(paper["text"]))
     man = G.manifest(paper_id=paper_id, purpose=purpose, head=head, stop=stop, rate=rate, reserve=reserve,
                      S=S, W=W, W_source=W_source, model=model, inputs_sha256=ins, stages=stages,
                      stages_run=run, halted=halted, gate_checks=gate.checks, outputs_sha256=outs,
                      result_sha256=result_sha)
+    if cres:
+        man["grading"] = {k: v for k, v in cres.items() if k != "l3_result_sha256"}
     G.write_canonical(out / "manifest.json", man)
     return man

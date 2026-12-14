@@ -115,7 +115,7 @@ def test_preselection_written_before_grading(tmp_path):
 
 
 def test_stage_c_default_names_seat_2(tmp_path):
-    with pytest.raises(NotImplementedError, match="seat 2"):
+    with pytest.raises(Exception, match="grading arguments"):
         run(tmp_path, stages=("A", "B", "C"))
 
 

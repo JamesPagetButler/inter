@@ -136,7 +136,7 @@ def step_context(paper, segs):
 def claim_line(paper, claim, rec, step):
     """One claim's JSON line at `step`, from this claim and its own record only."""
     segs = [tuple(x) for x in rec[step]]
-    line = {k: claim[k] for k in CLAIM_FIELDS if k in claim}  # L5-anchor # L15-anchor
+    line = {k: claim[k] for k in CLAIM_FIELDS if k in claim}  # L5-anchor # L15-anchor # P11-anchor
     line["span_check"] = rec["span_check"]
     line["context"] = step_context(paper, segs)
     marks = markers.scan(paper, segs)  # L6-anchor

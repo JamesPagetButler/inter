@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Round 1.2a line L5 seat 2 (packet #48; spec L5 rev3 items 5 and 12): the two REAL runners.
+
+BUILD ONLY: nothing here runs at import; tests drive STUB binaries (fake_runner_bins.py). Each
+runner is f(text_bytes) -> (rc, out_bytes, usage); the call text goes on STDIN, never as an argument.
+  * opus_runner: argv = r1.2a_x1_extract.build_argv, run by its invoke, read by its after_call.
+    usage = the four Anthropic fields, or None when they cannot be read (no envelope, no usage
+    object, a parse failure, or input/output tokens absent): a stop, never a zero. A timeout is
+    rc 124; an envelope whose outcome is not "ok" with exit 0 is rc 1 (a failed call).
+  * gemini_runner: the round-1.1 call shape (checker_v1: the Gemini MCP server's own venv python,
+    its server._get_client, google.genai generate_content with ThinkingConfig). The model,
+    temperature and thinking_budget are ARGUMENTS and recorded in .meta (item 12); the server
+    directory is an argument (never written into a file). usage = the API's usage_metadata as
+    returned (prompt, candidates, thoughts, total, cached), never converted into Claude weighted.
+    The interpreter is refused loudly if it does not exist: never a fallback.
+    .count_tokens(text) runs the API's count_tokens on the same path (item 10's projection).
+"""
+import importlib.util
+import json
+import subprocess
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def _load(fname, name):
+    spec = importlib.util.spec_from_file_location(name, HERE / fname)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+X = _load("r1.2a_x1_extract.py", "r1_2a_x1_extract_rn")
+CLAUDE_USAGE = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+GEMINI_USAGE = ("prompt_token_count", "candidates_token_count", "thoughts_token_count",
+                "total_token_count", "cached_content_token_count")
+GEMINI_MODEL = "gemini-3.1-pro-preview"
+RC_TIMEOUT = 124
+
+# The child program run by the Gemini venv python: argv = mode server_dir model temperature budget;
+# stdin = JSON {"system", "text"}. It prints ONE JSON envelope and never retries.
+GEMINI_CALL = r'''
+import json, sys
+mode, server_dir, model, temperature, budget = sys.argv[1:6]
+req = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+sys.path.insert(0, server_dir)
+from server import _get_client
+from google.genai.types import GenerateContentConfig, ThinkingConfig
+client = _get_client()
+if mode == "count":
+    r = client.models.count_tokens(model=model, contents=req["text"])
+    print(json.dumps({"total_tokens": getattr(r, "total_tokens", None)}))
+    sys.exit(0)
+r = client.models.generate_content(model=model, contents=req["text"], config=GenerateContentConfig(
+    system_instruction=req["system"], temperature=float(temperature),
+    thinking_config=ThinkingConfig(thinking_budget=int(budget), include_thoughts=True)))
+um = getattr(r, "usage_metadata", None)
+F = ("prompt_token_count", "candidates_token_count", "thoughts_token_count", "total_token_count",
+     "cached_content_token_count")
+usage = None if um is None else {f: getattr(um, f, None) for f in F}
+env = {"usage": usage, "text": None, "finish_reason": None}
+try:
+    env["finish_reason"] = str(getattr(r.candidates[0], "finish_reason", None))
+    env["text"] = "\n".join((p.text or "") for p in r.candidates[0].content.parts if not getattr(p, "thought", False))
+except Exception as e:
+    env["parse_error"] = type(e).__name__
+print(json.dumps(env))
+sys.exit(0 if env["text"] is not None else 2)
+'''
+
+
+class RunnerRefusal(Exception):
+    pass
+
+
+def claude_usage(fields, env):
+    """The four fields from after_call, or None when the envelope's usage cannot be read."""
+    u = (env or {}).get("usage")
+    if env is None or not isinstance(u, dict) or fields["usage_parse_failed"]:
+        return None
+    if u.get("input_tokens") is None or u.get("output_tokens") is None:
+        return None
+    return {k: fields[k] for k in CLAUDE_USAGE}  # R2-anchor
+
+
+def opus_runner(claude_bin, system_prompt, model, timeout):
+    if not system_prompt:
+        raise RunnerRefusal("the system prompt is required")
+    argv = X.build_argv(claude_bin, system_prompt, model)
+
+    def run(text):
+        proc, dur = X.invoke(argv, text, timeout)  # R1-anchor
+        env, result_text, outcome, _err, fields = X.after_call(proc, dur)
+        rc = RC_TIMEOUT if proc["timeout"] else proc["returncode"]
+        if rc == 0 and outcome != "ok":
+            rc = 1
+        return rc, (result_text or "").encode("utf-8"), claude_usage(fields, env)
+
+    run.meta = {"provider": "claude", "model": model}
+    return run
+
+
+def gemini_usage(env):
+    u = (env or {}).get("usage")
+    if not isinstance(u, dict):
+        return None
+    if not isinstance(u.get("prompt_token_count"), int) or not isinstance(u.get("candidates_token_count"), int):
+        return None
+    return {k: u.get(k) for k in GEMINI_USAGE}
+
+
+def gemini_runner(python_bin, model, system_text, temperature, thinking_budget, timeout, server_dir):
+    py = Path(python_bin)
+    if not py.is_file(): raise RunnerRefusal(f"gemini venv python not found ({py.name}): refusing any fallback interpreter")  # R3-anchor
+    if temperature is None or thinking_budget is None:
+        raise RunnerRefusal("temperature and thinking_budget are required, recorded arguments")
+    if not system_text or not model or not server_dir:
+        raise RunnerRefusal("model, system text and server directory are required")
+
+    def child(mode, text):
+        argv = [str(py), "-I", "-c", GEMINI_CALL, mode, str(server_dir), model, str(temperature),
+                str(int(thinking_budget))]
+        payload = json.dumps({"system": system_text, "text": text.decode("utf-8")}).encode("utf-8")
+        try:
+            p = subprocess.run(argv, input=payload, capture_output=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return RC_TIMEOUT, None
+        try:
+            env = json.loads(p.stdout.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            env = None
+        return p.returncode, env if isinstance(env, dict) else None
+
+    def run(text):
+        rc, env = child("call", text)
+        if rc == 0 and (env is None or not isinstance(env.get("text"), str)):
+            rc = 2
+        out = env["text"].encode("utf-8") if env and isinstance(env.get("text"), str) else b""
+        return rc, out, gemini_usage(env)
+
+    def count_tokens(text):
+        rc, env = child("count", text)
+        n = (env or {}).get("total_tokens")
+        return n if rc == 0 and isinstance(n, int) and not isinstance(n, bool) else None
+
+    run.count_tokens = count_tokens
+    run.meta = {"provider": "gemini", "model": model, "temperature": str(temperature), "thinking_budget": int(thinking_budget)}  # R4-anchor
+    return run
