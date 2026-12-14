@@ -20,3 +20,8 @@ Q5|r1.2a_pilot_run.py|pass|purpose-other-than-pilot-accepted|test_r1.2a_pilot_ru
 Q6|r1.2a_pilot_run.py|pass|empty-list-accepted|test_r1.2a_pilot_run.py::test_empty_paper_list_refused
 Q7|r1.2a_pilot_run.py|pass|sha-mismatch-accepted|test_r1.2a_pilot_run.py::test_sha_mismatch_refused_and_match_reaches_g2_stop
 Q8|r1.2a_pilot_run.py|return True|ceiling-gate-always-open|test_r1.2a_pilot_run.py::test_ceiling_gate_boundary
+U1|r1.2a_pilot_run.py|pass|part-over-bound-not-refused|test_r1.2a_r73.py::test_part_over_bound_refused_dry_and_real
+U2|r1.2a_pilot_run.py|PART_OUT_MAX_HIGH = 26001|part-bound-constant-changed|test_r1.2a_r73.py::test_part_out_boundary
+U3|r1.2a_runners.py|pass|max-output-other-value-accepted|test_r1.2a_r73.py::test_max_output_value_other_than_32000_refused
+U4|r1.2a_runners.py|pass|max-output-env-not-set|test_r1.2a_r73.py::test_child_env_carries_32000
+U5|r1.2a_pilot.py|pass|max-tokens-halt-removed|test_r1.2a_r73.py::test_max_tokens_stop_halts_stage_a

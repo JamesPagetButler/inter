@@ -92,6 +92,8 @@ class PilotCost(LOG.CostLog):
                 "grader": rec["grader"], "model": rec["model"], "provider": prov,
                 "call_sha256": rec["call_sha256"], "rc": rec["rc"], "wall": round(rec["wall"], 6),
                 "usage": None}
+        if prov == "claude":
+            line["stop_reason"] = rec.get("stop_reason")  # r73: every Claude row carries the envelope's stop_reason
         if u is not None and prov == "claude":
             cu = {k: int(u[k]) for k in CLAUDE}
             w10 = 10 * (cu["input_tokens"] + cu["cache_creation_input_tokens"] + cu["output_tokens"]) + cu["cache_read_input_tokens"]  # C2-anchor # C3-anchor

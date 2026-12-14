@@ -158,7 +158,8 @@ class _Run:
         self.last = (rc, usage)
         self.hooks.after(self.paper_id, {"key": key, "grader": g["name"], "model": g["model"],
                                          "step": step, "stage": stage, "call_sha256": sha256(text), "rc": rc,
-                                         "usage": usage, "wall": wall, **(extra or {})})
+                                         "usage": usage, "wall": wall,
+                                         "stop_reason": getattr(run or self.run, "stop_reason", None), **(extra or {})})
         if rc != 0:
             out = b"GRADER-RC-%d\n" % rc + out  # never parses: the whole call is grade-invalid
         return out

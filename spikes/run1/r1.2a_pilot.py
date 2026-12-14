@@ -78,9 +78,11 @@ def stage_a(pid, bm, *, runner, gate, cost, check, normalise, W, W_source, S, mo
             prec = {"i": i, "call_sha256": CK.sha256(call), "rc": rc, "usage_read": usage is not None,
                     "checks": None, "n_claims": None}
             rec["parts"].append(prec)
+            sr = (getattr(runner, "last", None) or {}).get("stop_reason")
             crec = {"key": key, "stage": "extract", "grader": "extractor", "model": model, "step": "extract",
-                    "call_sha256": prec["call_sha256"], "usage": usage, "wall": wall, "rc": rc}
+                    "call_sha256": prec["call_sha256"], "usage": usage, "wall": wall, "rc": rc, "stop_reason": sr}
             cost.write(pid, crec)  # P10-anchor
+            if sr == "max_tokens": raise G.StageHalt("A", f"{key}: stop_reason max_tokens: a result, never repaired, never continued", key=key)  # U5-anchor
             if usage is None: raise G.StageHalt("A", f"{key}: usage unreadable, logged usage null (a stop, not a zero)", key=key)  # P1-anchor
             if rc != 0: raise G.StageHalt("A", f"{key}: exit {rc}, never retried", key=key, rc=rc)  # P2-anchor
             part_text = text[p["start"]:p["end"]]
@@ -150,7 +152,9 @@ def stage_c_l3(ctx, grading):
                 gate.check("C", key, len(text))
             except G.StageHalt as h:
                 raise PC.Halt("C", h.reason, key=key)
-        return runners[g["name"]](text)
+        got = runners[g["name"]](text)
+        run.stop_reason = (getattr(runners[g["name"]], "last", None) or {}).get("stop_reason")
+        return got
 
     claims = [{k: v for k, v in c.items() if k != "part_span"} for c in ctx["extraction"]["claims"]]
     # seat 4 (cartan 1682): L3 grades s3-none / s3-oversize at S1/S2 itself; records as stage B made them.

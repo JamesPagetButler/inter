@@ -17,6 +17,7 @@ runner is f(text_bytes) -> (rc, out_bytes, usage); the call text goes on STDIN, 
 """
 import importlib.util
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -37,6 +38,10 @@ GEMINI_USAGE = ("prompt_token_count", "candidates_token_count", "thoughts_token_
 GEMINI_MODEL = "gemini-3.1-pro-preview"
 RC_TIMEOUT = 124
 ARG_MAX_SYSTEM = 131072  # r61: one argv string over this fails with E2BIG (MAX_ARG_STRLEN)
+# r62/r73 (cartan 1897 addition 1): the output cap is SET, not assumed: this env var, at the documented
+# default, in the environment of every Claude child; pinned in the plan; any other value is refused.
+MAX_OUTPUT_ENV = "CLAUDE_CODE_MAX_OUTPUT_TOKENS"
+MAX_OUTPUT_TOKENS = 32000
 
 # The child program run by the Gemini venv python: argv = mode server_dir model temperature budget;
 # stdin = JSON {"system", "text"}. It prints ONE JSON envelope and never retries.
@@ -96,17 +101,33 @@ def opus_runner(claude_bin, system_prompt, model, timeout):
     return claude_argv_runner(X.build_argv(claude_bin, system_prompt, model), model, timeout)
 
 
-def claude_argv_runner(argv, model, timeout):
-    """The `claude -p` runner for a built argv (string route or the r61 system-file route)."""
+def check_max_output(value):
+    if value != MAX_OUTPUT_TOKENS: raise RunnerRefusal(f"{MAX_OUTPUT_ENV} must be {MAX_OUTPUT_TOKENS} (pinned), got {value!r}")  # U3-anchor
+    return str(value)
+
+
+def claude_argv_runner(argv, model, timeout, max_output=MAX_OUTPUT_TOKENS):
+    """The `claude -p` runner for a built argv (string route or the r61 system-file route). The child
+    inherits os.environ with MAX_OUTPUT_ENV set to the pinned value for the call (restored after);
+    run.last holds the last call's envelope stop_reason (r73: logged per call)."""
+    val = check_max_output(max_output)
+
     def run(text):
-        proc, dur = X.invoke(argv, text, timeout)  # R1-anchor
+        old = os.environ.get(MAX_OUTPUT_ENV)
+        os.environ[MAX_OUTPUT_ENV] = val  # U4-anchor
+        try:
+            proc, dur = X.invoke(argv, text, timeout)  # R1-anchor
+        finally:
+            os.environ.pop(MAX_OUTPUT_ENV, None) if old is None else os.environ.__setitem__(MAX_OUTPUT_ENV, old)
         env, result_text, outcome, _err, fields = X.after_call(proc, dur)
+        run.last = {"stop_reason": fields.get("stop_reason")}
         rc = RC_TIMEOUT if proc["timeout"] else proc["returncode"]
         if rc == 0 and outcome != "ok":
             rc = 1
         return rc, (result_text or "").encode("utf-8"), claude_usage(fields, env)
 
-    run.meta = {"provider": "claude", "model": model}
+    run.last = {"stop_reason": None}
+    run.meta = {"provider": "claude", "model": model, "max_output_tokens": int(val)}
     return run
 
 

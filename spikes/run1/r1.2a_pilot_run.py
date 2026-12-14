@@ -23,6 +23,20 @@ _spec.loader.exec_module(PR)
 G, CK, L3, TS = PR.G, PR.CK, PR.L3, PR.TS
 STEPS = {"extract": 0, "s2": 2, "s4": 4}  # Opus grading calls per paper
 EXTRA = (("papers", str), ("run-ceiling", int), ("gemini-dollar-cap", str))
+# r62 (packet #73 item 1, cartan 1897): a part's projected extraction output at the HIGH claim density
+# (chars/1000 x 1.5 claims x 435 output tokens) may not exceed this: just above the largest output
+# observed to complete, 24,815 [M]; the model's own cap is not documented (it is SET: runners.MAX_OUTPUT_TOKENS).
+PART_OUT_MAX_HIGH = 26000  # U2-anchor
+HIGH_OUT_PER_10K_CHARS = 6525  # 1.5 x 435 per 1,000 characters, x10 so the arithmetic stays exact
+
+
+def part_out_high(chars):
+    """The projected output tokens of one part at the high density, rounded up."""
+    return -(-chars * HIGH_OUT_PER_10K_CHARS // 10000)
+
+
+def part_out_over(chars):
+    return chars * HIGH_OUT_PER_10K_CHARS > PART_OUT_MAX_HIGH * 10000
 
 
 class RunRefusal(Exception):
@@ -79,14 +93,19 @@ def plan(a, v):
         total += sum(proj) + sum(grade)
         if proj[0] > a.stop: bad.append(f"{pid}: first extraction call {proj[0]} over its stop {a.stop}")  # Q3-anchor
         if PR.s4_refusal(modes): bad.append(f"{pid}: {PR.s4_refusal(modes)}")  # Q1-anchor
+        plen = [p["end"] - p["start"] for p in pl["log"]["parts"]]
+        over = [i for i, n in enumerate(plen, 1) if part_out_over(n)]
+        if over: bad.append(f"{pid}: part(s) {over} projected output at high density over PART_OUT_MAX_HIGH {PART_OUT_MAX_HIGH}")  # U1-anchor
         rows.append({"paper": pid, "k": len(pl["calls"]), "plan_log_sha256": pl["log_sha256"],
                      "paper_text_sha256": G.sha256(text), "calls": {"A": len(proj), "C_opus": len(grade),
                      "C_gemini": STEPS[a.max_step]}, "projected": proj, "grading_projected": grade,
-                     "projected_sum": sum(proj) + sum(grade), "stop": a.stop, "s4_modes": modes})
+                     "projected_sum": sum(proj) + sum(grade), "stop": a.stop, "s4_modes": modes,
+                     "part_chars": plen, "part_out_high": [part_out_high(n) for n in plen]})
     if total > a.run_ceiling: bad.append(f"projected Claude total {total} over the run-wide ceiling {a.run_ceiling}")  # Q2-anchor
     gem = PR.gemini_dollars(0, 0, a.gemini_token_ceiling, a.gemini_price_in, a.gemini_price_out)
     d = {"purpose": a.purpose, "head": a.head, "seed": a.seed, "max_step": a.max_step, "S": a.S, "W": v["W"],
-         "W_source": a.window_source, "sentinel": v["ids"][0], "papers": rows, "s4_max_claims": PR.S4_PLAN_MAX_CLAIMS,
+         "W_source": a.window_source, "sentinel": v["ids"][0], "papers": rows, "part_out_max_high": PART_OUT_MAX_HIGH,
+         "claude_env": {PR.R.MAX_OUTPUT_ENV: PR.R.check_max_output(PR.R.MAX_OUTPUT_TOKENS)}, "s4_max_claims": PR.S4_PLAN_MAX_CLAIMS,
          "inputs_sha256": dict(sorted(inp["shas"].items())), "reserve": a.max_output_reserve, "rate": G.RATE_DEFAULT,
          "models": {"extract": a.extract_model, "grader_opus": a.grader_opus_model, "gemini": a.gemini_model},
          "totals": {"claude_projected": total, "run_ceiling": a.run_ceiling, "within": total <= a.run_ceiling,
