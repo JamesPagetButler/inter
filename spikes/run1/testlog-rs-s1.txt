@@ -1,0 +1,68 @@
+== io pressure: some avg10=0.00 avg60=0.00 avg300=0.00 total=4335182819
+== tests
+23 passed in 0.95s
+tests exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_by_step_halves_apart_chunked_apart_placed_only
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_kappa_uses_sealed_grades_not_revised
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_one_paper_interval_is_degenerate_at_the_kappa
+E   AssertionError: halves property: out-of-sample must hold Q2 alone (n 3, kappa .4)
+spikes/run1/test_r1.2a_rs_kappa.py:94: AssertionError: halves property: out-of-sample must hold Q2 alone (n 3, kappa .4)
+E   AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+spikes/run1/test_r1.2a_rs_kappa.py:104: AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+E   AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+spikes/run1/test_r1.2a_rs_kappa.py:110: AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+RK1 pooled-halves: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+RK1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_one_paper_interval_is_degenerate_at_the_kappa
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_interval_is_the_pinned_cluster_bootstrap_on_papers
+E   AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+spikes/run1/test_r1.2a_rs_kappa.py:110: AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+E   AssertionError: clustered property: the interval is not the pinned bootstrap over PAPERS (independent items?)
+spikes/run1/test_r1.2a_rs_kappa.py:118: AssertionError: clustered property: the interval is not the pinned bootstrap over PAPERS (independent items?)
+RK2 independent-item-interval: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+RK2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_conditional_move_up_by_rule_strata_never_pooled
+E   AssertionError: stratum property: a by-rule stratum (s3-none / s3-oversize) was pooled into the move-up kappa
+spikes/run1/test_r1.2a_rs_kappa.py:131: AssertionError: stratum property: a by-rule stratum (s3-none / s3-oversize) was pooled into the move-up kappa
+RK3 stratum-pooled-into-move-up: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_by_step_halves_apart_chunked_apart_placed_only
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_kappa_uses_sealed_grades_not_revised
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_one_paper_interval_is_degenerate_at_the_kappa
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_disagreement_matrix_first_grader_rows
+E   assert 0.6666666666666667 == 0.3333333333333333 ± 3.3e-07
+spikes/run1/test_r1.2a_rs_kappa.py:96: assert 0.6666666666666667 == 0.3333333333333333 ± 3.3e-07
+E   AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+spikes/run1/test_r1.2a_rs_kappa.py:104: AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+E   AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+spikes/run1/test_r1.2a_rs_kappa.py:110: AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+RK4 kappa-on-revised: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+RK4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_no_verdict_no_exit_in_either_module
+E   AssertionError: R8 property: a bool verdict is returned at ['out.pass', 'out.halves.in-sample.unchunked.pass', 'out.halves.in-sample.chunked.pass', 'out.halves.out-of-sample.unchunked.pass', 'out.halves.out-of-sample.chunked.pass', 'out.halves.in-sample.unchunked.pass', 'out.halves.in-sample.chunked.pass', 'out.halves.out-of-sample.unchunked.pass', 'out.halves.out-of-sample.chunked.pass']
+spikes/run1/test_r1.2a_rs_kappa.py:159: AssertionError: R8 property: a bool verdict is returned at ['out.pass', 'out.halves.in-sample.unchunked.pass', 'out.halves.in-sample.chunked.pass', 'out.halves.out-of-sample.unchunked.pass', 'out.halves.out-of-sample.chunked.pass', 'out.halves.in-sample.unchunked.pass', 'out.halves.in-sample.chunked.pass', 'out.halves.out-of-sample.unchunked.pass', 'out.halves.out-of-sample.chunked.pass']
+RK5 verdict-from-kappa: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_pinned_sha_check_refuses_a_changed_file
+E   Failed: sha property: a pinned file with a different sha256 was loaded
+spikes/run1/test_r1.2a_rs_kappa.py:74: Failed: sha property: a pinned file with a different sha256 was loaded
+RK6 pinned-sha-check-removed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK6 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_kappa_block_hand_computed_binary_and_six_category_differ
+E   AssertionError: six-category property: kappa6 must be 1/4, not the binary 1/3
+spikes/run1/test_r1.2a_rs_kappa.py:87: AssertionError: six-category property: kappa6 must be 1/4, not the binary 1/3
+RK7 six-category-equals-binary: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_pinned_constants_and_default_interval_use_B_10000_seed_251117
+E   AssertionError: default B / seed property: the interval does not use the pinned B=10000 and seed 251117
+spikes/run1/test_r1.2a_rs_kappa.py:63: AssertionError: default B / seed property: the interval does not use the pinned B=10000 and seed 251117
+RK8 halved-B: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK8 exit 0

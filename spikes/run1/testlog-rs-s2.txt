@@ -1,0 +1,209 @@
+== io pressure: some avg10=0.00 avg60=0.01 avg300=0.00 total=4335368577
+== tests
+23 passed in 0.91s
+tests exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_by_step_halves_apart_chunked_apart_placed_only
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_kappa_uses_sealed_grades_not_revised
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_one_paper_interval_is_degenerate_at_the_kappa
+E   AssertionError: halves property: out-of-sample must hold Q2 alone (n 3, kappa .4)
+spikes/run1/test_r1.2a_rs_kappa.py:94: AssertionError: halves property: out-of-sample must hold Q2 alone (n 3, kappa .4)
+E   AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+spikes/run1/test_r1.2a_rs_kappa.py:104: AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+E   AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+spikes/run1/test_r1.2a_rs_kappa.py:110: AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+RK1 pooled-halves: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+RK1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_one_paper_interval_is_degenerate_at_the_kappa
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_interval_is_the_pinned_cluster_bootstrap_on_papers
+E   AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+spikes/run1/test_r1.2a_rs_kappa.py:110: AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+E   AssertionError: clustered property: the interval is not the pinned bootstrap over PAPERS (independent items?)
+spikes/run1/test_r1.2a_rs_kappa.py:118: AssertionError: clustered property: the interval is not the pinned bootstrap over PAPERS (independent items?)
+RK2 independent-item-interval: KILLED (2 failed, 0 errors)
+mutants: 1/1 KILLED
+RK2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_conditional_move_up_by_rule_strata_never_pooled
+E   AssertionError: stratum property: a by-rule stratum (s3-none / s3-oversize) was pooled into the move-up kappa
+spikes/run1/test_r1.2a_rs_kappa.py:131: AssertionError: stratum property: a by-rule stratum (s3-none / s3-oversize) was pooled into the move-up kappa
+RK3 stratum-pooled-into-move-up: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_by_step_halves_apart_chunked_apart_placed_only
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_kappa_uses_sealed_grades_not_revised
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_one_paper_interval_is_degenerate_at_the_kappa
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_disagreement_matrix_first_grader_rows
+E   assert 0.6666666666666667 == 0.3333333333333333 ± 3.3e-07
+spikes/run1/test_r1.2a_rs_kappa.py:96: assert 0.6666666666666667 == 0.3333333333333333 ± 3.3e-07
+E   AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+spikes/run1/test_r1.2a_rs_kappa.py:104: AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+E   AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+spikes/run1/test_r1.2a_rs_kappa.py:110: AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+RK4 kappa-on-revised: KILLED (4 failed, 0 errors)
+mutants: 1/1 KILLED
+RK4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_no_verdict_no_exit_in_either_module
+E   AssertionError: R8 property: a bool verdict is returned at ['out.pass', 'out.halves.in-sample.unchunked.pass', 'out.halves.in-sample.chunked.pass', 'out.halves.out-of-sample.unchunked.pass', 'out.halves.out-of-sample.chunked.pass', 'out.halves.in-sample.unchunked.pass', 'out.halves.in-sample.chunked.pass', 'out.halves.out-of-sample.unchunked.pass', 'out.halves.out-of-sample.chunked.pass']
+spikes/run1/test_r1.2a_rs_kappa.py:159: AssertionError: R8 property: a bool verdict is returned at ['out.pass', 'out.halves.in-sample.unchunked.pass', 'out.halves.in-sample.chunked.pass', 'out.halves.out-of-sample.unchunked.pass', 'out.halves.out-of-sample.chunked.pass', 'out.halves.in-sample.unchunked.pass', 'out.halves.in-sample.chunked.pass', 'out.halves.out-of-sample.unchunked.pass', 'out.halves.out-of-sample.chunked.pass']
+RK5 verdict-from-kappa: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_pinned_sha_check_refuses_a_changed_file
+E   Failed: sha property: a pinned file with a different sha256 was loaded
+spikes/run1/test_r1.2a_rs_kappa.py:74: Failed: sha property: a pinned file with a different sha256 was loaded
+RK6 pinned-sha-check-removed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK6 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_kappa_block_hand_computed_binary_and_six_category_differ
+E   AssertionError: six-category property: kappa6 must be 1/4, not the binary 1/3
+spikes/run1/test_r1.2a_rs_kappa.py:87: AssertionError: six-category property: kappa6 must be 1/4, not the binary 1/3
+RK7 six-category-equals-binary: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_pinned_constants_and_default_interval_use_B_10000_seed_251117
+E   AssertionError: default B / seed property: the interval does not use the pinned B=10000 and seed 251117
+spikes/run1/test_r1.2a_rs_kappa.py:63: AssertionError: default B / seed property: the interval does not use the pinned B=10000 and seed 251117
+RK8 halved-B: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK8 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_by_step_halves_apart_chunked_apart_placed_only
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_kappa_uses_sealed_grades_not_revised
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_one_paper_interval_is_degenerate_at_the_kappa
+E   AssertionError: placed/halves/chunked property: in-sample unchunked must be Q1's 6 placed S1 claims (not n7 s4-direct, not Q2, not Q3)
+spikes/run1/test_r1.2a_rs_kappa.py:95: AssertionError: placed/halves/chunked property: in-sample unchunked must be Q1's 6 placed S1 claims (not n7 s4-direct, not Q2, not Q3)
+E   AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+spikes/run1/test_r1.2a_rs_kappa.py:104: AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+E   AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+spikes/run1/test_r1.2a_rs_kappa.py:110: AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+RK9 chunked-pooled: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+RK9 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_by_step_halves_apart_chunked_apart_placed_only
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_kappa_uses_sealed_grades_not_revised
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_one_paper_interval_is_degenerate_at_the_kappa
+E   AssertionError: placed/halves/chunked property: in-sample unchunked must be Q1's 6 placed S1 claims (not n7 s4-direct, not Q2, not Q3)
+spikes/run1/test_r1.2a_rs_kappa.py:95: AssertionError: placed/halves/chunked property: in-sample unchunked must be Q1's 6 placed S1 claims (not n7 s4-direct, not Q2, not Q3)
+E   AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+spikes/run1/test_r1.2a_rs_kappa.py:104: AssertionError: sealed property: kappa was computed on the revised grades, not the sealed ones
+E   AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+spikes/run1/test_r1.2a_rs_kappa.py:110: AssertionError: clustered property: one paper must give a degenerate interval at 1/3 (an item-level interval is wider)
+RK10 s4-direct-in-placed: KILLED (3 failed, 0 errors)
+mutants: 1/1 KILLED
+RK10 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_drop_rule_shown_beside_the_interval
+E   AssertionError: drop-rule property: more than 1% undefined must read inconclusive
+spikes/run1/test_r1.2a_rs_kappa.py:125: AssertionError: drop-rule property: more than 1% undefined must read inconclusive
+RK11 drop-rule-not-shown: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RK11 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_by_step_halves_apart_chunked_apart_placed_only
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_kappa_uses_sealed_grades_not_revised
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_one_paper_interval_is_degenerate_at_the_kappa
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_conditional_move_up_by_rule_strata_never_pooled
+FAILED ../../../..spikes/run1/test_r1.2a_rs_kappa.py::test_no_verdict_no_exit_in_either_module
+E   SystemExit: 0
+spikes/run1/r1.2a_rs_kappa.py:155: SystemExit: 0
+E   SystemExit: 0
+spikes/run1/r1.2a_rs_kappa.py:155: SystemExit: 0
+E   SystemExit: 0
+spikes/run1/r1.2a_rs_kappa.py:155: SystemExit: 0
+RK12 exit-code-from-statistic: KILLED (5 failed, 0 errors)
+mutants: 1/1 KILLED
+RK12 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_post_resolution_agreement_hand
+E   AssertionError: post-resolution property: hand value 3/4
+spikes/run1/test_r1.2a_rs_tables.py:83: AssertionError: post-resolution property: hand value 3/4
+RT1 resolved-not-counted-agreed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT1 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_change_rate_and_direction_hand
+E   AssertionError: direction property: toward-other / third-grade split wrong
+spikes/run1/test_r1.2a_rs_tables.py:92: AssertionError: direction property: toward-other / third-grade split wrong
+RT2 direction-always-toward: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT2 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_change_rate_and_direction_hand
+E   AssertionError: change-rate property: hand value 2/2
+spikes/run1/test_r1.2a_rs_tables.py:93: AssertionError: change-rate property: hand value 2/2
+RT3 change-rate-denominator: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT3 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_move_up_rate_and_agreement_on_move_up_hand
+E   AssertionError: move-up agreement property: hand raw .5 kappa .2
+spikes/run1/test_r1.2a_rs_tables.py:106: AssertionError: move-up agreement property: hand raw .5 kappa .2
+RT4 move-up-agreement-self: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT4 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_span_fail_items_from_log_and_audit_and_halves_apart
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_post_resolution_agreement_hand
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_change_rate_and_direction_hand
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_audit_error_rate_over_audited_claims
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_relation_split_has_property_with_wrong_relation_rate
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_disagreement_matrix_first_grader_rows
+E   AssertionError: span property: the span_check_fail items were not excluded
+spikes/run1/test_r1.2a_rs_tables.py:77: AssertionError: span property: the span_check_fail items were not excluded
+E   assert 0.75 == 1.0 ± 1.0e-06
+spikes/run1/test_r1.2a_rs_tables.py:84: assert 0.75 == 1.0 ± 1.0e-06
+E   assert (2, 2, 1, 1.0) == (1, 1, 1, 1.0 ± 1.0e-06)
+spikes/run1/test_r1.2a_rs_tables.py:96: assert (2, 2, 1, 1.0) == (1, 1, 1, 1.0 ± 1.0e-06)
+RT5 span-fail-not-excluded: KILLED (6 failed, 0 errors)
+mutants: 1/1 KILLED
+RT5 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_ingest_counts_and_per_paper_strata
+E   AssertionError: ingest-count property
+spikes/run1/test_r1.2a_rs_tables.py:146: AssertionError: ingest-count property
+RT6 evidence-missing-wrong-count: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT6 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_tiebreak_rate_grade_invalid_apart
+E   AssertionError: tiebreak property: grade-invalid counted as a tiebreak call
+spikes/run1/test_r1.2a_rs_tables.py:112: AssertionError: tiebreak property: grade-invalid counted as a tiebreak call
+RT7 grade-invalid-pooled-into-tiebreak: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT7 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_audit_error_rate_over_audited_claims
+E   AssertionError: audit property: errors must be over AUDITED claims (1/2), not all claims (1/5)
+spikes/run1/test_r1.2a_rs_tables.py:120: AssertionError: audit property: errors must be over AUDITED claims (1/2), not all claims (1/5)
+RT8 audit-over-all-claims: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT8 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_relation_split_has_property_with_wrong_relation_rate
+E   AssertionError: has-property property: the share is reported without the wrong-relation rate (hand 1/3)
+spikes/run1/test_r1.2a_rs_tables.py:130: AssertionError: has-property property: the share is reported without the wrong-relation rate (hand 1/3)
+RT9 has-property-without-wrong-relation-rate: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT9 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_disagreement_matrix_first_grader_rows
+E   AssertionError: matrix property: rows must be the first grader's sealed grade
+spikes/run1/test_r1.2a_rs_tables.py:140: AssertionError: matrix property: rows must be the first grader's sealed grade
+RT10 matrix-transposed: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT10 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_cost_per_claim_by_step
+E   AssertionError: cost property: weighted / claims carried
+spikes/run1/test_r1.2a_rs_tables.py:160: AssertionError: cost property: weighted / claims carried
+RT11 cost-per-call: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT11 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_ingest_counts_and_per_paper_strata
+E   AssertionError: per-paper strata property
+spikes/run1/test_r1.2a_rs_tables.py:149: AssertionError: per-paper strata property
+RT12 n-placed-from-all-claims: KILLED (1 failed, 0 errors)
+mutants: 1/1 KILLED
+RT12 exit 0
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_span_fail_items_from_log_and_audit_and_halves_apart
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_post_resolution_agreement_hand
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_move_up_rate_and_agreement_on_move_up_hand
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_tiebreak_rate_grade_invalid_apart
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_audit_error_rate_over_audited_claims
+FAILED ../../../..spikes/run1/test_r1.2a_rs_tables.py::test_relation_split_has_property_with_wrong_relation_rate
+E   AssertionError: halves property: in-sample must hold P1 alone (5 final rows)
+spikes/run1/test_r1.2a_rs_tables.py:74: AssertionError: halves property: in-sample must hold P1 alone (5 final rows)
+E   AssertionError: post-resolution property: hand value 3/4
+spikes/run1/test_r1.2a_rs_tables.py:83: AssertionError: post-resolution property: hand value 3/4
+E   AssertionError: assert {'move_up_rat...p': 2, 'n': 6} == {'move_up_rat...p': 1, 'n': 4}
+spikes/run1/test_r1.2a_rs_tables.py:102: AssertionError: assert {'move_up_rat...p': 2, 'n': 6} == {'move_up_rat...p': 1, 'n': 4}
+RT13 halves-pooled-in-tables: KILLED (6 failed, 0 errors)
+mutants: 1/1 KILLED
+RT13 exit 0
+mutants: 25/25 KILLED

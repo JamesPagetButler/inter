@@ -9,7 +9,7 @@ set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
 LOG=${1:-$D/testlog-rs-s1.txt}
-BR=(boxrun --wait --priority P3 --label rs1-s1 --timeout 600 --)
+BR=(boxrun --wait --priority P3 --label rs2-s1 --timeout 600 --)
 {
   echo "== io pressure: $(head -1 /proc/pressure/io)"
   avg=$(awk '/^some/{split($2,a,"="); print a[2]}' /proc/pressure/io)
@@ -19,7 +19,7 @@ BR=(boxrun --wait --priority P3 --label rs1-s1 --timeout 600 --)
     --import-mode=importlib -rf --tb=line $D/test_r1.2a_rs_kappa.py $D/test_r1.2a_rs_tables.py 2>&1 | grep -E 'passed|failed|error|^FAILED|^E  '
   trc=${PIPESTATUS[0]}
   echo "tests exit $trc"
-  ids=$(grep -oE '^  "[A-Z][0-9]+\|' $D/mutate-rs.sh | tr -d ' "|')
+  ids=$(grep -oE '^  "[A-Z]+[0-9]+\|' $D/mutate-rs.sh | tr -d ' "|')
   killed=0; total=0; notk=()
   for id in $ids; do
     total=$((total+1)); rc=88; try=0; out=""
@@ -36,6 +36,6 @@ BR=(boxrun --wait --priority P3 --label rs1-s1 --timeout 600 --)
     fi
   done
   echo "mutants: $killed/$total KILLED${notk:+; not killed: ${notk[*]}}"
-  [ "$trc" -eq 0 ] && [ "$killed" -eq "$total" ]
+  [ "$trc" -eq 0 ] && [ "$total" -gt 0 ] && [ "$killed" -eq "$total" ]
 } 2>&1 | tee "$LOG"
 exit "${PIPESTATUS[0]}"
