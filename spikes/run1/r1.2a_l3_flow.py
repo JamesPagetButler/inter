@@ -46,6 +46,8 @@ P = _load("r1.2a_l3_parse.py", "r1_2a_l3_parse_f")
 QN = _load("r1.2a_quote_norm.py", "r1_2a_quote_norm_f")
 
 LADDER = ("s1", "s2")  # L33-anchor
+MAX_STEPS = ("s2", "s4")
+CHECK_STEPS = ("s3", "s4")
 ROUNDS = 1  # L39-anchor
 RES_FIELDS = frozenset(("n", "grade", "changed", "span", "reason", "unresolved"))
 RES_END = "RESOLUTION-END"
@@ -110,6 +112,10 @@ class State:
         return cls(o["seals"], {k: bytes.fromhex(v) for k, v in o["vault"].items()})
 
 
+class _StopAt(Exception):
+    """max_step reached: not a halt."""
+
+
 class NullHooks:
     def before(self, paper_id, key):
         pass
@@ -128,7 +134,7 @@ class _Run:
         self.normalise, self.hooks = normalise, hooks
         self.log, self.p4, self.parsed, self.over, self.rows = [], {}, [], set(), {}
 
-    def call(self, g, key, step, text):
+    def call(self, g, key, step, text, stage="grade"):
         """One strictly sequential grader call: stop gate first, then the call, then the record."""
         self.hooks.before(self.paper_id, key)
         t0 = self.hooks.clock()
@@ -137,7 +143,7 @@ class _Run:
         rc, out = got[0], got[1]
         usage = got[2] if len(got) > 2 else {}
         self.hooks.after(self.paper_id, {"key": key, "grader": g["name"], "model": g["model"],
-                                         "step": step, "call_sha256": sha256(text), "rc": rc,
+                                         "step": step, "stage": stage, "call_sha256": sha256(text), "rc": rc,
                                          "usage": usage, "wall": wall})
         if rc != 0:
             out = b"GRADER-RC-%d\n" % rc + out  # never parses: the whole call is grade-invalid
@@ -346,10 +352,52 @@ def resolve(cx, highest):
     return out
 
 
-def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise, hooks=None):
-    """One paper through S1/S2, move-up, S3/S4 and resolution -> a deterministic result dict."""
+def run_check(cx, cc):
+    """L5 item 4 (cartan seq 1655): ONE named claim at ONE named step (s3 or s4), both graders, with
+    its OWN stop (the summed call estimate must fit it, checked before any call). Logged stage
+    "check"; never part of the L3 rows, final, census or resolution."""
+    if not isinstance(cc, dict) or not cc.get("stop") or cc["stop"] <= 0: raise Refusal("check_call needs its own stop (> 0)")  # L66-anchor
+    step, n = cc.get("step"), cc.get("n")
+    if step not in CHECK_STEPS:
+        raise Refusal(f"check_call step must be one of {CHECK_STEPS}, got {step!r}")
+    by_id = {r["id"]: r for r in cx.recs}
+    if n not in by_id or not by_id[n].get(step):
+        raise Refusal(f"check_call: claim {n!r} has no {step} context")
+    ns = [n]  # L64-anchor
+    built = [(g, L3.build_step(cx.paper, cx.claims, cx.recs, step, g, ns)) for g in cx.graders]
+    est = sum(c["estimate"] for _, b in built for c in b["calls"])
+    rec = {"stage": "check", "n": n, "step": step, "stop": cc["stop"], "estimate": est,
+           "resolved": False, "keys": [], "rows": {}, "halted": None}
+    if est > cc["stop"]:
+        rec["halted"] = f"check estimate {est} > its own stop {cc['stop']}: no call"
+        return rec
+    try:
+        for g, b in built:
+            for call in b["calls"]:
+                key = f"check/{step}/{g['name']}/{call['group']}"
+                out = cx.call(g, key, step, call["text"], stage="check")  # L65-anchor
+                rec["keys"].append(key)
+                rows = P.parse(out, call["ns"], cx.rid)["rows"]
+                rec["rows"].setdefault(g["name"], []).extend(rows)
+    except Exception as e:
+        if not getattr(e, "is_halt", False):
+            raise
+        rec["halted"] = str(e)
+    return rec
+
+
+def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise, hooks=None,
+              max_step="s4", check_call=None):
+    """One paper through S1/S2, move-up, S3/S4 and resolution -> a deterministic result dict.
+    max_step "s2" (L5 item 4): S1 and S2 for both graders, move_up recorded, then STOP (no S3, no
+    S4, no resolution); the claims left get census status stage-not-run. check_call (only with
+    max_step s2) runs one claim at one step apart from the result (run_check)."""
     if len(graders) != 2 or graders[0]["name"] == graders[1]["name"]:
         raise Refusal("exactly two distinct graders are required")
+    if max_step not in MAX_STEPS:
+        raise Refusal(f"max_step must be one of {MAX_STEPS}, got {max_step!r}")
+    if check_call is not None and max_step != "s2":
+        raise Refusal("check_call is only for max_step s2")
     cx = _Run(paper_id, paper, claims, recs, graders, run, state, rid, normalise,
               hooks or NullHooks())
     names = [g["name"] for g in graders]
@@ -358,13 +406,18 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
     for n in ladder:
         check_nesting(by_id[n])
     direct = [r["id"] for r in recs if r.get("stratum") == "s4-direct" and r.get("s4")]
-    highest, resolution, halted = {}, {}, False
+    highest, resolution, halted, left = {}, {}, False, []
     try:
         for step in LADDER:
             grade_step(cx, step, ladder)
             for n in ladder:
                 highest[n] = step
         up = moved(cx.rows[LADDER[-1]], ladder, names)
+        if max_step == "s2":  # L62-anchor
+            left = sorted(set(up) | set(direct))
+            for n in up:
+                highest.pop(n, None)
+            raise _StopAt()
         s3ns = [n for n in up if by_id[n].get("s3")]
         up3 = []
         if s3ns:
@@ -379,6 +432,8 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
             for n in s4ns:
                 highest[n] = "s4"
         resolution = resolve(cx, highest)
+    except _StopAt:
+        cx.log.append({"event": "max-step-stop", "paper": paper_id, "max_step": max_step, "left": left})
     except Exception as e:  # a halt from the stop gate; anything else propagates
         if not getattr(e, "is_halt", False):
             raise
@@ -399,6 +454,8 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
                 row.update(grade=None, outcome="grade-invalid")
             elif ra["grade"] == rb["grade"]:
                 row.update(grade=ra["grade"], outcome="agreed")
+            elif max_step == "s2":
+                row.update(grade=None, outcome="resolution-not-run")
             else:
                 row.update(grade=resolution[n]["grade"], outcome=resolution[n]["outcome"],
                            revised=resolution[n]["revised"],
@@ -410,7 +467,12 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
         for r in census:
             if r["status"] != "over-window":
                 r["status"] = "incomplete"  # L54-anchor
+    else:
+        for r in census:
+            if r["n"] in left and r["status"] != "over-window":
+                r["status"] = "stage-not-run"  # L63-anchor
     kept = census  # L55-anchor
+    check = run_check(cx, check_call) if (check_call is not None and not halted) else None
     return {"paper": paper_id, "halted": halted, "graders": names,
             "rows": {s: {g: [cx.rows[s][g][n] for n in sorted(cx.rows[s][g])] for g in names}
                      for s in sorted(cx.rows)},
@@ -418,4 +480,5 @@ def run_paper(paper_id, paper, claims, recs, graders, run, state, rid, normalise
             "tiebreak": sorted(n for n, v in resolution.items() if v["outcome"] == "unresolved"),
             "census": kept, "strata": P.strata_counts(kept),
             "seals": dict(sorted(state.seals.items())), "log": cx.log,
-            "p4": dict(sorted(cx.p4.items()))}
+            "p4": dict(sorted(cx.p4.items())),
+            **({} if max_step == "s4" else {"max_step": max_step, "stage_not_run": left, "check": check})}

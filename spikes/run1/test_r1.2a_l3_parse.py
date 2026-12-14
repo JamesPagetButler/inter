@@ -180,7 +180,7 @@ def test_g2_strata_counted_per_paper_never_pooled(monkeypatch):
     assert c["paperA"]["by_s4_reason"] == {"ambiguous-offset": 1, "unplaced": 1,
                                            "quote-outside-unit": 1}
     assert c["paperA"]["by_status"] == {"graded": 3, "over-window": 1, "incomplete": 4,
-                                        "grade-invalid": 0}
+                                        "grade-invalid": 0, "stage-not-run": 0}
     assert c["paperB"]["n_claims"] == 2 and c["paperB"]["by_status"]["incomplete"] == 2
 
 

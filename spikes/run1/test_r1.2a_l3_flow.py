@@ -304,3 +304,104 @@ def test_g7_final_row_carries_resolution_reasons_and_changed(monkeypatch):
     want = sorted(json.dumps(c, sort_keys=True) for c in ({"grade": d, "reason": ra},
                                                           {"grade": d, "reason": sealed_g}))
     assert got == want
+
+
+# ---- L5 seat 2 (packet #48, spec L5 rev3 item 4): max_step and check_call ----
+MOVE2 = {"gemini": {"FAKE_L3_MOVEUP": {"2": "The proof is outside this paragraph."}}}
+
+
+class Hooks:
+    def __init__(self):
+        self.recs = []
+
+    def before(self, paper_id, key):
+        pass
+
+    def after(self, paper_id, rec):
+        self.recs.append(dict(rec))
+
+    def clock(self):
+        return 0.0
+
+
+def run_s2(monkeypatch, env=MOVE2, rs=None, check_call=None, hooks=None):
+    monkeypatch.setenv("FAKE_L3_RUBRIC_ID", RID)
+    monkeypatch.delenv("FAKE_L3_MODE", raising=False)
+    rn = Runner(env)
+    r = F.run_paper("p1", H.Paper(H.TEXT), H.claims(), rs or H.recs(), [H.opus(), gem()], rn, F.State(),
+                    RID, NORM, hooks, max_step="s2", check_call=check_call)
+    return r, rn
+
+
+def _s3_recs():
+    rs = H.recs()
+    p0, p2 = H.span(H.P0), H.span(H.P2)
+    rs[1]["s3"] = [[p0[0], p2[1]]]
+    return rs
+
+
+def test_l5_s2_stops_after_s2_no_s3_s4_or_resolution(monkeypatch):
+    r, rn = run_s2(monkeypatch, rs=_s3_recs())
+    assert sorted(r["rows"]) == ["s1", "s2"], f"NAMED s2-runs-s3: steps graded {sorted(r['rows'])}"
+    assert not res_calls(rn), "NAMED s2-runs-s3: a resolution call ran at max_step s2"
+    assert len(grade_calls(rn)) == 4, f"NAMED s2-runs-s3: {len(grade_calls(rn))} grade calls, want S1+S2 x 2"
+    assert rows_at(r, "s2", "gemini")[2]["move_up"] is True, "NAMED move-up-recorded"
+    assert r["max_step"] == "s2" and r["stage_not_run"] == [2, 4]
+
+
+def test_l5_stage_not_run_kept_apart_from_graded_and_incomplete(monkeypatch):
+    r, _ = run_s2(monkeypatch)
+    st = {c["n"]: c["status"] for c in r["census"]}
+    assert st[2] == "stage-not-run" and st[4] == "stage-not-run", f"NAMED stage-not-run-counted-graded: {st}"
+    assert st[1] == "graded" and st[3] == "graded"
+    bs = r["strata"]["p1"]["by_status"]
+    assert bs["stage-not-run"] == 2 and bs["graded"] == 2 and bs["incomplete"] == 0, f"NAMED stage-not-run-counted-graded: {bs}"
+    assert 2 not in fin(r) and 4 not in fin(r), "NAMED stage-not-run-counted-graded: a left claim has a final row"
+    assert r["halted"] is False
+
+
+def test_l5_default_max_step_unchanged(monkeypatch):
+    a, _ = run(monkeypatch, MOVE2)
+    assert "max_step" not in a and sorted(a["rows"]) == ["s1", "s2", "s4"]
+
+
+def test_l5_max_step_refusals(monkeypatch):
+    with pytest.raises(F.Refusal):
+        F.run_paper(
+            "p1", H.Paper(H.TEXT), H.claims(), H.recs(), [H.opus(), gem()], Runner(), F.State(), RID, NORM,
+            max_step="s3")
+    with pytest.raises(F.Refusal):
+        F.run_paper("p1", H.Paper(H.TEXT), H.claims(), H.recs(), [H.opus(), gem()], Runner(), F.State(), RID,
+                    NORM, max_step="s4", check_call={"n": 2, "step": "s4", "stop": 10 ** 9})
+
+
+def test_l5_check_call_one_claim_one_step_logged_check(monkeypatch):
+    hk = Hooks()
+    r, rn = run_s2(monkeypatch, rs=_s3_recs(), hooks=hk, check_call={"n": 1, "step": "s4", "stop": 10 ** 9})
+    ck = r["check"]
+    assert ck["stage"] == "check" and ck["step"] == "s4" and ck["resolved"] is False and ck["halted"] is None
+    chk = [x for x in hk.recs if x["key"].startswith("check/")]
+    assert len(chk) == 2, f"NAMED check-runs-second-claim: {len(chk)} check calls, want one per grader"
+    assert all(x["stage"] == "check" for x in chk), f"NAMED check-logged-as-grade: {[x['stage'] for x in chk]}"
+    assert all(x["stage"] == "grade" for x in hk.recs if not x["key"].startswith("check/"))
+    for g, t in rn.calls[-2:]:
+        ns = [json.loads(s)["n"] for s in t.decode("utf-8").splitlines()]
+        assert ns == [1], f"NAMED check-runs-second-claim: check call carried claims {ns}"
+    assert sorted(r["rows"]) == ["s1", "s2"], "NAMED check-in-result: the check step entered the rows"
+    assert all(c["status"] != "graded" or c["n"] in (1, 3) for c in r["census"])
+    assert not res_calls(rn), "NAMED check-resolved: a resolution ran"
+
+
+def test_l5_check_call_needs_its_own_stop(monkeypatch):
+    for bad in ({"n": 1, "step": "s4"}, {"n": 1, "step": "s4", "stop": 0}):
+        try:
+            r, _ = run_s2(monkeypatch, check_call=bad)
+        except F.Refusal as e:
+            assert "own stop" in str(e)
+        else:
+            pytest.fail(f"NAMED check-without-own-stop: accepted {bad}")
+    with pytest.raises(F.Refusal):
+        run_s2(monkeypatch, check_call={"n": 1, "step": "s2", "stop": 10 ** 9})
+    r, rn = run_s2(monkeypatch, check_call={"n": 1, "step": "s4", "stop": 5})
+    assert r["check"]["halted"] and not [k for k in r["check"]["keys"]], "NAMED check-own-stop-ignored"
+    assert len(rn.calls) == 4

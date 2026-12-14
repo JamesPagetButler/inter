@@ -81,6 +81,11 @@ MUTANTS=(
   "L59|r1.2a_l3_log.py|self.stop += self.stop; return|halt-tops-up"
   "L60|r1.2a_l3_flow.py|rr = {}|resolution-reasons-dropped"
   "L61|r1.2a_l3_flow.py|rc = {a: bool(ra.get(\"changed\") or ra.get(\"span_check_fail\")), b: bool(rb.get(\"changed\") or rb.get(\"span_check_fail\"))}|span-check-fail-counted-as-changed"
+  "L62|r1.2a_l3_flow.py|if False:|s2-runs-s3"
+  "L63|r1.2a_l3_flow.py|r[\"status\"] = \"graded\"|stage-not-run-counted-graded"
+  "L64|r1.2a_l3_flow.py|ns = sorted(r[\"id\"] for r in cx.recs if r.get(step))[:2]|check-runs-second-claim"
+  "L65|r1.2a_l3_flow.py|out = cx.call(g, key, step, call[\"text\"], stage=\"grade\")|check-logged-as-grade"
+  "L66|r1.2a_l3_flow.py|pass|check-without-own-stop"
 )
 
 want=("$@")

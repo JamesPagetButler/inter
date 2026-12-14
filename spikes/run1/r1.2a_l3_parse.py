@@ -21,7 +21,7 @@ GRADE_FIELDS = frozenset(("n", "grade", "reason", "move_up", "move_up_reason"))
 END = "GRADES-END"
 STRATA = ("ladder", "s4-direct", "s3-none", "s3-oversize")
 S4_REASONS = ("ambiguous-offset", "unplaced", "quote-outside-unit")
-STATUSES = ("graded", "over-window", "incomplete", "grade-invalid")
+STATUSES = ("graded", "over-window", "incomplete", "grade-invalid", "stage-not-run")
 
 
 class Refusal(Exception):
