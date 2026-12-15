@@ -271,6 +271,13 @@ def check_output(result_text, text, rubric_first_line, validator, registry, norm
     return checks, claim_lines
 
 
+def extraction_system(prompt, rubric):
+    """r82: the extractor's system text: prompt bytes, a line `---`, rubric bytes. ONE builder: the x1 entry
+    and r1.2a_probe_run.runner_systems both call it (pilot 1 ran the extractor without the rubric)."""
+    sep = b"" if prompt.endswith(b"\n") else b"\n"
+    return prompt + sep + b"---\n" + rubric  # B1-anchor
+
+
 def build_argv(claude_bin, system_prompt, model):
     return [claude_bin, "-p", "--tools", "", "--strict-mcp-config", "--setting-sources", "",
             "--disable-slash-commands", "--no-session-persistence",
@@ -401,8 +408,7 @@ def run_locked(args, out_dir):
     validator = load_validator(raw["validator"])
     registry = json.loads(raw["registry"].decode("utf-8"))
     rubric_first_line = raw["rubric"].decode("utf-8").split("\n", 1)[0]
-    sep = b"" if raw["prompt"].endswith(b"\n") else b"\n"
-    system_prompt = raw["prompt"] + sep + b"---\n" + raw["rubric"]
+    system_prompt = extraction_system(raw["prompt"], raw["rubric"])
     chars = len(text)
     est = estimate(chars)
     if args.window_tokens == "unknown":

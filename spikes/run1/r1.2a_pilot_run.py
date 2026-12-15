@@ -119,6 +119,7 @@ def plan(a, v):
     gem = PR.gemini_dollars(0, 0, a.gemini_token_ceiling, a.gemini_price_in, a.gemini_price_out)
     d = {"purpose": a.purpose, "head": a.head, "seed": a.seed, "max_step": a.max_step, "S": a.S, "W": v["W"],
          "W_source": a.window_source, "sentinel": v["ids"][0], "papers": rows, "part_out_max_high": PART_OUT_MAX_HIGH,
+         "system_sha256": PR.system_shas(inp),  # B6-anchor
          "claude_env": {PR.R.MAX_OUTPUT_ENV: PR.R.check_max_output(PR.R.MAX_OUTPUT_TOKENS)}, "s4_max_claims": PR.S4_PLAN_MAX_CLAIMS,
          "inputs_sha256": dict(sorted(inp["shas"].items())), "reserve": a.max_output_reserve, "rate": G.RATE_DEFAULT,
          "models": {"extract": a.extract_model, "grader_opus": a.grader_opus_model, "gemini": a.gemini_model},
@@ -173,6 +174,13 @@ def make_sysdir(rd):
     return sd
 
 
+def refused(name):
+    """r84: the grader slot in --max-step extract: no runner exists; a call is refused, never sent."""
+    def f(text): raise RunRefusal(f"{name}: no grader runner under --max-step extract (r84)")
+    f.meta = {"refused": True}
+    return f
+
+
 def real_run(a, v, psha, pred):
     """The loop over the list with the real runners; a resume reuses --out-dir (sealed papers skipped)."""
     P = PR.P
@@ -186,18 +194,22 @@ def real_run(a, v, psha, pred):
                    price_out=a.gemini_price_out, gemini_rate=G.RATE_DEFAULT, gemini_max_output=a.gemini_max_output,
                    calls_path=rd / "calls.jsonl", clock=time.monotonic, halt_cls=P.PC.Halt)
     ns = len(inp["system"].decode("utf-8"))  # r76 F1: the grader system goes with every grading call
-    runners = LOOP.wrap_all(PR.make_runners(a, inp), ctx, P.PROVIDERS, sys_chars={"opus": ns, "gemini": ns})
+    rs = PR.make_runners(a, inp)  # r84 (cartan 2020): --max-step extract runs stage A (+B records) only
+    live = ("extract",) if a.max_step == "extract" else tuple(rs)  # XM2-anchor
+    runners = LOOP.wrap_all({n: (r if n in live else refused(n)) for n, r in rs.items()}, ctx, P.PROVIDERS, sys_chars={"opus": ns, "gemini": ns})
+    stages = ("A", "B") if a.max_step == "extract" else ("A", "B", "C")  # XM1-anchor
+    pstop = a.stop  # XM3-anchor
     grading = dict(PR.grading(a, v, inp), s4={"assembled": inp["system"], "make_runner": s4_make(a, ctx, sysdir, [])})
     check = P.make_check(inp["rubric_id"], PR.X.load_validator(inp["x1"]["validator"]),
                          json.loads(inp["x1"]["registry"].decode("utf-8")), inp["normalise"])
     ents = {e["arxiv"]: (d, e) for d, e in TS.manifest_entries(v["data_dir"])}
-    per = lambda pid, od: P.run_probe(pid, TS.load_paper(*ents[pid]), out_dir=od, runners=runners, stop=a.stop,  # noqa: E731
-                                      purpose=a.purpose, normalise=inp["normalise"], check=check, W=v["W"],
+    per = lambda pid, od: P.run_probe(pid, TS.load_paper(*ents[pid]), out_dir=od, runners=runners, stop=pstop,  # noqa: E731
+                                      stages=stages, purpose=a.purpose, normalise=inp["normalise"], check=check, W=v["W"],
                                       W_source=a.window_source, head=a.head, inputs_sha256=inp["shas"], seed=a.seed,
                                       S=a.S, reserve=a.max_output_reserve, model=a.extract_model, cost=cost, grading=grading)
     rep = lambda pid, od: LOGS.paper_report(pid, od, cost_path=rd / "cost.jsonl", calls_path=rd / "calls.jsonl",  # noqa: E731
                                             pred=pred, price_in=a.gemini_price_in, price_out=a.gemini_price_out)
-    meta = {"dry_run_sha256": psha, "prediction_sha256": pred["sha256"], "head": a.head, "max_step": a.max_step,
+    meta = {"dry_run_sha256": psha, "prediction_sha256": pred["sha256"], "head": a.head, "max_step": a.max_step, "runners_live": sorted(live),
             "claude_env": {PR.R.MAX_OUTPUT_ENV: PR.R.check_max_output(PR.R.MAX_OUTPUT_TOKENS)},
             "run_ceiling": a.run_ceiling, "gemini_dollar_cap": a.gemini_dollar_cap, "papers_list": v["ids"]}
     return LOOP.run_loop(v["ids"], run_dir=rd, ctx=ctx, per_paper=per, report=rep, meta=meta)

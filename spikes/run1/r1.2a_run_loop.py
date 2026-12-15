@@ -43,6 +43,16 @@ class Wrap:
     def __getattr__(self, k):  # meta, count_tokens: the inner runner's
         return getattr(self.__dict__["inner"], k)
 
+    @property
+    def count_tokens(self):  # r89 (cartan 2067): present only when the inner runner has one
+        f = getattr(self.inner, "count_tokens")  # AttributeError -> getattr(w, "count_tokens", None) is None
+
+        def guarded(*a, **k):  # after a run halt nothing reaches an external API, count_tokens included
+            c = self.ctx
+            if c.halt: c.stop(self.stage, f"run halted ({c.halt}); {c.paper}/{self.name} count_tokens not called", f"{c.paper}/{self.name}/{c.n + 1}")  # CT1-anchor
+            return f(*a, **k)
+        return guarded
+
     def __call__(self, text):
         c = self.ctx
         t = text.decode("utf-8") if isinstance(text, bytes) else text
@@ -68,9 +78,11 @@ class Wrap:
                "cache_read": u.get("cache_read_input_tokens"), "cache_created": u.get("cache_creation_input_tokens")}
         row["gap_s"] = None if prev is None else round(t0 - prev, 6)  # V3-anchor
         row["system_route"] = (getattr(self.inner, "meta", None) or {}).get("system_route")  # Y9-anchor
+        row["err_tail"] = self.last.get("err_tail")  # B13-anchor
         with c.calls_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row, sort_keys=True) + "\n")
         if sr == "max_tokens": c.halt = c.halt or f"{key}: stop_reason max_tokens (a result, never repaired)"  # V5-anchor
+        if self.last.get("halt"): c.halt = c.halt or f"{key}: {self.last['halt']}"  # r82
         return got
 
 
@@ -99,10 +111,19 @@ def run_loop(ids, *, run_dir, ctx, per_paper, report, meta):
             rows.append({"paper": pid, "not_run": ctx.halt})
             continue
         ctx.paper = pid
-        man = per_paper(pid, rd / pid)
+        try:
+            man = per_paper(pid, rd / pid)
+        except Exception as e:  # r85 (cartan 2042): THE one place any halt becomes a paper-plus-run halt
+            if not getattr(e, "is_halt", False): raise  # a real crash stays a crash  # HB1-anchor
+            man = {"paper": pid, "halted": {"stage": getattr(e, "stage", "?"), "reason": getattr(e, "reason", str(e))}, "sealed_by": "run_loop"}
+            (rd / pid).mkdir(parents=True, exist_ok=True)
+            (rd / pid / "manifest.json").write_text(json.dumps(man, sort_keys=True, indent=1) + "\n", encoding="utf-8")
         with sp.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"paper": pid, "halted": man.get("halted")}, sort_keys=True) + "\n")
         rows.append({"paper": pid, "halted": man.get("halted"), "report_sha256": report(pid, rd / pid)})
+        h = man.get("halted")  # r84 (cartan 1990 item 3): ANY paper halt, any stage, stops the run
+        if h and not ctx.halt:  # PH1-anchor
+            ctx.halt = f"paper {pid} halted at stage {h.get('stage') if isinstance(h, dict) else '?'}: {h.get('reason') if isinstance(h, dict) else h}"
     out = dict(meta, papers=rows, run_halt=ctx.halt)
     (rd / "run.json").write_text(json.dumps(out, sort_keys=True, indent=1) + "\n", encoding="utf-8")
     return out

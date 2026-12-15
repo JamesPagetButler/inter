@@ -93,6 +93,8 @@ def paper_report(pid, pdir, *, cost_path, calls_path, pred, price_in, price_out)
            "claude": claude, "gemini": gem, "calls": [r for r in _jsonl(calls_path) if r.get("paper") == pid],
            "merge_dedup": (merge.get("counts") or {}).get("exact_duplicates_dropped"),
            "quotes_crossing_part_boundary": crossing(ext)}
+    rep["stage_a"] = {"echo_per_part": [(p.get("checks") or {}).get("rubric_echo_ok") if isinstance(p.get("checks"), dict) else None
+                                        for p in (ext or {}).get("parts") or []]}  # r84 (cartan 2020): the echo result per part
     data = (json.dumps(rep, sort_keys=True, indent=1) + "\n").encode("utf-8")
     Path(pdir).mkdir(parents=True, exist_ok=True)
     (Path(pdir) / "report.json").write_bytes(data)

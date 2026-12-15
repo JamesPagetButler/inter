@@ -42,6 +42,29 @@ ARG_MAX_SYSTEM = 131072  # r61: one argv string over this fails with E2BIG (MAX_
 # default, in the environment of every Claude child; pinned in the plan; any other value is refused.
 MAX_OUTPUT_ENV = "CLAUDE_CODE_MAX_OUTPUT_TOKENS"
 MAX_OUTPUT_TOKENS = 32000
+ERR_TAIL_LINES, ERR_TAIL_BYTES = 20, 2048
+
+
+def err_tail(stderr):
+    """r82: the last 20 stderr lines, at most 2,048 bytes, of a failed child (never the request text)."""
+    t = "\n".join(stderr.decode("utf-8", "replace").splitlines()[-ERR_TAIL_LINES:])
+    return t.encode("utf-8")[-ERR_TAIL_BYTES:].decode("utf-8", "ignore")  # B10-anchor
+
+
+def err_class(tail):
+    lines = [s for s in (tail or "").splitlines() if s.strip()]
+    return lines[-1].strip() if lines else "(no stderr)"
+
+
+def continuation(fields, env):
+    """r82 (cartan 1992 item 6): a CLI-internal continuation is a HARD HALT: output_tokens over the pinned
+    cap, or num_turns > 1 when the envelope reports it."""
+    out, nt = fields.get("output_tokens") or 0, (env or {}).get("num_turns")
+    if out > MAX_OUTPUT_TOKENS:
+        return f"inner continuation: output_tokens {out} > {MAX_OUTPUT_ENV} {MAX_OUTPUT_TOKENS} in one call"
+    if isinstance(nt, int) and not isinstance(nt, bool) and nt > 1:  # B11-anchor
+        return f"inner continuation: num_turns {nt} > 1 in one call"
+    return None
 
 # The child program run by the Gemini venv python: argv = mode server_dir model temperature budget;
 # stdin = JSON {"system", "text"}. It prints ONE JSON envelope and never retries.
@@ -120,10 +143,15 @@ def claude_argv_runner(argv, model, timeout, max_output=MAX_OUTPUT_TOKENS):
         finally:
             os.environ.pop(MAX_OUTPUT_ENV, None) if old is None else os.environ.__setitem__(MAX_OUTPUT_ENV, old)
         env, result_text, outcome, _err, fields = X.after_call(proc, dur)
-        run.last = {"stop_reason": fields.get("stop_reason")}  # Y5-anchor
         rc = RC_TIMEOUT if proc["timeout"] else proc["returncode"]
         if rc == 0 and outcome != "ok":
             rc = 1
+        cont = continuation(fields, env)  # B8-anchor
+        tail = err_tail(proc["stderr"]) if proc["returncode"] not in (0, None) else None  # B9-anchor
+        halt = cont or (None if tail is None else f"exit {rc}: {err_class(tail)}")
+        if cont and rc == 0:
+            rc = 1
+        run.last = {"stop_reason": fields.get("stop_reason"), "output_tokens": fields.get("output_tokens"), "num_turns": (env or {}).get("num_turns"), "err_tail": tail, "halt": halt}  # Y5-anchor
         return rc, (result_text or "").encode("utf-8"), claude_usage(fields, env)
 
     run.last = {"stop_reason": None}
@@ -155,7 +183,9 @@ def gemini_runner(python_bin, model, system_text, temperature, thinking_budget, 
         try:
             p = subprocess.run(argv, input=payload, capture_output=True, timeout=timeout)
         except subprocess.TimeoutExpired:
+            child.err = None
             return RC_TIMEOUT, None
+        child.err = err_tail(p.stderr) if p.returncode != 0 else None  # B12-anchor
         try:
             env = json.loads(p.stdout.decode("utf-8"))
         except (ValueError, UnicodeDecodeError):
@@ -164,6 +194,7 @@ def gemini_runner(python_bin, model, system_text, temperature, thinking_budget, 
 
     def run(text):
         rc, env = child("call", text)
+        run.last = {"stop_reason": None, "err_tail": child.err, "halt": None if child.err is None else f"exit {rc}: {err_class(child.err)}"}
         if rc == 0 and (env is None or not isinstance(env.get("text"), str)):
             rc = 2
         out = env["text"].encode("utf-8") if env and isinstance(env.get("text"), str) else b""

@@ -66,7 +66,9 @@ def test_child_env_carries_32000(monkeypatch):
     monkeypatch.setattr(RN.X, "after_call", ac)
     run = RN.claude_argv_runner(["claude"], "m", 5)
     rc, out, usage = run(b"t")
-    assert seen == ["32000"] and rc == 0 and run.last == {"stop_reason": "end_turn"}
+    assert seen == ["32000"] and rc == 0 and run.last["stop_reason"] == "end_turn"
+    # r83: additive-tolerant ONLY: the r82 keys must be present; no old key changed or missing
+    assert {"stop_reason", "output_tokens", "num_turns", "err_tail", "halt"} <= set(run.last) and run.last["halt"] is None
     assert RN.MAX_OUTPUT_ENV not in os.environ and run.meta["max_output_tokens"] == 32000
 
 

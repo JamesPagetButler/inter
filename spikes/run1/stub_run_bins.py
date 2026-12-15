@@ -10,6 +10,8 @@ STUB_DIR: each call bumps STUB_DIR/count and appends {kind, n, argv, cap, sysfil
 (cap = the CLAUDE_CODE_MAX_OUTPUT_TOKENS the child saw; sysfile_sha256 = sha256 of --system-prompt-file).
 STUB_MAXTOK_AT=N: call N (1-based, both stubs) ends with stop_reason max_tokens.
 STUB_HUGE_AT=N: call N reports huge usage (10^9 input tokens). STUB_RUBRIC_ID: the rubric_id echo.
+r82: rec also has sys_sha256 (sha of the --system-prompt string / the Gemini "system"); STUB_FAIL_AT=N:
+call N writes one error line to stderr and exits 1; STUB_OUT_AT=N: 32,001 output tokens; STUB_TURNS_AT=N: num_turns 2.
 STUB_UP (default "1,2"): the claim numbers a grade line moves up (with a reason), so they reach S4."""
 import hashlib
 import json
@@ -60,6 +62,15 @@ def result_text(text):
     return "\n".join([json.dumps(o, sort_keys=True) for o in out] + [rid, end, tail]) + "\n"
 
 
+def _sys_sha(kind, argv, data):
+    if kind == "claude":
+        return hashlib.sha256(argv[argv.index("--system-prompt") + 1].encode("utf-8")).hexdigest() if "--system-prompt" in argv else None
+    try:
+        return hashlib.sha256(json.loads(data)["system"].encode("utf-8")).hexdigest()
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
 def main():
     kind, argv = sys.argv[1], sys.argv[2:]
     data = sys.stdin.buffer.read().decode("utf-8")
@@ -69,16 +80,22 @@ def main():
     cp.write_text(str(n))
     sf = argv[argv.index("--system-prompt-file") + 1] if "--system-prompt-file" in argv else None
     rec = {"kind": kind, "n": n, "argv": argv, "cap": os.environ.get("CLAUDE_CODE_MAX_OUTPUT_TOKENS"),
-           "sysfile_sha256": hashlib.sha256(Path(sf).read_bytes()).hexdigest() if sf else None}
+           "sysfile_sha256": hashlib.sha256(Path(sf).read_bytes()).hexdigest() if sf else None,
+           "sys_sha256": _sys_sha(kind, argv, data)}
     with (d / "rec.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec) + "\n")
+    if os.environ.get("STUB_FAIL_AT") in (str(n), kind if kind == "claude" or argv[3:4] == ["call"] else None):
+        sys.stderr.write(os.environ.get("STUB_ERR", "429 RESOURCE_EXHAUSTED: monthly spending cap (STUB)") + "\n")
+        return 1
     huge = str(n) == os.environ.get("STUB_HUGE_AT")
     stop = "max_tokens" if str(n) == os.environ.get("STUB_MAXTOK_AT") else "end_turn"
     if kind == "claude":
         u = {"input_tokens": 10 ** 9 if huge else 1200, "cache_creation_input_tokens": 300,
-             "cache_read_input_tokens": 4000, "output_tokens": 250}
-        print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": result_text(data),
-                          "stop_reason": stop, "usage": u}))
+             "cache_read_input_tokens": 4000, "output_tokens": 32001 if str(n) == os.environ.get("STUB_OUT_AT") else 250}
+        e = {"type": "result", "subtype": "success", "is_error": False, "result": result_text(data), "stop_reason": stop, "usage": u}
+        if os.environ.get("STUB_TURNS_AT"):
+            e["num_turns"] = 2 if str(n) == os.environ["STUB_TURNS_AT"] else 1
+        print(json.dumps(e))
         return 0
     req = json.loads(data)
     if argv[3] == "count":

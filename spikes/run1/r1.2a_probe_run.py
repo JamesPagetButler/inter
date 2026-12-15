@@ -112,7 +112,9 @@ def load_inputs(a, v):
     shas = {f"x1_{n}": X.sha256(b) for n, b in x1.items()}
     shas.update({f"l3_{n}": s for n, s in l3_shas.items()})
     shas.update({f"assembled_{g}": got for g in sorted(L3.ASSEMBLED_SHA)})
-    return {"x1": x1, "system": system, "shas": shas, "paper": paper,
+    rub = x1["rubric"]  # B4-anchor
+    ext = X.extraction_system(x1["prompt"], rub)  # B5-anchor
+    return {"x1": x1, "system": system, "extract_system": ext, "shas": shas, "paper": paper,
             "rubric_id": x1["rubric"].decode("utf-8").split("\n", 1)[0],
             "normalise": CK.load_normalise(a.repo)}
 
@@ -161,11 +163,22 @@ def s4_refusal(modes):
             "layout cannot build s4-part (build_s4 raises), so this paper cannot run") if part else None
 
 
+def runner_systems(inp):
+    """r82 (cartan 1990 items 1-2): the system text each runner receives; make_runners and the plan read it."""
+    ext = inp["extract_system"]  # B2-anchor
+    gsys = inp["system"]  # B3-anchor
+    return {"extract": ext, "opus": inp["system"], "gemini": gsys}
+
+
+def system_shas(inp):
+    return {k: X.sha256(v) for k, v in sorted(runner_systems(inp).items())}
+
+
 def make_runners(a, inp):
-    sysm = inp["system"].decode("utf-8")
-    return {"extract": R.opus_runner(a.claude_bin, inp["x1"]["prompt"].decode("utf-8"), a.extract_model, a.timeout),
-            "opus": R.opus_runner(a.claude_bin, sysm, a.grader_opus_model, a.timeout),
-            "gemini": R.gemini_runner(a.gemini_python, a.gemini_model, sysm, a.gemini_temperature,
+    s = {k: v.decode("utf-8") for k, v in runner_systems(inp).items()}
+    return {"extract": R.opus_runner(a.claude_bin, s["extract"], a.extract_model, a.timeout),
+            "opus": R.opus_runner(a.claude_bin, s["opus"], a.grader_opus_model, a.timeout),
+            "gemini": R.gemini_runner(a.gemini_python, a.gemini_model, s["gemini"], a.gemini_temperature,
                                       a.gemini_thinking_budget, a.timeout, a.gemini_server_dir)}
 
 

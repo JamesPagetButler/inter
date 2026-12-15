@@ -27,6 +27,7 @@ class PilotRefusal(Exception):
 
 
 class StageHalt(Exception):
+    is_halt = True  # r85 (cartan 2039): every module copy is caught by duck-typing  # IH1-anchor
     def __init__(self, stage, reason, **extra):
         super().__init__(f"stage {stage}: {reason}")
         self.stage, self.reason, self.extra = stage, reason, extra

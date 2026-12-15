@@ -80,8 +80,11 @@ def stage_a(pid, bm, *, runner, gate, cost, check, normalise, W, W_source, S, mo
             rec["parts"].append(prec)
             sr = (getattr(runner, "last", None) or {}).get("stop_reason")
             crec = {"key": key, "stage": "extract", "grader": "extractor", "model": model, "step": "extract",
-                    "call_sha256": prec["call_sha256"], "usage": usage, "wall": wall, "rc": rc, "stop_reason": sr}
+                    "call_sha256": prec["call_sha256"], "usage": usage, "wall": wall, "rc": rc, "stop_reason": sr,
+                    "err_tail": (getattr(runner, "last", None) or {}).get("err_tail")}
             cost.write(pid, crec)  # P10-anchor
+            lh = (getattr(runner, "last", None) or {}).get("halt")  # r82: inner continuation or a failed child
+            if lh: raise G.StageHalt("A", f"{key}: {lh}", key=key)
             if sr == "max_tokens": raise G.StageHalt("A", f"{key}: stop_reason max_tokens: a result, never repaired, never continued", key=key)  # U5-anchor
             if usage is None: raise G.StageHalt("A", f"{key}: usage unreadable, logged usage null (a stop, not a zero)", key=key)  # P1-anchor
             if rc != 0: raise G.StageHalt("A", f"{key}: exit {rc}, never retried", key=key, rc=rc)  # P2-anchor
@@ -89,9 +92,11 @@ def stage_a(pid, bm, *, runner, gate, cost, check, normalise, W, W_source, S, mo
             checks, lines = check(out.decode("utf-8"), part_text)  # P3-anchor # P9-anchor
             claims = [json.loads(s) for s in lines]
             prec["checks"], prec["n_claims"] = checks, len(claims)
+            if isinstance(checks, dict) and checks.get("rubric_echo_ok", True) is not True: raise G.StageHalt("A", f"{key}: rubric_echo_ok false: the extractor did not echo the pinned rubric id; halted before any grading call (r82)", key=key)  # B7-anchor
             claim_lists.append(claims)
-    except G.StageHalt as h:
-        rec["halted"] = {"stage": "A", "reason": h.reason}
+    except Exception as h:  # r85 (cartan 2039): duck-typed; G.StageHalt here may be another module copy
+        if not getattr(h, "is_halt", False): raise  # SA1-anchor
+        rec["halted"] = {"stage": "A", "reason": getattr(h, "reason", str(h))}
         return rec
     if rec["chunked"]:
         m = CK.merge(text, parts, claim_lists, normalise)
