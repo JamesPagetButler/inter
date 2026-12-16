@@ -30,11 +30,16 @@ LOGS = PR._load("r1.2a_run_logs.py", "r1_2a_run_logs_pl")  # r75: the beekeeper'
 SF = PR._load("r1.2a_sysfile.py", "r1_2a_sysfile_pl")
 STEPS = {"extract": 0, "s2": 2, "s4": 4}  # Opus grading calls per paper
 EXTRA = (("papers", str), ("run-ceiling", int), ("gemini-dollar-cap", str))
-# r62 (packet #73 item 1, cartan 1897): a part's projected extraction output at the HIGH claim density
-# (chars/1000 x 1.5 claims x 435 output tokens) may not exceed this: just above the largest output
-# observed to complete, 24,815 [M]; the model's own cap is not documented (it is SET: runners.MAX_OUTPUT_TOKENS).
-PART_OUT_MAX_HIGH = 26000  # U2-anchor
-HIGH_OUT_PER_10K_CHARS = 6525  # 1.5 x 435 per 1,000 characters, x10 so the arithmetic stays exact
+# r93 (packet #93 item 3, cartan 2111): the HIGH density re-fit to the worst part measured, part 2 of 2011.08808:
+# 39,695 output tokens / 30,404 characters = 1.306 -> 1.31 output tokens per character, rounded up (the old
+# 1.5 claims x 435 per 1,000 chars = 0.6525 under-projected). A part's projected output may not exceed
+# PART_OUT_MAX_HIGH: headroom under the 128,000 pin (runners.MAX_OUTPUT_TOKENS, claude-opus-5-5's max output).
+PART_OUT_MAX_HIGH = 120000  # U2-anchor
+HIGH_OUT_PER_10K_CHARS = 13100  # 1.31 per character, x10,000 so the arithmetic stays exact  # DF93-anchor
+# r93 item 4 (cartan 2113): PROJECTION ONLY (the part cut points stay on EST_FIXED / EST_MILLI_PER_CHAR). Part 1
+# of 2011.08808 weighed 51,816 against pilot-1's about 40.8k with output unchanged (16,701 vs 16,721): the rubric
+# rides in the system text of every extraction call. Added to each EXTRACTION call's projection; grading: none.
+RUBRIC_INPUT_ALLOWANCE = 11000  # RA93-anchor
 
 
 def part_out_high(chars):
@@ -44,6 +49,20 @@ def part_out_high(chars):
 
 def part_out_over(chars):
     return chars * HIGH_OUT_PER_10K_CHARS > PART_OUT_MAX_HIGH * 10000
+
+
+def extract_projected(n, chars, reserve):
+    """r93 items 2 and 4 (cartan 2111, 2113): ONE rule for an EXTRACTION call's projection, used by the plan
+    total and the per-call gate: input on n characters, output max(reserve, part_out_high(chars)), plus the
+    rubric allowance. Grading calls keep G.projected with the flat reserve."""
+    out = max(int(reserve), part_out_high(chars))  # PJ93-anchor
+    return G.projected(n, G.RATE_DEFAULT, out) + RUBRIC_INPUT_ALLOWANCE
+
+
+def gate_projections(reserve):
+    """r93: the per-call gate's (grading, extraction) projections. The gate cannot see the part's character
+    count, so the extraction output term uses the call's text length (conservative: it holds the part)."""
+    return (lambda n: G.projected(n, G.RATE_DEFAULT, reserve)), (lambda n, chars: extract_projected(n, chars, reserve))
 
 
 class RunRefusal(Exception):
@@ -96,13 +115,14 @@ def plan(a, v):
         bm = TS.load_paper(*ents[pid])
         text = bm["text"]
         pl = CK.plan(bm, v["W"], a.window_source, a.S)
-        proj = [G.projected(len(c), G.RATE_DEFAULT, a.max_output_reserve) for c in pl["calls"]]
+        plen = [p["end"] - p["start"] for p in pl["log"]["parts"]]
+        oc = plen if len(plen) == len(pl["calls"]) else [len(c) for c in pl["calls"]]  # r93: the part chars
+        proj = [extract_projected(len(c), o, a.max_output_reserve) for c, o in zip(pl["calls"], oc)]
         grade = [L3.s3.grader_estimate(len(text), PR.S4_PLAN_MAX_CLAIMS) + a.max_output_reserve] * STEPS[a.max_step]
         modes = PR.s4_modes(gr["graders"], len(text), PR.S4_PLAN_MAX_CLAIMS)
         total += sum(proj) + sum(grade)
         if proj[0] > a.stop: bad.append(f"{pid}: first extraction call {proj[0]} over its stop {a.stop}")  # Q3-anchor
         if PR.s4_refusal(modes): bad.append(f"{pid}: {PR.s4_refusal(modes)}")  # Q1-anchor
-        plen = [p["end"] - p["start"] for p in pl["log"]["parts"]]
         over = [i for i, n in enumerate(plen, 1) if part_out_over(n)]
         if over: bad.append(f"{pid}: part(s) {over} projected output at high density over PART_OUT_MAX_HIGH {PART_OUT_MAX_HIGH}")  # U1-anchor
         rows.append({"paper": pid, "k": len(pl["calls"]), "plan_log_sha256": pl["log_sha256"],
@@ -189,7 +209,7 @@ def real_run(a, v, psha, pred):
     sysdir = make_sysdir(rd)  # r79: before any runner; the dry run never reaches here
     inp = PR.load_inputs(argparse.Namespace(**dict(vars(a), paper_id=v["ids"][0])), v)
     cost = P.PC.PilotCost(rd / "cost.jsonl", a.stop, P.PROVIDERS)
-    ctx = LOOP.Ctx(cost=cost, gate=ceiling_gate, projected=lambda n: G.projected(n, G.RATE_DEFAULT, a.max_output_reserve),
+    ctx = LOOP.Ctx(cost=cost, gate=ceiling_gate, projected=gate_projections(a.max_output_reserve)[0], projected_a=gate_projections(a.max_output_reserve)[1],
                    ceiling=a.run_ceiling, gemini_cap=a.gemini_dollar_cap, price_in=a.gemini_price_in,
                    price_out=a.gemini_price_out, gemini_rate=G.RATE_DEFAULT, gemini_max_output=a.gemini_max_output,
                    calls_path=rd / "calls.jsonl", clock=time.monotonic, halt_cls=P.PC.Halt)

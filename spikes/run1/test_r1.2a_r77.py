@@ -75,7 +75,7 @@ def test_e2e_s4_file_route_reaches_stub_with_logged_sha(e2e):
 def test_e2e_child_env_carries_32000(e2e):
     run(e2e)
     cl = [r for r in recs(e2e) if r["kind"] == "claude"]
-    assert cl and all(r["cap"] == "32000" for r in cl), {r["cap"] for r in cl}
+    assert cl and all(r["cap"] == "128000" for r in cl), {r["cap"] for r in cl}
 def test_e2e_report_has_gemini_rows_and_prediction(e2e):
     run(e2e)
     rep = json.loads((e2e["out"] / "P1" / "report.json").read_text())

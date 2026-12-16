@@ -87,8 +87,8 @@ def test_e2e_missing_echo_halts_stage_a(e2e):
     assert not [ln for ln in logl(e2e) if re.search(r'"s[1-4]/', ln)], logl(e2e)  # zero s1-s4 rows
 def test_e2e_output_over_cap_halts_and_logs_usage(e2e):
     rj = go(e2e, STUB_OUT_AT="1")
-    assert "inner continuation: output_tokens 32001" in (rj["run_halt"] or ""), rj
-    assert count(e2e) == 1 and any("32001" in ln for ln in logl(e2e, "cost.jsonl")), logl(e2e)  # r83: usage in cost.jsonl
+    assert "inner continuation: output_tokens 128001" in (rj["run_halt"] or ""), rj
+    assert count(e2e) == 1 and any("128001" in ln for ln in logl(e2e, "cost.jsonl")), logl(e2e)  # r83: usage in cost.jsonl
 def test_e2e_num_turns_halts(e2e):
     rj = go(e2e, STUB_TURNS_AT="1")
     assert "num_turns 2" in (rj["run_halt"] or "") and count(e2e) == 1, rj

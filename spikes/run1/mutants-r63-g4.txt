@@ -64,3 +64,7 @@ HB1|r1.2a_run_loop.py|raise|boundary-catch-removed|test_r1.2a_r85.py::test_bound
 SA1|r1.2a_pilot.py|if not isinstance(h, G.StageHalt): raise|stage-a-catch-class-based|test_r1.2a_r85.py::test_stage_a_catches_halt_from_each_copy[cost-Halt]
 IH1|r1.2a_pilot_gate.py|is_halt = False|is-halt-removed-from-stagehalt|test_r1.2a_r85.py::test_stage_a_catches_halt_from_each_copy[pilot-StageHalt]
 CT1|r1.2a_run_loop.py|pass|count-tokens-after-halt-reaches-api|test_r1.2a_r87.py::test_max_tokens_on_the_s2_grading_call_halts_the_run_with_its_reason
+OP93|r1.2a_runners.py|MAX_OUTPUT_TOKENS = 32000|pin-back-to-32000|test_r1.2a_r93.py::test_pin_is_128000_guard_and_env
+PJ93|r1.2a_pilot_run.py|out = int(reserve)|extract-output-flat-reserve|test_r1.2a_r93.py::test_extract_output_term_larger_in_plan_and_gate
+DF93|r1.2a_pilot_run.py|HIGH_OUT_PER_10K_CHARS = 6525|old-density-6525|test_r1.2a_r93.py::test_density_refit
+RA93|r1.2a_pilot_run.py|RUBRIC_INPUT_ALLOWANCE = 0|no-rubric-allowance|test_r1.2a_r93.py::test_rubric_allowance_in_plan_and_gate

@@ -41,7 +41,7 @@ ARG_MAX_SYSTEM = 131072  # r61: one argv string over this fails with E2BIG (MAX_
 # r62/r73 (cartan 1897 addition 1): the output cap is SET, not assumed: this env var, at the documented
 # default, in the environment of every Claude child; pinned in the plan; any other value is refused.
 MAX_OUTPUT_ENV = "CLAUDE_CODE_MAX_OUTPUT_TOKENS"
-MAX_OUTPUT_TOKENS = 32000
+MAX_OUTPUT_TOKENS = 128000  # r93 (cartan 2111): claude-opus-5-5's max output; the CLI lowers a higher value to the cap  # OP93-anchor
 ERR_TAIL_LINES, ERR_TAIL_BYTES = 20, 2048
 
 

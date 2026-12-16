@@ -74,7 +74,7 @@ def test_e2e_extract_only_report_states_stage_a(e2e):
 
 def test_e2e_extract_only_paper_stop_before_call(e2e):
     """r85 (a): --stop 1 is refused at PLAN time; a stop the plan accepts, crossed by a huge call 2."""
-    rj = go(xo(e2e, stop="60000", **{"run-ceiling": "1000000000000000"}), STUB_HUGE_AT="2")
+    rj = go(xo(e2e, stop="70000", **{"run-ceiling": "1000000000000000"}), STUB_HUGE_AT="2")
     assert count(e2e) == 2, recs(e2e)  # the per-paper stop fires BEFORE the next call: no later call
     hs = [p for p in rj["papers"] if p.get("halted")]
     assert len(hs) == 1 and hs[0]["halted"]["stage"] == "A" and "stop gate" in hs[0]["halted"]["reason"], rj

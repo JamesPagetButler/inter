@@ -26,15 +26,15 @@ env = TR.env  # the G1 fixture (stub binaries, synthetic prompts); no runner is 
 
 
 def test_part_out_boundary():
-    # 39,846 chars x 6,525 / 10,000 = 25,999.5 -> 26,000 allowed; 39,847 -> 26,000.2 over
-    assert RUN.part_out_high(39846) == 26000 and not RUN.part_out_over(39846)
-    assert RUN.part_out_over(39847) and RUN.part_out_high(1000) == 653
+    # r93: 91,603 chars x 13,100 / 10,000 = 119,999.93 -> 120,000 allowed; 91,604 -> 120,001.24 over
+    assert RUN.part_out_high(91603) == 120000 and not RUN.part_out_over(91603)
+    assert RUN.part_out_over(91604) and RUN.part_out_high(1000) == 1310
 
 
 def test_part_over_bound_refused_dry_and_real(env, monkeypatch):
     rc, p, _, bad = TR.dry(env)
     assert rc == 0 and p["papers"][0]["part_out_high"] == [RUN.part_out_high(n) for n in p["papers"][0]["part_chars"]]
-    assert p["part_out_max_high"] == 26000
+    assert p["part_out_max_high"] == 120000
     monkeypatch.setattr(RUN, "PART_OUT_MAX_HIGH", 1)
     rc, _, _, bad = TR.dry(env)
     assert rc == 3 and any("projected output at high density over PART_OUT_MAX_HIGH 1" in b for b in bad), bad
@@ -43,7 +43,7 @@ def test_part_over_bound_refused_dry_and_real(env, monkeypatch):
 
 def test_plan_pins_the_max_output_env(env):
     p = TR.dry(env)[1]
-    assert p["claude_env"] == {"CLAUDE_CODE_MAX_OUTPUT_TOKENS": "32000"}
+    assert p["claude_env"] == {"CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000"}
 
 
 def _fake_call(seen, stop_reason):
@@ -66,15 +66,15 @@ def test_child_env_carries_32000(monkeypatch):
     monkeypatch.setattr(RN.X, "after_call", ac)
     run = RN.claude_argv_runner(["claude"], "m", 5)
     rc, out, usage = run(b"t")
-    assert seen == ["32000"] and rc == 0 and run.last["stop_reason"] == "end_turn"
+    assert seen == ["128000"] and rc == 0 and run.last["stop_reason"] == "end_turn"
     # r83: additive-tolerant ONLY: the r82 keys must be present; no old key changed or missing
     assert {"stop_reason", "output_tokens", "num_turns", "err_tail", "halt"} <= set(run.last) and run.last["halt"] is None
-    assert RN.MAX_OUTPUT_ENV not in os.environ and run.meta["max_output_tokens"] == 32000
+    assert RN.MAX_OUTPUT_ENV not in os.environ and run.meta["max_output_tokens"] == 128000
 
 
 def test_max_output_value_other_than_32000_refused():
-    for bad in (31999, 64000, None, "32000"):
-        with pytest.raises(RN.RunnerRefusal, match="CLAUDE_CODE_MAX_OUTPUT_TOKENS must be 32000"):
+    for bad in (127999, 32000, None, "128000"):
+        with pytest.raises(RN.RunnerRefusal, match="CLAUDE_CODE_MAX_OUTPUT_TOKENS must be 128000"):
             RN.claude_argv_runner(["claude"], "m", 5, max_output=bad)
 
 

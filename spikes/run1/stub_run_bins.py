@@ -11,7 +11,7 @@ STUB_DIR: each call bumps STUB_DIR/count and appends {kind, n, argv, cap, sysfil
 STUB_MAXTOK_AT=N: call N (1-based, both stubs) ends with stop_reason max_tokens.
 STUB_HUGE_AT=N: call N reports huge usage (10^9 input tokens). STUB_RUBRIC_ID: the rubric_id echo.
 r82: rec also has sys_sha256 (sha of the --system-prompt string / the Gemini "system"); STUB_FAIL_AT=N:
-call N writes one error line to stderr and exits 1; STUB_OUT_AT=N: 32,001 output tokens; STUB_TURNS_AT=N: num_turns 2.
+call N writes one error line to stderr and exits 1; STUB_OUT_AT=N: 128,001 output tokens (r93: one over the 128,000 pin); STUB_TURNS_AT=N: num_turns 2.
 STUB_UP (default "1,2"): the claim numbers a grade line moves up (with a reason), so they reach S4."""
 import hashlib
 import json
@@ -91,7 +91,7 @@ def main():
     stop = "max_tokens" if str(n) == os.environ.get("STUB_MAXTOK_AT") else "end_turn"
     if kind == "claude":
         u = {"input_tokens": 10 ** 9 if huge else 1200, "cache_creation_input_tokens": 300,
-             "cache_read_input_tokens": 4000, "output_tokens": 32001 if str(n) == os.environ.get("STUB_OUT_AT") else 250}
+             "cache_read_input_tokens": 4000, "output_tokens": 128001 if str(n) == os.environ.get("STUB_OUT_AT") else 250}
         e = {"type": "result", "subtype": "success", "is_error": False, "result": result_text(data), "stop_reason": stop, "usage": u}
         if os.environ.get("STUB_TURNS_AT"):
             e["num_turns"] = 2 if str(n) == os.environ["STUB_TURNS_AT"] else 1

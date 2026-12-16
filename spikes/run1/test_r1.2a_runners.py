@@ -63,7 +63,7 @@ def test_opus_clean_text_on_stdin_never_argument(stub):
     assert all(TEXT.strip() not in a for a in c[0]["argv"]), "R1 property: the call text appears in argv"
     assert c[0]["argv"] == R.X.build_argv(stub["claude"], SYS, MODEL)[1:], "R1 property: argv is build_argv's"
     assert rc == 0 and out == B.RESULT.encode("utf-8"), f"item5 property: clean call rc/out ({rc}, {out!r})"
-    assert run.meta == {"provider": "claude", "model": MODEL, "max_output_tokens": 32000}, f"item5 property: opus meta {run.meta}"
+    assert run.meta == {"provider": "claude", "model": MODEL, "max_output_tokens": 128000}, f"item5 property: opus meta {run.meta}"
 
 
 def test_opus_usage_is_the_four_anthropic_fields(stub):

@@ -19,8 +19,9 @@ from pathlib import Path
 class Ctx:
     """Run-wide state shared by every Wrap."""
     def __init__(self, *, cost, gate, projected, ceiling, gemini_cap, price_in, price_out, gemini_rate,
-                 gemini_max_output, calls_path, clock, halt_cls):
+                 gemini_max_output, calls_path, clock, halt_cls, projected_a=None):
         self.cost, self.gate, self.projected, self.ceiling = cost, gate, projected, ceiling
+        self.projected_a = projected_a  # r93: an extraction call's projection (n, text chars); None = projected(n)
         self.gemini_cap, self.price_in, self.price_out = str(gemini_cap), str(price_in), str(price_out)
         self.gemini_rate, self.gemini_max_output = str(gemini_rate), int(gemini_max_output)
         self.calls_path, self.clock, self.halt_cls = Path(calls_path), clock, halt_cls
@@ -62,7 +63,8 @@ class Wrap:
         if self.provider == "claude":
             if self.s4 and pend is None: c.stop(self.stage, f"S4 call {key} without L3's projection: refused", key)
             n = len(t) + self.sys_chars  # W1-anchor
-            spent, proj = sum(c.cost.spent.values()), pend if self.s4 else 10 * c.projected(n)
+            ea = c.projected_a if self.stage == "A" else None  # r93 (cartan 2111): extraction calls only
+            spent, proj = sum(c.cost.spent.values()), pend if self.s4 else 10 * (ea(n, len(t)) if ea else c.projected(n))
             if not c.gate(spent, proj, c.ceiling): c.stop(self.stage, f"run ceiling: spent_x10 {spent} + projected_x10 {proj} > 10 x {c.ceiling} before {key}", key)  # V1-anchor
         else:
             g = len(t) + self.sys_chars  # W2-anchor
