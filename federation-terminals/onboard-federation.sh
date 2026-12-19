@@ -205,14 +205,21 @@ while IFS= read -r line; do
   [ "$wr" -ne 0 ] && echo "  (⚠ $persona pane $pane not showing a prompt after ${READY_TIMEOUT}s — sending anyway)"
   # inter#284: a seat cannot run slash commands itself, so the launcher types them. Name the session,
   # then turn on remote control and save its URL owner-only (it is a live control link).
-  if [ "${ONBOARD_NAME_REMOTE:-1}" = "1" ]; then
+  # Only into a pane showing a prompt: on a ready-timeout the slash commands are skipped, not typed
+  # into an unknown screen (notary §I4 note on 5835994); the boot prompt step (0) reports the miss.
+  if [ "${ONBOARD_NAME_REMOTE:-1}" = "1" ] && [ "$wr" -ne 0 ]; then
+    echo "  (⚠ $persona: pane not ready — /rename and /remote-control NOT typed; do them by hand)"
+  elif [ "${ONBOARD_NAME_REMOTE:-1}" = "1" ]; then
     slash "$pane" "/rename $persona" 3
     slash "$pane" "/remote-control" 6
     url="$(tmux capture-pane -p -J -t "$pane" 2>/dev/null | grep -o 'https://claude.ai/code/session_[A-Za-z0-9]*' | tail -1)"
     if [ -n "$url" ]; then
-      mkdir -p "$REMOTE_URL_DIR" && (umask 077; printf '%s\n' "$url" > "$REMOTE_URL_DIR/$persona.remote-url") \
-        && chmod 600 "$REMOTE_URL_DIR/$persona.remote-url" && setfacl -b "$REMOTE_URL_DIR/$persona.remote-url" 2>/dev/null
-      echo "  named $persona + remote control on"
+      if mkdir -p "$REMOTE_URL_DIR" && (umask 077; printf '%s\n' "$url" > "$REMOTE_URL_DIR/$persona.remote-url") \
+        && chmod 600 "$REMOTE_URL_DIR/$persona.remote-url" && setfacl -b "$REMOTE_URL_DIR/$persona.remote-url" 2>/dev/null; then
+        echo "  named $persona + remote control on"
+      else  # say so rather than claim success (notary §I4 note on 5835994)
+        echo "  (⚠ $persona: remote control on, but saving its URL owner-only FAILED ($REMOTE_URL_DIR/$persona.remote-url) — fix the file by hand)"
+      fi
     else
       echo "  (⚠ $persona: /remote-control URL not seen in pane $pane — turn it on by hand)"
     fi
