@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: authors and §I4 reviewers of design-surface ratification issues
 applies-to: closes-when criterion 4 (the verification test) on ratification issues whose artifact commits the federation to not-yet-implemented behavior
-provenance: best-practices/issue-authoring-best-practices.md §2.2.2 (a–f) — effective 2026-05-15 per beekeeper Sprint 1 close-out finding (`repo-inter-issue-#4`)
+provenance: best-practices/issue-authoring-best-practices.md §2.2.2 (a–f) — effective 2026-05-15 per beekeeper Sprint 1 close-out finding (`repo-inter-issue-#4`). Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-15 (issue-authoring-best-practices v0.3).
 refined: 2026-10-22 (inter#61 transcription)
 ---
 

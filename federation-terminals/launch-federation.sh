@@ -95,6 +95,13 @@ RESUME_EXCEPTIONS="${RESUME_EXCEPTIONS:-$HERE/resume-exceptions.conf}"
 # Sessions that may NEVER be resumed by any mode (beekeeper, Nidavellir#65): 4f3fa045 is the
 # contextus session quarantined after the 2026-10-27 stop. Extend via QUARANTINED_SIDS_EXTRA.
 QUARANTINED_SIDS="4f3fa045-30ee-4ee3-8fcd-0eadf0d92d68 ${QUARANTINED_SIDS_EXTRA:-}"
+# inter#228 dry-run finding 1: sessionbridge is configured PER PROJECT DIR (local scope) in
+# ~/.claude.json, so a seat workdir that has never hosted Claude Code boots with no bus tools and
+# its §0 stops at step 1. ensure_bus_mcp adds it before the seat's first boot. BUS_MCP=0 skips it.
+BUS_MCP="${BUS_MCP:-1}"
+CLAUDE_JSON="${CLAUDE_JSON:-$HOME/.claude.json}"
+SB_SERVER="${SB_SERVER:-$HOME/.claude/mcp-servers/sessionbridge/server.py}"
+SB_PYTHON="${SB_PYTHON:-$HOME/.claude/mcp-servers/sessionbridge/venv/bin/python}"
 MODE="${1:-launch}"
 case "$LAUNCH_POLICY" in fresh|auto) ;; *) echo "ERROR: LAUNCH_POLICY must be fresh or auto (got '$LAUNCH_POLICY')" >&2; exit 2 ;; esac
 
@@ -155,19 +162,29 @@ resolve_persona_file() {
 # (mirrors onboard-federation.sh's helper of the same name)
 pane_for_cwd() {
   local want="$1" p path
-  for p in $(tmux list-panes -t "$SESSION" -F '#{pane_id}' 2>/dev/null); do
+  # -s: every pane in the session. Without it tmux lists only the ACTIVE window's panes, so a
+  # seat in any other window was "not found" (one window per seat; inter#339).
+  for p in $(tmux list-panes -s -t "$SESSION" -F '#{pane_id}' 2>/dev/null); do
     path="$(tmux display -p -t "$p" '#{pane_current_path}' 2>/dev/null)"
     [ "$path" = "$want" ] && { printf '%s' "$p"; return; }
   done
   printf ''
 }
 
-# wait until a pane shows a chat input prompt (❯) or timeout; best-effort
-# (mirrors onboard-federation.sh's helper of the same name)
+# The folder-trust dialog (Claude Code's first boot in an untrusted dir). Its option
+# list uses the same '❯' marker as the chat prompt, so '❯' alone is not "ready" (inter#339).
+TRUST_RE="${TRUST_RE:-trust this folder|trust the files in this folder|Do you trust}"
+
+# wait until a pane shows a chat input prompt (❯) or timeout
+# (mirrors onboard-federation.sh's helper of the same name).
+# rc 0 ready; rc 1 timeout (best-effort: caller may send anyway); rc 2 the pane is on the
+# folder-trust dialog: the caller must NOT send keys into it (inter#339).
 wait_ready() {
-  local p="$1" end=$(( SECONDS + READY_TIMEOUT ))
+  local p="$1" end=$(( SECONDS + READY_TIMEOUT )) out
   while [ "$SECONDS" -lt "$end" ]; do
-    tmux capture-pane -p -t "$p" 2>/dev/null | grep -q '❯' && return 0
+    out="$(tmux capture-pane -p -t "$p" 2>/dev/null)"
+    printf '%s' "$out" | grep -qiE "$TRUST_RE" && return 2
+    printf '%s' "$out" | grep -q '❯' && return 0
     sleep 1
   done
   return 1
@@ -194,11 +211,23 @@ send_resume_reanchor() {  # $1=persona $2=workdir $3=persona_file
     echo "  ⚠ $persona: no pane found for cwd $wd — skipping resume re-anchor"
     return 1
   fi
-  wait_ready "$pane" || echo "  (⚠ $persona pane $pane not showing a prompt after ${READY_TIMEOUT}s — sending anyway)"
+  local wr; wait_ready "$pane"; wr=$?
+  if [ "$wr" -eq 2 ]; then
+    echo "  ✗ $persona: pane $pane is on the folder-trust dialog — NOT sending the re-anchor (inter#339). Accept it by hand, then re-anchor."
+    return 1
+  fi
+  [ "$wr" -ne 0 ] && echo "  (⚠ $persona pane $pane not showing a prompt after ${READY_TIMEOUT}s — sending anyway)"
   local msg; msg="$(render_reanchor "$persona" "$wd" "$pfile")"
   tmux send-keys -t "$pane" -l "$msg"
   sleep 0.4
   tmux send-keys -t "$pane" Enter
+  # Same check as onboard (inter#339): a pane that fell back to a shell did not get the re-anchor.
+  sleep "${ONBOARD_VERIFY_DELAY:-2}"
+  local cmd; cmd="$(tmux display -p -t "$pane" '#{pane_current_command}' 2>/dev/null)"
+  if [ "$cmd" != "${ONBOARD_EXPECT_CMD:-claude}" ]; then
+    echo "  ✗ $persona: pane $pane is running '${cmd:-?}', not ${ONBOARD_EXPECT_CMD:-claude}, after the re-anchor send — NOT re-anchored. Restart claude in it by hand."
+    return 1
+  fi
   echo "  → resume re-anchor sent to $persona (pane $pane)"
 }
 
@@ -595,16 +624,83 @@ build_launch_plan() {
   done
 }
 
+# bus_mcp_state <workdir> -> "ok" | "missing" | "unknown" (no ~/.claude.json, no jq, or a file
+# jq can't parse: never write into a file we can't read; §I4 on inter#359)
+bus_mcp_state() {
+  [ -r "$CLAUDE_JSON" ] && command -v jq >/dev/null 2>&1 || { echo unknown; return; }
+  jq empty "$CLAUDE_JSON" >/dev/null 2>&1 || { echo unknown; return; }
+  if jq -e --arg wd "$1" '.projects[$wd].mcpServers.sessionbridge // empty' "$CLAUDE_JSON" >/dev/null 2>&1; then
+    echo ok
+  else
+    echo missing
+  fi
+}
+# ensure_bus_mcp <persona> <workdir> <flags>: idempotent; never for a no-onboard (off-bus) seat.
+ensure_bus_mcp() {
+  local persona="$1" wd="$2" flags="${3:-}" st json
+  [ "$BUS_MCP" = "1" ] || return 0
+  has_flag "$flags" no-onboard && return 0
+  st="$(bus_mcp_state "$wd")"
+  [ "$st" = "missing" ] || return 0
+  if [ ! -r "$SB_SERVER" ] || [ ! -x "$SB_PYTHON" ]; then
+    echo "  ⚠ $persona: no sessionbridge MCP for $wd, and the server ($SB_SERVER) is not installed — the seat will boot without the bus"
+    return 1
+  fi
+  json="$(jq -cn --arg py "$SB_PYTHON" --arg srv "$SB_SERVER" '{type:"stdio",command:$py,args:[$srv]}')"
+  # Running seats rewrite ~/.claude.json too, and a lost update could drop other seats' project
+  # entries (§I4 on inter#359). So: back the file up, add, then check every project key that
+  # existed before still exists after. If some are gone, merge ONLY those keys back from the
+  # backup into the CURRENT file (temp + mv), so any other seat's legitimate write since the
+  # backup survives. Only if the file no longer parses at all is the whole backup restored:
+  # there is nothing current left to merge into. Either way the backup is kept and it's loud.
+  local bak keys_before missing_after lost tmp
+  bak="$CLAUDE_JSON.pre-bus-mcp.$$"
+  cp -p "$CLAUDE_JSON" "$bak" || { echo "  ⚠ $persona: could not back up $CLAUDE_JSON — not adding the bus MCP"; return 1; }
+  keys_before="$(jq -r '.projects // {} | keys[]' "$bak" 2>/dev/null)"
+  if ! (cd "$wd" && "$CLAUDE_BIN" mcp add-json -s local sessionbridge "$json" >/dev/null 2>&1); then
+    rm -f "$bak"
+    echo "  ⚠ $persona: could not add the sessionbridge MCP for $wd — the seat will boot without the bus; add it by hand: cd $wd && claude mcp add-json -s local sessionbridge '$json'"
+    return 1
+  fi
+  if ! jq empty "$CLAUDE_JSON" >/dev/null 2>&1; then
+    cp -p "$bak" "$CLAUDE_JSON"
+    echo "  ⛔ $persona: $CLAUDE_JSON no longer parses after adding the bus MCP — restored the WHOLE backup (nothing current to merge into; $bak kept). Add it by hand once no other seat is starting: cd $wd && claude mcp add-json -s local sessionbridge '$json'"
+    return 1
+  fi
+  lost="$(comm -23 <(printf '%s\n' "$keys_before" | sed '/^$/d' | sort -u) <(jq -r '.projects // {} | keys[]' "$CLAUDE_JSON" | sort -u))"
+  missing_after="$(printf '%s' "$lost" | grep -c . || true)"
+  if [ "$missing_after" != "0" ]; then
+    tmp="$(mktemp "$CLAUDE_JSON.merge.XXXXXX")"
+    if jq --slurpfile b "$bak" --argjson missing "$(printf '%s\n' "$lost" | jq -R . | jq -s .)" \
+         '.projects = ((.projects // {}) + ($b[0].projects | with_entries(select(.key as $k | $missing | index($k)))))' \
+         "$CLAUDE_JSON" > "$tmp" && jq empty "$tmp" >/dev/null 2>&1; then
+      mv "$tmp" "$CLAUDE_JSON"
+      echo "  ⛔ $persona: adding the bus MCP dropped $missing_after other project key(s) from $CLAUDE_JSON (a concurrent writer) — merged ONLY those back from the backup; other changes kept ($bak kept for audit)"
+    else
+      rm -f "$tmp"
+      echo "  ⛔ $persona: adding the bus MCP dropped $missing_after other project key(s) from $CLAUDE_JSON and the merge-back FAILED — restore them by hand from $bak (kept)"
+    fi
+    return 1
+  fi
+  rm -f "$bak"
+  if [ "$(bus_mcp_state "$wd")" = "ok" ]; then
+    echo "  + $persona: added the sessionbridge MCP for $wd (it had none; inter#228)"
+  else
+    echo "  ⚠ $persona: the add reported success but $wd still has no sessionbridge MCP — the seat will boot without the bus"
+    return 1
+  fi
+}
+
 # inter#262: the loud per-seat summary. Never silent about a gap: a missing persona file,
 # wisdoms file, RESUME handoff or unmapped model is printed as MISSING and counted.
 origin_has() {  # $1=path in the inter repo at origin/main
   git -C "$INTER_REPO" cat-file -e "origin/main:$1" 2>/dev/null
 }
 print_launch_summary() {
-  local i gaps=0 persona wd pfile model pf wis res
+  local i gaps=0 persona wd pfile model pf wis res bus
   echo ""
   echo "Launch plan (LAUNCH_POLICY=$LAUNCH_POLICY):"
-  printf '  %-20s %-24s %-17s %-10s %-8s %-8s %s\n' SEAT MODE MODEL PERSONA WISDOMS RESUME NOTE
+  printf '  %-20s %-24s %-17s %-10s %-8s %-8s %-6s %s\n' SEAT MODE MODEL PERSONA WISDOMS RESUME BUS NOTE
   for i in "${!P_PERSONA[@]}"; do
     [ "${P_MODE[$i]:-}" = "SKIP" ] && continue
     persona="${P_PERSONA[$i]}"; wd="${P_WORKDIR[$i]}"; pfile="${P_PFILE[$i]}"
@@ -620,9 +716,12 @@ print_launch_summary() {
       origin_has "wisdoms/$persona.md" && wis="ok" || { wis="MISSING"; gaps=$((gaps+1)); }
     fi
     [ -f "$wd/RESUME.md" ] && res="ok" || { res="MISSING"; gaps=$((gaps+1)); }
-    printf '  %-20s %-24s %-17s %-10s %-8s %-8s %s\n' "$persona" "${P_MODE[$i]:-?}" "$model" "$pf" "$wis" "$res" "${P_NOTE[$i]:-}"
+    if has_flag "${P_FLAGS[$i]:-}" no-onboard; then bus="n/a"
+    else case "$(bus_mcp_state "$wd")" in ok) bus="ok" ;; missing) bus="add" ;; *) bus="?" ;; esac; fi
+    printf '  %-20s %-24s %-17s %-10s %-8s %-8s %-6s %s\n' "$persona" "${P_MODE[$i]:-?}" "$model" "$pf" "$wis" "$res" "$bus" "${P_NOTE[$i]:-}"
   done
   echo "  PERSONA: file = persona_file column resolved at origin/main; generic* = personas/<seat>.md exists but is not wired in personas.conf."
+  echo "  BUS: sessionbridge MCP for the workdir; add = none yet, the launch adds it before boot (inter#228); n/a = no-onboard seat."
   if [ "$gaps" -gt 0 ]; then echo "  ⚠ $gaps gap(s) marked MISSING above — fix before relying on this launch."
   else echo "  ✓ no gaps."; fi
 }
@@ -650,6 +749,7 @@ cmd_start_deferred() {
       echo "… $persona already has a pane in '$SESSION' — not starting a second one"; continue
     fi
     local run; run="$(resume_cmd "$sid" "$persona")"
+    ensure_bus_mcp "$persona" "$wd" "${P_FLAGS[$i]:-}"
     if [ "$LAYOUT" = "windows" ]; then
       tmux new-window -t "$SESSION" -n "$persona" -c "$wd"
       tmux send-keys -t "$SESSION:$persona" "$run" C-m
@@ -704,6 +804,7 @@ cmd_launch() {
     local persona="${P_PERSONA[$i]}" wd="${P_WORKDIR[$i]}" sid="${P_SID[$i]}"
     if [ "${P_MODE[$i]:-}" = "DEFERRED" ]; then ndeferred=$((ndeferred+1)); continue; fi
     local run; run="$(resume_cmd "$sid" "$persona")"
+    ensure_bus_mcp "$persona" "$wd" "${P_FLAGS[$i]:-}"
 
     # crash-recovery R4 (inter#92): stagger pane starts so ~12 resumes don't
     # storm the API at once. Skip the wait before the first pane (nothing to

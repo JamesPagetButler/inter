@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat writing or reviewing Go tests
 applies-to: Go test tooling choice (stdlib `testing`, `testify`, testo), race detection, test synchronization
-provenance: best-practices/code-review-best-practices.md §7.2 (testo); go-coding-guide.md (Stack "Testing", Commands "Test", Boundaries "time.Sleep in tests", Verification step 4)
+provenance: best-practices/code-review-best-practices.md §7.2 (testo); go-coding-guide.md (Stack "Testing", Commands "Test", Boundaries "time.Sleep in tests", Verification step 4). Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler, 2026-05-13, updated 2026-05-29 (code-review-best-practices v0.2; footer Co-Authored-By: James Paget Butler (Beekeeper), Claude Opus 4.7 (qbp-architecture)).
 refined: 2026-10-22 (inter#61 transcription)
 ---
 

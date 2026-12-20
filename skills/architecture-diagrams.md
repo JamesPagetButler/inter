@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat authoring or reviewing a diagram in a workspace doc, theory doc, ADR or README
 applies-to: architecture diagrams — tier choice, C4 altitude, diagrams-as-code, notation, clarity, type selection, tooling
-provenance: best-practices/architecture-diagrams-best-practices.md v0.1 §1–§10, §12 (§11 inventory: see ledger RETIRE R4)
+provenance: best-practices/architecture-diagrams-best-practices.md §1–§10, §12, §13 (§11's rule kept as "Legacy diagrams re-render on next touch"; its inventory table retired as a point-in-time list). Source byline: "Author: qbp-architecture (Claude Opus 4.7) + James Paget Butler", Date 2026-05-13, Status v0.1 — initial, Companion: roadmap-best-practices.md. Source footer: "Architecture Diagrams Best Practices v0.1 | 2026-05-13", Co-Authored-By: James Paget Butler (Beekeeper), Co-Authored-By: Claude Opus 4.7 (qbp-architecture)
 refined: 2026-10-22 (inter#61 transcription). Example blocks copied verbatim from the source by line range.
 ---
 
@@ -111,7 +111,7 @@ When a diagram changes in a PR:
 - **Label every cross-system arrow.** What does it carry? "writes hyperedges", "publishes WDEvent", "reads ρ_net".
 - **Intra-system arrows may be unlabeled** when the relationship is obvious from context (e.g., goroutine A ↔ B within Conscious tier).
 
-(See ledger CONFLICT C6: the "no bidirectional arrows" rule and the A ↔ B example / the L2 example's `<-->` edges disagree.)
+The "no bidirectional arrows" rule stands (ruling C6, inter#202). The source's own examples break it: the "goroutine A ↔ B" example above and the `<-->` edges in the L2 example below, including the cross-system `Subconscious <-->|read/write| Wyrd`. They are kept as the source wrote them until the source doc is fixed; don't copy that notation. Draw two directional arrows, or label the edge as synchronous request/response.
 
 ### Legends
 Every diagram with more than 5 distinct visual elements needs a legend. For Mermaid, this is typically done with `classDef`:
@@ -208,6 +208,9 @@ If a stakeholder asks for "one diagram of the whole system," respond with: "Here
 - **The drift diagram.** Diagram source last updated in 2024; code architecture moved on since. Either: update the diagram in the same PR as the architectural change; mark the diagram `[OUTDATED — needs refresh]` at the top until repaired; or delete it (a missing diagram is better than a misleading one).
 - **The screenshot.** A binary PNG of a Lucidchart / Mural / Miro session pasted into a markdown doc. Cannot be diffed, cannot be edited, drifts immediately. If you encounter one in the workspace, re-author as Tier 1 (Mermaid) and delete the screenshot in the same PR.
 
+## Legacy diagrams re-render on next touch
+Diagrams that exist in the workspace as Tier 0 ASCII, tables or prose should be re-rendered in Tier 1 (Mermaid) as their parent docs evolve. In practice: when a PR touches a doc that holds such a diagram, re-render it in Mermaid in the same PR. No standing to-do list is kept for this; the parent doc's next edit is the trigger. *(Source §11. Its inventory table of six diagrams was a point-in-time list and is retired: two rows were done on 2026-05-13, and the other four, checked on 2026-12-09, were not yet re-rendered and wait for their parent doc's next touch.)*
+
 ## Implementation influence
 Architecture diagrams should directly influence coding patterns. The diagram is the contract; the code is the realization.
 - **Modular design:** every container/component in the diagram should map to a single module with one responsibility. If the code doesn't match, either the diagram is wrong or the code is.
@@ -233,6 +236,19 @@ Reference: https://github.com/goadesign/model
 
 ### Tier 3 (Claude Design)
 Anthropic Labs offering — see https://www.anthropic.com/news/claude-design-anthropic-labs for current state. Suitable for human-stakeholder deliverables; not for source-of-truth architecture.
+
+### Related documents
+| Doc | Role |
+|---|---|
+| `skills/roadmap-authoring.md` (source: `inter/best-practices/roadmap-best-practices.md`) | Roadmap conventions (parallel doc) |
+| `inter/workspace-phase-architecture.md` | Per-phase architecture diagrams (uses these conventions) |
+| `inter/workspace-roadmap.md` | Federation roadmap |
+| `skills/github-branch-protection.md`, `skills/pr-authoring.md` (source: `inter/best-practices/github-best-practices.md`) | Federation governance conventions |
+| `~/Documents/CLAUDE.md` | Workspace-root config; cross-project hub pointer |
+| https://c4model.com/ | C4 Model reference |
+| https://github.com/goadesign/model | Tier 2 tooling |
+| https://www.anthropic.com/news/claude-design-anthropic-labs | Tier 3 tooling |
+| https://mermaid.js.org/ | Tier 1 (default) reference |
 
 ## Worked examples
 The federation *state* in these examples is a Crawl-era snapshot (2026-05-13); the *patterns* are what they teach.

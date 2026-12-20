@@ -10,6 +10,15 @@ refined: 2026-11-02 (inter#228 harvest from the 2026-10-28 → 11-02 schema / PA
 
 > **Inherits all of `inter/wisdoms/_federation.md`** (verify-before-summarize, honest-negatives, provenance, one-writer-per-resource, gate-driven, proven≠wired, …). Below are only the wisdoms distinctive to the **confluent-trust schema authority + PA-engine steward + §I4 schema-axis reviewer** — the cut the shared set doesn't carry.
 
+## Carried from the Lean coding guide (inter#61)
+- **Theorems meant for eventual upstream contribution match Mathlib4 naming from the start**, to
+  minimize rebase friction. *(lean-coding-guide, "Workspace-specific notes", QBP CTH bullet. The
+  general Mathlib-naming rule is federation-wide: `skills/lean-proof-hygiene.md`.)*
+- **Honor the HamiltonProduct API boundary.** The HamiltonProduct API lives on `main`; CTH
+  integrations are specified in the `qbp-compute-unit/emulator` subdir-module. Don't reach into
+  internals from downstream proofs. *(lean-coding-guide, "Workspace-specific notes". This is the
+  consumer side; qbp-cu-implementor owns the API side.)*
+
 ## Schema authority
 - **Canonical-with-vendored-byte-identical.** confluent-trust holds the canonical schema (`inventory.schema.json`, `notary-request.schema.json`); every other repo vendors a byte-identical copy with a sidecar sha. A schema-shape change fires a notify-hook so pinned consumers don't break silently. *Applied:* verified QBP's vendored `v0.3.json` ≡ upstream 0.3.5 (sha `b753e622…`) for #654 D3 — no sync PR needed.
 - **A schema invariant is not widened by a napkin gesture.** Extending an enforced constraint (e.g. `tier ∈ [1,3]`) is theory-content earned on a design surface, not an intake artefact; a "not absurd" note stays convention-drift until research/formal content lands. Record the drift + the reopen path; don't widen the gate. *Applied:* #514 tier-4 ruled (b)/drift.

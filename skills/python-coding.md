@@ -5,13 +5,13 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat writing Python (MCP servers, QBP analysis pipelines, spike harnesses, tooling)
 applies-to: Python code in any federation repo or workspace tool
-provenance: ~/Documents/python-coding-guide.md (outside the repo; whole doc). QBP-pipeline note routed persona-local — see ledger.
+provenance: ~/Documents/python-coding-guide.md (outside the repo; whole doc). The QBP numerical-code note is carried in `wisdoms/qbp-oppenheimer.md`. Local config paths (the MCP-server directory, the settings env block) are written generically here because inter is public.
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
 # Skill: Python coding
 
-Reference for any Python work in this workspace. Load at session start or `@`-import from a project CLAUDE.md. CI minimum: `skills/ci-workflows.md` (note ledger CONFLICT C8 on `mypy` vs `pyright`).
+Reference for any Python work in this workspace. Load at session start or `@`-import from a project CLAUDE.md. CI minimum: `skills/ci-workflows.md`. CI is the contract: it runs `mypy` (where typed) and `uv lock` with no diff; the `pyright` and `uv lock --check` preferences below are optional local checks, not a substitute (ruling C8, inter#202).
 
 ## Stack & versions
 - Python 3.12+ (target the version pinned in the project's `.python-version` or `pyproject.toml`)

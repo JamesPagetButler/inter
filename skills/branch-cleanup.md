@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: the seat cutting a release in its own repo (deleting remote branches is a push — own-repo only)
 applies-to: merged-branch retention and release-time deletion
-provenance: best-practices/github-best-practices.md §5.5, §6 (auto-delete paragraph + verify loop)
+provenance: best-practices/github-best-practices.md §5.5, §6 (auto-delete paragraph + verify loop). Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-07
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
@@ -20,7 +20,7 @@ refined: 2026-10-22 (inter#61 transcription)
 - Avoids the GitHub default of "branch disappears on merge" which can disorient manual git workflows
 
 ## The setting
-**`delete_branch_on_merge` is `false`** on `bma-systema`, `qbp-compute-unit`, `wyrd`, `Contextus` and `confluent-trust`; **`QBP` is `true`** (observed live 2026-11-11 — re-run the check below, the values drift). Where it is `false`, cleanup happens explicitly at release boundaries, not on each PR merge.
+**`delete_branch_on_merge` is `false`** on `bma-systema`, `qbp-compute-unit`, `wyrd`, `Contextus` and `confluent-trust`; **`QBP` is `true`** (read live with the loop below on 2026-12-09, and also on 2026-11-11). QBP's live value departs from the policy above. `best-practices/github-best-practices.md` §5.5 and §6 say `false` on all federation repos, which is wrong for QBP. Changing a repo setting is a confirm-first action for the beekeeper (CLAUDE.md), so this skill records the live value and does not change it. Re-run the check before relying on it; the values drift. Where it is `false`, cleanup happens explicitly at release boundaries, not on each PR merge.
 
 Verify the setting:
 
@@ -29,7 +29,7 @@ for repo in bma-systema qbp-compute-unit wyrd Contextus confluent-trust QBP; do
   echo "=== $repo ==="
   gh api "repos/JamesPagetButler/$repo" --jq '.delete_branch_on_merge'
 done
-# Expected (as observed 2026-11-11): false for the first five, true for QBP
+# Expected (as observed 2026-12-09): false for the first five, true for QBP
 ```
 
 ## Cleanup procedure at each release

@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every implementing seat opening a PR
 applies-to: PR titles, bodies, commit messages, branch names, PR size, design-doc PRs, constitutional-document PRs, git hygiene on the way to a PR
-provenance: best-practices/github-best-practices.md §2.1–§2.5, §5.1–§5.3, §5.6
+provenance: best-practices/github-best-practices.md §2.1–§2.5, §5.1–§5.3, §5.6, §5.7 (inter#210). Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-07
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
@@ -63,12 +63,12 @@ git commit -m "$(cat <<'EOF'
 <body — wrap at 72 cols; explain WHY not WHAT>
 
 Co-Authored-By: <author1> <email1>
-Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+Co-Authored-By: <AI model trailer your session supplies> <noreply@anthropic.com>
 EOF
 )"
 ```
 
-Always include co-author trailers when AI-authored. The source's pattern (from the BMA repo) uses `Claude Opus 4.7 (1M context) <noreply@anthropic.com>` for Opus-authored commits; in practice use the attribution trailer(s) your running session supplies for its own model (see the ledger RETIRE note on the model string).
+Always include co-author trailers when AI-authored. Use the attribution trailer(s) your running session supplies for its own model. A literal model name copied from an old doc goes stale when the model changes, so this skill names none.
 
 ## Branch naming
 
@@ -91,6 +91,10 @@ Hyphens, not underscores or camelCase. Lowercase. Issue-prefix preferred when ap
 ## Git hygiene before the PR
 - **Every force-push is confirm-first (~/Documents/CLAUDE.md), regardless of repo ownership.** Never force-push to main or to a shared branch. Secondary guidance: a force-push to a feature branch you own, after a clean rebase, when no one else is reviewing, is the only shape worth asking for.
 - **Don't skip hooks.** `--no-verify` is forbidden by default. If a hook fails, fix the underlying issue, re-stage, re-commit. Pre-commit hooks exist for a reason; bypassing them creates the failure mode we're trying to prevent (CTH PR #40). Hook set: `skills/ci-workflows.md` § pre-commit hooks.
+- **Git command chains fail closed.** Multi-step git work must stop at the first failure. A failed `git worktree add` followed by `; git add -A && git commit` once committed straight into the shared inter checkout (caught before push, 2026-10-08), and it recurred once.
+  - Chain every step with `&&`, or end each line with `|| exit 1`. **Never `;`** between steps that depend on each other. Don't rely on `set -e` alone; it doesn't stop every chain.
+  - **Never `git add -A` or `git add .`.** Stage named paths only.
+  - **Assert where you are before you commit:** check the working directory and that `git rev-parse --abbrev-ref HEAD` is the branch you expect, inside your own worktree (`worktree-isolation` hard gate).
 
 ## Design-doc PRs
 Per ADR-003 §I4 in qbp-compute-unit, design-doc PRs ARE the §I4 review surface. Two rules:

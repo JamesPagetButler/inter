@@ -4,6 +4,7 @@ type: coverage-ledger
 source: ~/Documents/go-coding-guide.md (outside the inter repo; read-only; unchanged)
 issue: inter#61
 transcribed: 2026-10-22 (builder for @qbp-architecture)
+revised: 2026-12-09 (inter#61 AC2 gap list from notary-implementor, issuecomment-7574382308; builder for @qbp-architecture)
 status: DRAFT — awaiting notary V&V-complete; source NOT retired (retirement gated on inter#71)
 ---
 
@@ -26,12 +27,12 @@ Destination key as in the `github-best-practices.md` ledger. Language guide → 
 | SKILL | 50 | 55 |
 | PERSONA-LOCAL | 1 | 1 |
 
-**CONFLICTs needing a human ruling** (not resolved here):
+**CONFLICTs and their rulings** (all ruled by qbp-architecture in inter#202; rows say `RULED Cn`):
 
-- **C9** — go-coding-guide internal: 'One return path.' vs 'Prefer guard clauses + early return' (early return means multiple return paths).
-- **C10** — go-coding-guide BMA note (container limits `--memory 14g --cpus 6`) vs CLAUDE.md container strategy (rootless cpu cgroup not delegated; run line uses `--memory 14g` only). Persona-local to bma-implementor.
+- **C9** — go-coding-guide internal: 'One return path.' vs 'Prefer guard clauses + early return' (early return means multiple return paths). **Ruling:** guard clauses + early return; 'one return path' is dropped. Applied in skills/go-coding.md.
+- **C10** — go-coding-guide BMA note (container limits `--memory 14g --cpus 6`) vs CLAUDE.md container strategy (rootless cpu cgroup not delegated; run line uses `--memory 14g` only). Persona-local to bma-implementor. **Ruling:** CLAUDE.md wins; `--cpus` is dropped from the BMA note. Applied in wisdoms/bma-implementor.md.
 
-**RETIRE / EXCLUDE items needing a human ruling:**
+**RETIRE / EXCLUDE items** (R1–R3 approved in inter#202; R4 ruled in the AC2 round; E1/E2 are this transcription's stated scope):
 
 - none
 <!-- SUMMARY:END -->
@@ -56,7 +57,7 @@ Destination key as in the `github-best-practices.md` ledger. Language guide → 
 | 14 | Code style — "Accept interfaces, return concrete types. Define interfaces at the consumer…" | SKILL skills/go-coding.md#code-style-rules-gofmt-and-linters-cant-enforce | |
 | 15 | Code style — "Errors: wrap with `fmt.Errorf(\"doing X: %w\", err)` … Never compare error strings." | SKILL skills/go-coding.md#code-style-rules-gofmt-and-linters-cant-enforce | |
 | 16 | Code style — "Sentinel errors are package-level `var Err... = errors.New(...)`." | SKILL skills/go-coding.md#code-style-rules-gofmt-and-linters-cant-enforce | |
-| 17 | Code style — "One return path. Prefer guard clauses + early return over nested `if/else`." | SKILL skills/go-coding.md#code-style-rules-gofmt-and-linters-cant-enforce | CONFLICT C9 (internally contradictory) |
+| 17 | Code style — "One return path. Prefer guard clauses + early return over nested `if/else`." | SKILL skills/go-coding.md#code-style-rules-gofmt-and-linters-cant-enforce | RULED C9 (inter#202): guard clauses + early return (idiomatic Go). The skill drops "One return path." and says why. Not verbatim |
 | 18 | Code style — "No naked returns in functions longer than ~10 lines." | SKILL skills/go-coding.md#code-style-rules-gofmt-and-linters-cant-enforce | |
 | 19 | Code style — "Receivers: pointer receivers when … Be consistent across all methods of a type." | SKILL skills/go-coding.md#code-style-rules-gofmt-and-linters-cant-enforce | |
 | 20 | Code style — "Package names: short, lowercase, no underscores, no plurals…" | SKILL skills/go-coding.md#code-style-rules-gofmt-and-linters-cant-enforce | |
@@ -89,5 +90,5 @@ Destination key as in the `github-best-practices.md` ledger. Language guide → 
 | 47 | Boundaries — Never do: "Add `//nolint` without a comment explaining why" | SKILL skills/go-coding.md#boundaries ; WISDOM-NEW _federation.md#w-no-silent-suppression | |
 | 48 | Verification — "After any non-trivial change, the agent must observe all of the following pass:" items 1–5 (`gofmt -l .` / `go vet` / `golangci-lint` / `go test -race` / `go mod tidy` no diff) | SKILL skills/go-coding.md#verification ; WISDOM-CITED _federation.md#w-verify-before-summarize ; SKILL skills/ci-workflows.md#per-language-minimum | |
 | 49 | References — Effective Go / Go Code Review Comments / Uber / Google / staticcheck | SKILL skills/go-coding.md#references | |
-| 50 | Workspace-specific notes — "BMA project (`~/Documents/BMA/`): Plan 9 assembly for hot loops only after profiling justifies it. Production container limits are `--memory 14g --cpus 6` — write code that respects the budget." | PERSONA-LOCAL (bma-implementor) | BMA-only. CONFLICT C10 (CLAUDE.md: rootless cpu cgroup not delegated; container runs with `--memory 14g` only) |
-| 51 | Workspace-specific notes — "`GOPRIVATE=github.com/JamesPagetButler/*` — private modules need this set in shell or `~/.netrc` for module fetch." | SKILL skills/go-coding.md#stack--versions | Every Go seat fetches private federation modules → federation |
+| 50 | Workspace-specific notes — "BMA project (`~/Documents/BMA/`): Plan 9 assembly for hot loops only after profiling justifies it. Production container limits are `--memory 14g --cpus 6` — write code that respects the budget." | PERSONA-LOCAL (bma-implementor) wisdoms/bma-implementor.md#carried-from-the-go-coding-guide-inter61-2026-12-09 | Carried in the AC2 round in the seat's wisdoms file (personas are seat-owned and not edited). RULED C10 (inter#202): CLAUDE.md wins; the wisdom drops `--cpus 6` and says why (rootless cpu cgroup not delegated) |
+| 51 | Workspace-specific notes — "`GOPRIVATE=github.com/JamesPagetButler/*` — private modules need this set in shell or `~/.netrc` for module fetch." | SKILL skills/go-coding.md#stack--versions | Every Go seat fetches private federation modules → federation. `~/.netrc` was replaced by a generic phrase in the first transcription; restored verbatim in the AC2 round, since it is the standard Go mechanism, not a local path |

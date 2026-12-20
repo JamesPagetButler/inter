@@ -9,6 +9,10 @@ maintained-by: bma-implementor (per-sprint deltas); landed on inter by qbp-archi
 
 Per-sprint deltas below, newest first. Ripe items are folded into `personas/bma-implementor.md` §7.
 
+## Carried from the Go coding guide (inter#61, 2026-12-09)
+
+1. **Plan 9 assembly for hot loops only after profiling justifies it; write code that respects the container budget.** The production Crawl container runs with `--memory 14g`. *(go-coding-guide, "Workspace-specific notes", BMA bullet. The source also named `--cpus 6`; ruling C10, inter#202, drops it, because the rootless cpu cgroup is not delegated (CLAUDE.md container strategy).)*
+
 ## Sprint 3 (harvested 2026-11-02; source: the `bma-hg1-active` spike, the #356 S3 conscious-layer contract, and the federation review/merge cycles around them)
 
 1. **The wake-wait re-arm is a tool call, verified alive, on every single fire — never a claim.** The §2.i waiter is one-shot: it blocks until a wake event, then exits. Re-arm with `bash ~/.federation-watcher/wake-wait.sh <seat>` via **`run_in_background`**, never a bare `&` (a detached `&` consumes the offset and exits without re-invoking the seat — silent deafness). I went deaf ~49h once from writing "re-armed" in text without issuing the call, and hit the bare-`&` trap three more times under load. The discipline that holds: **the re-arm is the first action on every waiter-fire, and I confirm the new task id.** On messy state (empty pidfile, stray waiters), reset clean — kill all, clear the pidfile, re-arm one — and preserve the offset.

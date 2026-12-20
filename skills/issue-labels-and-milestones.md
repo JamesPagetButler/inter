@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat filing or triaging issues/PRs
 applies-to: issue templates, federation-wide labels, milestones
-provenance: best-practices/github-best-practices.md §3.1, §3.2, §3.3
+provenance: best-practices/github-best-practices.md §3.1, §3.2, §3.3. Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-07 (github-best-practices).
 refined: 2026-10-22 (inter#61 transcription)
 ---
 

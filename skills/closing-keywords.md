@@ -5,7 +5,7 @@ type: skill
 maintained-by: qbp-architecture
 primary-user: every seat opening a PR or filing an issue that a PR will resolve
 applies-to: issue ↔ PR linkage, `Closes #N`, multi-PR sequences, design-question issues, cross-repo closes
-provenance: best-practices/issue-authoring-best-practices.md §11 (canonical); best-practices/github-best-practices.md §7.4 (summary), §2.6 (cross-repo Closes)
+provenance: best-practices/issue-authoring-best-practices.md §11 (canonical); best-practices/github-best-practices.md §7.4 (summary), §2.6 (cross-repo Closes; closing keywords are lexical, C18). Source authors: qbp-architecture (Claude Opus 4.7) + James Paget Butler (Beekeeper), 2026-05-07 (github) and 2026-05-15 (issue-authoring)
 refined: 2026-10-22 (inter#61 transcription)
 ---
 
@@ -35,6 +35,9 @@ The issue is the *why*; the PR is the *how*. Every PR must link to the issue tha
 
 ## Cross-repo `Closes`
 GitHub only auto-closes **same-repo** references. To close an issue in another repo, use `Closes owner/repo#N` for the link, but it **won't auto-close** — close it by hand on merge (closing authority follows ~/Documents/CLAUDE.md's AC9 merge/close delegation). (Example: `JamesPagetButler/bma-systema#292` implements `JamesPagetButler/inter#112`; the issue is closed manually.)
+
+## Closing keywords are lexical, not semantic
+GitHub treats any `close/closes/closed/fix/fixes/fixed/resolve/resolves/resolved` followed by an issue ref as an instruction, whatever the sentence means. "Does not close #703" **closed** QBP#703 when QBP#708 merged, and a closed PR ignores later pushes, so its re-merge never reached CI. Use a closing keyword **only** for an intended close, written as `Closes owner/repo#N` on its own line, one per issue. Never put a closing verb next to a reference you are *not* closing; write "see #N", "refs #N" or "#N stays open". The R4 readiness check scans PR bodies for closing references before handing a PR to the beekeeper. *(github-best-practices §2.6; C18 is the id in the forging process notes, inter#154.)*
 
 ## Wisdom anchors
 `w-provenance` · `w-name-one-owner` (one tracking-close PR, named up front) · `w-references-resolve-cold` — see `inter/wisdoms/_federation.md`.

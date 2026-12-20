@@ -114,18 +114,28 @@ role_of() {
 # first pane in $SESSION whose cwd == $1 (tilde-expanded); '' if none
 pane_for_cwd() {
   local want="$1" p path
-  for p in $(tmux list-panes -t "$SESSION" -F '#{pane_id}' 2>/dev/null); do
+  # -s: every pane in the session. Without it tmux lists only the ACTIVE window's panes, so a
+  # seat in any other window was "not found" (one window per seat; inter#339).
+  for p in $(tmux list-panes -s -t "$SESSION" -F '#{pane_id}' 2>/dev/null); do
     path="$(tmux display -p -t "$p" '#{pane_current_path}' 2>/dev/null)"
     [ "$path" = "$want" ] && { printf '%s' "$p"; return; }
   done
   printf ''
 }
 
-# wait until a pane shows a chat input prompt (❯) or timeout; best-effort
+# The folder-trust dialog (Claude Code's first boot in an untrusted dir). Its option
+# list uses the same '❯' marker as the chat prompt, so '❯' alone is not "ready" (inter#339).
+TRUST_RE="${TRUST_RE:-trust this folder|trust the files in this folder|Do you trust}"
+
+# wait until a pane shows a chat input prompt (❯) or timeout.
+# rc 0 ready; rc 1 timeout (best-effort: caller may send anyway); rc 2 the pane is on the
+# folder-trust dialog: the caller must NOT send keys into it (inter#339).
 wait_ready() {
-  local p="$1" end=$(( SECONDS + READY_TIMEOUT ))
+  local p="$1" end=$(( SECONDS + READY_TIMEOUT )) out
   while [ "$SECONDS" -lt "$end" ]; do
-    tmux capture-pane -p -t "$p" 2>/dev/null | grep -q '❯' && return 0
+    out="$(tmux capture-pane -p -t "$p" 2>/dev/null)"
+    printf '%s' "$out" | grep -qiE "$TRUST_RE" && return 2
+    printf '%s' "$out" | grep -q '❯' && return 0
     sleep 1
   done
   return 1
@@ -135,7 +145,8 @@ render() {  # $1=handle $2=workdir $3=role $4=template(optional, defaults to $TM
   sed -e "s#{{HANDLE}}#$1#g" -e "s#{{WORKDIR}}#$2#g" -e "s#{{ROLE}}#$3#g" -e "s#{{PERSONA_FILE}}#${5:-}#g" "${4:-$TMPL}" | tr -d '\n'
 }
 
-onboarded=0; skipped=0
+onboarded=0; skipped=0; failed=0
+ONBOARD_EXPECT_CMD="${ONBOARD_EXPECT_CMD:-claude}"  # what a live seat's pane runs (tests override)
 while IFS= read -r line; do
   line="${line%%#*}"; [[ "$line" =~ ^[[:space:]]*$ ]] && continue
   # 5th field = flags (inter#266); `no-onboard` seats (off-bus, e.g. studybuddy) never get the
@@ -180,12 +191,28 @@ while IFS= read -r line; do
 
   pane="$(pane_for_cwd "$workdir")"
   [ -z "$pane" ] && { echo "⚠ $persona: no pane with cwd $workdir — skipping"; skipped=$((skipped+1)); continue; }
-  wait_ready "$pane" || echo "  (⚠ $persona pane $pane not showing a prompt after ${READY_TIMEOUT}s — sending anyway)"
+  wait_ready "$pane"; wr=$?
+  if [ "$wr" -eq 2 ]; then
+    echo "✗ $persona: pane $pane is on the folder-trust dialog — NOT sending (keys sent into it pick an option or exit the seat; inter#339). Accept it by hand (\"Yes, I trust this folder\"), then re-run: $0 $persona"
+    failed=$((failed+1)); continue
+  fi
+  [ "$wr" -ne 0 ] && echo "  (⚠ $persona pane $pane not showing a prompt after ${READY_TIMEOUT}s — sending anyway)"
   tmux send-keys -t "$pane" -l "$prompt"
   sleep 0.4
   tmux send-keys -t "$pane" Enter
+  # Verify the seat survived the send: a pane that fell back to a shell was not onboarded (inter#339).
+  sleep "${ONBOARD_VERIFY_DELAY:-2}"
+  cmd="$(tmux display -p -t "$pane" '#{pane_current_command}' 2>/dev/null)"
+  if [ "$cmd" != "$ONBOARD_EXPECT_CMD" ]; then
+    echo "✗ $persona: pane $pane is running '${cmd:-?}', not $ONBOARD_EXPECT_CMD, after the send — NOT onboarded. Restart claude in it by hand, then re-run: $0 $persona"
+    failed=$((failed+1)); continue
+  fi
   echo "→ onboarded $persona  (pane $pane, cwd $workdir)"
   onboarded=$((onboarded+1))
 done < "$CONF"
 
+if [ "$failed" -gt 0 ]; then
+  echo "✗ onboard pass complete: $onboarded onboarded, $skipped skipped, $failed FAILED (see ✗ lines)."
+  exit 1
+fi
 echo "✓ onboard pass complete: $onboarded onboarded, $skipped skipped."
