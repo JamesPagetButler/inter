@@ -104,15 +104,32 @@ def test_a_usage_null_halts(tmp_path):
     assert ext["parts"][0]["usage_read"] is False, "NAMED usage-null-recorded"
 
 
+def _part_out_high(part_chars):  # r97: the pre-reg's high density 13,100 per 10k chars, rounded up; NO cap
+    return -(-13100 * part_chars // 10000)  # (PART_OUT_MAX_HIGH is a refusal in part_out_over, not a clamp)
+
+
+def _px(n, part_chars, reserve):  # r97: the extraction projection, written out here (not imported)
+    return 12028 + -(-454 * n // 1000) + max(reserve, _part_out_high(part_chars)) + 11000
+
+
 def test_gate_halts_before_the_first_call(tmp_path):
+    import inspect
     bm = F.bm_of(TS, F.sections())
-    stop = proj(len(bm["text"])) - 1
+    sig = inspect.signature(P.run_probe).parameters
+    reserve = sig["reserve"].default if "reserve" in sig else inspect.signature(G.Gate).parameters["reserve"].default
+    pl = CK.plan(bm, W, WSRC, sig["S"].default)
+    assert len(pl["log"]["parts"]) == 1, "fixture: the default S leaves the paper unchunked"
+    part = pl["log"]["parts"][0]
+    n, part_chars = len(pl["calls"][0]), part["end"] - part["start"]
+    px = _px(n, part_chars, reserve)
+    RUN = _load("r1.2a_pilot_run.py", "r1_2a_pilot_run_gate_t")
+    assert px == RUN.extract_projected(n, part_chars, reserve), "NAMED gate-projection: P_x is the run's extraction rule"
     runner = F.FakeRunner()
-    man, _, _, _ = named("gate-before-call", run, tmp_path, runner=runner, stop=stop)
+    man, _, _, _ = named("gate-before-call", run, tmp_path, runner=runner, stop=px - 1)
     assert runner.calls == [], "NAMED gate-ignores-projection: no call when spent + projected > stop"
     assert man["halted"] and "stop gate" in man["halted"]["reason"], "NAMED gate-halt-reason"
     runner2 = F.FakeRunner()
-    named("gate-equal-sent", run, tmp_path / "eq", runner=runner2, stop=proj(len(bm["text"])))
+    named("gate-equal-sent", run, tmp_path / "eq", runner=runner2, stop=px)
     assert len(runner2.calls) == 1, "NAMED gate-equal: spent + projected == stop is sent"
 
 

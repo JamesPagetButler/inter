@@ -76,9 +76,12 @@ class Gate:
         self.rate, self.reserve = str(rate), int(reserve)
         self.prev = None
         self.checks = []
+        self.xproj = None  # r96: stage A routes its extraction projection here; check() clears it
 
     def check(self, stage, key, chars):
+        xp, self.xproj = getattr(self, "xproj", None), None  # CL96-anchor
         proj = projected(chars, self.rate, self.reserve)  # G2-anchor
+        if xp is not None: proj = int(xp)  # r95 F1 / r96: stage A routes the extraction projection via gate.xproj
         self.prev = proj
         spent10 = self.cost.spent.get(self.paper_id, 0)
         self.checks.append({"key": key, "spent_x10": spent10, "projected": proj, "stop": self.stop})

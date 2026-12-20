@@ -1,0 +1,571 @@
+== tests
+311 passed in 48.81s
+tests exit 0
+== baseline (unmutated copy)
+originals unchanged: yes
+BASELINE: PASS (132 passed in 44.39s)
+== mutants
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused
+S1 two-texts-one-path-accepted: KILLED (own test test_existing_path_with_different_bytes_refused fails; 1 failing in all)
+S1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_mode_wider_than_600_refused
+S2 mode-wider-than-600-accepted: KILLED (own test test_mode_wider_than_600_refused fails; 1 failing in all)
+S2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_write_once_never_overwrites
+S4 overwrite-accepted: KILLED (own test test_write_once_never_overwrites fails; 1 failing in all)
+S4 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_file_differing_from_pinned_assembly_refused
+S5 file-differs-from-pinned-assembly: KILLED (own test test_file_differing_from_pinned_assembly_refused fails; 1 failing in all)
+S5 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r77.py::test_e2e_child_env_carries_32000
+  failing test_r1.2a_r77.py::test_e2e_report_has_gemini_rows_and_prediction
+  failing test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
+  failing test_r1.2a_r77.py::test_e2e_s4_file_route_reaches_stub_with_logged_sha
+  failing test_r1.2a_r79.py::test_e2e_real_run_creates_sysdir_0700
+  failing test_r1.2a_r80.py::test_e2e_reaches_gemini_s4_call_with_route
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+  failing test_r1.2a_r82.py::test_e2e_extract_text_is_pinned_old_x1
+  failing test_r1.2a_r82.py::test_e2e_graders_receive_assembled_not_extract
+  failing test_r1.2a_s4layout.py::test_cost_log_carries_system_file_sha_via_file_route
+  failing test_r1.2a_sysfile.py::test_existing_path_with_different_bytes_refused
+  failing test_r1.2a_sysfile.py::test_file_holds_pinned_assembly_named_by_sha_mode_600
+  failing test_r1.2a_sysfile.py::test_mode_wider_than_600_refused
+  failing test_r1.2a_sysfile.py::test_two_texts_get_two_files_each_its_own_bytes
+  failing test_r1.2a_sysfile_run.py::test_runner_passes_file_and_logs_both_shas
+S6 one-path-for-every-text: KILLED (own test test_two_texts_get_two_files_each_its_own_bytes fails; 15 failing in all)
+S6 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r77.py::test_e2e_s4_file_route_reaches_stub_with_logged_sha
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+  failing test_r1.2a_s4layout.py::test_cost_log_carries_system_file_sha_via_file_route
+  failing test_r1.2a_sysfile.py::test_argv_file_route_other_flags_unchanged
+  failing test_r1.2a_sysfile_run.py::test_runner_passes_file_and_logs_both_shas
+S7 path-passed-as-string-prompt: KILLED (own test test_argv_file_route_other_flags_unchanged fails; 5 failing in all)
+S7 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile_run.py::test_runner_passes_file_and_logs_both_shas
+S8 system-file-sha-not-logged: KILLED (own test test_runner_passes_file_and_logs_both_shas fails; 1 failing in all)
+S8 exit 0
+originals unchanged: yes
+  failing test_r1.2a_sysfile.py::test_run_dir_inside_repo_refused
+S9 run-dir-inside-repo: KILLED (own test test_run_dir_inside_repo_refused fails; 1 failing in all)
+S9 exit 0
+originals unchanged: yes
+  failing test_r1.2a_runners.py::test_r69_e2big_boundary_131071_allowed_131072_refused
+  failing test_r1.2a_sysfile_run.py::test_string_route_refuses_over_131072_bytes
+S10 string-route-over-131072: KILLED (own test test_string_route_refuses_over_131072_bytes fails; 2 failing in all)
+S10 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_paper_block_differing_refused
+  failing test_r1.2a_s4layout.py::test_paper_block_differing_between_claims_refused
+S12 paper-block-differs-accepted: KILLED (own test test_paper_block_differing_between_claims_refused fails; 2 failing in all)
+S12 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_cost_log_carries_call_and_system_file_sha
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_not_old_shape
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_runner_system_is_assembled_plus_paper_no_claim
+  failing test_r1.2a_s4layout.py::test_cost_log_carries_system_file_sha_via_file_route
+  failing test_r1.2a_s4layout.py::test_driver_groups_by_paper_strictly
+  failing test_r1.2a_s4layout.py::test_s4_shape_one_claim_paper_in_system
+S13 claim-leaks-into-system: KILLED (own test test_s4_shape_one_claim_paper_in_system fails; 6 failing in all)
+S13 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4layout.py::test_estimate_counts_paper_block_once
+S14 paper-block-counted-twice: KILLED (own test test_estimate_counts_paper_block_once fails; 1 failing in all)
+S14 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_no_leak_each_line_from_own_record
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_paper_block_differing_refused
+  failing test_r1.2a_s4layout.py::test_no_leak_each_line_from_its_own_record
+  failing test_r1.2a_s4layout.py::test_paper_block_differing_between_claims_refused
+S16 shared-state-leak: KILLED (own test test_no_leak_each_line_from_its_own_record fails; 4 failing in all)
+S16 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4layout.py::test_driver_groups_by_paper_strictly
+S17 papers-interleaved: KILLED (own test test_driver_groups_by_paper_strictly fails; 1 failing in all)
+S17 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_cost_log_carries_call_and_system_file_sha
+  failing test_r1.2a_s4layout.py::test_cost_log_carries_system_file_sha_via_file_route
+S18 system-file-sha-not-in-cost-log: KILLED (own test test_cost_log_carries_system_file_sha_via_file_route fails; 2 failing in all)
+S18 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_cost_log_carries_call_and_system_file_sha
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_first_call_cold_then_cached
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_no_leak_each_line_from_own_record
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_not_old_shape
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_one_grader_calls_back_to_back
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_runner_system_is_assembled_plus_paper_no_claim
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_stop_gate_halts_on_cold_projection
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_two_s4_claims_two_keys_two_seals
+  failing test_r1.2a_r76.py::test_cold_s4_call_over_ceiling_refused_before_stub
+  failing test_r1.2a_r77.py::test_e2e_child_env_carries_32000
+  failing test_r1.2a_r77.py::test_e2e_report_has_gemini_rows_and_prediction
+  failing test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
+  failing test_r1.2a_r77.py::test_e2e_s4_file_route_reaches_stub_with_logged_sha
+  failing test_r1.2a_r79.py::test_e2e_real_run_creates_sysdir_0700
+  failing test_r1.2a_r80.py::test_e2e_reaches_gemini_s4_call_with_route
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+  failing test_r1.2a_r82.py::test_e2e_extract_text_is_pinned_old_x1
+  failing test_r1.2a_r82.py::test_e2e_graders_receive_assembled_not_extract
+F1 claim-leaks-into-system-via-flow: KILLED (own test test_s4flow_runner_system_is_assembled_plus_paper_no_claim fails; 18 failing in all)
+F1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_paper_block_differing_refused
+F2 paper-block-differs-swallowed: KILLED (own test test_s4flow_paper_block_differing_refused fails; 1 failing in all)
+F2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_first_call_cold_then_cached
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_one_grader_calls_back_to_back
+F3 s4-calls-interleaved: KILLED (own test test_s4flow_one_grader_calls_back_to_back fails; 2 failing in all)
+F3 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_first_call_cold_then_cached
+  failing test_r1.2a_r76.py::test_cold_s4_call_over_ceiling_refused_before_stub
+F4 first-s4-call-projected-cached: KILLED (own test test_s4flow_first_call_cold_then_cached fails; 2 failing in all)
+F4 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_cost_log_carries_call_and_system_file_sha
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_first_call_cold_then_cached
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_no_leak_each_line_from_own_record
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_not_old_shape
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_one_grader_calls_back_to_back
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_paper_block_differing_refused
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_runner_system_is_assembled_plus_paper_no_claim
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_stop_gate_halts_on_cold_projection
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_two_s4_claims_two_keys_two_seals
+  failing test_r1.2a_r77.py::test_e2e_s4_file_route_reaches_stub_with_logged_sha
+  failing test_r1.2a_r80.py::test_e2e_reaches_gemini_s4_call_with_route
+F5 s4-built-the-old-way: KILLED (own test test_s4flow_not_old_shape fails; 11 failing in all)
+F5 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_cost_log_carries_call_and_system_file_sha
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_first_call_cold_then_cached
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_no_leak_each_line_from_own_record
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_not_old_shape
+  failing test_r1.2a_r76.py::test_cold_s4_call_over_ceiling_refused_before_stub
+  failing test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
+  failing test_r1.2a_r77.py::test_e2e_s4_file_route_reaches_stub_with_logged_sha
+  failing test_r1.2a_r80.py::test_e2e_reaches_gemini_s4_call_with_route
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+F6 other-claim-line-leaks: KILLED (own test test_s4flow_no_leak_each_line_from_own_record fails; 9 failing in all)
+F6 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_cost_log_carries_call_and_system_file_sha
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_first_call_cold_then_cached
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_no_leak_each_line_from_own_record
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_not_old_shape
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_one_grader_calls_back_to_back
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_runner_system_is_assembled_plus_paper_no_claim
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_two_s4_claims_two_keys_two_seals
+  failing test_r1.2a_r77.py::test_e2e_child_env_carries_32000
+  failing test_r1.2a_r77.py::test_e2e_report_has_gemini_rows_and_prediction
+  failing test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
+  failing test_r1.2a_r77.py::test_e2e_s4_file_route_reaches_stub_with_logged_sha
+  failing test_r1.2a_r79.py::test_e2e_real_run_creates_sysdir_0700
+  failing test_r1.2a_r80.py::test_e2e_reaches_gemini_s4_call_with_route
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+  failing test_r1.2a_r82.py::test_e2e_extract_text_is_pinned_old_x1
+  failing test_r1.2a_r82.py::test_e2e_graders_receive_assembled_not_extract
+F7 s4-key-group-index-collides: KILLED (own test test_s4flow_two_s4_claims_two_keys_two_seals fails; 16 failing in all)
+F7 exit 0
+originals unchanged: yes
+  failing test_r1.2a_runners.py::test_r69_e2big_boundary_131071_allowed_131072_refused
+  failing test_r1.2a_sysfile_run.py::test_string_route_refuses_over_131072_bytes
+F8 e2big-guard-off-by-one: KILLED (own test test_r69_e2big_boundary_131071_allowed_131072_refused fails; 2 failing in all)
+F8 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_r69_warm_projection_carries_uncached_per_call
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_first_call_cold_then_cached
+F9 s4-uncached-per-call-dropped: KILLED (own test test_r69_warm_projection_carries_uncached_per_call fails; 2 failing in all)
+F9 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4plan.py::test_s4_part_dry_run_nonzero_real_run_refuses_before_runner
+T1 s4-part-refusal-removed: KILLED (own test test_s4_part_dry_run_nonzero_real_run_refuses_before_runner fails; 1 failing in all)
+T1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4plan.py::test_fit_paper_plan_prints_s4_whole_for_both
+T2 s4-mode-line-absent-from-plan: KILLED (own test test_fit_paper_plan_prints_s4_whole_for_both fails; 1 failing in all)
+T2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4plan.py::test_s4_mode_boundary_table_agrees_with_s4_assign
+T3 s4-boundary-strict: KILLED (own test test_s4_mode_boundary_table_agrees_with_s4_assign fails; 1 failing in all)
+T3 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4plan.py::test_s4_modes_use_each_graders_own_window
+T4 s4-mode-other-graders-window: KILLED (own test test_s4_modes_use_each_graders_own_window fails; 1 failing in all)
+T4 exit 0
+originals unchanged: yes
+  failing test_r1.2a_s4plan.py::test_harness_refuses_row_with_test_outside_run_set
+H1 harness-refusal-removed: KILLED (own test test_harness_refuses_row_with_test_outside_run_set fails; 1 failing in all)
+H1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_pilot_run.py::test_s4_part_paper_refused
+Q1 s4-part-paper-not-refused: KILLED (own test test_s4_part_paper_refused fails; 1 failing in all)
+Q1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_pilot_run.py::test_projected_total_over_run_ceiling_refused
+Q2 run-ceiling-refusal-removed: KILLED (own test test_projected_total_over_run_ceiling_refused fails; 1 failing in all)
+Q2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_pilot_run.py::test_first_extraction_call_over_stop_refused
+Q3 first-call-over-stop-accepted: KILLED (own test test_first_extraction_call_over_stop_refused fails; 1 failing in all)
+Q3 exit 0
+originals unchanged: yes
+  failing test_r1.2a_pilot_run.py::test_duplicate_paper_id_refused
+Q4 duplicate-id-accepted: KILLED (own test test_duplicate_paper_id_refused fails; 1 failing in all)
+Q4 exit 0
+originals unchanged: yes
+  failing test_r1.2a_pilot_run.py::test_purpose_other_than_pilot_refused
+Q5 purpose-other-than-pilot-accepted: KILLED (own test test_purpose_other_than_pilot_refused fails; 1 failing in all)
+Q5 exit 0
+originals unchanged: yes
+  failing test_r1.2a_pilot_run.py::test_empty_paper_list_refused
+Q6 empty-list-accepted: KILLED (own test test_empty_paper_list_refused fails; 1 failing in all)
+Q6 exit 0
+originals unchanged: yes
+  failing test_r1.2a_pilot_run.py::test_sha_mismatch_refused_and_match_reaches_g2_stop
+Q7 sha-mismatch-accepted: KILLED (own test test_sha_mismatch_refused_and_match_reaches_g2_stop fails; 1 failing in all)
+Q7 exit 0
+originals unchanged: yes
+  failing test_r1.2a_pilot_run.py::test_ceiling_gate_boundary
+  failing test_r1.2a_r77.py::test_e2e_ceiling_halt_fires_before_stub
+  failing test_r1.2a_r84.py::test_e2e_stage_a_run_ceiling_p2_halted_cleanly
+  failing test_r1.2a_r93.py::test_extract_output_term_larger_in_plan_and_gate
+  failing test_r1.2a_r93.py::test_rubric_allowance_in_plan_and_gate
+Q8 ceiling-gate-always-open: KILLED (own test test_ceiling_gate_boundary fails; 5 failing in all)
+Q8 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r73.py::test_part_over_bound_refused_dry_and_real
+U1 part-over-bound-not-refused: KILLED (own test test_part_over_bound_refused_dry_and_real fails; 1 failing in all)
+U1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r73.py::test_part_out_boundary
+  failing test_r1.2a_r73.py::test_part_over_bound_refused_dry_and_real
+  failing test_r1.2a_r93.py::test_density_refit
+U2 part-bound-constant-changed: KILLED (own test test_part_out_boundary fails; 3 failing in all)
+U2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r73.py::test_max_output_value_other_than_32000_refused
+  failing test_r1.2a_r93.py::test_pin_is_128000_guard_and_env
+U3 max-output-other-value-accepted: KILLED (own test test_max_output_value_other_than_32000_refused fails; 2 failing in all)
+U3 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r73.py::test_child_env_carries_32000
+  failing test_r1.2a_r77.py::test_e2e_child_env_carries_32000
+U4 max-output-env-not-set: KILLED (own test test_child_env_carries_32000 fails; 2 failing in all)
+U4 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r73.py::test_max_tokens_stop_halts_stage_a
+U5 max-tokens-halt-removed: KILLED (own test test_max_tokens_stop_halts_stage_a fails; 1 failing in all)
+U5 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r75.py::test_ceiling_gate_halts_the_run
+  failing test_r1.2a_r76.py::test_cold_s4_call_over_ceiling_refused_before_stub
+  failing test_r1.2a_r76.py::test_grading_call_system_chars_cross_ceiling
+  failing test_r1.2a_r77.py::test_e2e_ceiling_halt_fires_before_stub
+  failing test_r1.2a_r84.py::test_e2e_stage_a_run_ceiling_p2_halted_cleanly
+  failing test_r1.2a_r93.py::test_extract_output_term_larger_in_plan_and_gate
+  failing test_r1.2a_r93.py::test_rubric_allowance_in_plan_and_gate
+V1 ceiling-gate-bypassed: KILLED (own test test_ceiling_gate_halts_the_run fails; 7 failing in all)
+V1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r75.py::test_sealed_paper_never_recalled_on_resume
+  failing test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
+V2 sealed-key-recalled: KILLED (own test test_sealed_paper_never_recalled_on_resume fails; 2 failing in all)
+V2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r75.py::test_gap_from_previous_call_of_same_paper_and_grader
+  failing test_r1.2a_r77.py::test_e2e_s4_file_route_reaches_stub_with_logged_sha
+V3 gap-not-logged: KILLED (own test test_gap_from_previous_call_of_same_paper_and_grader fails; 2 failing in all)
+V3 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r75.py::test_prediction_sha_checked_and_real_file_parsed
+V4 prediction-sha-not-checked: KILLED (own test test_prediction_sha_checked_and_real_file_parsed fails; 1 failing in all)
+V4 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r87.py::test_max_tokens_on_the_s2_grading_call_halts_the_run_with_its_reason
+V5 max-tokens-halt-removed: KILLED (own test test_max_tokens_on_the_s2_grading_call_halts_the_run_with_its_reason fails; 1 failing in all)
+V5 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r76.py::test_grading_call_system_chars_cross_ceiling
+W1 claude-system-term-dropped: KILLED (own test test_grading_call_system_chars_cross_ceiling fails; 1 failing in all)
+W1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r76.py::test_gemini_dollar_check_counts_system_text
+W2 gemini-system-term-dropped: KILLED (own test test_gemini_dollar_check_counts_system_text fails; 1 failing in all)
+W2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r76.py::test_cold_s4_call_over_ceiling_refused_before_stub
+  failing test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
+  failing test_r1.2a_r77.py::test_e2e_s4_file_route_reaches_stub_with_logged_sha
+  failing test_r1.2a_r80.py::test_e2e_reaches_gemini_s4_call_with_route
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+W3 s4-projection-not-handed-to-wrap: KILLED (own test test_cold_s4_call_over_ceiling_refused_before_stub fails; 5 failing in all)
+W3 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r76.py::test_plan_prints_prediction_and_refuses_ceiling_below_pass_line
+W4 ceiling-below-pass-line-accepted: KILLED (own test test_plan_prints_prediction_and_refuses_ceiling_below_pass_line fails; 1 failing in all)
+W4 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r77.py::test_e2e_child_env_carries_32000
+  failing test_r1.2a_r77.py::test_e2e_report_has_gemini_rows_and_prediction
+  failing test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
+  failing test_r1.2a_r77.py::test_e2e_s4_file_route_reaches_stub_with_logged_sha
+  failing test_r1.2a_r79.py::test_e2e_real_run_creates_sysdir_0700
+  failing test_r1.2a_r80.py::test_e2e_reaches_gemini_s4_call_with_route
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+  failing test_r1.2a_r82.py::test_e2e_extract_text_is_pinned_old_x1
+  failing test_r1.2a_r82.py::test_e2e_graders_receive_assembled_not_extract
+Y1 s4-file-route-not-used: KILLED (own test test_e2e_s4_file_route_reaches_stub_with_logged_sha fails; 9 failing in all)
+Y1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_cost_log_carries_call_and_system_file_sha
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_first_call_cold_then_cached
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_no_leak_each_line_from_own_record
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_not_old_shape
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_one_grader_calls_back_to_back
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_paper_block_differing_refused
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_runner_system_is_assembled_plus_paper_no_claim
+  failing test_r1.2a_l3_s4flow.py::test_s4flow_two_s4_claims_two_keys_two_seals
+  failing test_r1.2a_r77.py::test_e2e_child_env_carries_32000
+  failing test_r1.2a_r82.py::test_gemini_child_failure_keeps_tail
+  failing test_r1.2a_runners.py::test_gemini_clean_argv_stdin_and_usage
+  failing test_r1.2a_runners.py::test_gemini_count_tokens_on_the_same_path
+  failing test_r1.2a_runners.py::test_gemini_nonzero_exit
+  failing test_r1.2a_runners.py::test_gemini_timeout_is_rc_124
+  failing test_r1.2a_runners.py::test_gemini_unreadable_usage_is_none
+  failing test_r1.2a_runners.py::test_opus_clean_text_on_stdin_never_argument
+  failing test_r1.2a_runners.py::test_opus_nonzero_exit_is_a_failed_call
+  failing test_r1.2a_runners.py::test_opus_timeout_is_rc_124
+  failing test_r1.2a_runners.py::test_opus_unreadable_usage_is_none_not_zero
+  failing test_r1.2a_s4layout.py::test_cost_log_carries_system_file_sha_via_file_route
+Y2 cap-not-exported-to-child: KILLED (own test test_e2e_child_env_carries_32000 fails; 20 failing in all)
+Y2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r77.py::test_e2e_report_has_gemini_rows_and_prediction
+Y3 gemini-report-rows-missing: KILLED (own test test_e2e_report_has_gemini_rows_and_prediction fails; 1 failing in all)
+Y3 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r75.py::test_sealed_paper_never_recalled_on_resume
+  failing test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
+Y4 resume-recalls-sealed-paper: KILLED (own test test_e2e_resume_recalls_nothing fails; 2 failing in all)
+Y4 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r73.py::test_child_env_carries_32000
+  failing test_r1.2a_r77.py::test_e2e_max_tokens_halts_and_seals
+  failing test_r1.2a_r82.py::test_e2e_claude_failure_tail_and_class
+  failing test_r1.2a_r82.py::test_e2e_num_turns_halts
+  failing test_r1.2a_r82.py::test_e2e_output_over_cap_halts_and_logs_usage
+  failing test_r1.2a_r84.py::test_e2e_extract_only_report_states_stage_a
+  failing test_r1.2a_r87.py::test_max_tokens_on_the_s2_grading_call_halts_the_run_with_its_reason
+Y5 max-tokens-not-halting: KILLED (own test test_e2e_max_tokens_halts_and_seals fails; 7 failing in all)
+Y5 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
+  failing test_r1.2a_r79.py::test_e2e_real_run_creates_sysdir_0700
+Y6 sysdir-not-0700: KILLED (own test test_e2e_real_run_creates_sysdir_0700 fails; 2 failing in all)
+Y6 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r79.py::test_e2e_resume_loose_sysdir_refused_before_any_runner
+Y7 loose-sysdir-accepted: KILLED (own test test_e2e_resume_loose_sysdir_refused_before_any_runner fails; 1 failing in all)
+Y7 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r80.py::test_gemini_s4_built_with_other_system_refused
+  failing test_r1.2a_r80.py::test_gemini_s4_meta_is_sha_of_exact_utf8_str_non_ascii
+Y8 gemini-meta-sha-copied-from-key: KILLED (own test test_gemini_s4_built_with_other_system_refused fails; 2 failing in all)
+Y8 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r80.py::test_e2e_reaches_gemini_s4_call_with_route
+Y9 calls-row-route-dropped: KILLED (own test test_e2e_reaches_gemini_s4_call_with_route fails; 1 failing in all)
+Y9 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_builder_keeps_whole_rubric_after_separator
+  failing test_r1.2a_r82.py::test_builder_pins_old_x1_output
+  failing test_r1.2a_r82.py::test_e2e_extract_text_is_pinned_old_x1
+B1 builder-drops-separator-line: KILLED (own test test_builder_pins_old_x1_output fails; 3 failing in all)
+B1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_dry_run_plan_prints_system_shas
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+  failing test_r1.2a_r82.py::test_e2e_extract_text_is_pinned_old_x1
+  failing test_r1.2a_r84.py::test_e2e_extract_only_no_grading
+B2 extractor-without-rubric: KILLED (own test test_e2e_extract_runner_receives_builder_text fails; 4 failing in all)
+B2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_dry_run_plan_prints_system_shas
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+  failing test_r1.2a_r82.py::test_e2e_extract_text_is_pinned_old_x1
+  failing test_r1.2a_r82.py::test_e2e_graders_receive_assembled_not_extract
+  failing test_r1.2a_r84.py::test_e2e_extract_only_no_grading
+B3 extract-and-gemini-systems-swapped: KILLED (own test test_e2e_graders_receive_assembled_not_extract fails; 5 failing in all)
+B3 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_dry_run_plan_prints_system_shas
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+  failing test_r1.2a_r82.py::test_e2e_extract_text_is_pinned_old_x1
+  failing test_r1.2a_r82.py::test_plan_sha_moves_with_one_system_byte
+  failing test_r1.2a_r84.py::test_e2e_extract_only_no_grading
+B4 one-rubric-byte-changed: KILLED (own test test_e2e_extract_text_is_pinned_old_x1 fails; 5 failing in all)
+B4 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_dry_run_plan_prints_system_shas
+  failing test_r1.2a_r82.py::test_e2e_extract_runner_receives_builder_text
+  failing test_r1.2a_r82.py::test_e2e_extract_text_is_pinned_old_x1
+  failing test_r1.2a_r84.py::test_e2e_extract_only_no_grading
+B5 rubric-truncated: KILLED (own test test_e2e_extract_text_is_pinned_old_x1 fails; 4 failing in all)
+B5 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_dry_run_plan_prints_system_shas
+B6 plan-without-system-shas: KILLED (own test test_dry_run_plan_prints_system_shas fails; 1 failing in all)
+B6 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_e2e_missing_echo_halts_stage_a
+  failing test_r1.2a_r84.py::test_e2e_echo_halt_stops_run_p2_not_run
+B7 echo-halt-removed: KILLED (own test test_e2e_missing_echo_halts_stage_a fails; 2 failing in all)
+B7 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_e2e_num_turns_halts
+  failing test_r1.2a_r82.py::test_e2e_output_over_cap_halts_and_logs_usage
+B8 continuation-guard-removed: KILLED (own test test_e2e_output_over_cap_halts_and_logs_usage fails; 2 failing in all)
+B8 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_e2e_claude_failure_tail_and_class
+B9 claude-err-tail-dropped: KILLED (own test test_e2e_claude_failure_tail_and_class fails; 1 failing in all)
+B9 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_err_tail_capped
+B10 err-tail-uncapped: KILLED (own test test_err_tail_capped fails; 1 failing in all)
+B10 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_e2e_num_turns_halts
+B11 num-turns-guard-removed: KILLED (own test test_e2e_num_turns_halts fails; 1 failing in all)
+B11 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_e2e_gemini_failure_tail_in_calls_row
+  failing test_r1.2a_r82.py::test_gemini_child_failure_keeps_tail
+B12 gemini-err-tail-dropped: KILLED (own test test_gemini_child_failure_keeps_tail fails; 2 failing in all)
+B12 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_e2e_claude_failure_tail_and_class
+  failing test_r1.2a_r82.py::test_e2e_gemini_failure_tail_in_calls_row
+B13 calls-row-err-tail-dropped: KILLED (own test test_e2e_gemini_failure_tail_in_calls_row fails; 2 failing in all)
+B13 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r82.py::test_e2e_missing_echo_halts_stage_a
+  failing test_r1.2a_r84.py::test_e2e_echo_halt_stops_run_p2_not_run
+  failing test_r1.2a_r84.py::test_e2e_extract_only_paper_stop_before_call
+  failing test_r1.2a_r84.py::test_loop_paper_halt_stops_run
+  failing test_r1.2a_r85.py::test_boundary_outside_stage_a
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[cost-Halt-A]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[cost-Halt-C]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[cost-StageHalt-A]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[cost-StageHalt-C]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[pilot-PC-Halt-A]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[pilot-PC-Halt-C]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[pilot-StageHalt-A]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[pilot-StageHalt-C]
+PH1 paper-halt-does-not-stop-run: KILLED (own test test_e2e_echo_halt_stops_run_p2_not_run fails; 13 failing in all)
+PH1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r84.py::test_e2e_extract_only_no_grading
+  failing test_r1.2a_r84.py::test_e2e_extract_only_paper_stop_before_call
+  failing test_r1.2a_r84.py::test_e2e_extract_only_report_states_stage_a
+  failing test_r1.2a_r84.py::test_e2e_stage_a_run_ceiling_p2_halted_cleanly
+XM1 max-step-extract-ignored-grading-reached: KILLED (own test test_e2e_extract_only_no_grading fails; 4 failing in all)
+XM1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r84.py::test_e2e_extract_only_no_grading
+XM2 grader-runners-live-in-extract: KILLED (own test test_e2e_extract_only_no_grading fails; 1 failing in all)
+XM2 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r84.py::test_e2e_extract_only_paper_stop_before_call
+XM3 per-paper-stop-not-enforced: KILLED (own test test_e2e_extract_only_paper_stop_before_call fails; 1 failing in all)
+XM3 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r85.py::test_boundary_outside_stage_a
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[cost-Halt-A]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[cost-Halt-C]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[cost-StageHalt-A]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[cost-StageHalt-C]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[pilot-PC-Halt-A]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[pilot-PC-Halt-C]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[pilot-StageHalt-A]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[pilot-StageHalt-C]
+HB1 boundary-catch-removed: KILLED (own test test_boundary_outside_stage_a fails; 9 failing in all)
+HB1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r85.py::test_stage_a_catches_halt_from_each_copy[cost-Halt]
+  failing test_r1.2a_r85.py::test_stage_a_catches_halt_from_each_copy[cost-StageHalt]
+  failing test_r1.2a_r85.py::test_stage_a_catches_halt_from_each_copy[pilot-PC-Halt]
+SA1 stage-a-catch-class-based: KILLED (own test test_stage_a_catches_halt_from_each_copy[cost-Halt] fails; 3 failing in all)
+SA1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r73.py::test_max_tokens_stop_halts_stage_a
+  failing test_r1.2a_r77.py::test_e2e_max_tokens_halts_and_seals
+  failing test_r1.2a_r82.py::test_e2e_claude_failure_tail_and_class
+  failing test_r1.2a_r82.py::test_e2e_missing_echo_halts_stage_a
+  failing test_r1.2a_r82.py::test_e2e_num_turns_halts
+  failing test_r1.2a_r82.py::test_e2e_output_over_cap_halts_and_logs_usage
+  failing test_r1.2a_r84.py::test_e2e_echo_halt_stops_run_p2_not_run
+  failing test_r1.2a_r84.py::test_e2e_extract_only_paper_stop_before_call
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[cost-StageHalt-A]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[cost-StageHalt-C]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[pilot-StageHalt-A]
+  failing test_r1.2a_r85.py::test_boundary_seals_halt_from_each_copy[pilot-StageHalt-C]
+  failing test_r1.2a_r85.py::test_module_copies_are_distinct_classes
+  failing test_r1.2a_r85.py::test_stage_a_catches_halt_from_each_copy[cost-StageHalt]
+  failing test_r1.2a_r85.py::test_stage_a_catches_halt_from_each_copy[pilot-StageHalt]
+  failing test_r1.2a_r95.py::test_grading_check_after_stage_a_keeps_flat_rule
+  failing test_r1.2a_r95.py::test_stage_a_stop_gate_uses_extract_projection
+IH1 is-halt-removed-from-stagehalt: KILLED (own test test_stage_a_catches_halt_from_each_copy[pilot-StageHalt] fails; 17 failing in all)
+IH1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r87.py::test_max_tokens_on_the_s2_grading_call_halts_the_run_with_its_reason
+CT1 count-tokens-after-halt-reaches-api: KILLED (own test test_max_tokens_on_the_s2_grading_call_halts_the_run_with_its_reason fails; 1 failing in all)
+CT1 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r73.py::test_child_env_carries_32000
+  failing test_r1.2a_r73.py::test_max_output_value_other_than_32000_refused
+  failing test_r1.2a_r73.py::test_plan_pins_the_max_output_env
+  failing test_r1.2a_r77.py::test_e2e_child_env_carries_32000
+  failing test_r1.2a_r93.py::test_pin_is_128000_guard_and_env
+  failing test_r1.2a_runners.py::test_opus_clean_text_on_stdin_never_argument
+OP93 pin-back-to-32000: KILLED (own test test_pin_is_128000_guard_and_env fails; 6 failing in all)
+OP93 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r93.py::test_extract_output_term_larger_in_plan_and_gate
+  failing test_r1.2a_r95.py::test_grading_check_after_stage_a_keeps_flat_rule
+  failing test_r1.2a_r95.py::test_stage_a_stop_gate_uses_extract_projection
+PJ93 extract-output-flat-reserve: KILLED (own test test_extract_output_term_larger_in_plan_and_gate fails; 3 failing in all)
+PJ93 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r73.py::test_part_out_boundary
+  failing test_r1.2a_r93.py::test_density_refit
+  failing test_r1.2a_r93.py::test_extract_output_term_larger_in_plan_and_gate
+  failing test_r1.2a_r95.py::test_grading_check_after_stage_a_keeps_flat_rule
+  failing test_r1.2a_r95.py::test_stage_a_stop_gate_uses_extract_projection
+DF93 old-density-6525: KILLED (own test test_density_refit fails; 5 failing in all)
+DF93 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r93.py::test_extract_output_term_larger_in_plan_and_gate
+  failing test_r1.2a_r93.py::test_rubric_allowance_in_plan_and_gate
+  failing test_r1.2a_r95.py::test_grading_check_after_stage_a_keeps_flat_rule
+  failing test_r1.2a_r95.py::test_stage_a_stop_gate_uses_extract_projection
+RA93 no-rubric-allowance: KILLED (own test test_rubric_allowance_in_plan_and_gate fails; 4 failing in all)
+RA93 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r95.py::test_grading_check_after_stage_a_keeps_flat_rule
+  failing test_r1.2a_r95.py::test_stage_a_stop_gate_uses_extract_projection
+SG95 stage-a-gate-flat-rule: KILLED (own test test_stage_a_stop_gate_uses_extract_projection fails; 2 failing in all)
+SG95 exit 0
+originals unchanged: yes
+  failing test_r1.2a_r95.py::test_grading_check_after_stage_a_keeps_flat_rule
+CL96 xproj-not-cleared-grading-inherits: KILLED (own test test_grading_check_after_stage_a_keeps_flat_rule fails; 1 failing in all)
+CL96 exit 0
+mutants: 87/87 KILLED

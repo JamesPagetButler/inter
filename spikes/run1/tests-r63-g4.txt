@@ -13,3 +13,4 @@ test_r1.2a_r84.py
 test_r1.2a_r85.py
 test_r1.2a_r87.py
 test_r1.2a_r93.py
+test_r1.2a_r95.py

@@ -1,41 +1,87 @@
-== tests (packets #93, #94; boxrun 1 core, --timeout 600 per file, --import-mode=importlib)
-test_r1.2a_chunk.py: 24 passed in 0.45s (exit 0)
-test_r1.2a_l2.py: 53 passed in 235.85s (0:03:55) (exit 0)
-test_r1.2a_l3_call.py: 21 passed in 0.58s (exit 0)
-test_r1.2a_l3_flow.py: 31 passed in 7.27s (exit 0)
-test_r1.2a_l3_log.py: 7 passed in 1.65s (exit 0)
-test_r1.2a_l3_parse.py: 24 passed in 1.17s (exit 0)
-test_r1.2a_l3_s4flow.py: 11 passed in 2.90s (exit 0)
-test_r1.2a_l4_audit.py: 6 passed in 0.29s (exit 0)
-test_r1.2a_l4_ingest.py: 17 passed in 0.42s (exit 0)
-test_r1.2a_l4_packet.py: 12 passed in 0.31s (exit 0)
-test_r1.2a_pilot_cost.py: 15 passed in 0.27s (exit 0)
-test_r1.2a_pilot_gate.py: 8 passed in 0.36s (exit 0)
-test_r1.2a_pilot_grade.py: 9 passed in 1.14s (exit 0)
-test_r1.2a_pilot.py: 7 passed in 0.36s (exit 0)
-test_r1.2a_pilot_run.py: 11 passed in 1.27s (exit 0)
-test_r1.2a_probe_run.py: 10 passed in 0.92s (exit 0)
-test_r1.2a_r73.py: 6 passed in 0.65s (exit 0)
-test_r1.2a_r75.py: 6 passed in 0.27s (exit 0)
-test_r1.2a_r76.py: 5 passed in 0.46s (exit 0)
-test_r1.2a_r77.py: 6 passed in 9.51s (exit 0)
-test_r1.2a_r79.py: 2 passed in 2.60s (exit 0)
-test_r1.2a_r80.py: 3 passed in 2.24s (exit 0)
-test_r1.2a_r82.py: 14 passed in 9.43s (exit 0)
-test_r1.2a_r84.py: 6 passed in 3.62s (exit 0)
-test_r1.2a_r85.py: 15 passed in 0.30s (exit 0)
-test_r1.2a_r87.py: 1 passed in 0.98s (exit 0)
-test_r1.2a_r93.py: 4 passed in 0.67s (exit 0)
-test_r1.2a_rs_kappa.py: 12 passed in 0.77s (exit 0)
-test_r1.2a_rs_main.py: 24 passed in 0.52s (exit 0)
-test_r1.2a_rs_tables.py: 11 passed in 0.38s (exit 0)
-suite exit 0
+R97 full suite (deming re-run 3 (cool box), 2026-12-19, timeout 1200, guard_action logged): files listed = 40 (every test_*.py except test_r1.2a_t2_draw.py); CONTEXTUS_R12A_DATA set in env; one boxrun --wait per file, 1 core, timeout 600 s each
+test_r1_1_audit_labeller.py
+test_r1.2a_chunk.py
+test_r1.2a_l2.py
+test_r1.2a_l3_call.py
+test_r1.2a_l3_flow.py
+test_r1.2a_l3_log.py
+test_r1.2a_l3_parse.py
+test_r1.2a_l3_s4flow.py
+test_r1.2a_l4_audit.py
+test_r1.2a_l4_ingest.py
+test_r1.2a_l4_packet.py
+test_r1.2a_pilot_cost.py
+test_r1.2a_pilot_gate.py
+test_r1.2a_pilot_grade.py
+test_r1.2a_pilot.py
+test_r1.2a_pilot_run.py
+test_r1.2a_probe_run.py
+test_r1.2a_r73.py
+test_r1.2a_r75.py
+test_r1.2a_r76.py
+test_r1.2a_r77.py
+test_r1.2a_r79.py
+test_r1.2a_r80.py
+test_r1.2a_r82.py
+test_r1.2a_r84.py
+test_r1.2a_r85.py
+test_r1.2a_r87.py
+test_r1.2a_r93.py
+test_r1.2a_r95.py
+test_r1.2a_rs_kappa.py
+test_r1.2a_rs_main.py
+test_r1.2a_rs_tables.py
+test_r1.2a_runners.py
+test_r1.2a_s4layout.py
+test_r1.2a_s4plan.py
+test_r1.2a_sysfile.py
+test_r1.2a_sysfile_run.py
+test_r1.2a_t1_edge_fetch.py
+test_r1.2a_t4_snapshot_plan.py
+test_r1.2a_x1_extract.py
+test_r1_1_audit_labeller.py rc=5 guard_action=none :: 
+test_r1.2a_chunk.py rc=0 guard_action=none :: 24 passed in 0.37s
+test_r1.2a_l2.py rc=0 guard_action=none :: 53 passed in 234.26s (0:03:54)
+test_r1.2a_l3_call.py rc=0 guard_action=none :: 21 passed in 0.52s
+test_r1.2a_l3_flow.py rc=0 guard_action=none :: 31 passed in 7.29s
+test_r1.2a_l3_log.py rc=0 guard_action=none :: 7 passed in 1.67s
+test_r1.2a_l3_parse.py rc=0 guard_action=none :: 24 passed in 1.10s
+test_r1.2a_l3_s4flow.py rc=0 guard_action=none :: 11 passed in 2.95s
+test_r1.2a_l4_audit.py rc=0 guard_action=none :: 6 passed in 0.25s
+test_r1.2a_l4_ingest.py rc=0 guard_action=none :: 17 passed in 0.36s
+test_r1.2a_l4_packet.py rc=0 guard_action=none :: 12 passed in 0.27s
+test_r1.2a_pilot_cost.py rc=0 guard_action=none :: 15 passed in 0.25s
+test_r1.2a_pilot_gate.py rc=0 guard_action=none :: 8 passed in 0.34s
+test_r1.2a_pilot_grade.py rc=0 guard_action=none :: 9 passed in 1.16s
+test_r1.2a_pilot.py rc=0 guard_action=none :: 7 passed in 0.41s
+test_r1.2a_pilot_run.py rc=0 guard_action=none :: 11 passed in 1.25s
+test_r1.2a_probe_run.py rc=0 guard_action=none :: 10 passed in 0.94s
+test_r1.2a_r73.py rc=0 guard_action=none :: 6 passed in 0.63s
+test_r1.2a_r75.py rc=0 guard_action=none :: 6 passed in 0.27s
+test_r1.2a_r76.py rc=0 guard_action=none :: 5 passed in 0.42s
+test_r1.2a_r77.py rc=0 guard_action=none :: 6 passed in 9.65s
+test_r1.2a_r79.py rc=0 guard_action=none :: 2 passed in 2.61s
+test_r1.2a_r80.py rc=0 guard_action=none :: 3 passed in 2.24s
+test_r1.2a_r82.py rc=0 guard_action=none :: 14 passed in 9.41s
+test_r1.2a_r84.py rc=0 guard_action=none :: 6 passed in 3.63s
+test_r1.2a_r85.py rc=0 guard_action=none :: 15 passed in 0.28s
+test_r1.2a_r87.py rc=0 guard_action=none :: 1 passed in 0.98s
+test_r1.2a_r93.py rc=0 guard_action=none :: 4 passed in 0.71s
+test_r1.2a_r95.py rc=0 guard_action=none :: 2 passed in 0.26s
+test_r1.2a_rs_kappa.py rc=0 guard_action=none :: 12 passed in 0.74s
+test_r1.2a_rs_main.py rc=0 guard_action=none :: 24 passed in 0.52s
+test_r1.2a_rs_tables.py rc=0 guard_action=none :: 11 passed in 0.37s
+test_r1.2a_runners.py rc=0 guard_action=none :: 15 passed in 2.61s
+test_r1.2a_s4layout.py rc=0 guard_action=none :: 9 passed in 0.43s
+test_r1.2a_s4plan.py rc=0 guard_action=none :: 5 passed in 0.48s
+test_r1.2a_sysfile.py rc=0 guard_action=none :: 9 passed in 0.26s
+test_r1.2a_sysfile_run.py rc=0 guard_action=none :: 2 passed in 0.26s
+test_r1.2a_t1_edge_fetch.py rc=0 guard_action=none :: 15 passed, 11 subtests passed in 0.26s
+test_r1.2a_t4_snapshot_plan.py rc=0 guard_action=none :: 21 passed in 1.40s
+test_r1.2a_x1_extract.py rc=0 guard_action=none :: 67 passed in 11.82s
+SUITE: files run = 40 of 40 listed; 526 passed, 0 failed; failing files: test_r1_1_audit_labeller.py
 == mutant batch (batch-r61.sh, bare; exit 0)
-309 passed in 48.78s
+311 passed in 48.81s
 tests exit 0
-BASELINE: PASS (130 passed in 42.78s)
-mutants: 85/85 KILLED
-OP93 pin-back-to-32000: KILLED (own test test_pin_is_128000_guard_and_env fails; 6 failing in all)
-PJ93 extract-output-flat-reserve: KILLED (own test test_extract_output_term_larger_in_plan_and_gate fails; 1 failing in all)
-DF93 old-density-6525: KILLED (own test test_density_refit fails; 3 failing in all)
-RA93 no-rubric-allowance: KILLED (own test test_rubric_allowance_in_plan_and_gate fails; 2 failing in all)
+BASELINE: PASS (132 passed in 44.39s)
+mutants: 87/87 KILLED

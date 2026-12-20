@@ -63,6 +63,16 @@ def _call(runner, text, clock):
     return rc, out, usage, clock() - t0
 
 
+_XP = []
+
+
+def _xproj(n, chars, reserve):
+    """r95 F1 (cartan 2127): stage A's stop gate uses the SAME extraction projection as the plan total and
+    the run-ceiling gate (r1.2a_pilot_run.extract_projected, loaded once on first use). Grading stays flat."""
+    if not _XP: _XP.append(_load("r1.2a_pilot_run.py", "r1_2a_pilot_run_xp"))
+    return _XP[0].extract_projected(n, chars, reserve)
+
+
 def stage_a(pid, bm, *, runner, gate, cost, check, normalise, W, W_source, S, model, clock):
     text = bm["text"]
     pl = CK.plan(bm, W, W_source, S)
@@ -73,7 +83,8 @@ def stage_a(pid, bm, *, runner, gate, cost, check, normalise, W, W_source, S, mo
     try:
         for i, (p, call) in enumerate(zip(parts, calls), 1):  # P4-anchor
             key = f"A/part-{i}"
-            gate.check("A", key, len(call))
+            gate.xproj = _xproj(len(call), p["end"] - p["start"], getattr(gate, "reserve", 30000))  # SG95-anchor
+            gate.check("A", key, len(call))  # r96 (director): routed by gate.xproj, check keeps 3 args
             rc, out, usage, wall = _call(runner, call, clock)
             prec = {"i": i, "call_sha256": CK.sha256(call), "rc": rc, "usage_read": usage is not None,
                     "checks": None, "n_claims": None}
