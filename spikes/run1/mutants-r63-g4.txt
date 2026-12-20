@@ -70,3 +70,4 @@ DF93|r1.2a_pilot_run.py|HIGH_OUT_PER_10K_CHARS = 6525|old-density-6525|test_r1.2
 RA93|r1.2a_pilot_run.py|RUBRIC_INPUT_ALLOWANCE = 0|no-rubric-allowance|test_r1.2a_r93.py::test_rubric_allowance_in_plan_and_gate
 SG95|r1.2a_pilot.py|gate.xproj = None|stage-a-gate-flat-rule|test_r1.2a_r95.py::test_stage_a_stop_gate_uses_extract_projection
 CL96|r1.2a_pilot_gate.py|xp = getattr(self, "xproj", None)|xproj-not-cleared-grading-inherits|test_r1.2a_r95.py::test_grading_check_after_stage_a_keeps_flat_rule
+G1|r1.2a_pilot_gate.py|pass|stop-gate-pre-call-dropped|test_r1.2a_r98.py::test_per_paper_gate_bounds_a_128k_call

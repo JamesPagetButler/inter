@@ -1,0 +1,17 @@
+packet #98 runs (boxrun --wait --priority P3 --timeout 1200, one per call)
+-- r98
+6 passed in 0.31s
+boxrun: exit=0 guard_action=none
+rc=0
+-- base
+BASELINE: PASS (138 passed in 44.38s)
+boxrun: exit=0 guard_action=none
+rc=0
+-- g1
+G1 stop-gate-pre-call-dropped: KILLED (own test test_per_paper_gate_bounds_a_128k_call fails; 3 failing in all)
+boxrun: exit=0 guard_action=none
+rc=0
+-- q8
+Q8 ceiling-gate-always-open: KILLED (own test test_ceiling_gate_boundary fails; 7 failing in all)
+boxrun: exit=0 guard_action=none
+rc=0
