@@ -159,7 +159,9 @@ class _Run:
         self.hooks.after(self.paper_id, {"key": key, "grader": g["name"], "model": g["model"],
                                          "step": step, "stage": stage, "call_sha256": sha256(text), "rc": rc,
                                          "usage": usage, "wall": wall,
-                                         "stop_reason": getattr(run or self.run, "stop_reason", None), **(extra or {})})
+                                         "stop_reason": getattr(run or self.run, "stop_reason", None),
+                                         "num_turns": getattr(run or self.run, "num_turns", None),  # N5-anchor
+                                         **(extra or {})})
         if rc != 0:
             out = b"GRADER-RC-%d\n" % rc + out  # never parses: the whole call is grade-invalid
         return out
@@ -235,6 +237,7 @@ def _s4_maker(cx, g):
                 if hasattr(inner, "pending_x10"): inner.pending_x10 = proj  # W3-anchor
                 got = inner(t)
                 s4call.stop_reason = (getattr(inner, "last", None) or {}).get("stop_reason")
+                s4call.num_turns = (getattr(inner, "last", None) or {}).get("num_turns")  # N6-anchor
                 return got
             out = cx.call(g, key, "s4", text, run=s4call, projected_x10=proj,  # F6-anchor
                           extra={"system_file_sha256": meta.get("system_file_sha256")})

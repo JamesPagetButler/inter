@@ -92,6 +92,7 @@ def stage_a(pid, bm, *, runner, gate, cost, check, normalise, W, W_source, S, mo
             sr = (getattr(runner, "last", None) or {}).get("stop_reason")
             crec = {"key": key, "stage": "extract", "grader": "extractor", "model": model, "step": "extract",
                     "call_sha256": prec["call_sha256"], "usage": usage, "wall": wall, "rc": rc, "stop_reason": sr,
+                    "num_turns": (getattr(runner, "last", None) or {}).get("num_turns"),  # N3-anchor
                     "err_tail": (getattr(runner, "last", None) or {}).get("err_tail")}
             cost.write(pid, crec)  # P10-anchor
             lh = (getattr(runner, "last", None) or {}).get("halt")  # r82: inner continuation or a failed child
@@ -170,6 +171,7 @@ def stage_c_l3(ctx, grading):
                 raise PC.Halt("C", h.reason, key=key)
         got = runners[g["name"]](text)
         run.stop_reason = (getattr(runners[g["name"]], "last", None) or {}).get("stop_reason")
+        run.num_turns = (getattr(runners[g["name"]], "last", None) or {}).get("num_turns")  # N4-anchor
         return got
 
     claims = [{k: v for k, v in c.items() if k != "part_span"} for c in ctx["extraction"]["claims"]]

@@ -77,7 +77,8 @@ class Wrap:
         self.last = dict(getattr(self.inner, "last", None) or {"stop_reason": None})
         sr, u = self.last.get("stop_reason"), (got[2] if len(got) > 2 else None) or {}
         row = {"paper": c.paper, "grader": self.name, "provider": self.provider, "n": c.n, "stop_reason": sr,
-               "cache_read": u.get("cache_read_input_tokens"), "cache_created": u.get("cache_creation_input_tokens")}
+               "cache_read": u.get("cache_read_input_tokens"), "cache_created": u.get("cache_creation_input_tokens"),
+               "num_turns": self.last.get("num_turns")}  # N1-anchor (contextus#51)
         row["gap_s"] = None if prev is None else round(t0 - prev, 6)  # V3-anchor
         row["system_route"] = (getattr(self.inner, "meta", None) or {}).get("system_route")  # Y9-anchor
         row["err_tail"] = self.last.get("err_tail")  # B13-anchor
