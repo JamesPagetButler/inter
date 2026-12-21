@@ -44,6 +44,9 @@ def halts(o):
     if isinstance(o, dict):
         return ([o["halted"]] if isinstance(o.get("halted"), dict) else []) + [h for v in o.values() for h in halts(v)]
     return [h for v in o for h in halts(v)] if isinstance(o, list) else []
+def htxt(rj):  # PH1: a paper halt no longer sets the run halt; its reason is on the paper
+    return " | ".join(h.get("reason", "") for h in halts(rj))
+def p1(e): return [r for r in rows(e) if r.get("paper") == "P1"]  # noqa: E704
 def logl(e, *names):
     fs = [f for n in (names or ("calls.jsonl", "cost.jsonl")) for f in e["out"].rglob(n)]
     assert fs, names
@@ -83,23 +86,24 @@ def test_e2e_missing_echo_halts_stage_a(e2e):
     rj = go(e2e, STUB_RUBRIC_ID="not-the-pinned-rubric-id")
     hs = halts(rj)  # r83: a PAPER halt at stage A (rec["halted"]), not the run-level halt
     assert any(h.get("stage") == "A" and "rubric_echo_ok" in h.get("reason", "") for h in hs), rj
-    assert count(e2e) == 1 and [r["kind"] for r in recs(e2e)] == ["claude"]
+    assert count(e2e) == 2 and [r["kind"] for r in recs(e2e)] == ["claude", "claude"]  # PH1: one stage-A call per paper, both sealed
+    assert rj["run_halt"] is None and len(hs) == 2
     assert not [ln for ln in logl(e2e) if re.search(r'"s[1-4]/', ln)], logl(e2e)  # zero s1-s4 rows
 def test_e2e_output_over_cap_halts_and_logs_usage(e2e):
     rj = go(e2e, STUB_OUT_AT="1")
-    assert "inner continuation: output_tokens 128001" in (rj["run_halt"] or ""), rj
-    assert count(e2e) == 1 and any("128001" in ln for ln in logl(e2e, "cost.jsonl")), logl(e2e)  # r83: usage in cost.jsonl
+    assert "inner continuation: output_tokens 128001" in htxt(rj) and rj["run_halt"] is None, rj
+    assert len(p1(e2e)) == 1 and any("128001" in ln for ln in logl(e2e, "cost.jsonl")), logl(e2e)  # r83: usage in cost.jsonl; PH1: P1 stops, P2 goes on
 def test_e2e_num_turns_halts(e2e):
     rj = go(e2e, STUB_TURNS_AT="1")
-    assert "num_turns 2" in (rj["run_halt"] or "") and count(e2e) == 1, rj
+    assert "num_turns 2" in htxt(rj) and len(p1(e2e)) == 1, rj  # B11 stays on EXTRACTION
 def test_e2e_claude_failure_tail_and_class(e2e):
     rj = go(e2e, STUB_FAIL_AT="1")
-    assert "429 RESOURCE_EXHAUSTED" in (rj["run_halt"] or ""), rj
+    assert "429 RESOURCE_EXHAUSTED" in htxt(rj), rj
     t = [r["err_tail"] for r in rows(e2e) if r.get("err_tail")]
     assert t and "429" in t[0] and "This is sentence" not in t[0], rows(e2e)
 def test_e2e_gemini_failure_tail_in_calls_row(e2e):
     rj = go(e2e, STUB_FAIL_AT="gemini")
-    assert rj["run_halt"], rj
+    assert halts(rj), rj
     t = [r["err_tail"] for r in rows(e2e) if r.get("provider") == "gemini" and r.get("err_tail")]
     assert t and "429" in t[0], rows(e2e)
 def test_err_tail_capped():

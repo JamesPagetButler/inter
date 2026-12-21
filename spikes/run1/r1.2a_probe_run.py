@@ -174,10 +174,10 @@ def system_shas(inp):
     return {k: X.sha256(v) for k, v in sorted(runner_systems(inp).items())}
 
 
-def make_runners(a, inp):
+def make_runners(a, inp, grade_turns_halt=True):
     s = {k: v.decode("utf-8") for k, v in runner_systems(inp).items()}
     return {"extract": R.opus_runner(a.claude_bin, s["extract"], a.extract_model, a.timeout),
-            "opus": R.opus_runner(a.claude_bin, s["opus"], a.grader_opus_model, a.timeout),
+            "opus": R.opus_runner(a.claude_bin, s["opus"], a.grader_opus_model, a.timeout, turns_halt=grade_turns_halt),  # TH3-anchor
             "gemini": R.gemini_runner(a.gemini_python, a.gemini_model, s["gemini"], a.gemini_temperature,
                                       a.gemini_thinking_budget, a.timeout, a.gemini_server_dir)}
 

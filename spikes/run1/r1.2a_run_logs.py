@@ -66,11 +66,14 @@ def crossing(ext):
 
 
 def paper_report(pid, pdir, *, cost_path, calls_path, pred, price_in, price_out):
-    claude, gem = {}, {}
+    claude, gem, multi = {}, {}, []
     for r in _jsonl(cost_path):
         if r.get("paper") != pid:
             continue
         b = _bucket(r)
+        nt = r.get("num_turns")
+        if r.get("provider") == "claude" and r.get("stage") != "extract" and isinstance(nt, int) and nt > 1:  # NT1-anchor (cartan 2323)
+            multi.append({"key": r["key"], "num_turns": nt, "usage": r.get("usage"), "stop_reason": r.get("stop_reason")})
         if r.get("provider") == "claude":
             s = claude.setdefault(b, {"weighted_x10": 0, "calls": []})
             s["weighted_x10"] += r.get("weighted_x10") or 0
@@ -90,7 +93,7 @@ def paper_report(pid, pdir, *, cost_path, calls_path, pred, price_in, price_out)
     ext = json.loads(ep.read_text(encoding="utf-8")) if ep.exists() else None
     merge = (ext or {}).get("merge") or {}
     rep = {"paper": pid, "prediction_sha256": pred["sha256"], "vs_prediction": vs,
-           "claude": claude, "gemini": gem, "calls": [r for r in _jsonl(calls_path) if r.get("paper") == pid],
+           "claude": claude, "gemini": gem, "multi_turn_grading_calls": multi, "calls": [r for r in _jsonl(calls_path) if r.get("paper") == pid],
            "merge_dedup": (merge.get("counts") or {}).get("exact_duplicates_dropped"),
            "quotes_crossing_part_boundary": crossing(ext)}
     rep["stage_a"] = {"echo_per_part": [(p.get("checks") or {}).get("rubric_echo_ok") if isinstance(p.get("checks"), dict) else None

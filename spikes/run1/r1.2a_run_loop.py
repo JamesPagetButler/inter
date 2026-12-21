@@ -26,9 +26,11 @@ class Ctx:
         self.gemini_rate, self.gemini_max_output = str(gemini_rate), int(gemini_max_output)
         self.calls_path, self.clock, self.halt_cls = Path(calls_path), clock, halt_cls
         self.paper, self.halt, self.prev, self.n = None, None, {}, 0
+        self.paper_halt = None  # PH2: a halt that ends THIS paper only; self.halt is the RUN-wide halt
 
-    def stop(self, stage, reason, key):
-        self.halt = self.halt or reason
+    def stop(self, stage, reason, key, run_wide=False):
+        if run_wide: self.halt = self.halt or reason  # PH2-anchor
+        else: self.paper_halt = self.paper_halt or reason
         raise self.halt_cls(stage, reason, key=key)
 
 
@@ -50,7 +52,7 @@ class Wrap:
 
         def guarded(*a, **k):  # after a run halt nothing reaches an external API, count_tokens included
             c = self.ctx
-            if c.halt: c.stop(self.stage, f"run halted ({c.halt}); {c.paper}/{self.name} count_tokens not called", f"{c.paper}/{self.name}/{c.n + 1}")  # CT1-anchor
+            if c.halt or c.paper_halt: c.stop(self.stage, f"halted ({c.halt or c.paper_halt}); {c.paper}/{self.name} count_tokens not called", f"{c.paper}/{self.name}/{c.n + 1}", run_wide=bool(c.halt))  # CT1-anchor
             return f(*a, **k)
         return guarded
 
@@ -58,19 +60,20 @@ class Wrap:
         c = self.ctx
         t = text.decode("utf-8") if isinstance(text, bytes) else text
         key = f"{c.paper}/{self.name}/{c.n + 1}"
-        if c.halt: c.stop(self.stage, f"run halted ({c.halt}); {key} not called", key)
+        if c.halt: c.stop(self.stage, f"run halted ({c.halt}); {key} not called", key, run_wide=True)
+        if c.paper_halt: c.stop(self.stage, f"paper halted ({c.paper_halt}); {key} not called", key)  # PH3-anchor
         pend, self.pending_x10 = self.pending_x10, None
         if self.provider == "claude":
             if self.s4 and pend is None: c.stop(self.stage, f"S4 call {key} without L3's projection: refused", key)
             n = len(t) + self.sys_chars  # W1-anchor
             ea = c.projected_a if self.stage == "A" else None  # r93 (cartan 2111): extraction calls only
             spent, proj = sum(c.cost.spent.values()), pend if self.s4 else 10 * (ea(n, len(t)) if ea else c.projected(n))
-            if not c.gate(spent, proj, c.ceiling): c.stop(self.stage, f"run ceiling: spent_x10 {spent} + projected_x10 {proj} > 10 x {c.ceiling} before {key}", key)  # V1-anchor
+            if not c.gate(spent, proj, c.ceiling): c.stop(self.stage, f"run ceiling: spent_x10 {spent} + projected_x10 {proj} > 10 x {c.ceiling} before {key}", key, run_wide=True)  # V1-anchor
         else:
             g = len(t) + self.sys_chars  # W2-anchor
             proj = int(Fraction(c.gemini_rate) * g) + c.gemini_max_output
             usd = (c.cost.gemini_in * Fraction(c.price_in) + (c.cost.gemini_out + proj) * Fraction(c.price_out)) / 10 ** 6
-            if usd > Fraction(c.gemini_cap): c.stop(self.stage, f"gemini dollar cap: {float(usd):.4f} > {c.gemini_cap} before {key}", key)
+            if usd > Fraction(c.gemini_cap): c.stop(self.stage, f"gemini dollar cap: {float(usd):.4f} > {c.gemini_cap} before {key}", key, run_wide=True)  # PH4-anchor
         prev, t0 = c.prev.get((c.paper, self.name)), c.clock()
         got = self.inner(text)
         c.prev[(c.paper, self.name)], c.n = c.clock(), c.n + 1
@@ -84,8 +87,8 @@ class Wrap:
         row["err_tail"] = self.last.get("err_tail")  # B13-anchor
         with c.calls_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row, sort_keys=True) + "\n")
-        if sr == "max_tokens": c.halt = c.halt or f"{key}: stop_reason max_tokens (a result, never repaired)"  # V5-anchor
-        if self.last.get("halt"): c.halt = c.halt or f"{key}: {self.last['halt']}"  # r82
+        if sr == "max_tokens": c.paper_halt = c.paper_halt or f"{key}: stop_reason max_tokens (a result, never repaired)"  # V5-anchor
+        if self.last.get("halt"): c.paper_halt = c.paper_halt or f"{key}: {self.last['halt']}"  # r82
         return got
 
 
@@ -113,7 +116,7 @@ def run_loop(ids, *, run_dir, ctx, per_paper, report, meta):
         if ctx.halt:
             rows.append({"paper": pid, "not_run": ctx.halt})
             continue
-        ctx.paper = pid
+        ctx.paper, ctx.paper_halt = pid, None  # PH5-anchor: a paper halt never carries into the next paper
         try:
             man = per_paper(pid, rd / pid)
         except Exception as e:  # r85 (cartan 2042): THE one place any halt becomes a paper-plus-run halt
@@ -124,9 +127,14 @@ def run_loop(ids, *, run_dir, ctx, per_paper, report, meta):
         with sp.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"paper": pid, "halted": man.get("halted")}, sort_keys=True) + "\n")
         rows.append({"paper": pid, "halted": man.get("halted"), "report_sha256": report(pid, rd / pid)})
-        h = man.get("halted")  # r84 (cartan 1990 item 3): ANY paper halt, any stage, stops the run
-        if h and not ctx.halt:  # PH1-anchor
-            ctx.halt = f"paper {pid} halted at stage {h.get('stage') if isinstance(h, dict) else '?'}: {h.get('reason') if isinstance(h, dict) else h}"
+        if ctx.paper_halt: rows[-1]["paper_halt"] = ctx.paper_halt  # PH7-anchor: the halt reason text rides on the paper's row
+        # PH1 (beekeeper 2026-12-21, cartan 2311): a paper halt SEALS that paper (halt recorded, rows kept, never repaired) and the run
+        # goes on; only the run ceiling, the Gemini dollar cap and the Gemini token ceiling stop the papers after it.
+        # the old rule (any paper halt stops the run) sat on the next line and is gone
+        pass  # PH1-anchor
+        h = man.get("halted")
+        if isinstance(h, dict) and str(h.get("reason", "")).startswith("gemini ceiling:") and not ctx.halt:  # PH6-anchor
+            ctx.halt = f"paper {pid}: {h['reason']}"
     out = dict(meta, papers=rows, run_halt=ctx.halt)
     (rd / "run.json").write_text(json.dumps(out, sort_keys=True, indent=1) + "\n", encoding="utf-8")
     return out

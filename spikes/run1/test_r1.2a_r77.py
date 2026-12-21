@@ -91,8 +91,9 @@ def test_e2e_ceiling_halt_fires_before_stub(e2e):
     rj = run(e2e, STUB_HUGE_AT="1")
     assert [r["n"] for r in recs(e2e) if r["kind"] == "claude"] == [1] and "run ceiling" in rj["run_halt"], rj
     assert rj["papers"][1] == {"paper": "P2", "not_run": rj["run_halt"]}
-def test_e2e_max_tokens_halts_and_seals(e2e):
+def test_e2e_max_tokens_seals_p1_and_p2_goes_on(e2e):
     rj = run(e2e, STUB_MAXTOK_AT="1")
-    assert count(e2e) == 1 and "max_tokens" in rj["run_halt"], rj
+    assert rj["run_halt"] is None and "max_tokens" in rj["papers"][0]["paper_halt"], rj  # PH1
+    assert len([r for r in rows(e2e) if r.get("paper") == "P1"]) == 1 and count(e2e) > 1, rows(e2e)
     sealed = [json.loads(s) for s in (e2e["out"] / "sealed.jsonl").read_text().splitlines()]
-    assert [s["paper"] for s in sealed] == ["P1"] and sealed[0]["halted"], sealed
+    assert [s["paper"] for s in sealed] == ["P1", "P2"] and sealed[0]["halted"] and not sealed[1]["halted"], sealed

@@ -176,7 +176,7 @@ def s4_make(a, ctx, sysdir, log):
                                        a.gemini_temperature, a.gemini_thinking_budget, a.timeout, a.gemini_server_dir)
             inner.meta = dict(inner.meta, system_route="gemini-text", system_file_sha256=hashlib.sha256(gst.encode("utf-8")).hexdigest())  # Y8-anchor
         else:
-            inner = SF.opus_file_runner(a.claude_bin, sysdir, system, system_sha, a.grader_opus_model, a.timeout, log)  # Y1-anchor
+            inner = SF.opus_file_runner(a.claude_bin, sysdir, system, system_sha, a.grader_opus_model, a.timeout, log, turns_halt=False)  # Y1-anchor  # TH5-anchor
         gem = g["name"] == "gemini"  # r76 F1: Gemini S4 carries the paper in its system text; Claude S4 takes L3's projection
         st = system.decode("utf-8") if isinstance(system, bytes) else system
         return LOOP.Wrap(g["name"], PR.P.PROVIDERS[g["name"]], inner, ctx, "C", sys_chars=len(st) if gem else 0, s4=not gem)
@@ -214,7 +214,7 @@ def real_run(a, v, psha, pred):
                    price_out=a.gemini_price_out, gemini_rate=G.RATE_DEFAULT, gemini_max_output=a.gemini_max_output,
                    calls_path=rd / "calls.jsonl", clock=time.monotonic, halt_cls=P.PC.Halt)
     ns = len(inp["system"].decode("utf-8"))  # r76 F1: the grader system goes with every grading call
-    rs = PR.make_runners(a, inp)  # r84 (cartan 2020): --max-step extract runs stage A (+B records) only
+    rs = PR.make_runners(a, inp, grade_turns_halt=False)  # r84 # TH4-anchor: num_turns > 1 is RECORDED on a grading call, never a halt (cartan 2323) (cartan 2020): --max-step extract runs stage A (+B records) only
     live = ("extract",) if a.max_step == "extract" else tuple(rs)  # XM2-anchor
     runners = LOOP.wrap_all({n: (r if n in live else refused(n)) for n, r in rs.items()}, ctx, P.PROVIDERS, sys_chars={"opus": ns, "gemini": ns})
     stages = ("A", "B") if a.max_step == "extract" else ("A", "B", "C")  # XM1-anchor

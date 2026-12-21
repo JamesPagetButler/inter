@@ -72,10 +72,12 @@ def test_ceiling_gate_halts_the_run(tmp_path):
     assert res["run_halt"].startswith("run ceiling") and fakes["extract"].calls + fakes["opus"].calls == 3
     assert res["papers"][2] == {"paper": "P3", "not_run": res["run_halt"]}
 
-def test_max_tokens_on_a_grading_call_halts_the_run(tmp_path):
+def test_max_tokens_on_a_grading_call_seals_the_paper_and_the_run_goes_on(tmp_path):
     go, fakes = setup(tmp_path, opus_stops=("end_turn", "max_tokens"))
     res = go()
-    assert "max_tokens" in res["run_halt"] and fakes["extract"].calls == 2 and "not_run" in res["papers"][2]
+    hs = [p for p in res["papers"] if p.get("halted")]
+    assert res["run_halt"] is None and len(hs) == 1 and "max_tokens" in hs[0]["paper_halt"], res  # PH1
+    assert fakes["extract"].calls == 3 and not any("not_run" in p for p in res["papers"]), res
 
 def test_sealed_paper_never_recalled_on_resume(tmp_path):
     go, fakes = setup(tmp_path)

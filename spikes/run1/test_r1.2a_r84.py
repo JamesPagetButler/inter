@@ -16,27 +16,26 @@ go, recs, count, logl = T82.go, T82.recs, T82.count, T82.logl
 LOOP = _load("r1.2a_run_loop.py", "loop_r84")
 
 
-def test_loop_paper_halt_stops_run(tmp_path):
-    """Unit: a paper halt at stage A ends the run; P2 is never called, recorded not_run."""
+def test_loop_paper_halt_seals_the_paper_and_the_run_goes_on(tmp_path):
+    """PH1 (beekeeper 2026-12-21): a paper halt at stage A seals that paper; P2 IS called; no run halt."""
     called = []
-    class C: halt = None  # noqa: E701
+    class C: halt = None; paper_halt = None  # noqa: E701,E702
     def per(pid, od):
         called.append(pid)
         return {"halted": {"stage": "A", "reason": "x: rubric_echo_ok false"} if pid == "P1" else None}
     out = LOOP.run_loop(["P1", "P2"], run_dir=tmp_path / "r", ctx=C(), per_paper=per, report=lambda p, o: "sha", meta={})
-    assert called == ["P1"], called
-    assert out["run_halt"] and "P1" in out["run_halt"] and "stage A" in out["run_halt"], out
-    assert out["papers"][1] == {"paper": "P2", "not_run": out["run_halt"]}, out
+    assert called == ["P1", "P2"], called  # PH1-anchor
+    assert out["run_halt"] is None and "not_run" not in json.dumps(out), out
+    assert out["papers"][0]["halted"]["stage"] == "A" and out["papers"][1]["halted"] is None, out
     assert out["papers"][0]["report_sha256"] == "sha"  # the halted paper is still reported
     sealed = [json.loads(s) for s in (tmp_path / "r" / "sealed.jsonl").read_text().splitlines()]
-    assert [s["paper"] for s in sealed] == ["P1"], sealed
+    assert [s["paper"] for s in sealed] == ["P1", "P2"], sealed
 
 
-def test_e2e_echo_halt_stops_run_p2_not_run(e2e):
+def test_e2e_echo_halt_seals_both_papers_each_after_one_call(e2e):
     rj = go(e2e, STUB_RUBRIC_ID="not-the-pinned-rubric-id")
-    assert count(e2e) == 1 and [r["kind"] for r in recs(e2e)] == ["claude"], recs(e2e)
-    assert "P1" in (rj["run_halt"] or "") and "rubric_echo_ok" in rj["run_halt"], rj
-    assert rj["papers"][1] == {"paper": "P2", "not_run": rj["run_halt"]}, rj
+    assert count(e2e) == 2 and [r["kind"] for r in recs(e2e)] == ["claude", "claude"], recs(e2e)
+    assert rj["run_halt"] is None and all("rubric_echo_ok" in p["halted"]["reason"] for p in rj["papers"]), rj
 
 
 def xo(e, **kw):
@@ -75,10 +74,10 @@ def test_e2e_extract_only_report_states_stage_a(e2e):
 def test_e2e_extract_only_paper_stop_before_call(e2e):
     """r85 (a): --stop 1 is refused at PLAN time; a stop the plan accepts, crossed by a huge call 2."""
     rj = go(xo(e2e, stop="70000", **{"run-ceiling": "1000000000000000"}), STUB_HUGE_AT="2")
-    assert count(e2e) == 2, recs(e2e)  # the per-paper stop fires BEFORE the next call: no later call
+    assert count(e2e) == 2, recs(e2e)  # the per-paper stop fires BEFORE the next call: no later call (P1 one call, P2 the huge one)
     hs = [p for p in rj["papers"] if p.get("halted")]
-    assert len(hs) == 1 and hs[0]["halted"]["stage"] == "A" and "stop gate" in hs[0]["halted"]["reason"], rj
-    assert rj["run_halt"] and hs[0]["paper"] in rj["run_halt"] and "stage A" in rj["run_halt"], rj
+    assert len(hs) == 1 and hs[0]["paper"] == "P2" and hs[0]["halted"]["stage"] == "A" and "stop gate" in hs[0]["halted"]["reason"], rj
+    assert rj["run_halt"] is None, rj  # PH1: the per-paper stop seals P2 only (the last paper)
 
 
 def test_e2e_stage_a_run_ceiling_p2_halted_cleanly(e2e):

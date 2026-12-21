@@ -87,12 +87,12 @@ def build_argv_file(claude_bin, path, model):
     return argv
 
 
-def opus_file_runner(claude_bin, run_dir, system, expected_sha, model, timeout, log):
+def opus_file_runner(claude_bin, run_dir, system, expected_sha, model, timeout, log, turns_halt=True):
     """system: the exact system bytes; log: a list each call appends its sha record to."""
     if not system:
         raise Refusal("the system message is required")
     path, sha = system_file(run_dir, system, expected_sha)
-    inner = R.claude_argv_runner(build_argv_file(claude_bin, path, model), model, timeout)
+    inner = R.claude_argv_runner(build_argv_file(claude_bin, path, model), model, timeout, turns_halt=turns_halt)  # TH2-anchor
 
     def run(text):
         log.append({"event": "call", "call_sha256": sha256(text),

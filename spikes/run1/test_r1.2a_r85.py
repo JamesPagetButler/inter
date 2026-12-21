@@ -36,7 +36,7 @@ def test_stage_a_catches_halt_from_each_copy(monkeypatch, kind):
 
 
 class Ctx:
-    def __init__(self): self.halt, self.paper = None, None  # noqa: E702,E704
+    def __init__(self): self.halt, self.paper, self.paper_halt = None, None, None  # noqa: E702,E704
 
 
 def loop(tmp_path, exc):
@@ -44,17 +44,25 @@ def loop(tmp_path, exc):
     def per(pid, od):
         called.append(pid); raise exc  # noqa: E702
     out = LOOP.run_loop(["P1", "P2"], run_dir=tmp_path / "r", ctx=Ctx(), per_paper=per, report=lambda p, o: "sha", meta={})
-    assert called == ["P1"], called
+    assert called == ["P1", "P2"], called  # PH1: P2 is called too
+    return out
+
+
+def loop_with(tmp_path, exc, called_expected):
+    called = []
+    def per(pid, od):
+        called.append(pid); raise exc  # noqa: E702
+    out = LOOP.run_loop(["P1", "P2"], run_dir=tmp_path / "r", ctx=Ctx(), per_paper=per, report=lambda p, o: "sha", meta={})
+    assert called == called_expected, called
     return out
 
 
 def effect(tmp_path, out, stage):
     assert out["papers"][0]["halted"] == {"stage": stage, "reason": "injected halt"}, out
-    assert out["run_halt"] and "P1" in out["run_halt"] and "injected halt" in out["run_halt"], out
-    assert out["papers"][1] == {"paper": "P2", "not_run": out["run_halt"]}, out
-    assert json.loads((tmp_path / "r" / "run.json").read_text())["run_halt"] == out["run_halt"]
+    assert out["run_halt"] is None and out["papers"][1]["halted"] == out["papers"][0]["halted"], out  # PH1: no run halt
+    assert json.loads((tmp_path / "r" / "run.json").read_text())["run_halt"] is None
     assert json.loads((tmp_path / "r" / "P1" / "manifest.json").read_text())["sealed_by"] == "run_loop"
-    assert [json.loads(s)["paper"] for s in (tmp_path / "r" / "sealed.jsonl").read_text().splitlines()] == ["P1"]
+    assert [json.loads(s)["paper"] for s in (tmp_path / "r" / "sealed.jsonl").read_text().splitlines()] == ["P1", "P2"]
 
 
 @pytest.mark.parametrize("stage", ["A", "C"])
@@ -64,7 +72,7 @@ def test_boundary_seals_halt_from_each_copy(tmp_path, kind, stage):
 
 
 def test_boundary_outside_stage_a(tmp_path):
-    """A PC.Halt raised by a stub per_paper outside stage A: sealed as halted, the run halts, P2 not_run."""
+    """A PC.Halt raised by a stub per_paper outside stage A: sealed as halted, the run goes on (PH1)."""
     effect(tmp_path, loop(tmp_path, P.PC.Halt("B", "injected halt", key="k")), "B")
 
 

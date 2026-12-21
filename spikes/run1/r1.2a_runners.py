@@ -56,13 +56,13 @@ def err_class(tail):
     return lines[-1].strip() if lines else "(no stderr)"
 
 
-def continuation(fields, env):
+def continuation(fields, env, turns_halt=True):
     """r82 (cartan 1992 item 6): a CLI-internal continuation is a HARD HALT: output_tokens over the pinned
     cap, or num_turns > 1 when the envelope reports it."""
     out, nt = fields.get("output_tokens") or 0, (env or {}).get("num_turns")
     if out > MAX_OUTPUT_TOKENS:
         return f"inner continuation: output_tokens {out} > {MAX_OUTPUT_ENV} {MAX_OUTPUT_TOKENS} in one call"
-    if isinstance(nt, int) and not isinstance(nt, bool) and nt > 1:  # B11-anchor
+    if turns_halt and isinstance(nt, int) and not isinstance(nt, bool) and nt > 1:  # B11-anchor
         return f"inner continuation: num_turns {nt} > 1 in one call"
     return None
 
@@ -112,7 +112,7 @@ def claude_usage(fields, env):
     return {k: fields[k] for k in CLAUDE_USAGE}  # R2-anchor
 
 
-def opus_runner(claude_bin, system_prompt, model, timeout):
+def opus_runner(claude_bin, system_prompt, model, timeout, turns_halt=True):
     if not system_prompt:
         raise RunnerRefusal("the system prompt is required")
     n = len(system_prompt.encode("utf-8"))
@@ -121,7 +121,7 @@ def opus_runner(claude_bin, system_prompt, model, timeout):
     if over:  # S10-anchor
         raise RunnerRefusal(f"system prompt is {n} bytes, over {ARG_MAX_SYSTEM}: --system-prompt "
                             "<string> fails with E2BIG; use the system-file route (r1.2a_sysfile.py)")
-    return claude_argv_runner(X.build_argv(claude_bin, system_prompt, model), model, timeout)
+    return claude_argv_runner(X.build_argv(claude_bin, system_prompt, model), model, timeout, turns_halt=turns_halt)  # TH1-anchor
 
 
 def check_max_output(value):
@@ -129,7 +129,7 @@ def check_max_output(value):
     return str(value)
 
 
-def claude_argv_runner(argv, model, timeout, max_output=MAX_OUTPUT_TOKENS):
+def claude_argv_runner(argv, model, timeout, max_output=MAX_OUTPUT_TOKENS, turns_halt=True):
     """The `claude -p` runner for a built argv (string route or the r61 system-file route). The child
     inherits os.environ with MAX_OUTPUT_ENV set to the pinned value for the call (restored after);
     run.last holds the last call's envelope stop_reason (r73: logged per call)."""
@@ -146,7 +146,7 @@ def claude_argv_runner(argv, model, timeout, max_output=MAX_OUTPUT_TOKENS):
         rc = RC_TIMEOUT if proc["timeout"] else proc["returncode"]
         if rc == 0 and outcome != "ok":
             rc = 1
-        cont = continuation(fields, env)  # B8-anchor
+        cont = continuation(fields, env, turns_halt)  # B8-anchor
         tail = err_tail(proc["stderr"]) if proc["returncode"] not in (0, None) else None  # B9-anchor
         halt = cont or (None if tail is None else f"exit {rc}: {err_class(tail)}")
         if cont and rc == 0:

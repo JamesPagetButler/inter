@@ -38,7 +38,7 @@ Y1|r1.2a_pilot_run.py|inner = PR.R.opus_runner(a.claude_bin, system.decode("utf-
 Y2|r1.2a_runners.py|old = os.environ.get(MAX_OUTPUT_ENV); os.environ = dict(os.environ)|cap-not-exported-to-child|test_r1.2a_r77.py::test_e2e_child_env_carries_32000
 Y3|r1.2a_run_logs.py|elif False:|gemini-report-rows-missing|test_r1.2a_r77.py::test_e2e_report_has_gemini_rows_and_prediction
 Y4|r1.2a_run_loop.py|done = set()|resume-recalls-sealed-paper|test_r1.2a_r77.py::test_e2e_resume_recalls_nothing
-Y5|r1.2a_runners.py|run.last = {"stop_reason": None}|max-tokens-not-halting|test_r1.2a_r77.py::test_e2e_max_tokens_halts_and_seals
+Y5|r1.2a_runners.py|run.last = {"stop_reason": None}|max-tokens-not-halting|test_r1.2a_r77.py::test_e2e_max_tokens_seals_p1_and_p2_goes_on
 Y6|r1.2a_pilot_run.py|sd.mkdir(exist_ok=True)|sysdir-not-0700|test_r1.2a_r79.py::test_e2e_real_run_creates_sysdir_0700
 Y7|r1.2a_pilot_run.py|if False:|loose-sysdir-accepted|test_r1.2a_r79.py::test_e2e_resume_loose_sysdir_refused_before_any_runner
 Y8|r1.2a_pilot_run.py|inner.meta = dict(inner.meta, system_route="gemini-text", system_file_sha256=system_sha)|gemini-meta-sha-copied-from-key|test_r1.2a_r80.py::test_gemini_s4_built_with_other_system_refused
@@ -56,7 +56,7 @@ B10|r1.2a_runners.py|return t|err-tail-uncapped|test_r1.2a_r82.py::test_err_tail
 B11|r1.2a_runners.py|if False:|num-turns-guard-removed|test_r1.2a_r82.py::test_e2e_num_turns_halts
 B12|r1.2a_runners.py|child.err = None|gemini-err-tail-dropped|test_r1.2a_r82.py::test_gemini_child_failure_keeps_tail
 B13|r1.2a_run_loop.py|row["err_tail"] = None|calls-row-err-tail-dropped|test_r1.2a_r82.py::test_e2e_gemini_failure_tail_in_calls_row
-PH1|r1.2a_run_loop.py|if False:|paper-halt-does-not-stop-run|test_r1.2a_r84.py::test_e2e_echo_halt_stops_run_p2_not_run
+PH1|r1.2a_run_loop.py|if man.get("halted") and not ctx.halt: ctx.halt = "paper halted"|paper-halt-stops-the-run|test_r1.2a_r84.py::test_e2e_echo_halt_seals_both_papers_each_after_one_call
 XM1|r1.2a_pilot_run.py|stages = ("A", "B", "C")|max-step-extract-ignored-grading-reached|test_r1.2a_r84.py::test_e2e_extract_only_no_grading
 XM2|r1.2a_pilot_run.py|live = tuple(rs)|grader-runners-live-in-extract|test_r1.2a_r84.py::test_e2e_extract_only_no_grading
 XM3|r1.2a_pilot_run.py|pstop = 10 ** 15|per-paper-stop-not-enforced|test_r1.2a_r84.py::test_e2e_extract_only_paper_stop_before_call
