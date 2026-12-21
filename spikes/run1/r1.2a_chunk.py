@@ -50,6 +50,7 @@ X = _load("r1.2a_x1_extract.py", "r1_2a_x1_extract_ck")
 QN = _load("r1.2a_quote_norm.py", "r1_2a_quote_norm_ck")
 
 S_DEFAULT = 80000  # pre-reg r51: the registered candidate S, a hypothesis to be measured
+F2_CAP = 12000  # F2 (spec-r1.2a-chunker-F2): characters of capped statement index, newest entries kept
 PREFIX = "[Part {i} of {k} of the paper's text. Extract claims only from this part.]"  # C8-anchor
 PLACEHOLDER = PREFIX.format(i=99, k=99)  # prefix width reserved while k is unknown (k < 100)
 ENV_PREFIXES = ("ltx_theorem", "ltx_equation")
@@ -118,6 +119,11 @@ def structure(bm):
             "head_texts": [_flat(text[a:b]) for a, b in heads], "stmts": stmts}
 
 
+def _wrap(st, earlier_text):
+    return ("[Abstract]\n" + st["abstract"] + "\n[Section map]\n" + "\n".join(st["head_texts"])
+            + "\n[Statement index of earlier parts]\n" + (earlier_text or "(none)") + "\n[Part text]\n")
+
+
 def context(st, prev_end, S):
     """(fixed context text, index cut?, entries) for a part whose previous part ended at prev_end."""
     earlier = [x for x in st["stmts"] if x["end"] <= prev_end]  # C7-anchor
@@ -126,14 +132,30 @@ def context(st, prev_end, S):
     if (454 * len(full) + 999) // 1000 * 10 > S:  # C6-anchor
         full = "\n".join(f'{x["label"]} {x["first"]}' for x in earlier)
         cut = True
-    ctx = ("[Abstract]\n" + st["abstract"] + "\n[Section map]\n" + "\n".join(st["head_texts"])
-           + "\n[Statement index of earlier parts]\n" + (full or "(none)") + "\n[Part text]\n")
-    return ctx, cut, len(earlier)
+    return _wrap(st, full), cut, len(earlier)
 
 
-def _part(text, s, e, rule, ov):
-    return {"start": s, "end": e, "sha256": sha256(text[s:e]), "overlap_in": list(ov) if ov else None,
-            "cut_rule": rule}
+def context_f2(st, prev_end):
+    """F2 (spec-r1.2a-chunker-F2): (context text, entries kept, entries dropped). First sentences only; the NEWEST
+    entries kept while the joined text stays within F2_CAP; a first line names the dropped count."""
+    lines = [f'{x["label"]} {x["first"]}' for x in st["stmts"] if x["end"] <= prev_end]  # F2a-anchor
+    kept, total = [], 0
+    for ln in reversed(lines):  # F2b-anchor
+        add = len(ln) + (1 if kept else 0)
+        if total + add > F2_CAP: break  # F2c-anchor
+        kept.append(ln)
+        total += add
+    kept.reverse()
+    dropped = len(lines) - len(kept)
+    body = "\n".join(([f"({dropped} earlier entries omitted)"] if dropped else []) + kept)  # F2d-anchor
+    return _wrap(st, body), len(kept), dropped
+
+
+def _part(text, s, e, rule, ov, f2=None):
+    p = {"start": s, "end": e, "sha256": sha256(text[s:e]), "overlap_in": list(ov) if ov else None,
+         "cut_rule": rule}
+    if f2: p["f2"] = f2  # F2e-anchor: the key exists only where F2 fired, so every other plan keeps its sha
+    return p
 
 
 def _cut(st, S):
@@ -142,47 +164,60 @@ def _cut(st, S):
     room = (1000 * (S - X.EST_FIXED)) // X.EST_MILLI_PER_CHAR  # chars with est_in <= S
     parts, s, prev_end, ov = [], 0, 0, None
     while True:
-        ctx, _, _ = context(st, prev_end, S)
-        fixed = len(PLACEHOLDER) + 1 + len(ctx)  # C16-anchor
-        budget = room - fixed
-        if budget <= 0:
-            raise ChunkRefusal(f"over-window: the fixed context alone exceeds S={S}", over_window=True)
-        if n - s <= budget:
-            parts.append(_part(text, s, n, "end-of-text", ov))  # C12-anchor
-            return parts
-        limit = s + budget
+        for f2 in (0, 1, 2):  # F2f-anchor: 0 the registered rule; 1 capped index; 2 capped index and the overlap dropped
+            if f2 == 2:
+                s, ov = prev_end, None  # F2i-anchor: the part starts at the previous cut, no carried paragraph
+            if f2:
+                ctx, kept, dropped = context_f2(st, prev_end)
+                f2i = {"cap": F2_CAP, "kept": kept, "dropped": dropped}
+                if f2 == 2: f2i["overlap_dropped"] = True  # F2j-anchor
+            else:
+                ctx, f2i = context(st, prev_end, S)[0], None
+            fixed = len(PLACEHOLDER) + 1 + len(ctx)  # C16-anchor
+            budget = room - fixed
+            try:
+                if budget <= 0:
+                    raise ChunkRefusal(f"over-window: the fixed context alone exceeds S={S}", over_window=True)
+                if n - s <= budget:
+                    parts.append(_part(text, s, n, "end-of-text", ov, f2i))  # C12-anchor
+                    return parts
+                limit = s + budget
 
-        def last_para(c, s=s):
-            cand = [p for p in st["paras"] if p[1] <= c and p[0] >= s]
-            o = cand[-1] if cand else None  # C5-anchor
-            return o
+                def last_para(c, s=s):
+                    cand = [p for p in st["paras"] if p[1] <= c and p[0] >= s]
+                    o = cand[-1] if cand else None  # C5-anchor
+                    return o
 
-        def ok(c, s=s, limit=limit):
-            o = last_para(c)
-            return s < c <= limit and not inside_env(st["envs"], c) and o is not None and o[0] > s
+                def ok(c, s=s, limit=limit):
+                    o = last_para(c)
+                    return s < c <= limit and not inside_env(st["envs"], c) and o is not None and o[0] > s
 
-        hs = [h for h, _ in st["heads"] if ok(h)]  # C2-anchor
-        c = rule = None
-        if hs:
-            h = max(hs)
-            nxt = min([a for a, _ in st["heads"] if a > h] + [n])
-            if nxt - h <= budget:  # C15-anchor
-                c, rule = h, "section-heading"
-        if c is None:
-            ps = [x for x in sorted({p[0] for p in st["paras"]} | {a for a, _ in st["envs"]}) if ok(x)]
-            if ps:
-                c, rule = max(ps), "paragraph"
-        if c is None and hs:
-            c, rule = max(hs), "section-heading"
-        if c is None:
-            env = next(((a, b) for a, b in st["envs"] if a < limit < b), None)
-            why = (f"over-window: environment [{env[0]}, {env[1]}) is larger than the part budget and is never cut"
-                   if env else f"over-window: no cut fits in part {len(parts) + 1}")
-            raise ChunkRefusal(why, over_window=True)  # C14-anchor
+                hs = [h for h, _ in st["heads"] if ok(h)]  # C2-anchor
+                c = rule = None
+                if hs:
+                    h = max(hs)
+                    nxt = min([a for a, _ in st["heads"] if a > h] + [n])
+                    if nxt - h <= budget:  # C15-anchor
+                        c, rule = h, "section-heading"
+                if c is None:
+                    ps = [x for x in sorted({p[0] for p in st["paras"]} | {a for a, _ in st["envs"]}) if ok(x)]
+                    if ps:
+                        c, rule = max(ps), "paragraph"
+                if c is None and hs:
+                    c, rule = max(hs), "section-heading"
+                if c is None:
+                    env = next(((a, b) for a, b in st["envs"] if a < limit < b), None)
+                    why = (f"over-window: environment [{env[0]}, {env[1]}) is larger than the part budget and is never cut"
+                           if env else f"over-window: no cut fits in part {len(parts) + 1}")
+                    raise ChunkRefusal(why, over_window=True)  # C14-anchor
+            except ChunkRefusal:
+                if f2 == 2: raise  # F2g-anchor: a retry that also refuses stands, with the retry's own message
+                continue
+            break
         o = last_para(c)
         if o is None or o[0] <= s:
             raise RuntimeError(f"chunker made no progress at {s}")
-        parts.append(_part(text, s, c, rule, ov))
+        parts.append(_part(text, s, c, rule, ov, f2i))
         ov = o
         s, prev_end = o[0], c  # C4-anchor
 
@@ -205,6 +240,8 @@ def plan(bm, W, W_source, S=S_DEFAULT):
         calls, idx, prev = [], [], 0
         for i, p in enumerate(parts, 1):
             ctx, cut, ne = context(st, prev, S)
+            if p.get("f2"):  # F2h-anchor: the part's call carries the context its cut was chosen with
+                ctx, cut = context_f2(st, prev)[0], True
             calls.append(PREFIX.format(i=i, k=k) + "\n" + ctx + text[p["start"]:p["end"]])
             idx.append((cut, ne))
             prev = p["end"]

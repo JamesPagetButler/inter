@@ -233,6 +233,7 @@ def test_g4_statement_index_of_earlier_parts_cut_to_first_sentence_over_10pct():
         pytest.fail("C6 property: the planner refused (" + str(e) + ") because the statement index "
                     "was not cut to label + first sentence")
     assert res["log"]["k"] == 2 and res["log"]["cuts"] == [{"at": h2, "rule": "section-heading"}]
+    assert not any(p.get("f2") for p in res["log"]["parts"]), "F2 must not rescue a step the registered C6 rule plans (C6 off would hide behind it)"
     c1, c2 = res["calls"]
     assert index_part(c1) == "(none)", "C7 property: part 1's index holds statements of its own or later parts"
     ix = index_part(c2)
