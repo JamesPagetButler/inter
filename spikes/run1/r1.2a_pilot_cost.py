@@ -64,6 +64,7 @@ class PilotCost(LOG.CostLog):
         self.clock_fn = clock or LOG.time.monotonic
         self.spent, self.halted, self.gemini_spent, self.n = {}, set(), 0, 0
         self.gemini_in, self.gemini_out = 0, 0
+        self.run_wide_halt = None  # PH6: set by GeminiGate when the Gemini token ceiling stops; run_loop turns it into the run halt
         if self.path.exists():
             for s in self.path.read_text(encoding="utf-8").splitlines():
                 self._count(json.loads(s))
@@ -132,7 +133,9 @@ class GeminiGate:
         proj, src = self.projected(text)
         spent = self.cost.gemini_spent
         self.checks.append({"key": key, "spent": spent, "projected": proj, "source": src, "ceiling": self.ceiling})
-        if spent + proj > self.ceiling: raise Halt("C", f"gemini ceiling: spent {spent} + projected {proj} > {self.ceiling} before {key}", key=key)  # D1-anchor
+        msg = f"gemini ceiling: spent {spent} + projected {proj} > {self.ceiling} before {key}"
+        if spent + proj > self.ceiling: self.cost.run_wide_halt = getattr(self.cost, "run_wide_halt", None) or msg  # PH9-anchor
+        if spent + proj > self.ceiling: raise Halt("C", msg, key=key)  # D1-anchor
         return proj
 
     def dollars(self, tokens_in, tokens_out):

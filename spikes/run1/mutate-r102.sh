@@ -9,7 +9,7 @@ set -u
 cd "$(dirname "$0")/../.." || exit 1
 D=spikes/run1
 TESTS=(test_r1.2a_r102.py test_r1.2a_r84.py test_r1.2a_r85.py test_r1.2a_r75.py test_r1.2a_r77.py test_r1.2a_r87.py)
-FILES=(r1.2a_run_loop.py r1.2a_runners.py r1.2a_sysfile.py r1.2a_probe_run.py r1.2a_pilot_run.py r1.2a_run_logs.py fake_pilot.py)
+FILES=(r1.2a_pilot_cost.py r1.2a_run_loop.py r1.2a_runners.py r1.2a_sysfile.py r1.2a_probe_run.py r1.2a_pilot_run.py r1.2a_run_logs.py fake_pilot.py)
 orig_shas() { for f in "${FILES[@]}"; do [ -f "$D/$f" ] && sha256sum "$D/$f"; done; }
 BEFORE=$(orig_shas)
 TMP=$(mktemp -d)
@@ -28,6 +28,9 @@ MUTANTS=(
   "PH4|r1.2a_run_loop.py|if usd > Fraction(c.gemini_cap): c.stop(self.stage, f\"gemini dollar cap: {float(usd):.4f} > {c.gemini_cap} before {key}\", key)|gemini-dollar-cap-not-run-wide"
   "PH5|r1.2a_run_loop.py|ctx.paper = pid|paper-halt-carries-into-next-paper"
   "PH6|r1.2a_run_loop.py|if False:|gemini-token-ceiling-not-run-wide"
+  "PH8|r1.2a_run_loop.py|if False:|last-call-halt-not-a-seal"
+  "PH9|r1.2a_pilot_cost.py|pass|gemini-ceiling-not-flagged-run-wide"
+  "PH10|r1.2a_run_logs.py|halted = None|report-ignores-the-seal"
   "PH7|r1.2a_run_loop.py|pass|paper-halt-reason-not-on-the-row"
   "NT1|r1.2a_run_logs.py|if False:|multi-turn-grading-calls-not-listed"
 )

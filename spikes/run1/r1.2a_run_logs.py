@@ -89,11 +89,13 @@ def paper_report(pid, pdir, *, cost_path, calls_path, pred, price_in, price_out)
         act = Fraction(claude.get(st, {}).get("weighted_x10", 0), 10)
         vs[st] = {"actual": float(act), "central": p["central"], "high": p["high"],
                   "vs_central": float(act - p["central"]), "above_high": act > p["high"]}
+    mp = Path(pdir) / "manifest.json"
+    halted = (json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}).get("halted")  # PH10-anchor
     ep = Path(pdir) / "extraction.json"
     ext = json.loads(ep.read_text(encoding="utf-8")) if ep.exists() else None
     merge = (ext or {}).get("merge") or {}
     rep = {"paper": pid, "prediction_sha256": pred["sha256"], "vs_prediction": vs,
-           "claude": claude, "gemini": gem, "multi_turn_grading_calls": multi, "calls": [r for r in _jsonl(calls_path) if r.get("paper") == pid],
+           "claude": claude, "gemini": gem, "multi_turn_grading_calls": multi, "halted": halted, "measured": halted is None, "calls": [r for r in _jsonl(calls_path) if r.get("paper") == pid],
            "merge_dedup": (merge.get("counts") or {}).get("exact_duplicates_dropped"),
            "quotes_crossing_part_boundary": crossing(ext)}
     rep["stage_a"] = {"echo_per_part": [(p.get("checks") or {}).get("rubric_echo_ok") if isinstance(p.get("checks"), dict) else None

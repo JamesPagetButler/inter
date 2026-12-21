@@ -124,6 +124,10 @@ def run_loop(ids, *, run_dir, ctx, per_paper, report, meta):
             man = {"paper": pid, "halted": {"stage": getattr(e, "stage", "?"), "reason": getattr(e, "reason", str(e))}, "sealed_by": "run_loop"}
             (rd / pid).mkdir(parents=True, exist_ok=True)
             (rd / pid / "manifest.json").write_text(json.dumps(man, sort_keys=True, indent=1) + "\n", encoding="utf-8")
+        if ctx.paper_halt and not man.get("halted"):  # PH8-anchor (cartan 2330 F1): a V5 or r82 halt on the LAST call is a seal too
+            man = dict(man, halted={"stage": "post-call", "reason": ctx.paper_halt}, sealed_by="run_loop")
+            (rd / pid).mkdir(parents=True, exist_ok=True)
+            (rd / pid / "manifest.json").write_text(json.dumps(man, sort_keys=True, indent=1) + "\n", encoding="utf-8")
         with sp.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"paper": pid, "halted": man.get("halted")}, sort_keys=True) + "\n")
         rows.append({"paper": pid, "halted": man.get("halted"), "report_sha256": report(pid, rd / pid)})
@@ -132,9 +136,9 @@ def run_loop(ids, *, run_dir, ctx, per_paper, report, meta):
         # goes on; only the run ceiling, the Gemini dollar cap and the Gemini token ceiling stop the papers after it.
         # the old rule (any paper halt stops the run) sat on the next line and is gone
         pass  # PH1-anchor
-        h = man.get("halted")
-        if isinstance(h, dict) and str(h.get("reason", "")).startswith("gemini ceiling:") and not ctx.halt:  # PH6-anchor
-            ctx.halt = f"paper {pid}: {h['reason']}"
+        rw = getattr(getattr(ctx, "cost", None), "run_wide_halt", None)
+        if rw and not ctx.halt:  # PH6-anchor: typed (cartan 2330): the Gemini token ceiling is set on the shared cost by GeminiGate
+            ctx.halt = f"paper {pid}: {rw}"
     out = dict(meta, papers=rows, run_halt=ctx.halt)
     (rd / "run.json").write_text(json.dumps(out, sort_keys=True, indent=1) + "\n", encoding="utf-8")
     return out

@@ -32,9 +32,47 @@ def test_an_extraction_call_with_two_turns_still_halts_its_paper_only(e2e):
     assert [r for r in rows(e2e) if r.get("paper") == "P1"][0]["num_turns"] == 2
 
 def test_the_gemini_token_ceiling_is_run_wide_the_next_paper_is_not_run(tmp_path):
-    halt = P.PC.Halt("C", "gemini ceiling: spent 1 + projected 2 > 3 before P1/gemini/1", key="k")
-    out = T85.loop_with(tmp_path, halt, called_expected=["P1"])  # PH6-anchor
-    assert out["run_halt"] and "gemini ceiling" in out["run_halt"] and out["papers"][1] == {"paper": "P2", "not_run": out["run_halt"]}, out
+    class Cost: run_wide_halt = None  # noqa: E701
+    class C: halt = None; paper_halt = None; cost = Cost()  # noqa: E701,E702
+    ctx = C()
+    gg = P.PC.GeminiGate(type("K", (), {"gemini_spent": 5, "run_wide_halt": None})(), 10, 1, 1, 1, rate="1")
+    def per(pid, od):
+        try: gg.check(f"{pid}/gemini/1", "x" * 20)
+        except P.PC.Halt as h: ctx.cost.run_wide_halt = gg.cost.run_wide_halt; raise  # noqa: E702
+    out = LOOP.run_loop(["P1", "P2"], run_dir=tmp_path / "r", ctx=ctx, per_paper=per, report=lambda p, o: "sha", meta={})
+    assert gg.cost.run_wide_halt.startswith("gemini ceiling:"), gg.cost.run_wide_halt  # PH9-anchor: GeminiGate flags it, typed
+    assert out["run_halt"] and "gemini ceiling" in out["run_halt"] and out["papers"][1] == {"paper": "P2", "not_run": out["run_halt"]}, out  # PH6-anchor
+
+def test_a_gemini_ceiling_that_is_not_crossed_flags_nothing():
+    k = type("K", (), {"gemini_spent": 0, "run_wide_halt": None})()
+    P.PC.GeminiGate(k, 10 ** 9, 1, 1, 1, rate="1").check("P1/gemini/1", "x")
+    assert k.run_wide_halt is None
+
+def test_a_halt_on_the_last_call_is_a_seal_in_the_sealed_log_and_the_manifest(tmp_path):
+    class C: halt = None; paper_halt = None  # noqa: E701,E702
+    ctx = C()
+    def per(pid, od):  # the paper ran to completion; its LAST call hit max_tokens (V5 sets paper_halt after the call returns)
+        if pid == "P1": ctx.paper_halt = "P1/opus/9: stop_reason max_tokens (a result, never repaired)"
+        return {"paper": pid, "halted": None}
+    out = LOOP.run_loop(["P1", "P2"], run_dir=tmp_path / "r", ctx=ctx, per_paper=per, report=lambda p, o: "sha", meta={})
+    assert out["papers"][0]["halted"]["stage"] == "post-call" and "max_tokens" in out["papers"][0]["halted"]["reason"], out  # PH8-anchor
+    sealed = [json.loads(x) for x in (tmp_path / "r" / "sealed.jsonl").read_text().splitlines()]
+    assert sealed[0]["halted"] and sealed[1]["halted"] is None, sealed
+    m = json.loads((tmp_path / "r" / "P1" / "manifest.json").read_text())
+    assert m["halted"] == out["papers"][0]["halted"] and m["sealed_by"] == "run_loop"
+    assert out["run_halt"] is None and not (tmp_path / "r" / "P2" / "manifest.json").exists()
+
+def test_the_report_marks_a_sealed_paper_unmeasured(tmp_path):
+    LOGS = _load("r1.2a_run_logs.py", "logs_r102")
+    pd = tmp_path / "P1"; pd.mkdir()  # noqa: E702
+    (pd / "manifest.json").write_text(json.dumps({"halted": {"stage": "post-call", "reason": "x: max_tokens"}}))
+    pred = {"sha256": "s", "stages": {}, "total": None}
+    rep = lambda: json.loads((pd / "report.json").read_text())  # noqa: E731
+    LOGS.paper_report("P1", pd, cost_path=tmp_path / "c", calls_path=tmp_path / "k", pred=pred, price_in="2", price_out="12")
+    assert rep()["measured"] is False and rep()["halted"]["reason"] == "x: max_tokens"
+    (pd / "manifest.json").write_text(json.dumps({"halted": None}))
+    LOGS.paper_report("P1", pd, cost_path=tmp_path / "c", calls_path=tmp_path / "k", pred=pred, price_in="2", price_out="12")
+    assert rep()["measured"] is True and rep()["halted"] is None
 
 def test_a_paper_halt_never_carries_into_the_next_paper(tmp_path):
     seen = []
