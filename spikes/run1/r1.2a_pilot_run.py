@@ -176,7 +176,7 @@ def s4_make(a, ctx, sysdir, log):
                                        a.gemini_temperature, a.gemini_thinking_budget, a.timeout, a.gemini_server_dir)
             inner.meta = dict(inner.meta, system_route="gemini-text", system_file_sha256=hashlib.sha256(gst.encode("utf-8")).hexdigest())  # Y8-anchor
         else:
-            inner = SF.opus_file_runner(a.claude_bin, sysdir, system, system_sha, a.grader_opus_model, a.timeout, log, turns_halt=False)  # Y1-anchor  # TH5-anchor
+            inner = SF.opus_file_runner(a.claude_bin, sysdir, system, system_sha, a.grader_opus_model, a.timeout, log, turns_halt=False)  # TH5-anchor  # Y1-anchor
         gem = g["name"] == "gemini"  # r76 F1: Gemini S4 carries the paper in its system text; Claude S4 takes L3's projection
         st = system.decode("utf-8") if isinstance(system, bytes) else system
         return LOOP.Wrap(g["name"], PR.P.PROVIDERS[g["name"]], inner, ctx, "C", sys_chars=len(st) if gem else 0, s4=not gem)
