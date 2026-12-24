@@ -1,0 +1,114 @@
+{
+ "rejected_relations": [
+  {
+   "id": "cites",
+   "reason": "modality, never a relation type (field conventions, all types)"
+  }
+ ],
+ "signed_by": "qbp-oppenheimer",
+ "signed_rev": 1,
+ "source_file": "ontology/relation-vocabulary/v3/relation-definitions-v3-SIGNED.md",
+ "source_sha256": "9d2ba3f8917eabb9777dd3a2fbcf08e5426a237b62f6dac941dab0f5a3295ad6",
+ "types": [
+  {
+   "arity": "binary",
+   "id": "proves",
+   "sign": 1,
+   "symmetric": false
+  },
+  {
+   "arity": "binary",
+   "guard": {
+    "action": "flag paper for review (review flag only, never a hard gate -- threshold is set from round 1.1/1.2 data, not guessed)",
+    "field": "has-property",
+    "threshold": 0.3
+   },
+   "id": "has-property",
+   "sign": 0,
+   "symmetric": false
+  },
+  {
+   "arity": "binary",
+   "id": "defines",
+   "sign": 0,
+   "symmetric": false
+  },
+  {
+   "arity": "binary",
+   "id": "equivalent-to",
+   "sense_values": [
+    "iff",
+    "isomorphic",
+    "equal-value",
+    "equivalent-category"
+   ],
+   "sign": 0,
+   "symmetric": true
+  },
+  {
+   "arity": "n-ary",
+   "closure_label": "closed-over-cited",
+   "id": "depends-on",
+   "sign": 1,
+   "symmetric": false,
+   "tail_kinds": [
+    "internal",
+    "external"
+   ]
+  },
+  {
+   "arity": "binary",
+   "canonical_rewrite": "specialises(A,B) -> generalises(B,A)",
+   "id": "generalises",
+   "sign": 0,
+   "symmetric": false
+  },
+  {
+   "arity": "binary",
+   "id": "subobject-of",
+   "sign": 0,
+   "symmetric": false
+  },
+  {
+   "arity": "binary",
+   "id": "counterexample-to",
+   "sign": -1,
+   "symmetric": false
+  },
+  {
+   "arity": "binary",
+   "id": "conjectures",
+   "sign": 1,
+   "symmetric": false,
+   "weight": "low"
+  },
+  {
+   "arity": "binary",
+   "excluded_from": [
+    "§6 proof-candidate ranking"
+   ],
+   "id": "uses-technique",
+   "sign": 0,
+   "symmetric": false,
+   "weight": "low"
+  },
+  {
+   "arity": "binary",
+   "id": "predicts",
+   "sign": 1,
+   "symmetric": false
+  },
+  {
+   "arity": "binary",
+   "id": "agrees-with",
+   "sign": 1,
+   "symmetric": true
+  },
+  {
+   "arity": "binary",
+   "id": "excludes",
+   "sign": -1,
+   "symmetric": false
+  }
+ ]
+}
