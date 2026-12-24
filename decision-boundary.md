@@ -50,6 +50,8 @@ Only buckets 1, 2 and 4 are *settled*. Bucket 3 is *open* — a valuable artifac
 
 **The §7 confirmer rejects a ruling-request that is decidable-or-honestly-open.** The confirmer's job here is not to answer the physics — it is to check that the *right kind of thing* is being asked of the beekeeper.
 
+**The machine check the confirmer relies on is `QBP/scripts/root_audit.py`** (QBP#654 D1 root gate + D2 chain-to-root audit, run in QBP CI by `inverse-anchor-audit.yml`). It sorts every ledger root into a bucket from the ledger alone and fails an unsorted or smuggled root. Its bucket-2 ruling-cite check is structural (a ruling cite is present); whether the cited ruling actually forces that root is the confirmer's semantic half.
+
 ## One invariant, two faces
 
 This process rule (the conversation side) and the ledger's root discipline (the data side) enforce a single invariant:
